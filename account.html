@@ -436,7 +436,9 @@ function curOrder(){
 }
 const PANES = {
   wallet(){
-    if (!ME.wallet) return empty(W_ON === false ? "Wallet is coming soon." : "Sign in with email to use your wallet.", W_ON === false ? "" : `<button type="button" class="btn btn-gold btn-sm" id="toNew2">Sign in / Create account</button>`);
+    if (!ME.wallet) return W_ON === false ? empty("Wallet is coming soon.")
+      : `<div class="wcard"><small>Wallet</small><b>🎁 ₹100 free</b><span>Activate your wallet with your email. One-time welcome bonus.</span></div>
+        <button type="button" class="btn btn-gold" id="toNew2" style="margin-top:12px;width:100%">Activate wallet</button>`;
     const H = ME.history || [], lbl = { Bonus:"🎁 Welcome bonus", "Top-up":"➕ Money added", Purchase:"📥 PPT download", Admin:"🛠️ Adjustment" };
     return `<div class="wcard"><small>Balance</small><b>${inr(ME.balance)}</b><span>${esc(ME.email || "")}</span></div>
       <h3 class="sh">Add money</h3><div class="wadd">${[100, 200, 500].map(a => `<button type="button" class="chip" data-wamt="${a}">₹${a}</button>`).join("")}
@@ -592,7 +594,7 @@ async function newSend(){
   $("#fNew").hidden = true; $("#fOtp").hidden = false; $("#otp").value = ""; $("#otp").focus(); startTimer();
 }
 $("#fNew").onsubmit = e => { e.preventDefault(); newSend(); };
-document.addEventListener("click", e => { if (e.target.closest("#toNew") || e.target.closest("#toNew2")) { e.preventDefault(); newStep(ORD ? ORD.phone : ""); } });
+document.addEventListener("click", e => { if (e.target.closest("#toNew") || e.target.closest("#toNew2")) { e.preventDefault(); if (ORD && ORD.name && !$("#nName").value) $("#nName").value = ORD.name; newStep(ORD ? ORD.phone : ""); } });
 document.addEventListener("click", e => { const c = e.target.closest("[data-wamt]"); if (!c) return;
   document.querySelectorAll("[data-wamt]").forEach(x => x.classList.toggle("on", x === c)); $("#wAmt").value = c.dataset.wamt; });
 function loadRzp(){ return new Promise((ok, no) => { if (window.Razorpay) return ok(); const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(); document.head.appendChild(s); }); }
