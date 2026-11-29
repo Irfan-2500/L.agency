@@ -196,6 +196,9 @@ html.light .rd-h .pill{color:#a16207}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
+.twal{display:grid;gap:10px;text-align:center}
+.tw-b{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line2);font-size:.9rem;font-weight:700}
+.tw-b b{font-size:1.15rem}.tw-b b.low{color:#ef4444}.twal .btn{width:100%;justify-content:center}
 .or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:.75rem;font-weight:700}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line2)}
 .apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -331,7 +334,7 @@ function show(o){
     <div class="oacts">${!o.download && !o.ppt && o.status !== "Cancelled" && o.status !== "Paid" ? `<button type="button" class="btn btn-ghost" id="bell"></button>` : ""}<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener"><svg class="i"><use href="#i-msg"/></svg>WhatsApp</a></div>
     ${isDemo() ? "" : `<p class="live-n"><span class="live">Live: status apne aap update hota hai</span></p>`}`;
   $("#res").hidden = false; bellUi();
-  if (o.ppt) { drawSlide(0); if (o.ppt.payments) makeQr(); }
+  if (o.ppt) { drawSlide(0); twal(); }
   if (!show.done) $("#res").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function doneHtml(o){
@@ -352,13 +355,8 @@ function readyHtml(o){
       <div class="thumbs" id="thumbs">${slots(p).map((x, i) => `<button type="button" data-i="${i}" class="${x.lock ? "lk" : ""}${x.real ? " lr" : ""}" aria-label="${x.lock ? `Slide ${i + 1} locked` : `Slide ${i + 1}`}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${x.lock ? "🔒" : i + 1}</span></button>`).join("")}</div>
       <p class="lock-n">🔒 ${d.length} slides free demo${slots(p).length > d.length ? ` · baaki ${slots(p).length - d.length} slides lock hain (kul ${slots(p).length})` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
     <div class="paybox" id="paybox">
-      ${p.payments ? `<h3>Pay <b>${inr(p.price)}</b> aur PPT turant download karein</h3>
-        <div class="qr-wrap" id="qrWrap"><div class="qr" id="qrImg"><div class="wait">QR ban raha hai…</div></div>
-          <span class="live" id="qrLive" hidden>PhonePe / GPay / Paytm se scan karein · payment ka intezaar</span></div>
-        <div class="or" id="qrOr">ya app se pay karein</div>
-        <div class="apps" id="apps">${APPS.map(a => `<button type="button" data-app="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}</div>
-        <p class="pay-note" id="payNote">🔒 Razorpay se safe payment. Amount fixed hai, payment hote hi yahin download ka button aa jayega.</p>`
-      : `<h3>Payment ke liye WhatsApp karein</h3><p class="pay-note">Online payment abhi band hai. WhatsApp par order #${esc(o.id)} bhejein, hum payment link bhej denge.</p>`}
+      <h3>Pay <b>${inr(p.price)}</b> wallet se aur PPT turant download karein</h3>
+      <div class="twal" id="twal"><div class="tw-b">👛 Wallet check ho raha hai…</div></div>
     </div></div>`;
 }
 /* Badlav (change request): PPT ready ho ya ban rahi ho, customer likh kar bhej sake */
@@ -490,13 +488,51 @@ document.addEventListener("click", async e => {
   rzp.on("payment.failed", r => { appsBusy(false); toast("⚠ Payment fail: " + (r.error?.description || "dobara try karein")); });
   rzp.open();
 });
+/* Wallet se payment: My PPTs wala login (la_acct) → balance → Confirm → paisa kata, download turant */
+const ATOK = () => { try { return localStorage.getItem("la_acct") || ""; } catch(e) { return ""; } };
+const WDEMO = () => { try { return JSON.parse(localStorage.getItem("la_wdemo") || "null"); } catch(e) { return null; } };
+let TW = { bal:null };
+async function twal(){
+  const box = $("#twal"); if (!box || !CUR || !CUR.ppt) return;
+  const price = Number(CUR.ppt.price) || 0, id = CUR.id;
+  let bal = null, signed = false;
+  if (isDemo()) { const W = WDEMO(); signed = !!(W && W.on); bal = signed ? W.bal : null; }
+  else if (ATOK()) { const r = await api("walletMe", { token:ATOK() }); if (!CUR || CUR.id !== id) return;
+    if (r.ok && r.loggedIn && r.wallet) { signed = true; bal = Number(r.balance) || 0; }
+    else if (!r.ok && !r.net) return twalOff(r.error); }
+  const b = $("#twal"); if (!b) return; TW.bal = bal;
+  if (!signed) { b.innerHTML = `<p class="pay-note">Apne mobile number se sign in karein. Wallet mein paisa add karein aur yahin se pay karein.</p>
+      <a class="btn btn-gold" href="account.html#t=wallet">👛 Sign in / Wallet kholein</a>`; return; }
+  const need = Math.max(0, Math.round((price - bal) * 100) / 100);
+  b.innerHTML = `<div class="tw-b"><span>👛 Wallet balance</span><b class="${need ? "low" : ""}">${inr(bal)}</b></div>
+    ${need ? `<p class="pay-note">${inr(need)} aur chahiye. Wallet mein paisa add karke yahan wapas aayein.</p><a class="btn btn-gold" href="account.html#t=wallet">➕ Wallet mein paisa add karein</a>`
+      : `<button type="button" class="btn btn-gold" id="twPay">✓ Confirm · ${inr(price)} pay karein</button><p class="pay-note">${inr(price)} wallet se katenge. Payment hote hi PPT download hogi.</p>`}`;
+}
+function twalOff(err){
+  const b = $("#twal"); if (!b) return;
+  b.innerHTML = `<p class="pay-note">${/Unknown action/i.test(err || "") ? "Wallet payment abhi chalu ho raha hai." : esc(err || "Wallet abhi nahi khula.")} Payment ke liye WhatsApp par order #${esc(CUR.id)} bhejein.</p>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("#twPay"); if (!b || !CUR || !WHO) return;
+  b.disabled = true; b.textContent = "Payment ho raha hai…";
+  let r;
+  if (isDemo()) { const W = WDEMO() || { bal:0, h:[] }, price = Number(CUR.ppt.price) || 0;
+    if (W.bal < price) r = { ok:false, low:true, error:"Wallet mein balance kam hai." };
+    else { W.bal -= price; W.h = (W.h || []).concat([{ time:new Date().toISOString(), type:"Purchase", amount:-price, balance:W.bal, note:"Custom PPT · Order #" + CUR.id }]); try { localStorage.setItem("la_wdemo", JSON.stringify(W)); } catch(x) {}
+      r = { ok:true, paid:true, download:"demo/ppt/photosynthesis.pptx", paymentId:"WALLET-ORD-" + CUR.id }; } }
+  else r = await api("walletPayOrder", { token:ATOK(), ...WHO });
+  if (r.ok && r.paid) return paidNow(r);
+  b.disabled = false; b.textContent = "✓ Confirm · Pay";
+  toast("⚠ " + (r.error || "Payment nahi hua. Dobara try karein."));
+  if (r.low || r.auth) twal();
+});
 /* Payment ho gaya: Order complete + Download */
 function paidNow(r){
   stopQr();
   const o = Object.assign({}, CUR, { ppt:null, status:"Paid", download:r.download, paymentId:r.paymentId });
   show.done = true; show(o); show.done = false; LAST = sig(o);
   $("#okbox").scrollIntoView({ behavior:"smooth", block:"center" });
-  toast("🎉 Payment successful! Download shuru ho raha hai…");
+  toast("🎉 Payment ho gaya! Download shuru ho raha hai…");
   setTimeout(() => { const a = $("#dlBtn"); if (a && !isDemo()) a.click(); }, 1200);
 }
 let toastT; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }

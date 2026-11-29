@@ -6,7 +6,8 @@
    Live project mein ye file "Wallet.gs" naam se Apps Script mein add karein. Routing:
    1) Code.gs → doPost ke switch mein, 'acctMe' wali line ke paas ye ek line:
         default: { const w = walletPublic_(d.action, d); if (w) return json_(w); }
-      (ya har action ki alag line: walletSend, walletVerify, walletMe, walletTopup, walletTopupVerify, walletBuy)
+      (ya har action ki alag line: loginStart, loginVerify, walletSend, walletVerify, walletMe, walletTopup, walletTopupVerify, walletBuy, walletQr, walletQrStatus, walletPayOrder)
+      walletPayOrder ke liye CustomPay.gs (customFind_, customPaid_) bhi project mein hona chahiye.
    2) Code.gs → admin_() mein  "const x = adminStore_(a, d); if (x) return x;"  ke theek upar:
         const w = walletAdmin_(a, d); if (w) return w;
    Sheet apne aap banti hai: "Wallet".
@@ -128,16 +129,88 @@ function walletTopupVerify_(d) {
   let order; try { order = rzp_('orders/' + encodeURIComponent(o)); } catch (e) { return { ok: false, error: 'Paid, but wallet not updated yet. WhatsApp us payment ID: ' + p }; }
   const n = order.notes || {};
   if (String(n.wallet || '').toLowerCase() !== w.email) return { ok: false, error: 'This payment belongs to another account.' };
-  const amt = (Number(order.amount_paid || order.amount) || 0) / 100;
+  wCredit_(w, p, (Number(order.amount_paid || order.amount) || 0) / 100, 'Added via Razorpay');
+  return walletMe_(d);
+}
+function wCredit_(w, paymentId, amt, note) {                     // ek payment ek hi baar wallet mein
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    const done = wRows_().some(function (r) { return str_(r[6]) === p; });      // ek payment ek hi baar
-    if (!done) {
-      wAdd_(w.email, w.mobile, 'Top-up', amt, p, 'Added via Razorpay');
-      mail_('👛 Wallet top-up ₹' + amt + ' — ' + w.email, table_([['Email', esc_(w.email)], ['Mobile', esc_(w.mobile)], ['Amount', '₹' + amt], ['Payment ID', esc_(p)]]));
+    if (wRows_().some(function (r) { return str_(r[6]) === paymentId; })) return false;
+    wAdd_(w.email, w.mobile, 'Top-up', amt, paymentId, note);
+  } finally { lock.releaseLock(); }
+  mail_('👛 Wallet top-up ₹' + amt + ' — ' + w.email, table_([['Email', esc_(w.email)], ['Mobile', esc_(w.mobile)], ['Amount', '₹' + amt], ['Payment ID', esc_(paymentId)]]));
+  return true;
+}
+
+/* ---------- paisa add: UPI QR (PhonePe / GPay / Paytm se scan) — amount fixed, 30 min ---------- */
+function walletQr_(d) {
+  const w = wWho_(d.token); if (!w) return { ok: false, auth: true, error: 'Please sign in again.' };
+  if (!payOn_()) return { ok: false, error: 'Online payment is not available right now.' };
+  const amt = Math.round(Number(d.amount) || 0);
+  if (amt < WALLET_MIN || amt > WALLET_MAX) return { ok: false, error: 'Amount must be ₹' + WALLET_MIN + ' to ₹' + WALLET_MAX + '.' };
+  const paise = amt * 100, cache = CacheService.getScriptCache(), key = 'wqr_' + w.email + '_' + paise;
+  const hit = cache.get(key); if (hit) return Object.assign({ ok: true }, JSON.parse(hit));
+  const notes = { wallet: w.email, mobile: w.mobile }, until = Math.floor(Date.now() / 1000) + 1800;
+  let out;
+  try {
+    const q = rzp_('payments/qr_codes', { type: 'upi_qr', name: 'PPT Store', usage: 'single_use', fixed_amount: true, payment_amount: paise, description: 'Wallet top-up', close_by: until, notes: notes });
+    out = { qrId: q.id, image: q.image_url, amount: paise };
+  } catch (e) {
+    try {                                                                     // QR feature band ho to: Payment Link ka QR
+      const pl = rzp_('payment_links', { amount: paise, currency: 'INR', accept_partial: false, description: 'Wallet top-up', expire_by: until,
+        customer: { email: w.email, contact: w.mobile ? '+91' + w.mobile : undefined }, notify: { sms: false, email: false }, reminder_enable: false, notes: notes });
+      out = { qrId: pl.id, link: pl.short_url, amount: paise };
+    } catch (e2) { return { ok: false, noQr: true, error: 'QR could not be created: ' + e2.message }; }
+  }
+  cache.put(key, JSON.stringify(out), 1500);
+  return Object.assign({ ok: true }, out);
+}
+/* Wallet page har 4 sec poochta hai: QR se paisa aaya? Aaya to wallet mein jod do */
+function walletQrStatus_(d) {
+  const w = wWho_(d.token); if (!w) return { ok: false, auth: true, error: 'Please sign in again.' };
+  const qrId = String(d.qrId || '');
+  let pay = null;
+  try {
+    if (/^plink_\w+$/.test(qrId)) {
+      const pl = rzp_('payment_links/' + qrId);
+      if (String((pl.notes || {}).wallet || '').toLowerCase() !== w.email) return { ok: false, error: 'This QR belongs to another account.' };
+      const ps = (pl.payments || []).filter(function (x) { return x.status === 'captured'; });
+      if (pl.status === 'paid' && ps.length) pay = { id: ps[0].payment_id, paise: Number(pl.amount_paid) || 0 };
+    } else if (/^qr_\w+$/.test(qrId)) {
+      const q = rzp_('payments/qr_codes/' + qrId);
+      if (String((q.notes || {}).wallet || '').toLowerCase() !== w.email) return { ok: false, error: 'This QR belongs to another account.' };
+      const p = (rzp_('payments/qr_codes/' + qrId + '/payments').items || []).filter(function (x) { return x.status === 'captured'; })[0];
+      if (p) pay = { id: p.id, paise: Number(p.amount) || 0 };
+    }
+  } catch (e) { return { ok: true, paid: false }; }
+  if (!pay || !(pay.paise > 0)) return { ok: true, paid: false };
+  wCredit_(w, pay.id, pay.paise / 100, 'Added via UPI QR');
+  CacheService.getScriptCache().remove('wqr_' + w.email + '_' + pay.paise);
+  return Object.assign(walletMe_(d), { paid: true, added: pay.paise / 100 });
+}
+
+/* ---------- Custom PPT (Track page) ka payment wallet se: order ready (Done) ho to price katega, download turant ---------- */
+function walletPayOrder_(d) {
+  const w = wWho_(d.token); if (!w) return { ok: false, auth: true, error: 'Please sign in again.' };
+  if (typeof customFind_ !== 'function') return { ok: false, error: 'Wallet payment for orders is not set up yet. Please WhatsApp us.' };
+  const x = customFind_({ id: d.id, phone: d.phone });
+  if (!x.t.ok) return x.t;
+  if (!x.c || !x.c.file) return { ok: false, error: 'PPT abhi ready nahi hai.' };
+  if (x.t.status === 'Paid') return { ok: true, paid: true, download: customDl_(x.c), paymentId: x.c.payment, fileName: x.c.fileName, balance: wBalance_(w.email) };
+  if (x.t.status !== 'Done') return { ok: false, error: 'Is order ka payment abhi nahi ho sakta.' };
+  const price = wMoney_(x.c.price); if (!(price > 0)) return { ok: false, error: 'Is order ka price abhi set nahi hai. WhatsApp karein.' };
+  const ref = 'WALLET-ORD-' + x.t.id;
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const all = wRows_(), bal = wBalance_(w.email, all);
+    if (!all.some(function (r) { return str_(r[6]) === ref; })) {                   // ek order ka paisa ek hi baar
+      if (bal < price) return { ok: false, low: true, balance: bal, need: wMoney_(price - bal), error: 'Wallet mein ₹' + wMoney_(price - bal) + ' kam hain. Pehle paisa add karein.' };
+      wAdd_(w.email, w.mobile, 'Purchase', -price, ref, 'Custom PPT · Order #' + x.t.id);
     }
   } finally { lock.releaseLock(); }
-  return walletMe_(d);
+  const r = customPaid_(x, ref, 'wallet', Math.round(price * 100));
+  r.balance = wBalance_(w.email);
+  return r;
 }
 
 /* ---------- wallet se PPT khareedna: balance katega, link turant ---------- */
@@ -179,6 +252,9 @@ function walletPublic_(a, d) {
     case 'walletTopup': return walletTopup_(d);
     case 'walletTopupVerify': return walletTopupVerify_(d);
     case 'walletBuy': return walletBuy_(d);
+    case 'walletQr': return walletQr_(d);
+    case 'walletQrStatus': return walletQrStatus_(d);
+    case 'walletPayOrder': return walletPayOrder_(d);
   }
   return null;
 }
