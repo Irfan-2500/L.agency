@@ -562,7 +562,12 @@ function bellUi(){ const b = $("#bell"); if (!b) return; const on = canNotify() 
 (function(){
   const h = new URLSearchParams(location.hash.slice(1)); let s = {};
   try { s = JSON.parse(localStorage.getItem(SAVE) || "{}"); } catch(e) {}
-  const hid = (h.get("id") || "").replace(/\D/g, "");
+  const hid = (h.get("id") || "").replace(/\D/g, ""), hm = (h.get("m") || "").replace(/\D/g, "").slice(-10);
+  if (hid && /^[6-9]\d{9}$/.test(hm)) {   /* Admin ka direct link: seedha order khule, login nahi */
+    history.replaceState(null, "", location.pathname + "#id=" + hid);
+    $("#tId").value = hid; $("#tPhone").value = hm; $("#find").hidden = true; $("#res").hidden = false;
+    $("#res").innerHTML = `<p style="text-align:center;color:var(--muted)">Order #${esc(hid)} khul raha hai…</p>`; open_(hid, hm, true); return;
+  }
   $("#tId").value = (hid || s.id || "").replace(/\D/g, ""); if (s.phone) $("#tPhone").value = s.phone;
   if (s.id && s.phone && (!hid || hid === String(s.id))) { $("#find").hidden = true; $("#res").hidden = false; $("#res").innerHTML = `<p style="text-align:center;color:var(--muted)">Order #${esc(s.id)} khul raha hai…</p>`; open_(String(s.id), String(s.phone), true); }
 })();
