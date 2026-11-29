@@ -1750,11 +1750,11 @@ function drawOrders() {
   $$("#olist select").forEach(s => s.onchange = async () => {
     s.disabled = true;
     const o0 = ORD.find(x => x.row === +s.dataset.row), wurl = o0 && statusWa(o0, s.value), auto = WA_AUTO && /^(Done|Cancelled)$/.test(s.value);
-    const w = wurl && !auto ? open("", "_blank") : null;          // abhi kholo, warna browser popup rok deta hai
     const r = await call("adminOrderStatus", { row: +s.dataset.row, id: s.dataset.id, status: s.value });
     s.disabled = false;
-    if (!r.ok) { if (w) w.close(); return toast(r.error, true); }
-    if (w) { try { w.opener = null; w.location.href = wurl; } catch (e) { open(wurl, "_blank", "noopener"); } }
+    if (!r.ok) return toast(r.error, true);
+    /* WhatsApp apne aap nahi khulta: chahein to button se bhejein */
+    if (wurl && !auto) { const box = s.closest(".order").querySelector("[data-ocf]"); if (box) box.innerHTML = `<div class="row" style="margin-top:6px"><a class="btn sm wa" href="${esc(wurl)}" target="_blank" rel="noopener">${ic("i-msg")} Send update on WhatsApp</a></div>`; }
     if (auto) {
       const box = s.closest(".order").querySelector("[data-ocf]");
       call("adminOrderNotify", { id: s.dataset.id, status: s.value }).then(n => {
