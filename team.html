@@ -25,6 +25,12 @@ a{color:var(--accent2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--text);white-space:nowrap;transition:background .15s,border-color .15s}
 .btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.55;cursor:default}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.bell{position:relative;font-size:1rem;line-height:1}.bell em{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font:700 .68rem/18px system-ui,sans-serif;font-style:normal;text-align:center}
+.npop{position:fixed;top:58px;right:max(12px,calc((100vw - 1100px)/2));width:min(380px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;z-index:20;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.npop h4{position:sticky;top:0;background:var(--card);padding:12px 14px;border-bottom:1px solid var(--line);font-size:.92rem;display:flex;justify-content:space-between;align-items:center}
+.npop button.ni{display:grid;grid-template-columns:auto 1fr;gap:10px;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);cursor:pointer;font:inherit}
+.npop button.ni:hover{background:var(--card2)}.npop .ni.new{background:color-mix(in srgb,var(--accent) 10%,transparent)}.npop .ni i{font-style:normal;font-size:1.1rem}
+.npop .ni b{display:block;font-size:.86rem;font-weight:700}.npop .ni small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px;overflow-wrap:anywhere}.npop .none{padding:22px 14px;text-align:center;color:var(--muted);font-size:.86rem}
 .btn.sm{padding:6px 10px;font-size:.82rem;border-radius:8px}.btn.ghost{background:transparent}
 .btn.bad{color:var(--bad)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -142,7 +148,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-eye]
   const i = document.getElementById(b.dataset.eye), on = i.type === "password"; i.type = on ? "text" : "password";
   b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Password chhupayein" : "Password dikhayein"); i.focus(); });
 function loginView(msg) {
-  $("#who").textContent = ""; $("#topActs").innerHTML = "";
+  $("#who").textContent = ""; $("#topActs").innerHTML = ""; { const p = $("#npop"); if (p) p.remove(); }
   $("#app").innerHTML = `<form class="card login" id="lf" autocomplete="on">
     <h1>👋 Team Login</h1><p>Apna Login ID aur password daalein. Ye admin ne diya hai.</p>
     <label class="f">Login ID<input type="text" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
@@ -198,11 +204,51 @@ async function load(quiet) {
   ME = r.me; TASKS = r.tasks; NOW_OFF = new Date(r.now) - Date.now(); ACCEPT_MIN = r.acceptMin || 60;
   if (quiet && TASKS.some(t => t.status === "Assigned" && !before.has(t.id + t.status))) { toast("🔔 Naya task aaya hai"); try { navigator.vibrate && navigator.vibrate(200); } catch (e) { } }
   $("#who").innerHTML = `${esc(ME.name)} · ${esc(ME.role)}&nbsp;`;
-  $("#topActs").innerHTML = `<button class="btn sm ghost" id="pwB">🔑</button> <button class="btn sm" id="loB">Logout</button>`;
-  $("#pwB").title = "Password badlein"; $("#pwB").onclick = passView; $("#loB").onclick = () => logout();
+  $("#topActs").innerHTML = `<button class="btn sm ghost bell" id="nB" aria-label="Notifications" aria-haspopup="true">🔔</button> <button class="btn sm ghost" id="pwB">🔑</button> <button class="btn sm" id="loB">Logout</button>`;
+  $("#pwB").title = "Password badlein"; $("#pwB").onclick = passView; $("#loB").onclick = () => logout(); $("#nB").onclick = notiView;
+  bellUi(quiet);
   draw();
   if (OPEN) { const t = TASKS.find(x => x.id === OPEN); if (t && !document.querySelector(".mbox [data-busy]")) openTask(t.id, true); }
 }
+/* 🔔 Notifications: admin ki taraf se jo bhi hua (naya task, changes, note, approve, deadline/details badli) — tasks ki history se hi */
+const NKEY = () => "la_team_seen_" + (ME && ME.id);
+const nSeen = () => { try { return localStorage.getItem(NKEY()) || ""; } catch (e) { return ""; } };
+function notis() {
+  const L = [];
+  TASKS.forEach(t => { const topic = (t.data || {}).topic || "Task";
+    (t.hist || []).forEach(h => { if (h.by !== "Admin" && h.by !== "System") return; const x = String(h.x || "");
+      let ic = "📝", b = "Task update";
+      if (/ko assign kiya|ko diya$/.test(x)) { ic = "🆕"; b = "Naya task aaya"; }
+      else if (/^Changes maange/.test(x)) { ic = "✏️"; b = "Changes chahiye"; }
+      else if (/^Approve/.test(x)) { ic = "✅"; b = "Approve ho gaya"; }
+      else if (/^Task cancel/.test(x)) { ic = "❌"; b = "Task cancel"; }
+      else if (/^Task dobara khola/.test(x)) { ic = "🔁"; b = "Task dobara khula"; }
+      else if (/^Task details update/.test(x)) { ic = "📝"; b = "Details / files update"; }
+      else if (/^Task banaya|Library/.test(x)) return;
+      L.push({ t: h.t, ic, b, s: topic + (b === "Changes chahiye" ? " · " + x.replace(/^Changes maange:\s*/, "") : ""), id: t.id }); });
+    (t.notes || []).forEach(n => { if (!n.admin || /^✏️ Changes:/.test(n.x)) return; L.push({ t: n.t, ic: "💬", b: "Admin ka message", s: topic + " · " + n.x, id: t.id }); });
+  });
+  return L.filter(n => n.t).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 40);
+}
+function bellUi(quiet) {
+  const b = $("#nB"); if (!b) return; const seen = nSeen(), L = notis(), n = L.filter(x => x.t > seen).length;
+  b.innerHTML = `🔔${n ? `<em>${n > 9 ? "9+" : n}</em>` : ""}`; b.setAttribute("aria-label", n ? `${n} nayi notifications` : "Notifications");
+  if (!seen && L.length) { try { localStorage.setItem(NKEY(), L[0].t); } catch (e) { } b.innerHTML = "🔔"; }     // pehli baar: purani sab padhi hui
+  if (quiet && bellUi.top && L[0] && L[0].t > bellUi.top && L[0].ic !== "🆕") toast(`${L[0].ic} ${L[0].b}: ${L[0].s}`.slice(0, 140));
+  bellUi.top = L[0] ? L[0].t : bellUi.top || "";
+  if ($("#npop")) notiView(true);
+}
+function notiView(keep) {
+  const old = $("#npop"); if (old && keep !== true) { old.remove(); return; }
+  const seen = nSeen(), L = notis();
+  const box = old || document.createElement("div"); box.className = "npop"; box.id = "npop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Notifications");
+  box.innerHTML = `<h4>🔔 Notifications<button type="button" class="btn sm ghost" data-nx aria-label="Band karein">✕</button></h4>${L.length ? L.map(n => `<button type="button" class="ni${n.t > seen ? " new" : ""}" data-nt="${esc(n.id)}"><i>${n.ic}</i><span><b>${esc(n.b)}</b><small>${esc(n.s.slice(0, 160))}</small><small>${fmt(n.t)}</small></span></button>`).join("") : `<div class="none">Abhi koi notification nahi hai.</div>`}`;
+  if (!old) document.body.appendChild(box);
+  box.querySelector("[data-nx]").onclick = () => box.remove();
+  box.querySelectorAll("[data-nt]").forEach(x => x.onclick = () => { box.remove(); openTask(x.dataset.nt); });
+  if (L[0]) { try { localStorage.setItem(NKEY(), L[0].t); } catch (e) { } const b = $("#nB"); if (b) b.innerHTML = "🔔"; }
+}
+document.addEventListener("click", e => { const p = $("#npop"); if (p && !p.contains(e.target) && !e.target.closest("#nB")) p.remove(); });
 const ACTIVE = /^(Assigned|Accepted|Working|Changes|Review)$/;
 function draw() {
   const act = TASKS.filter(t => ACTIVE.test(t.status)), done = TASKS.filter(t => t.status === "Approved");
@@ -479,6 +525,7 @@ function passView() {
 }
 
 addEventListener("keydown", e => { if (e.key === "Escape" && $("#tm") && !$("#tm [data-busy]")) closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape") { const p = $("#npop"); if (p) p.remove(); } });
 /* har 60 sec naye task / admin ke note dekho (sirf jab page khula ho) */
 setInterval(() => { if (TT && document.visibilityState === "visible" && !$("#tm [data-busy]")) load(true); }, 60000);
 document.addEventListener("visibilitychange", () => { if (TT && document.visibilityState === "visible") load(true); });
