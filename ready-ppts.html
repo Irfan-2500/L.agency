@@ -422,6 +422,11 @@ html.light .pdfpill{color:#b45309}
 /* Scroll down par upar wali patti chhupe, upar scroll par wapas */
 body.hdr-hide header{transform:translateY(-100%)}
 body.hdr-hide .toolbar{top:0}
+
+/* Wallet se pay */
+.walbox{margin-bottom:12px}.wal{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(139,44,255,.12),rgba(6,182,212,.12));border:1px solid rgba(139,44,255,.35)}
+.wal .btn{width:auto}.walbox .note{margin-top:6px;font-size:.8rem}.walbox .or{margin-top:12px}
+.wal-new{display:block;padding:10px 12px;border-radius:12px;background:rgba(22,163,74,.1);border:1px dashed rgba(22,163,74,.5);font-size:.86rem;color:var(--text)}
 </style>
 <script src="js/protect.js"></script>
 </head>
@@ -530,6 +535,7 @@ body.hdr-hide .toolbar{top:0}
       <h3 id="payTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Checkout</h3>
       <div class="pay-items" id="payItems" hidden></div>
       <div class="pdfnote" id="payBook" hidden></div>
+      <div class="walbox" id="walBox" hidden></div>
       <div class="pay-alert" id="payAlert" role="alert" hidden>⚠ Pehle apna <b>Name</b>, <b>Mobile number</b> aur <b>Email</b> bharein, tab QR aur payment khulega.</div>
       <form class="form" id="payForm" novalidate>
         <div class="row2">
@@ -1193,9 +1199,50 @@ function openPay(ids){
   try { const s = JSON.parse(localStorage.getItem("la_buyer") || "{}"); ["payName","payEmail","payPhone"].forEach(k => { if (s[k] && !$("#"+k).value) $("#"+k).value = s[k]; }); } catch(e) {}
   $("#payAlert").hidden = true; ["p-name","p-phone","p-email"].forEach(id => $("#"+id).classList.remove("bad"));
   showModal("payModal"); $("#payModal .m-box").scrollTop = 0;
-  lockQr();
+  lockQr(); walletBox();
   if (m === "rzp" && !VPAY) makeQr();
 }
+/* ---------- Wallet se pay: login ho to balance dikhe, ek tap mein PPT ---------- */
+const WTOK = () => { try { return localStorage.getItem("la_acct") || ""; } catch(e) { return ""; } };
+const W_DEMO = () => !SCRIPT || !!window.claude;
+async function wCall(action, body){
+  if (!W_DEMO()) return postS(action, body);
+  let W = {}; try { W = JSON.parse(localStorage.getItem("la_wdemo") || "{}"); } catch(e) {}
+  if (!W.on) return { ok:true, loggedIn:false };
+  if (action === "walletMe") return { ok:true, loggedIn:true, wallet:true, balance:W.bal };
+  if (action === "walletBuy") { const t = body.items.map(id => PRODUCTS.find(p => p.id === id)).reduce((s, p) => s + p.price, 0);
+    if (t > W.bal) return { ok:false, low:true, need:t - W.bal, error:`Not enough wallet balance. Please add ₹${Math.ceil(t - W.bal)} or more.` };
+    W.bal -= t; W.h.push({ time:new Date().toISOString(), type:"Purchase", amount:-t, balance:W.bal, note:body.items.map(id => PRODUCTS.find(p => p.id === id).title).join(", ") }); localStorage.setItem("la_wdemo", JSON.stringify(W));
+    return { ok:true, paid:t, balance:W.bal, orderId:"WALLET-demo", links:body.items.map(id => { const p = PRODUCTS.find(x => x.id === id); return { title:p.title, url:p.slug ? `demo/ppt/${p.slug}.pptx` : "#" }; }) }; }
+  return { ok:false, error:"Demo" };
+}
+async function walletBox(){
+  const box = $("#walBox"); box.hidden = true; box.innerHTML = "";
+  if (!SPAY && !W_DEMO()) return;
+  const ids = payIds.slice(), t = WTOK();
+  const me = (t || W_DEMO()) ? await wCall("walletMe", { token:t }) : { ok:true, loggedIn:false };
+  if (ids.join() !== payIds.join()) return;                                   // beech mein doosri PPT khul gayi
+  if (!me.ok) return;                                                         // Wallet.gs abhi live nahi
+  if (!me.loggedIn || !me.wallet) { box.innerHTML = `<a class="wal-new" href="account.html#t=wallet">🎁 New user? <b>Get ₹100 free</b> in your wallet →</a>`; box.hidden = false; return; }
+  const low = me.balance < payTotal;
+  box.innerHTML = `<div class="wal"><span>👛 Wallet <b>${inr(me.balance)}</b></span>${low
+    ? `<a class="btn btn-ghost" href="account.html#t=wallet">Add ₹${Math.ceil(payTotal - me.balance)}+</a>`
+    : `<button type="button" class="btn btn-gold" id="walPay">Pay ${inr(payTotal)} from wallet</button>`}</div>${low ? `<p class="note">Not enough balance. Add money or pay below.</p>` : ""}<div class="or">or pay below</div>`;
+  box.hidden = false;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("#walPay"); if (!b) return;
+  b.disabled = true; b.textContent = "Paying…";
+  const v = await wCall("walletBuy", { token:WTOK(), items:payIds }); b.disabled = false; b.textContent = `Pay ${inr(payTotal)} from wallet`;
+  if (!v.ok) { toast("⚠ " + v.error); if (v.low || v.auth) walletBox(); return; }
+  stopQr(); cart = cart.filter(id => !payIds.includes(id)); saveCart();
+  $("#payMain").hidden = true; $("#payDone").hidden = false;
+  $("#payDone").innerHTML = `<div class="tick">${icon("i-check")}</div><h3>🎉 Done! Paid from wallet</h3>
+    <p style="color:var(--muted)">${v.paid ? `${inr(v.paid)} deducted · ` : ""}Balance left: <b>${inr(v.balance)}</b></p>
+    ${v.links.map(l => `<a class="btn btn-gold" style="width:100%;margin-top:8px" href="${esc(dlUrl(l.url))}" download>${icon("i-dl")} ${esc(l.title)}</a>`).join("")}
+    <p style="color:var(--dim);font-size:.82rem;margin-top:12px">Also saved in My PPTs.</p>`;
+  const a = $("#payDone a.btn-gold"); if (a) setTimeout(() => a.click(), 900);
+});
 /* Apna UPI QR: amount pehle se bhara (coupon lagne par naya QR) */
 function drawUpiQr(){
   if (!$("#qrImg") || !/@/.test((CONFIG.upi || {}).id || "")) return;
