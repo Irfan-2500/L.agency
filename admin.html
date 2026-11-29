@@ -963,6 +963,7 @@ body.noscroll{overflow:hidden}
         <button data-t="leads"><svg class="i"><use href="#i-phone"/></svg>Leads<span class="n" id="nLeads" hidden></span></button>
         <button data-t="team"><svg class="i"><use href="#i-users"/></svg>Team<span class="n" id="nTeam" hidden></span></button>
         <button data-t="customers"><svg class="i"><use href="#i-users"/></svg>Customers &amp; sales</button>
+        <button data-t="wallets"><svg class="i"><use href="#i-rupee"/></svg>Wallets</button>
         <button data-t="coupons"><svg class="i"><use href="#i-tag"/></svg>Coupons</button>
         <span class="lbl">Engagement</span>
         <button data-t="messages"><svg class="i"><use href="#i-msg"/></svg>Inbox</button>
@@ -1131,7 +1132,7 @@ const ic = (id, st) => `<svg class="i"${st ? ` style="${st}"` : ""}><use href="#
 const CLASSES = [...Array.from({ length: 12 }, (_, i) => "Class " + (i + 1)), "Competitive Exams", "College / UG"];
 const SUBJECTS = ["Hindi","English","Maths","Science","Physics","Chemistry","Biology","Social Science","History","Geography","Political Science","Economics","Sanskrit","Computer Science","EVS","GK & Current Affairs","Reasoning / MAT","Accountancy","Business Studies","Physical Education","Corporate / Training"];
 const TONES = ["Dark", "White"], TYPES = ["Questions", "Theory", "Theory + Questions", "Screenshot"], LANGS = [["Hindi","Hindi"], ["English","English"], ["Both","Hindi + English"]];
-const TITLES = { dash: "Dashboard", stats: "Analytics", report: "Revenue report", orders: "Orders", leads: "Leads", team: "Team", sales: "Online sales", customers: "Customers & sales", coupons: "Coupons", messages: "Inbox", reviews: "Reviews", ppts: "Ready PPTs", bundles: "Subject bundles", notes: "Study notes", sellbooks: "Books (sell)", cfiles: "Category files", themes: "Themes", prices: "Pricing", menu: "Category menu", site: "Site controls", settings: "Settings" };
+const TITLES = { dash: "Dashboard", stats: "Analytics", report: "Revenue report", orders: "Orders", leads: "Leads", team: "Team", sales: "Online sales", customers: "Customers & sales", wallets: "Wallets", coupons: "Coupons", messages: "Inbox", reviews: "Reviews", ppts: "Ready PPTs", bundles: "Subject bundles", notes: "Study notes", sellbooks: "Books (sell)", cfiles: "Category files", themes: "Themes", prices: "Pricing", menu: "Category menu", site: "Site controls", settings: "Settings" };
 let TOKEN = ""; try { TOKEN = sessionStorage.getItem("la_admin") || ""; } catch (e) {}
 let SUM = {}, tab = "dash";
 
@@ -1291,6 +1292,12 @@ async function demoCall(a, d) {
     case "adminCouponSave": { const exp = d.expiry ? new Date(d.expiry + "T23:59:00+05:30").toISOString() : ""; let c = D.coupons.find(x => x.code === (d.old || d.code));
       if (!c) { c = { used: 0 }; D.coupons.unshift(c); } Object.assign(c, { code: d.code, type: d.type, value: d.value, min: d.min, max: d.max, expiry: exp, active: d.active, note: d.note }); return ok({ coupon: Object.assign({}, c) }); }
     case "adminCouponDelete": D.coupons = D.coupons.filter(c => c.code !== d.code); return ok();
+    case "adminWallets": return ok(D.wal || (D.wal = { bonus: 100, wallets: [{ email: "neha@example.com", mobile: "9876500022", balance: 151, added: 200, spent: 149, bonus: 100, last: new Date(Date.now() - 36e5).toISOString() }, { email: "amit@example.com", mobile: "9876500033", balance: 100, added: 0, spent: 0, bonus: 100, last: new Date(Date.now() - 864e5).toISOString() }],
+      recent: [{ time: new Date(Date.now() - 36e5).toISOString(), email: "neha@example.com", mobile: "9876500022", type: "Purchase", amount: -49, balance: 151, ref: "WALLET-1", note: "Photosynthesis — Class 10" }, { time: new Date(Date.now() - 2 * 36e5).toISOString(), email: "neha@example.com", mobile: "9876500022", type: "Top-up", amount: 200, balance: 200, ref: "pay_X", note: "Added via Razorpay" }, { time: new Date(Date.now() - 864e5).toISOString(), email: "amit@example.com", mobile: "9876500033", type: "Bonus", amount: 100, balance: 100, ref: "welcome", note: "Welcome bonus" }] }));
+    case "adminWalletAdjust": { let w = D.wal.wallets.find(x => x.email === d.email);
+      if (!w) { w = { email: d.email, mobile: "", balance: 0, added: 0, spent: 0, bonus: 0 }; D.wal.wallets.unshift(w); }
+      if (w.balance + d.amount < 0) return { ok: false, error: "Balance cannot go below ₹0" }; w.balance += d.amount; w.last = new Date().toISOString();
+      D.wal.recent.unshift({ time: w.last, email: d.email, mobile: w.mobile, type: "Admin", amount: d.amount, balance: w.balance, ref: "admin", note: d.note || "" }); return ok(D.wal); }
     case "adminCustomers": return ok({ customers: D.customers.map(c => Object.assign({}, c)) });
     case "adminCustomerSet": { const c = D.customers.find(x => x.key === d.key); if (c && d.blocked != null) c.blocked = d.blocked; return ok(); }
     case "adminSaleResend": return ok({ to: "r***@example.com" });
@@ -1382,10 +1389,61 @@ function go(t, user) {
   try { history.replaceState(null, "", "#" + t); } catch (e) {}
   window.scrollTo(0, 0);
   const v = $("#view"); v.setAttribute("aria-busy", "true");
-  Promise.resolve(({ dash, stats, report, sales, customers, coupons, ppts, bundles, notes, sellbooks, books: stateBooks, cfiles, menu, orders, leads, team, themes, prices, reviews, messages, site, settings })[t]()).finally(() => {
+  Promise.resolve(({ dash, stats, report, sales, customers, wallets, coupons, ppts, bundles, notes, sellbooks, books: stateBooks, cfiles, menu, orders, leads, team, themes, prices, reviews, messages, site, settings })[t]()).finally(() => {
     v.setAttribute("aria-busy", "false");
     if (user && tab === t) { const h = $("#view h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   });
+}
+/* Wallets: sabka balance, history, aur haath se paisa jodna / kaatna */
+let WAL = null, WQ = "";
+async function wallets() {
+  loading(); const r = await call("adminWallets");
+  if (!r.ok) return fail(/Unknown admin action/i.test(r.error || "") ? "Wallet is not live yet. Add Wallet.gs to Apps Script and deploy a new version." : r.error);
+  WAL = r; drawWallets();
+}
+function drawWallets() {
+  const W = WAL.wallets, tot = W.reduce((s, w) => s + (+w.balance || 0), 0), q = WQ.toLowerCase();
+  const list = W.filter(w => !q || (w.email + " " + w.mobile).toLowerCase().includes(q));
+  const lbl = { Bonus: "🎁 Bonus", "Top-up": "➕ Top-up", Purchase: "📥 Purchase", Admin: "🛠️ Admin" };
+  V(head("Wallets", "", `<button class="btn pri" id="wAdj">${ic("i-plus")} Add / deduct</button>`) + `
+  <div class="stats">
+    <div class="stat" style="--c:var(--accent)"><span class="ic">₹</span><b>${rs(tot)}</b><small>Total balance with customers</small></div>
+    <div class="stat" style="--c:var(--ok)"><span class="ic">${ic("i-users")}</span><b>${nf(W.length)}</b><small>Wallets</small></div>
+    <div class="stat" style="--c:var(--info)"><span class="ic">₹</span><b>${rs(W.reduce((s, w) => s + (+w.added || 0), 0))}</b><small>Added by customers</small></div>
+    <div class="stat" style="--c:var(--warn)"><span class="ic">🎁</span><b>${rs(W.reduce((s, w) => s + (+w.bonus || 0), 0))}</b><small>Welcome bonus given (₹${nf(WAL.bonus)} each)</small></div>
+  </div>
+  <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="wq" placeholder="Search email or mobile…" aria-label="Search wallets"></label></div>
+  <div class="card rtbl"><table class="ctbl"><thead><tr><th>Customer</th><th>Balance</th><th>Added</th><th>Spent</th><th>Last activity</th><th></th></tr></thead><tbody>
+    ${list.map(w => `<tr><td><b>${esc(w.email)}</b><div class="note">${esc(w.mobile || "")}</div></td><td><b>${rs(w.balance)}</b></td><td>${rs(w.added)}</td><td>${rs(w.spent)}</td><td>${ago(w.last)}</td>
+      <td><button class="btn sm" data-wadj="${esc(w.email)}">Adjust</button></td></tr>`).join("") || `<tr><td colspan="6" class="note">No wallets yet.</td></tr>`}</tbody></table></div>
+  <h3 style="margin:18px 0 8px">Recent activity</h3>
+  <div class="card rtbl"><table class="ctbl"><thead><tr><th>Time</th><th>Customer</th><th>Type</th><th>Amount</th><th>Balance</th><th>Note</th></tr></thead><tbody>
+    ${WAL.recent.slice(0, 50).map(x => `<tr><td>${ago(x.time)}</td><td>${esc(x.email)}</td><td>${esc(lbl[x.type] || x.type)}</td><td style="color:${x.amount < 0 ? "inherit" : "var(--ok)"}"><b>${x.amount < 0 ? "−" : "+"}${rs(Math.abs(x.amount))}</b></td><td>${rs(x.balance)}</td><td class="note">${esc(x.note || "")}</td></tr>`).join("") || `<tr><td colspan="6" class="note">Nothing yet.</td></tr>`}</tbody></table></div>`);
+  $("#wq").value = WQ; $("#wq").oninput = () => { WQ = $("#wq").value; drawWallets(); const i = $("#wq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
+  $("#wAdj").onclick = () => walletAdjust("");
+  $$("#view [data-wadj]").forEach(b => b.onclick = () => walletAdjust(b.dataset.wadj));
+}
+function walletAdjust(email) {
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+  m.innerHTML = `<form class="mbox" id="waForm" style="width:min(460px,100%)" novalidate><div class="row" style="justify-content:space-between"><h2>Add / deduct money</h2><button type="button" class="btn sm ib" data-x aria-label="Close">${ic("i-x")}</button></div>
+    <label class="f">Customer email<input id="waEmail" type="email" maxlength="120" value="${esc(email)}" required></label>
+    <label class="f">Amount (₹) <small class="note">use minus to deduct, e.g. -50</small><input id="waAmt" inputmode="decimal" maxlength="8" required></label>
+    <label class="f">Note<input id="waNote" maxlength="200" placeholder="Optional"></label>
+    <div class="row"><button class="btn pri" type="submit" id="waSave">Save</button><span class="err" id="waErr" role="alert"></span></div></form>`;
+  document.body.appendChild(m);
+  const close = () => m.parentNode && m.parentNode.removeChild(m);
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-x]")) close(); });
+  m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  (email ? $("#waAmt") : $("#waEmail")).focus();
+  $("#waForm").onsubmit = async e => {
+    e.preventDefault();
+    const d = { email: $("#waEmail").value.trim().toLowerCase(), amount: +$("#waAmt").value, note: $("#waNote").value.trim() };
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(d.email)) return $("#waErr").textContent = "Enter a valid email";
+    if (!d.amount) return $("#waErr").textContent = "Enter an amount";
+    $("#waSave").disabled = true; const r = await call("adminWalletAdjust", d); $("#waSave").disabled = false;
+    if (!r.ok) return $("#waErr").textContent = r.error;
+    WAL = r; close(); drawWallets(); toast(`✓ ${d.amount > 0 ? "Added" : "Deducted"} ${rs(Math.abs(d.amount))}`);
+  };
 }
 async function startApp() {
   $("#app").hidden = false;
@@ -5332,9 +5390,9 @@ async function mnSave(reset) {
 }
 
 /* ---------- Quick search (Ctrl+K / "/"): kisi bhi section par turant jaayein ---------- */
-const GROUP = { dash: "Overview", stats: "Overview", report: "Overview", orders: "Sales", leads: "Sales", team: "Sales", sales: "Sales", customers: "Sales", coupons: "Sales", messages: "Engagement", reviews: "Engagement",
+const GROUP = { dash: "Overview", stats: "Overview", report: "Overview", orders: "Sales", leads: "Sales", team: "Sales", sales: "Sales", customers: "Sales", wallets: "Sales", coupons: "Sales", messages: "Engagement", reviews: "Engagement",
   ppts: "Catalog", bundles: "Catalog", notes: "Catalog", sellbooks: "Catalog", books: "Catalog", cfiles: "Catalog", themes: "Catalog", prices: "Catalog", menu: "Website", site: "Website", settings: "Website" };
-const PAL_EXTRA = { dash: "home overview kpi", stats: "visitors traffic analytics", report: "revenue kamai monthly", orders: "custom ppt", leads: "whatsapp leads enquiry call customer number", team: "team members staff assign task library design", sales: "razorpay payments", customers: "login users", coupons: "discount code",
+const PAL_EXTRA = { dash: "home overview kpi", stats: "visitors traffic analytics", report: "revenue kamai monthly", orders: "custom ppt", leads: "whatsapp leads enquiry call customer number", team: "team members staff assign task library design", sales: "razorpay payments", customers: "login users", wallets: "wallet balance bonus top-up add money", coupons: "discount code",
   messages: "tickets contact inbox", reviews: "ratings testimonials", ppts: "upload ready ppt pdf", bundles: "bundle package complete subject chapters zip price", notes: "pdf notes study", sellbooks: "books kitab sell fiction novel ncert competitive neet jee children religious ebook", books: "state board syllabus pyq", cfiles: "category menu files upload ncert cbse jee neet cuet", themes: "designs slides", prices: "smart board pricing",
   menu: "category bar ncert cbse jee neet cuet cat nda clat ug ca quiz state books", site: "website controls buttons social logos", settings: "password razorpay contact theme" };
 let PALI = 0, PALL = [], PAL_BACK = null;

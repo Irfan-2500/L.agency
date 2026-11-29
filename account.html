@@ -165,6 +165,13 @@ a.item{color:inherit}
 .otp-note{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:9px;font-weight:800;color:#7c2d12;background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 0 0 2px rgba(251,191,36,.35);animation:otpPulse 1.6s ease-in-out infinite;transform-origin:left center}
 @keyframes otpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07);box-shadow:0 0 0 5px rgba(251,191,36,.25)}}
 @media(prefers-reduced-motion:reduce){.otp-note{animation:none}}
+
+/* Wallet */
+.wcard{display:grid;gap:2px;padding:18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#8b2cff,#06b6d4)}.wcard small{opacity:.85;font-weight:700}.wcard b{font-size:2rem;line-height:1.1}.wcard span{font-size:.78rem;opacity:.85}
+.wadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wadd .chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}.wadd .chip.on{border-color:#8b2cff;box-shadow:inset 0 0 0 1px #8b2cff}
+.wadd input{width:130px;padding:8px 12px;border-radius:10px}.wadd .btn{width:auto}
+.wl>div{grid-template-columns:1fr auto}.wl .amt{font-weight:800}.wl .amt.pos{color:#16a34a}.wl .amt.neg{color:var(--text)}.dnav em.wb{background:none;border-color:transparent;color:#16a34a;font-size:.72rem}
+.wbonus{padding:10px 12px;border-radius:12px;background:rgba(22,163,74,.1);border:1px dashed rgba(22,163,74,.5);font-size:.86rem}
 </style>
 <script src="js/protect.js"></script>
 </head>
@@ -227,7 +234,16 @@ a.item{color:inherit}
       <button class="btn btn-gold" id="ordBtn">Sign in</button>
       <div class="links"><button type="button" class="chg-no">← Change number</button></div>
     </form>
+    <form id="fNew" novalidate hidden style="display:grid;gap:14px">
+      <p id="newNote" class="wbonus">🎁 New here? Create your account and get <b>₹100 free</b> in your wallet.</p>
+      <label>Name<input id="nName" maxlength="80" autocomplete="name"></label>
+      <label>Mobile<input id="nPhone" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="10-digit"></label>
+      <label>Email<input id="nEmail" type="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+      <button class="btn btn-gold" id="newBtn">Create account</button>
+      <div class="links"><button type="button" class="chg-no">← Back to sign in</button></div>
+    </form>
     <p class="msg" id="msg" role="alert"></p>
+    <button type="button" class="alt-in" id="toNew">🎁 New user? Get ₹100 free</button>
     <button type="button" class="alt-in" id="toOrd">📦 Ordered a custom PPT? Sign in with order number</button>
   </section>
 
@@ -254,7 +270,7 @@ const dlUrl = u => { const m = /drive\.google\.com\/.*(?:[?&]id=|\/d\/)([\w-]{20
 const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
 let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); };
 const msg = m => { $("#msg").textContent = m || ""; };
-let phone = "", timer = 0, API = true, OTP = false;
+let phone = "", timer = 0, API = true, OTP = false, W_ON = null, NEWU = null;
 const NEW = new URLSearchParams(location.search).get("new");   // payment ke turant baad aaye
 
 /* Google Script (admin panel wali PPTs): login OTP email par, token isi browser mein */
@@ -262,6 +278,9 @@ const SCRIPT = String((window.LA_CONFIG || {}).orderUrl || "").trim();
 let SAPI = false;
 const tok = v => { try { if (v === undefined) return localStorage.getItem("la_acct") || ""; v ? localStorage.setItem("la_acct", v) : localStorage.removeItem("la_acct"); } catch(e) { return ""; } };
 async function sapi(fields){
+  if (!fields && W_ON !== false) { const w = await gas("walletMe", { token:tok() });   /* Wallet.gs ho to: balance + PPTs ek saath */
+    if (w && w.ok) { W_ON = true; if (!w.loggedIn) tok(""); return w; }
+    if (w && !/Unknown action/i.test(w.error || "") && !w.net) return { ok:false, error:w.error }; W_ON = false; }
   const a = !fields ? "acctMe" : { send:"acctSend", login:"acctSend", verify:"acctVerify" }[fields.action];
   if (fields && fields.action === "logout") { tok(""); return { ok:true }; }
   const body = !fields ? { token:tok() } : { id:fields.id, otp:fields.otp, website:fields.website, device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Computer" };
@@ -331,7 +350,7 @@ const pOf = id => CAT.find(p => +p.id === +id);
 const thumbOf = p => p && (p.thumb || ((p.previews || []).find(u => u && !/#card-end$/.test(u))) || "");
 
 const TABS = [
-  ["home", "📂", "Home", ""], ["noti", "🔔", "Notifications", ""], ["ppts", "🗂️", "My PPTs", ""],
+  ["home", "📂", "Home", ""], ["wallet", "👛", "Wallet", ""], ["noti", "🔔", "Notifications", ""], ["ppts", "🗂️", "My PPTs", ""],
   ["orders", "🧾", "Orders", ""], ["pay", "💳", "Payments", ""], ["fav", "❤️", "Favourites", ""],
   ["recent", "🕘", "Recent", ""], ["set", "⚙️", "Settings", ""], ["help", "💬", "Help", ""]
 ];
@@ -373,7 +392,7 @@ function show(me){
   if (me) ME = me;
   const inP = !!ME.loggedIn, inO = !!(ORD && ORD.orders), any = inP || inO;
   $("#login").hidden = any; $("#mine").hidden = !any;
-  if (!any) { if (ME.otp !== undefined) OTP = !!ME.otp; resetLogin(); return; }
+  if (!any) { if (ME.otp !== undefined) OTP = !!ME.otp; resetLogin(); if (TAB === "wallet" && !$("#toNew").hidden) newStep(""); return; }
   if (NEW) TAB = "home";
   draw(); if (innerWidth < 760 && !NEW && !/^#t=/.test(location.hash)) document.body.dataset.view = "menu";
 }
@@ -383,8 +402,8 @@ function draw(){
   $("#hi").textContent = "Hello " + (prof.name || (ORD && ORD.name) || "") + (prof.name || (ORD && ORD.name) ? "" : "👋");
   $("#who").textContent = ph;
   const cnt = { home:0, noti:unread(), ppts:buys().length + customPaid().length, orders:inO ? ORD.orders.length : 0, pay:payments().length,
-    fav:LSG("la_fav", []).length, recent:LSG("la_recent", []).length };
-  $("#dnav").innerHTML = TABS.map(([k, e, l, s]) => `<button type="button" data-tab="${k}" class="${k === TAB ? "on" : ""}" aria-current="${k === TAB}"><i>${e}</i><span><b>${l}</b></span>${cnt[k] ? `<em class="${k === "noti" ? "hot" : ""}">${cnt[k]}</em>` : ""}</button>`).join("");
+    fav:LSG("la_fav", []).length, recent:LSG("la_recent", []).length, wallet:ME.wallet ? inr(ME.balance) : 0 };
+  $("#dnav").innerHTML = TABS.map(([k, e, l, s]) => `<button type="button" data-tab="${k}" class="${k === TAB ? "on" : ""}" aria-current="${k === TAB}"><i>${e}</i><span><b>${l}</b></span>${cnt[k] ? `<em class="${k === "noti" ? "hot" : k === "wallet" ? "wb" : ""}">${cnt[k]}</em>` : ""}</button>`).join("");
   const T = TABS.find(x => x[0] === TAB) || TABS[0];
   $("#dpane").innerHTML = `<h2 class="ph"><button type="button" class="pback" data-tab="menu" aria-label="Menu">←</button>${T[1]} ${T[2]}</h2>` + (PANES[TAB] || PANES.home)();
   document.body.dataset.view = TAB;
@@ -416,6 +435,15 @@ function curOrder(){
     <a class="btn ${cur.status === "Done" ? "btn-gold" : "btn-ghost"} btn-sm" href="track.html#id=${encodeURIComponent(cur.id)}" data-oid="${esc(cur.id)}">${cur.status === "Done" ? "View demo · Pay & Download" : cur.status === "Paid" ? "Download / Details" : "View status"} →</a></div>`;
 }
 const PANES = {
+  wallet(){
+    if (!ME.wallet) return empty(W_ON === false ? "Wallet is coming soon." : "Sign in with email to use your wallet.", W_ON === false ? "" : `<button type="button" class="btn btn-gold btn-sm" id="toNew2">Sign in / Create account</button>`);
+    const H = ME.history || [], lbl = { Bonus:"🎁 Welcome bonus", "Top-up":"➕ Money added", Purchase:"📥 PPT download", Admin:"🛠️ Adjustment" };
+    return `<div class="wcard"><small>Balance</small><b>${inr(ME.balance)}</b><span>${esc(ME.email || "")}</span></div>
+      <h3 class="sh">Add money</h3><div class="wadd">${[100, 200, 500].map(a => `<button type="button" class="chip" data-wamt="${a}">₹${a}</button>`).join("")}
+        <input id="wAmt" inputmode="numeric" maxlength="5" placeholder="Other amount"><button type="button" class="btn btn-gold btn-sm" id="wAdd">Add</button></div>
+      <h3 class="sh">History</h3>${H.length ? `<div class="ol wl">${H.map(x => `<div><span><em>${esc(lbl[x.type] || x.type)}</em><small>${dt(x.time)}${x.note && x.type === "Purchase" ? " · " + esc(x.note) : ""}</small></span><span class="amt ${x.amount < 0 ? "neg" : "pos"}">${x.amount < 0 ? "−" : "+"}${inr(Math.abs(x.amount))}</span></div>`).join("")}</div>` : empty("No transactions yet.")}
+      <p class="hint">Wallet money can be used to buy PPTs on this website.</p>`;
+  },
   home(){
     const fresh = NEW ? buys().filter(p => String(p.orderId) === NEW || NEW === "demo").map(p => p.id) : [];
     const L = allBought(fresh);
@@ -483,7 +511,7 @@ function receipt(x){
 }
 /* Order card se track page: wahi login aage (dobara number nahi poochhega) */
 document.addEventListener("click", e => { const a = e.target.closest("[data-oid]"); if (!a || !ORD) return; tsaved({ id:a.dataset.oid, phone:ORD.phone }); });
-function resetLogin(){ $("#sendBtn").hidden = false; $("#sendBtn").textContent = "Continue"; $("#fPhone").hidden = false; $("#fOtp").hidden = true; $("#fOrd").hidden = true; $("#toOrd").hidden = false; }
+function resetLogin(){ $("#sendBtn").hidden = false; $("#sendBtn").textContent = "Continue"; $("#fPhone").hidden = false; $("#fOtp").hidden = true; $("#fOrd").hidden = true; $("#toOrd").hidden = false; $("#fNew").hidden = true; $("#toNew").hidden = !(W_ON || !SCRIPT || window.claude); NEWU = null; }
 /* Login ke baad bhi doosra hissa jodna (PPT ↔ order) */
 document.addEventListener("click", e => {
   if (e.target.closest("#linkOrd") || e.target.closest("#toOrd")) { e.preventDefault(); $("#mine").hidden = true; $("#login").hidden = false; ordStep(""); }
@@ -518,6 +546,7 @@ async function send(){
   const r = await api({ action:OTP ? "send" : "login", id:phone, phone, website:$("#hp").value });
   b.disabled = false; b.textContent = "Continue";
   if (!r.ok) {
+    if (W_ON && (r.noBuy || /No purchase|nahi khareedi|नहीं खरीदी/i.test(r.error || ""))) { msg(""); return newStep(phone, "No purchases yet. Create your account and get <b>₹100 free</b> in your wallet."); }
     if (!phone.includes("@") && (r.noBuy || /No purchase|nahi khareedi|नहीं खरीदी/i.test(r.error || ""))) { msg(""); return ordStep("No purchases found for this number. <b>Ordered a custom PPT?</b> Enter any one order number."); }
     msg(r.error); return; }
   if (!OTP) { toast("✓ Signed in"); show(r); return; }
@@ -525,19 +554,71 @@ async function send(){
   $("#fPhone").hidden = true; $("#fOtp").hidden = false; $("#otp").value = ""; $("#otp").focus(); startTimer();
 }
 $("#fPhone").onsubmit = e => { e.preventDefault(); send(); };
-$("#resend").onclick = send;
+$("#resend").onclick = () => NEWU ? newSend() : send();
 document.querySelectorAll(".chg-no").forEach(x => x.onclick = () => { resetLogin(); $("#sendBtn").hidden = false; msg(""); $("#phone").focus(); });
 $("#otp").oninput = e => { e.target.value = e.target.value.replace(/\D/g,""); if (e.target.value.length === 6) $("#fOtp").requestSubmit(); };
 $("#fOtp").onsubmit = async e => {
   e.preventDefault(); const otp = $("#otp").value;
   if (otp.length !== 6) { msg("Please enter the 6-digit OTP."); return; }
   const b = $("#verifyBtn"); b.disabled = true; b.textContent = "Checking…";
-  const r = await api({ action:"verify", id:phone, phone, otp });
+  const r = NEWU ? await wgas("walletVerify", { email:NEWU.email, otp, device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Computer" }) : await api({ action:"verify", id:phone, phone, otp });
+  if (r.ok && r.token) tok(r.token);
   b.disabled = false; b.textContent = "Verify & Sign in";
   if (!r.ok) { msg(r.error); $("#otp").select(); return; }
-  msg(""); toast("✓ Signed in"); show(r); linkOrders();
+  msg(""); toast(r.bonus ? `🎁 ₹${r.bonus} added to your wallet` : "✓ Signed in"); if (r.bonus) TAB = "wallet"; NEWU = null; show(r); linkOrders();
 };
-$("#logout").onclick = async () => { await api({ action:"logout" }); ORD = null; BUY = []; tsaved(null); show({ loggedIn:false }); toast("Signed out"); };
+/* ---------- Wallet: naya account (₹100 free) + paisa add ---------- */
+async function wgas(action, body){
+  if (!SCRIPT || window.claude) return wDemo(action, body || {});
+  const r = await gas(action, body); if (r && r.auth) { tok(""); show({ loggedIn:false }); }
+  return r || { ok:false, error:"Something went wrong. Please try again." };
+}
+function newStep(v, note){
+  $("#mine").hidden = true; $("#login").hidden = false;
+  $("#fPhone").hidden = true; $("#fOtp").hidden = true; $("#fOrd").hidden = true; $("#fNew").hidden = false; $("#toNew").hidden = true; msg("");
+  if (note) $("#newNote").innerHTML = "🎁 " + note;
+  v = String(v || ""); if (v.includes("@")) $("#nEmail").value = v; else if (v) $("#nPhone").value = v;
+  ($("#nName").value ? ($("#nPhone").value ? $("#nEmail") : $("#nPhone")) : $("#nName")).focus();
+}
+async function newSend(){
+  const d = { name:$("#nName").value.trim(), phone:$("#nPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""), email:$("#nEmail").value.trim().toLowerCase() };
+  if (d.name.length < 2) { msg("Please enter your name."); return $("#nName").focus(); }
+  if (!/^[6-9]\d{9}$/.test(d.phone)) { msg("Please enter a valid 10-digit mobile number."); return $("#nPhone").focus(); }
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(d.email)) { msg("Please enter a valid email."); return $("#nEmail").focus(); }
+  msg(""); const b = $("#newBtn"); b.disabled = true; b.textContent = "Sending…";
+  const r = await wgas("walletSend", d); b.disabled = false; b.textContent = "Create account";
+  if (!r.ok) return msg(r.error);
+  NEWU = d; $("#sentTo").innerHTML = `OTP sent to <b>${esc(r.to)}</b>. Please check your inbox / spam.`;
+  $("#fNew").hidden = true; $("#fOtp").hidden = false; $("#otp").value = ""; $("#otp").focus(); startTimer();
+}
+$("#fNew").onsubmit = e => { e.preventDefault(); newSend(); };
+document.addEventListener("click", e => { if (e.target.closest("#toNew") || e.target.closest("#toNew2")) { e.preventDefault(); newStep(ORD ? ORD.phone : ""); } });
+document.addEventListener("click", e => { const c = e.target.closest("[data-wamt]"); if (!c) return;
+  document.querySelectorAll("[data-wamt]").forEach(x => x.classList.toggle("on", x === c)); $("#wAmt").value = c.dataset.wamt; });
+function loadRzp(){ return new Promise((ok, no) => { if (window.Razorpay) return ok(); const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(); document.head.appendChild(s); }); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("#wAdd"); if (!b) return;
+  const amt = Math.round(+$("#wAmt").value || 0); if (amt < 10) { toast("Enter an amount (min ₹10)"); return $("#wAmt").focus(); }
+  b.disabled = true; const o = await wgas("walletTopup", { token:tok(), amount:amt }); b.disabled = false;
+  if (!o.ok) return toast("⚠ " + o.error);
+  if (o.demo) { ME = o.me; toast(`✓ ₹${amt} added`); return draw(); }
+  try { await loadRzp(); } catch(err) { return toast("⚠ Payment page did not load. Check your internet."); }
+  new Razorpay({ key:o.key, amount:o.amount, currency:"INR", name:"PPT Store", description:"Wallet top-up", order_id:o.rzpOrderId, prefill:o.prefill, theme:{ color:"#8b2cff" },
+    handler: async resp => { toast("Verifying payment…"); const v = await wgas("walletTopupVerify", { token:tok(), ...resp });
+      if (!v.ok) return toast("⚠ " + v.error); ME = v; toast(`✓ ₹${amt} added to your wallet`); draw(); } }).open();
+});
+/* Preview (bina server): wallet ka demo */
+function wDemo(a, d){
+  const W = LSG("la_wdemo", null) || { bal:0, h:[] }, save = () => LSS("la_wdemo", W), now = new Date().toISOString();
+  const me = () => ({ ok:true, loggedIn:true, wallet:true, email:"d***@gmail.com", phone:"******3210", balance:W.bal, history:W.h.slice().reverse(), items:ME.items || [] });
+  if (a === "walletMe") return W.on ? me() : { ok:true, loggedIn:false };
+  if (a === "walletSend") return { ok:true, to:d.email.replace(/^(.).*@/, "$1***@") + " (Demo OTP: 123456)" };
+  if (a === "walletVerify") { if (d.otp !== "123456") return { ok:false, error:"Incorrect OTP. (Demo OTP: 123456)" };
+    const first = !W.on; W.on = true; if (first) { W.bal = 100; W.h.push({ time:now, type:"Bonus", amount:100, balance:100 }); } save(); return { ...me(), token:"demo", bonus:first ? 100 : 0 }; }
+  if (a === "walletTopup") { W.bal += d.amount; W.h.push({ time:now, type:"Top-up", amount:d.amount, balance:W.bal }); save(); return { ok:true, demo:true, me:me() }; }
+  return { ok:false, error:"Demo" };
+}
+$("#logout").onclick = async () => { await api({ action:"logout" }); tok(""); { const W = LSG("la_wdemo", null); if (W) { W.on = false; LSS("la_wdemo", W); } } ORD = null; BUY = []; tsaved(null); show({ loggedIn:false }); toast("Signed out"); };
 /* OTP login ke baad: isi mobile ke custom orders bhi (naya Apps Script ho to bina order number ke) */
 async function linkOrders(){
   if (ORD || !SAPI) return;
@@ -551,6 +632,7 @@ document.addEventListener("click", e => { if (e.target.closest('a[href="#demo"]'
   if (!me.ok && SCRIPT && !window.claude) { SAPI = true; const s = await api(); if (s.ok) me = s; else SAPI = false; }   /* Vercel: asli login Google Script se */
   if (!me.ok && CONFIG.demo) { API = false; me = await api(); }
   if (NEW === "demo" && !API) { demoIn = true; me = await api(); }
+  if ((!SCRIPT || window.claude) && !me.loggedIn) { const w = wDemo("walletMe"); if (w.loggedIn) me = w; }
   const w = tsaved(); if (w && w.id && w.phone) { const r = await ordersOf(w); if (r && r.ok) ORD = { id:w.id, phone:w.phone, orders:r.orders || [], name:r.name || "" }; }
   show(me.ok ? me : { loggedIn:false }); if (me.loggedIn) linkOrders(); else loadBuys();
   if (NEW && me.loggedIn) { history.replaceState(null, "", location.pathname); const a = document.querySelector(".item.new a.btn"); if (a && a.getAttribute("href") !== "#demo") setTimeout(() => a.click(), 800); }
