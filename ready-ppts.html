@@ -32,7 +32,7 @@ var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("dat
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pptstore.in/"}, {"@type": "ListItem", "position": 2, "name": "Ready PPTs", "item": "https://www.pptstore.in/ready-ppts.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ===== COLORS (homepage jaise) ===== */
 :root{
@@ -1071,7 +1071,7 @@ const FREE_N = 8;
 const pvSlots = (pics, n, full) => { const src = full && full.some(Boolean) ? full : pics, N = Math.max(n || 0, src.length); if (!src.length) return [];
   return Array.from({ length:N }, (_, k) => ({ src:src[k] || "", lock:k >= FREE_N || !src[k] })); };
 const PVS = {}, PVS_V = {};
-const pvsFetch = id => PVS[id] || (PVS[id] = !SCRIPT ? Promise.resolve([]) : fetch(SCRIPT + "?action=pvsGet&id=" + encodeURIComponent(id)).then(r => r.json()).then(j => j && j.ok && Array.isArray(j.imgs) ? j.imgs : []).catch(() => []));
+const pvsFetch = id => PVS[id] || (PVS[id] = !SCRIPT ? Promise.resolve([]) : laFeed("pvsGet", id).then(j => j && j.ok && Array.isArray(j.imgs) ? j.imgs : []).catch(() => []));
 let pv = { p:null, k:0, slots:[] }, PV_FROM = null;   /* PV_FROM: bundle se khula chapter (Back = chapter list) */
 /* Share (website changes #10): click karte hi link copy + chhota box: chapter ki slide, naam, link,
    aur sirf WhatsApp / Telegram. Link /ppt/<id>-<naam> wala hai — WhatsApp par usi chapter ki slide ki photo dikhti hai,
@@ -1466,14 +1466,15 @@ function seoList(){
   /* Pichhli baar ki PPT list turant dikhao (loader jaldi hate); nayi list peeche se aakar update ho jaayegi */
   try { const c = !window.claude && JSON.parse(localStorage.getItem("la_ppts") || "null");
     if (Array.isArray(c) && c.length) { PRODUCTS = c; setKind(KIND, true); render(); window.PSLoader && PSLoader.hide(); } } catch(e) {}
-  try {
+  /* Google backend par PHP server nahi hota — us bekaar request ka wait chhod do (pehle har baar ~1 request ki der lagti thi) */
+  if ((window.LA_CONFIG || {}).backend !== "google") try {
     const r = await fetch("api/data.php", { headers:{ Accept:"application/json" }, cache:"no-store" });
     const j = await r.json();
     if (j.ok) { API = true; PRODUCTS = j.products || []; PAY = !!(j.settings && j.settings.payments); if (j.settings && j.settings.whatsapp) CONFIG.whatsapp = j.settings.whatsapp; if (j.settings && j.settings.upi) CONFIG.upi = j.settings.upi; CONFIG.upiInstant = !!(j.settings && j.settings.upiInstant); }
   } catch(e) { /* server nahi mila: demo PPTs dikhengi */ }
   /* Admin panel se upload ki hui PPTs (Google Script). Ek bhi ho to wahi dikhengi */
   if (!API && SCRIPT && !window.claude) try {
-    const j = await (await fetch(SCRIPT + "?action=ppts", { cache:"no-store" })).json();
+    const j = await laFeed("ppts");
     if (j.ok && j.products && j.products.length) {
       PRODUCTS = j.products.map(p => { const s = splitPv(p.previews);
         return { ...p, thumb:s.card[0] || s.slides[0] || "", cards:s.card, previews:s.slides, colors:["#4c1d95","#a855f7"] }; });

@@ -69,7 +69,7 @@
     if (loading) return loading;
     return (loading = needCfg().then(function () {
       var U = String((W.LA_CONFIG || {}).orderUrl || "").trim(); if (!U) return [];
-      return fetch(U + "?action=ppts").then(function (r) { return r.json(); }).then(function (j) { return j && j.ok && j.products ? j.products.map(norm) : []; }).catch(function () { return []; });
+      return (W.laFeed ? W.laFeed("ppts") : fetch(U + "?action=ppts").then(function (r) { return r.json(); })).then(function (j) { return j && j.ok && j.products ? j.products.map(norm) : []; }).catch(function () { return []; });
     }).then(function (l) { if (!l.length && W.LA_CATALOG) l = W.LA_CATALOG.map(function (p) { return Object.assign({}, p, { thumb: "uploads/previews/demo-" + p.slug + "-1.webp" }); });
       PPTS = l; if (l.length && !W.LA_CATALOG) try { localStorage.setItem("la_ppts", JSON.stringify(l)); } catch (e) {} return l; }));
   }
