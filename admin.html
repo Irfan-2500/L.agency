@@ -1639,24 +1639,42 @@ function newOrder() {
     <label class="f">PPT topic<input id="noTopic" maxlength="200" placeholder="e.g. Class 10 Science — Light, Chapter 10"></label>
     <div class="grid2"><label class="f">Slides<input id="noSlides" maxlength="30" placeholder="e.g. 25"></label><label class="f">Language<select id="noLang"><option>Hindi</option><option>English</option><option>Hindi + English</option></select></label><label class="f">Theme<input id="noTheme" maxlength="120" placeholder="Optional"></label></div>
     <label class="f">Details<textarea id="noDet" rows="4" maxlength="3000" placeholder="Board, chapter, what to include, deadline…"></textarea></label>
+    <div class="grid2" id="noTm" hidden><label class="f">👥 Assign to team · optional<select id="noMem"><option value="">Don't assign now</option></select></label><label class="f">Team deadline<input type="datetime-local" id="noDl" value="${tmLocal()}"></label></div>
     <div class="row"><button class="btn pri" type="submit" id="noSave">Create order</button><span class="err" id="noErr" role="alert"></span></div></form>`;
   document.body.appendChild(m);
   const close = () => m.remove();
   m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-x]")) close(); });
   m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   $("#noName").focus();
+  /* team ho to form mein hi member chun lo: order banate hi task assign */
+  loadTeam().then(T => { const act = T.ok ? T.members.filter(x => x.active) : []; if (!act.length || !$("#noMem")) return;
+    const load = id => T.tasks.filter(x => x.member === id && TM_ACTIVE.test(x.status)).length;
+    $("#noMem").insertAdjacentHTML("beforeend", act.map(x => `<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.role)} · ${load(x.id)} active</option>`).join(""));
+    $("#noTm").hidden = false; $("#noMem").onchange = () => $("#noSave").textContent = $("#noMem").value ? "Create & assign" : "Create order"; });
   $("#noForm").onsubmit = async e => {
     e.preventDefault();
     const d = { name: $("#noName").value.trim(), phone: $("#noPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""), topic: $("#noTopic").value.trim(), slides: $("#noSlides").value.trim(), language: $("#noLang").value, theme: $("#noTheme").value.trim(), details: $("#noDet").value.trim() };
     if (d.name.length < 2) return $("#noErr").textContent = "Enter the customer's name";
     if (!/^[6-9]\d{9}$/.test(d.phone)) return $("#noErr").textContent = "Enter a valid 10-digit mobile";
     if (!d.topic && d.details.length < 2) return $("#noErr").textContent = "Enter the topic or details";
-    $("#noSave").disabled = true; const r = await call("adminOrderNew", d); $("#noSave").disabled = false;
-    if (!r.ok) return $("#noErr").textContent = /Unknown admin action/i.test(r.error || "") ? "Deploy the new Apps Script version first" : r.error;
+    const mem = $("#noMem") ? $("#noMem").value : "", dl = $("#noDl") ? $("#noDl").value : "";
+    $("#noSave").disabled = true; const r = await call("adminOrderNew", d);
+    if (!r.ok) { $("#noSave").disabled = false; return $("#noErr").textContent = /Unknown admin action/i.test(r.error || "") ? "Deploy the new Apps Script version first" : r.error; }
+    const ord = { id: r.id, topic: d.topic || d.details.slice(0, 120), theme: d.theme || "—", slides: d.slides || "—", language: d.language || "—", details: d.details || "—", files: "" };
+    let tk = null, tErr = "";
+    if (mem) { const a = await call("teamAssign", { task: { id: "", orderId: String(r.id), member: mem, deadline: dl ? new Date(dl).toISOString() : "",
+        data: { kind: "PPT", topic: ord.topic, theme: d.theme, slides: d.slides, lang: d.language, details: d.details, refs: [] }, checklist: TM_CHECK.PPT } });
+      if (a.ok) { tk = a.task; await loadTeam(true); } else tErr = a.error; }
+    $("#noSave").disabled = false;
     const msg = `Namaste ${d.name.split(" ")[0]}! PPT Store par aapka order #${r.id} ban gaya hai.\nIs link par order dekhein: preview, badlav aur payment:\n${trackUrl(r.id, d.phone)}`;
     m.querySelector(".mbox").innerHTML = `<h2>Order #${esc(r.id)} created ✓</h2><p class="note">Send this direct link to the customer. It opens order #${esc(r.id)} without login.</p><input class="f" readonly value="${esc(trackUrl(r.id, d.phone))}" onclick="this.select()" style="width:100%;margin:8px 0">
-      <div class="row"><a class="btn pri wa" href="https://wa.me/91${esc(d.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic("i-msg")} Send on WhatsApp</a><button type="button" class="btn" id="noCopy">${ic("i-copy")} Copy link</button><button type="button" class="btn" data-x>Done</button></div>`;
+      <div class="row"><a class="btn pri wa" href="https://wa.me/91${esc(d.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic("i-msg")} Send on WhatsApp</a><button type="button" class="btn" id="noCopy">${ic("i-copy")} Copy link</button><button type="button" class="btn" data-x>Done</button></div>
+      <div class="warnbox" style="margin:12px 0 0">${tk ? `👥 Assigned to <b>${esc(tk.memberName)}</b>${tk.deadline ? ` · ⏰ ${esc(fmtTime(tk.deadline))}` : ""}<div class="row" style="margin-top:8px">${tmWa(tk) ? `<a class="btn sm wa" href="${tmWa(tk)}" target="_blank" rel="noopener">${ic("i-msg")} Notify ${esc(tk.memberName.split(" ")[0])} on WhatsApp</a>` : ""}<button type="button" class="btn sm" id="noTmEdit">📎 Add files / edit task</button></div>`
+        : `${tErr ? `<span class="err">Team assign failed: ${esc(tErr)}</span><br>` : ""}<div class="row"><button type="button" class="btn sm pri" id="noTmAs">👥 Assign to team</button><span class="note">Pick a member, deadline and files for the team.</span></div>`}</div>`;
     $("#noCopy").onclick = () => copy(trackUrl(r.id, d.phone));
+    const as = $("#noTmAs"), ed = $("#noTmEdit");
+    if (as) as.onclick = () => tmAssign(ord, null);
+    if (ed) ed.onclick = () => tmAssign(ord, tk);
     orders();
   };
 }
