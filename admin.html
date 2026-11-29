@@ -594,6 +594,8 @@ h1[tabindex="-1"]:focus{outline:0}
 .todo b{margin-left:auto;min-width:26px;padding:1px 8px;border-radius:99px;text-align:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-variant-numeric:tabular-nums}
 .allgood{display:flex;align-items:center;gap:8px;color:var(--ok);font-weight:600}
 .recent .pill{flex-shrink:0}
+.rvlive{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;color:var(--dim)}.rvlive::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:rvb 1.2s infinite}@keyframes rvb{50%{opacity:.25}}
+.rvis .rvdev b{font-weight:600}.rvis .rvdev small{display:block;color:var(--dim);font-size:.74rem}.rvis .rvip code{font-size:.78rem;color:var(--muted);background:none;padding:0;white-space:nowrap}
 .quick{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .lh small{color:var(--dim);font-weight:500;font-size:.76rem}
 .stat{border-radius:14px}
@@ -1276,7 +1278,7 @@ async function demoCall(a, d) {
       const pages = ["/", "/ready-ppts", "/order", "/about", "/contact"], src = ["Google", "Direct", "WhatsApp", "Instagram"], pl = ["Patna, Bihar", "Delhi, Delhi", "Lucknow, Uttar Pradesh", "Jaipur, Rajasthan"];
       let x = [...String(d.day)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0x7fffffff, 7); const rnd = () => (x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
       const hours = Array.from({ length: 24 }, (_, h) => { const w = h < 7 ? .2 : h < 10 ? 1.4 : h < 17 ? 2.4 : h < 22 ? 3 : 1; const v = Math.round(rnd() * w * 2); return { visits: v, visitors: Math.max(0, v - (v > 1 ? 1 : 0)) }; });
-      const list = []; let lm = 0; for (let h = 23; h >= 0; h--) for (let i = 0; i < hours[h].visits; i++) list.push({ t: String(h).padStart(2, "0") + ":" + String(i && rnd() < .35 ? lm : (lm = Math.floor(rnd() * 60))).padStart(2, "0"), who: Math.floor(rnd() * 65535).toString(16).toUpperCase().padStart(4, "0"), page: pages[Math.floor(rnd() * 5)], src: src[Math.floor(rnd() * 4)], place: pl[Math.floor(rnd() * 4)], device: rnd() < .75 ? "Mobile" : "Computer", browser: "Chrome" });
+      const list = []; let lm = 0; for (let h = 23; h >= 0; h--) for (let i = 0; i < hours[h].visits; i++) list.push({ t: String(h).padStart(2, "0") + ":" + String(i && rnd() < .35 ? lm : (lm = Math.floor(rnd() * 60))).padStart(2, "0") + ":" + String(Math.floor(rnd() * 60)).padStart(2, "0"), who: Math.floor(rnd() * 65535).toString(16).toUpperCase().padStart(4, "0"), page: pages[Math.floor(rnd() * 5)], src: src[Math.floor(rnd() * 4)], place: pl[Math.floor(rnd() * 4)], ...(rnd() < .75 ? { device: "Mobile", os: "Android", model: ["Samsung SM-A525F", "Realme RMX3363", "Vivo / iQOO V2111", "Xiaomi / Redmi / POCO 2201117TI"][Math.floor(rnd() * 4)] } : rnd() < .5 ? { device: "Mobile", os: "iPhone / iPad", model: "iPhone" } : { device: "Computer", os: "Windows", model: "Windows PC" }), browser: "Chrome", ip: "49.36." + Math.floor(rnd() * 255) + "." + Math.floor(rnd() * 255) });
       list.sort((a, b) => a.t < b.t ? 1 : -1);
       return ok({ day: d.day, visitors: hours.reduce((s, h) => s + h.visitors, 0), hours, list });
     }
@@ -3346,7 +3348,7 @@ function drawStats(D) {
       <div class="vtnav"><button class="btn sm" data-vt="-1" aria-label="Previous day">‹</button><input type="date" id="vtDay" aria-label="Day" value="${vtDay(R)}" max="${ymd(day0(0))}"><button class="btn sm" data-vt="1" aria-label="Next day">›</button></div></div>
       <div id="vtBody"><p class="note">Loading…</p></div></section>
   </div>
-  <section class="card rvis" aria-labelledby="rvH"><div class="ch"><h3 id="rvH">${ic("i-book", "color:var(--accent)")} Recent Visits</h3></div><div id="rvBody"><p class="note">Loading…</p></div></section>
+  <section class="card rvis" aria-labelledby="rvH"><div class="ch"><h3 id="rvH">${ic("i-book", "color:var(--accent)")} Recent Visits</h3><span class="sp"></span><span class="rvlive" id="rvLive" hidden></span></div><div id="rvBody"><p class="note">Loading…</p></div></section>
   <div class="agrid6">
     <section class="card"><h3>Top Pages</h3>${top5((r.pages || []).map(([k, n]) => [PAGE_NAMES[k] || k, n]), "var(--accent)")}</section>
     <section class="card"><h3>Traffic Sources</h3>${top5(r.sources, "var(--info)")}</section>
@@ -3377,6 +3379,8 @@ function bindVT() {
   $$("[data-vt]").forEach(b => b.onclick = () => { const d = pday(VT_DAY); d.setDate(d.getDate() + +b.dataset.vt); go(ymd(d)); });
   loadVT();
 }
+/* Aaj ka din khula ho to Recent Visits har 15 sec apne aap naye visit dikhaye */
+setInterval(() => { if (tab === "stats" && !document.hidden && $("#rvBody") && VT_DAY === ymd(day0(0))) { if (VT[VT_DAY]) VT[VT_DAY].at = 0; loadVT(); } }, 15000);
 async function loadVT() {
   const day = VT_DAY, el = $("#vtBody"); if (!el) return;
   const nx = $('[data-vt="1"]'); if (nx) nx.disabled = day >= ymd(day0(0));
@@ -3390,13 +3394,17 @@ async function loadVT() {
   const hs = r.hours || [], tot = sum(hs.map(h => +h.visits || 0)), full = hs.map((_, h) => `${hLab(h)} – ${hLab((h + 1) % 24)}`);
   const peak = tot ? hs.reduce((b, h, i) => (+h.visits || 0) > (+hs[b].visits || 0) ? i : b, 0) : -1;
   const list = r.list || [];
-  const tm = s => { const [hh, mm] = String(s || "").split(":").map(Number); return isNaN(hh) ? esc(s) : `${(hh % 12) || 12}:${String(mm).padStart(2, "0")} ${hh < 12 ? "am" : "pm"}`; };
+  const tm = s => { const [hh, mm, ss] = String(s || "").split(":").map(Number); return isNaN(hh) ? esc(s) : `${(hh % 12) || 12}:${String(mm).padStart(2, "0")}${isNaN(ss) ? "" : ":" + String(ss).padStart(2, "0")} ${hh < 12 ? "am" : "pm"}`; };
   el2.innerHTML = tot ? comboChart("vtChart", hs.map((_, h) => hLab(h)), { name: "Page views", vals: hs.map(h => +h.visits || 0), col: "var(--accent)" }, null, { bars: 1, full, h: 270, w: 440, bare: 1 })
       + `<p class="note vtsum"><b>${nf(tot)}</b> views · <b>${nf(r.visitors)}</b> visitors${peak >= 0 ? ` · peak <b>${esc(full[peak])}</b>` : ""}</p>`
     : `<p class="note">No visits on this day.</p>`;
   const rv = $("#rvBody");
-  if (rv) { const N = 8, row = x => `<tr><td>${tm(x.t)}</td><td>${esc(PAGE_NAMES[x.page] || x.page)}</td><td>${esc(x.src || "Direct")}</td><td>${esc(x.place || "—")}</td></tr>`;
-    rv.innerHTML = list.length ? `<div class="rtbl"><table><thead><tr><th>Time</th><th>Page</th><th>Source</th><th>Location</th></tr></thead><tbody>${list.slice(0, N).map(row).join("")}</tbody>
+  const rl = $("#rvLive"); if (rl) { const live = day === ymd(day0(0)); rl.hidden = !live; rl.textContent = live ? `Live · updated ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : ""; }
+  if (rv) { const N = 8, dIc = d => /Mobile/.test(d) ? "📱" : /Tablet/.test(d) ? "📲" : d ? "💻" : "",
+      row = x => `<tr><td>${tm(x.t)}</td><td>${esc(PAGE_NAMES[x.page] || x.page)}</td><td>${esc(x.src || "Direct")}</td><td>${esc(x.place || "—")}</td>
+        <td class="rvdev">${x.model || x.device ? `${dIc(x.device)} <b>${esc(x.model || x.device)}</b><small>${esc([x.model ? x.device : "", x.os, x.browser].filter(Boolean).join(" · "))}</small>` : "—"}</td>
+        <td class="rvip">${x.ip ? `<code>${esc(x.ip)}</code>` : "—"}</td></tr>`;
+    rv.innerHTML = list.length ? `<div class="rtbl"><table><thead><tr><th>Time</th><th>Page</th><th>Source</th><th>Location</th><th>Device / model</th><th>IP address</th></tr></thead><tbody>${list.slice(0, N).map(row).join("")}</tbody>
       ${list.length > N ? `<tbody class="rvmore" hidden>${list.slice(N).map(row).join("")}</tbody>` : ""}</table></div>
       ${list.length > N ? `<button type="button" class="btn sm rvall">Show all ${nf(list.length)}</button>` : ""}` : `<p class="note">No visits on this day.</p>`;
     const bt = rv.querySelector(".rvall"); if (bt) bt.onclick = () => { const m = rv.querySelector(".rvmore"); m.hidden = !m.hidden; bt.textContent = m.hidden ? `Show all ${nf(list.length)}` : "Show less"; }; }
