@@ -1477,7 +1477,7 @@ $("#siteBtn").onclick = async () => {
     "Website OFF karein?\n\nHar page par \"404 Not Found\" dikhega aur Google dheere-dheere website ko search se hata dega.\nAdmin aur Team panel chalte rahenge, yahin se wapas ON kar sakte ho.")) return;
   b.disabled = true; const r = await call("adminSite", { on: turnOn }); b.disabled = false;
   if (!r.ok) return toast(r.error || "Nahi hua, dobara try karein", true);
-  siteUi(r.on); toast(r.on ? "✓ Website ON. 30 sec me sab pages khul jayenge." : "✓ Website OFF. 30 sec me sab pages 404 dikhayenge.");
+  siteUi(r.on); toast(r.on ? "✓ Website ON. 1 minute me sab pages khul jayenge." : "✓ Website OFF. 1 minute me sab pages 404 dikhayenge.");
 };
 function badge(id, n) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
 const V = html => { $("#view").innerHTML = html; };

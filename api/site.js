@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
     const r = await fetch(SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "siteStatus" }) });
     const j = await r.json(); if (j && j.ok) { on = j.on !== false; ok = true; }
   } catch (e) {}
-  res.setHeader("Cache-Control", ok ? "public, max-age=0, s-maxage=20" : "no-store");
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=" + (ok ? 20 : 60) + ", stale-while-revalidate=30");   // Script fail ho to bhi cache, taaki har page slow na ho
   res.setHeader("X-Robots-Tag", "noindex");
   res.status(200).json({ on });
 };
