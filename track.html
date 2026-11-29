@@ -196,7 +196,10 @@ html.light .rd-h .pill{color:#a16207}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
-.twal{display:grid;gap:10px;text-align:center}
+.twal{display:grid;gap:10px;text-align:center}.twal[hidden],.pmq[hidden]{display:none}.pmq{display:grid;gap:12px}
+.pseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line2)}
+.pseg button{padding:9px 6px;border-radius:9px;font-weight:800;font-size:.88rem;color:var(--muted);background:none;border:0;cursor:pointer}
+.pseg button.on{color:#1a1200;background:linear-gradient(135deg,#fde047,#f59e0b)}
 .tw-b{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line2);font-size:.9rem;font-weight:700}
 .tw-b b{font-size:1.15rem}.tw-b b.low{color:#ef4444}.twal .btn{width:100%;justify-content:center}
 .or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:.75rem;font-weight:700}
@@ -334,7 +337,7 @@ function show(o){
     <div class="oacts">${!o.download && !o.ppt && o.status !== "Cancelled" && o.status !== "Paid" ? `<button type="button" class="btn btn-ghost" id="bell"></button>` : ""}<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener"><svg class="i"><use href="#i-msg"/></svg>WhatsApp</a></div>
     ${isDemo() ? "" : `<p class="live-n"><span class="live">Live: status apne aap update hota hai</span></p>`}`;
   $("#res").hidden = false; bellUi();
-  if (o.ppt) { drawSlide(0); twal(); }
+  if (o.ppt) { drawSlide(0); if (o.ppt.payments) makeQr(); twal(); }
   if (!show.done) $("#res").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function doneHtml(o){
@@ -355,8 +358,15 @@ function readyHtml(o){
       <div class="thumbs" id="thumbs">${slots(p).map((x, i) => `<button type="button" data-i="${i}" class="${x.lock ? "lk" : ""}${x.real ? " lr" : ""}" aria-label="${x.lock ? `Slide ${i + 1} locked` : `Slide ${i + 1}`}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${x.lock ? "🔒" : i + 1}</span></button>`).join("")}</div>
       <p class="lock-n">🔒 ${d.length} slides free demo${slots(p).length > d.length ? ` · baaki ${slots(p).length - d.length} slides lock hain (kul ${slots(p).length})` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
     <div class="paybox" id="paybox">
-      <h3>Pay <b>${inr(p.price)}</b> wallet se aur PPT turant download karein</h3>
-      <div class="twal" id="twal"><div class="tw-b">👛 Wallet check ho raha hai…</div></div>
+      <h3>Pay <b>${inr(p.price)}</b> aur PPT turant download karein</h3>
+      <div class="pseg" role="tablist"><button type="button" data-pm="qr" class="on" role="tab">📱 UPI / QR</button><button type="button" data-pm="wal" role="tab">👛 Wallet</button></div>
+      <div class="pmq" id="pmQr">${p.payments ? `<div class="qr-wrap" id="qrWrap"><div class="qr" id="qrImg"><div class="wait">QR ban raha hai…</div></div>
+          <span class="live" id="qrLive" hidden>PhonePe / GPay / Paytm se scan karein · payment ka intezaar</span></div>
+        <div class="or" id="qrOr">ya app se pay karein</div>
+        <div class="apps" id="apps">${APPS.map(a => `<button type="button" data-app="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}</div>
+        <p class="pay-note" id="payNote">🔒 Razorpay se safe payment. Amount fixed hai, payment hote hi yahin download ka button aa jayega.</p>`
+      : `<p class="pay-note">Online payment abhi band hai. WhatsApp par order #${esc(o.id)} bhejein, ya Wallet se pay karein.</p>`}</div>
+      <div class="twal" id="twal" hidden><div class="tw-b">👛 Wallet check ho raha hai…</div></div>
     </div></div>`;
 }
 /* Badlav (change request): PPT ready ho ya ban rahi ho, customer likh kar bhej sake */
@@ -507,7 +517,13 @@ async function twal(){
   b.innerHTML = `<div class="tw-b"><span>👛 Wallet balance</span><b class="${need ? "low" : ""}">${inr(bal)}</b></div>
     ${need ? `<p class="pay-note">${inr(need)} aur chahiye. Wallet mein paisa add karke yahan wapas aayein.</p><a class="btn btn-gold" href="account.html#t=wallet">➕ Wallet mein paisa add karein</a>`
       : `<button type="button" class="btn btn-gold" id="twPay">✓ Confirm · ${inr(price)} pay karein</button><p class="pay-note">${inr(price)} wallet se katenge. Payment hote hi PPT download hogi.</p>`}`;
+  if (!need) payTab("wal");   // wallet mein poora paisa: wallet wala tab pehle khule
 }
+function payTab(k){
+  document.querySelectorAll(".pseg [data-pm]").forEach(b => { b.classList.toggle("on", b.dataset.pm === k); b.setAttribute("aria-selected", b.dataset.pm === k); });
+  const q = $("#pmQr"), w = $("#twal"); if (q) q.hidden = k !== "qr"; if (w) w.hidden = k !== "wal";
+}
+document.addEventListener("click", e => { const b = e.target.closest(".pseg [data-pm]"); if (b) payTab(b.dataset.pm); });
 function twalOff(err){
   const b = $("#twal"); if (!b) return;
   b.innerHTML = `<p class="pay-note">${/Unknown action/i.test(err || "") ? "Wallet payment abhi chalu ho raha hai." : esc(err || "Wallet abhi nahi khula.")} Payment ke liye WhatsApp par order #${esc(CUR.id)} bhejein.</p>`;
