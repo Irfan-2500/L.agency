@@ -1234,6 +1234,7 @@ async function walletBox(){
   if (!me.loggedIn || !me.wallet) { box.innerHTML = `<a class="wal-new" href="account.html#t=wallet">🎁 New user? <b>Get ₹100 free</b> in your wallet →</a>`; box.hidden = false; return; }
   /* Wallet wala user: naam / mobile / email nahi poochhna, sirf Confirm */
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id)), low = me.balance < payTotal;
+  if (low) return;                                                            // wallet mein kam paisa: seedha normal payment (UPI / card), koi "Add money" popup nahi
   box.innerHTML = `<div class="wq">
       <h3>${items.length > 1 ? `${items.length} PPTs` : esc(items[0].title)}</h3>
       <div class="wq-row"><span>Price</span><b>${inr(payTotal)}</b></div>
