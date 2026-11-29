@@ -1516,7 +1516,7 @@ async function dash() {
       <div class="legend">${counts.map(([st, n, c]) => `<div><i style="background:${c}"></i>${esc(st)}<b>${n}</b><small>${Math.round(n / (list.length || 1) * 100)}%</small></div>`).join("")}</div>` : `<p class="note">No orders yet.</p>`}</section>
   </div>
   <div class="dgrid">
-    <section class="card" aria-labelledby="roH"><div class="ch"><h3 id="roH">${ic("i-clock", "color:var(--warn)")} Recent orders</h3><button class="btn sm" data-go="orders" style="margin-left:auto">View all</button></div>
+    <section class="card" aria-labelledby="roH"><div class="ch"><h3 id="roH">${ic("i-clock", "color:var(--warn)")} Recent orders</h3><button class="btn sm pri" data-go="orders" data-neword="1" style="margin-left:auto">${ic("i-plus")} New order</button><button class="btn sm" data-go="orders">View all</button></div>
       <div class="recent">${list.slice(0, 6).map(x => `<a href="#orders" data-go="orders" data-q="${esc(x.id)}"><span class="av">${esc(initials(x.name))}</span><span class="tx"><b>#${esc(x.id)} · ${esc(x.name)}</b><small>${esc(x.topic)} · ${ago(x.time)}</small></span><span class="pill" style="color:${stCol(x.status)};border-color:color-mix(in srgb,${stCol(x.status)} 45%,transparent)">${esc(x.status)}</span></a>`).join("") || `<p class="note">No orders yet.</p>`}</div></section>
     <div class="dstack">
       <section class="card" aria-labelledby="tdH"><div class="ch"><h3 id="tdH">${ic("i-check", "color:var(--ok)")} Needs attention</h3></div>
@@ -1533,13 +1533,15 @@ async function dash() {
       <button data-go="prices" style="--c:var(--pink)"><span class="qi">${ic("i-tag")}</span><span>Pricing<small>Smart Board prices</small></span></button>
       <button data-go="settings" style="--c:var(--accent)"><span class="qi">${ic("i-gear")}</span><span>Settings<small>Contact &amp; password</small></span></button>
     </div></section>`);
-  $$("#view [data-go]").forEach(b => b.onclick = e => { e.preventDefault(); if (b.dataset.q) OQ = b.dataset.q; if (b.dataset.add) ADD_AFTER = true; go(b.dataset.go); });
+  $$("#view [data-go]").forEach(b => b.onclick = e => { e.preventDefault(); if (b.dataset.q) OQ = b.dataset.q; if (b.dataset.add) ADD_AFTER = true; if (b.dataset.neword) NEW_ORD = true; go(b.dataset.go); });
 }
 
 /* ---------- Orders ---------- */
-let ORD = [], STAT = [], OQ = "", OST = "", OTM = "", OSORT = "new", CUST = {}, CUST_ON = false, CUST_PAY = false, CHG = [], CHG_ON = false;
+let NEW_ORD = false, ORD = [], STAT = [], OQ = "", OST = "", OTM = "", OSORT = "new", CUST = {}, CUST_ON = false, CUST_PAY = false, CHG = [], CHG_ON = false;
 const chgOf = id => CHG.filter(c => c.id === String(id));
-const trackUrl = id => location.origin + "/track.html#id=" + encodeURIComponent(id);
+/* Direct link: order + mobile link mein hi, customer ko kuch type nahi karna padta */
+const mob10 = v => { const m = String(v || "").replace(/\D/g, "").slice(-10); return /^[6-9]\d{9}$/.test(m) ? m : ""; };
+const trackUrl = (id, ph) => location.origin + "/track.html#id=" + encodeURIComponent(id) + (mob10(ph) ? "&m=" + mob10(ph) : "");
 async function orders() {
   loading();
   const [r, cu, ch] = await Promise.all([call("adminOrders"), call("adminCustomList"), call("adminChanges"), loadTeam(true)]); if (!r.ok) return fail(r.error);
@@ -1567,6 +1569,7 @@ async function orders() {
   $("#osort").onchange = () => { OSORT = $("#osort").value; drawOrders(); };
   $("#oCsv").onclick = exportCsv; $("#oNew").onclick = newOrder;
   drawOrders();
+  if (NEW_ORD) { NEW_ORD = false; newOrder(); }
 }
 /* Admin khud customer ka order banaye (jise order karna nahi aata) → Track link WhatsApp par */
 function newOrder() {
@@ -1590,10 +1593,10 @@ function newOrder() {
     if (!d.topic && d.details.length < 2) return $("#noErr").textContent = "Enter the topic or details";
     $("#noSave").disabled = true; const r = await call("adminOrderNew", d); $("#noSave").disabled = false;
     if (!r.ok) return $("#noErr").textContent = /Unknown admin action/i.test(r.error || "") ? "Deploy the new Apps Script version first" : r.error;
-    const msg = `Namaste ${d.name.split(" ")[0]}! PPT Store par aapka order #${r.id} ban gaya hai.\nIs link par apne mobile number se login karke order dekhein, PPT ka preview, badlav aur payment:\n${trackUrl(r.id)}`;
-    m.querySelector(".mbox").innerHTML = `<h2>Order #${esc(r.id)} created ✓</h2><p class="note">Send the tracking link to the customer. They sign in with ${esc(d.phone)} and order #${esc(r.id)}.</p>
+    const msg = `Namaste ${d.name.split(" ")[0]}! PPT Store par aapka order #${r.id} ban gaya hai.\nIs link par order dekhein: preview, badlav aur payment:\n${trackUrl(r.id, d.phone)}`;
+    m.querySelector(".mbox").innerHTML = `<h2>Order #${esc(r.id)} created ✓</h2><p class="note">Send this direct link to the customer. It opens order #${esc(r.id)} without login.</p><input class="f" readonly value="${esc(trackUrl(r.id, d.phone))}" onclick="this.select()" style="width:100%;margin:8px 0">
       <div class="row"><a class="btn pri wa" href="https://wa.me/91${esc(d.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic("i-msg")} Send on WhatsApp</a><button type="button" class="btn" id="noCopy">${ic("i-copy")} Copy link</button><button type="button" class="btn" data-x>Done</button></div>`;
-    $("#noCopy").onclick = () => copy(trackUrl(r.id));
+    $("#noCopy").onclick = () => copy(trackUrl(r.id, d.phone));
     orders();
   };
 }
@@ -1675,7 +1678,7 @@ function drawOrders() {
   });
   drawBulk();
   $$("#olist [data-otl]").forEach(b => b.onclick = () => {
-    copy(trackUrl(b.dataset.otl));
+    const o = ORD.find(x => String(x.id) === String(b.dataset.otl)); copy(trackUrl(b.dataset.otl, o && o.mobile));
   });
   $$("#olist [data-more]").forEach(d => d.onclick = () => d.classList.toggle("clamp"));
   $$("#olist [data-chg]").forEach(b => b.onclick = async () => {
@@ -2383,7 +2386,7 @@ function statusWa(o, st) {
   if (st === "Done") {
     const c = CUST[String(o.id)];
     if (c && c.file && !c.payment) return finWa(o);
-    return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}! ✅ Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\nDekhein aur download karein:\n${trackUrl(o.id)}\n\n(Wahi mobile number daalein jo order mein diya tha.)\n— PPT Store`)}`;
+    return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}! ✅ Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\nDekhein aur download karein:\n${trackUrl(o.id, o.mobile)}\n\n— PPT Store`)}`;
   }
   if (st === "Cancelled") return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}, aapka PPT order #${o.id} ("${o.topic}") cancel kar diya gaya hai.\n\nKoi sawal ho ya dobara order karna ho to isi number par message karein.\n— PPT Store`)}`;
   return "";
@@ -2391,7 +2394,7 @@ function statusWa(o, st) {
 function finWa(o) {
   const m = String(o.mobile || "").replace(/\D/g, "").slice(-10); if (!/^[6-9]\d{9}$/.test(m)) return "";
   const c = CUST[String(o.id)] || {}, site = /localhost|127\.|vercel\.app|^$/.test(location.hostname) ? "https://www.pptstore.in" : location.origin;
-  const t = `Namaste ${String(o.name || "").split(" ")[0]}! 🎉 Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\n👀 ${c.demo && c.demo.length ? c.demo.length + " slides ka demo dekhein" : "Dekhein"}, ₹${c.price || ""} pay karein aur turant download karein:\n${site}/track.html#id=${o.id}\n\n(Wahi mobile number daalein jo order mein diya tha.)\n— PPT Store`;
+  const t = `Namaste ${String(o.name || "").split(" ")[0]}! 🎉 Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\n👀 ${c.demo && c.demo.length ? c.demo.length + " slides ka demo dekhein" : "Dekhein"}, ₹${c.price || ""} pay karein aur turant download karein:\n${site}/track.html#id=${o.id}&m=${m}\n\n— PPT Store`;
   return `https://wa.me/91${m}?text=${encodeURIComponent(t)}`;
 }
 function finHtml(o) {
