@@ -419,7 +419,8 @@ html.light .pdfpill{color:#b45309}
   .bacts{grid-template-columns:1fr 44px 44px}.bacts .btn-gold{grid-column:1/-1}.ch{grid-template-columns:22px 64px 1fr}.ch .mini{width:64px}.ch>span:last-child{grid-column:3}}
 @media(prefers-reduced-motion:reduce){.bsl{transition:none}}
 /* Bundle rows: ek class+subject ki ek line, side mein swipe; card chhota */
-.brow{margin-bottom:18px}.brh{font-family:'Space Grotesk','Hind';font-size:1rem;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.bgroups{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:flex-start}.brow{margin-bottom:14px;min-width:0;max-width:100%}
+@media(max-width:560px){.bgroups{display:block}}.brh{font-family:'Space Grotesk','Hind';font-size:1rem;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .brh small{font-size:.7rem;font-weight:800;color:var(--violet);background:rgba(139,44,255,.12);padding:2px 8px;border-radius:99px}
 .btrack{display:grid;grid-auto-flow:column;grid-auto-columns:280px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .btrack>.bcard{scroll-snap-align:start}
@@ -940,8 +941,8 @@ function renderBundles(list){
   const rows = [], at = {};
   BUNDLES.forEach((b, k) => { const key = ck(b) + "|" + sk(b); if (!(key in at)) { at[key] = rows.length; rows.push({ b, ks:[] }); } rows[at[key]].ks.push(k); });
   box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Poore subject ke saare chapters, ek payment mein.</p></div>
-    ${rows.map(r => `<div class="brow"><h3 class="brh">${esc(r.b.cls)} · ${esc(r.b.subject)}${r.ks.length > 1 ? `<small>${r.ks.length} ↔</small>` : ""}</h3>
-      <div class="btrack">${r.ks.map(k => bundleCard(BUNDLES[k], k)).join("")}</div></div>`).join("")}` : "";
+    <div class="bgroups">${rows.map(r => `<div class="brow"><h3 class="brh">${esc(r.b.cls)} · ${esc(r.b.subject)}${r.ks.length > 1 ? `<small>${r.ks.length} ↔</small>` : ""}</h3>
+      <div class="btrack">${r.ks.map(k => bundleCard(BUNDLES[k], k)).join("")}</div></div>`).join("")}</div>` : "";
   BSTK.k = {};
 }
 function bundleCart(k){
