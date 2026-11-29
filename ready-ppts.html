@@ -251,6 +251,7 @@ html.light .pdfpill{color:#b45309}
 #shareBox .sh-row{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
 #shareBox .sh-row i{flex:none;width:58px;height:36px;border-radius:6px;background:center/cover no-repeat}#shareBox .sh-row div{min-width:0;flex:1}
 #shareBox b{display:block;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shareBox small{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shareBox .sh-row{cursor:pointer}#shareBox .sh-row.ok{border-color:#22c55e;background:rgba(34,197,94,.1)}#shareBox .sh-row.ok small{color:#16a34a;font-weight:700}#shareBox .sh-row.ok .sh-cp{color:#fff;background:#22c55e;border-color:#22c55e}
 #shareBox .sh-cp{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--text);cursor:pointer}
 #shareBox .sh-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shareBox .sh-go a{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:10px;font-weight:700;font-size:.84rem;color:#fff;text-decoration:none}
 #shareBox .sh-wa{background:#22c55e}#shareBox .sh-tg{background:#229ed9}#shareBox .sh-tg svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
@@ -1103,19 +1104,22 @@ function copyTxt(t){
 function sharePpt(id, ev){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   const url = shareUrl(p), text = `${p.title} — ${inr(p.price)} | PPT Store`, pic = (p.previews || [])[0] || p.thumb || "";
-  copyTxt(url).then(ok => toast(ok ? "✓ Link copy ho gaya" : "Link neeche hai, copy kar lein"));
   let bx = $("#shareBox"); if (!bx) { bx = document.createElement("div"); bx.id = "shareBox"; bx.setAttribute("role", "dialog"); bx.setAttribute("aria-label", "Share"); document.body.appendChild(bx);
     document.addEventListener("click", e => { if (bx.classList.contains("on") && !e.target.closest("#shareBox,.shr")) bx.classList.remove("on"); });
     addEventListener("scroll", () => bx.classList.remove("on"), { passive:true }); }
   bx.innerHTML = `<div class="sh-row"><i style="${pic ? `background-image:${cssUrl(pic)}` : thumbStyle(p)}"></i><div><b>${esc(p.title)}</b><small>${esc(url.replace(/^https?:\/\//, ""))}</small></div>
       <button type="button" class="sh-cp" title="Copy link" aria-label="Copy link">${icon("i-link","width:16px")}</button></div>
     <div class="sh-go"><a class="sh-wa" href="${waShare(text + "\n" + url)}" target="_blank" rel="noopener">${icon("i-msg","width:16px")}WhatsApp</a><a class="sh-tg" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><svg class="i" style="width:16px" viewBox="0 0 24 24"><path d="m22 3-20 8 6 2.5M22 3l-4 18-9.9-8.4M22 3 8 13.5V19l3.4-3.3"/></svg>Telegram</a></div>`;
-  bx.querySelector(".sh-cp").onclick = () => copyTxt(url).then(ok => toast(ok ? "✓ Link copy ho gaya" : "Copy nahi hua"));
+  /* Poori link wali line par click = link copy; button par ✓ Copied dikhe */
+  const row = bx.querySelector(".sh-row"), cpd = ok => { row.classList.toggle("ok", !!ok); bx.querySelector(".sh-cp").innerHTML = ok ? icon("i-check","width:16px") : icon("i-link","width:16px");
+    bx.querySelector(".sh-row small").textContent = ok ? "✓ Link copied" : url.replace(/^https?:\/\//, ""); if (ok) setTimeout(() => { if (row.isConnected) cpd(false); }, 2500); };
+  row.onclick = () => copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copy ho gaya" : "Copy nahi hua"); });
   const btn = ev && ev.currentTarget || (ev && ev.target && ev.target.closest(".shr")), r = btn ? btn.getBoundingClientRect() : null, W = Math.min(340, innerWidth - 16);
   bx.style.width = W + "px";
   if (r && innerWidth > 560) { bx.style.left = Math.max(8, Math.min(innerWidth - W - 8, r.right - W)) + "px"; bx.style.top = (r.bottom + 8 + 150 > innerHeight ? r.top - 8 - 132 : r.bottom + 8) + "px"; bx.style.bottom = ""; }
   else { bx.style.left = ((innerWidth - W) / 2) + "px"; bx.style.top = ""; bx.style.bottom = "14px"; }
   bx.classList.add("on");
+  copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copy ho gaya" : "Link par click karke copy karein"); });
 }
 const waShare = m => `https://wa.me/?text=${encodeURIComponent(m)}`;
 /* Favourite (♡) aur Recently Viewed: My Account mein dikhte hain (isi phone par yaad) */
