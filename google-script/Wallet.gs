@@ -10,6 +10,7 @@
    2) Code.gs → admin_() mein  "const x = adminStore_(a, d); if (x) return x;"  ke theek upar:
         const w = walletAdmin_(a, d); if (w) return w;
    Sheet apne aap banti hai: "Wallet".
+   Website ka login bhi isi file se chalta hai (loginStart / loginVerify): mobile ya email → OTP → sab kuch ek jagah.
    Wallet ka paisa sirf website par PPT kharidne ke liye hai (bank mein wapas nahi jata).
    ===================================================================== */
 const WALLET_HEAD = ['Time', 'Email', 'Mobile', 'Type', 'Amount (₹)', 'Balance (₹)', 'Ref', 'Note'];
@@ -103,7 +104,8 @@ function walletMe_(d) {
   const sales = salesOf_(w.email).concat(w.mobile ? salesOf_(w.mobile) : []).filter(function (r, i, a) { return a.findIndex(function (x) { return x.row === r.row; }) === i; })
     .sort(function (a, b) { return a.row - b.row; });
   const out = acctItems_(w.key, sales);
-  return Object.assign(out, { wallet: true, email: maskMail_(w.email), mobile: w.mobile ? '******' + w.mobile.slice(-4) : '', balance: wBalance_(w.email, all),
+  const c = custRow_(w.mobile, w.email);
+  return Object.assign(out, { wallet: true, name: c ? str_(c[2]).split(' ')[0] : '', phoneFull: w.mobile, orders: (function () { try { return wOrders_(w.mobile); } catch (e) { return []; } })(), email: maskMail_(w.email), mobile: w.mobile ? '******' + w.mobile.slice(-4) : '', balance: wBalance_(w.email, all),
     history: mine.slice(-50).reverse().map(function (r) { return { time: iso_(r[0]), type: str_(r[3]), amount: wMoney_(r[4]), balance: wMoney_(r[5]), note: str_(r[7]) }; }) });
 }
 
@@ -169,6 +171,8 @@ function walletBuy_(d) {
 
 function walletPublic_(a, d) {
   switch (a) {
+    case 'loginStart': return loginStart_(d);
+    case 'loginVerify': return loginVerify_(d);
     case 'walletSend': return walletSend_(d);
     case 'walletVerify': return walletVerify_(d);
     case 'walletMe': return walletMe_(d);
@@ -177,6 +181,93 @@ function walletPublic_(a, d) {
     case 'walletBuy': return walletBuy_(d);
   }
   return null;
+}
+
+/* =====================================================================
+   EK HI LOGIN — mobile ya email → OTP (email par) → kharidi PPTs + custom orders + wallet, sab ek saath.
+   1) Mobile / email kisi purane record (Customers / Sales / Wallet) se juda hai → OTP us email par.
+   2) Sirf custom order wala mobile (email kabhi nahi diya) → ek baar: koi bhi order number + email → OTP → jud gaya.
+   3) Bilkul naya → naam + email (ya mobile) → OTP → account + ₹100 welcome bonus.
+   ===================================================================== */
+function lEmailOf_(mobile) {                       // is mobile ki email (pehle Customers, phir Sales, phir Wallet)
+  const c = custRow_(mobile, ''); if (c && /@/.test(str_(c[1]))) return str_(c[1]).toLowerCase();
+  const s = salesOf_(mobile); for (let i = s.length - 1; i >= 0; i--) if (/@/.test(str_(s[i][4]))) return str_(s[i][4]).toLowerCase();
+  const w = wRows_().filter(function (r) { return mob_(r[2]) === mobile; }).pop(); return w ? str_(w[1]).toLowerCase() : '';
+}
+function lMobileOf_(email) {
+  const c = custRow_('', email); if (c && /^[6-9]\d{9}$/.test(mob_(c[0]))) return mob_(c[0]);
+  const s = salesOf_(email); for (let i = s.length - 1; i >= 0; i--) if (/^[6-9]\d{9}$/.test(mob_(s[i][5]))) return mob_(s[i][5]);
+  const w = wRows_().filter(function (r) { return str_(r[1]).toLowerCase() === email && mob_(r[2]); }).pop(); return w ? mob_(w[2]) : '';
+}
+function lKnownEmail_(email) {
+  return !!(custRow_('', email) || salesOf_(email).length || wRows_().some(function (r) { return str_(r[1]).toLowerCase() === email; }));
+}
+function lHasOrders_(mobile) { return rows_(sheet_('Orders', ORDER_HEAD)).some(function (x) { return mob_(x[3]) === mobile; }); }
+function lOtp_(key, o) {
+  const cache = CacheService.getScriptCache(), n = Number(cache.get('lotpn:' + key) || 0), g = Number(cache.get('wotpg') || 0);
+  if (n >= 5) return { ok: false, error: 'Too many OTP requests. Please try again in 1 hour.' };
+  if (g >= 200) return { ok: false, error: 'Please try again later.' };
+  o.code = String(Math.floor(100000 + Math.random() * 900000)); o.tries = 0;
+  cache.put('lotp:' + key, JSON.stringify(o), 600); cache.put('lotpn:' + key, String(n + 1), 3600); cache.put('wotpg', String(g + 1), 3600);
+  MailApp.sendEmail({ to: o.email, name: 'PPT Store', subject: 'PPT Store login OTP: ' + o.code,
+    htmlBody: '<div style="font-family:Arial,sans-serif;max-width:520px"><h2>Your login OTP</h2><p style="font-size:28px;font-weight:bold;letter-spacing:6px">' + o.code +
+      '</p><p>Valid for 10 minutes. If you did not request this, please ignore this email.</p><p>— PPT Store</p></div>' });
+  return { ok: true, step: 'otp', to: maskMail_(o.email) };
+}
+function loginStart_(d) {
+  const key = idKey_(d.id);
+  if (!key) return { ok: false, error: 'Please enter a valid mobile number or email.' };
+  const isMail = key.indexOf('@') > 0;
+  let email = isMail ? key : lEmailOf_(key), mobile = isMail ? lMobileOf_(key) : key;
+  const c = custRow_(mobile, email); if (c && yes_(c[7])) return { ok: false, error: 'This account is blocked. Please contact us on WhatsApp.' };
+  if (email && (!isMail || lKnownEmail_(email))) return lOtp_(key, { email: email, mobile: mobile, name: c ? str_(c[2]) : '' });   // 1) purana customer
+  /* Aage ki jaankari chahiye: naya customer ya sirf custom order wala */
+  const name = clip_(d.name, 80), em = clip_(d.email, 120).toLowerCase(), ph = mob_(d.phone);
+  if (!isMail && lHasOrders_(key)) {                                                                     // 2) custom order wala mobile
+    if (!d.orderId && !d.email) return { ok: true, step: 'link' };
+    const t = trackOrder_({ id: d.orderId, phone: key }); if (!t.ok) return { ok: false, error: 'Order number does not match this mobile.' };
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(em)) return { ok: false, error: 'Please enter a valid email.' };
+    return lOtp_(key, { email: em, mobile: key, name: name });
+  }
+  if (!name && !em && !ph) return { ok: true, step: 'new', need: isMail ? 'mobile' : 'email' };          // 3) bilkul naya
+  if (name.length < 2) return { ok: false, error: 'Please enter your name.' };
+  email = isMail ? key : em; mobile = isMail ? ph : key;
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return { ok: false, error: 'Please enter a valid email.' };
+  if (!/^[6-9]\d{9}$/.test(mobile)) return { ok: false, error: 'Please enter a valid 10-digit mobile number.' };
+  if (isMail && lEmailOf_(mobile) && lEmailOf_(mobile) !== email) return { ok: false, error: 'This mobile is already linked to another email. Please sign in with the mobile number.' };
+  return lOtp_(key, { email: email, mobile: mobile, name: name });
+}
+function loginVerify_(d) {
+  const key = idKey_(d.id), cache = CacheService.getScriptCache();
+  const o = key && JSON.parse(cache.get('lotp:' + key) || 'null');
+  if (!o) return { ok: false, error: 'OTP expired. Please request a new one.' };
+  if (String(d.otp || '').trim() !== o.code) {
+    o.tries++; if (o.tries >= 5) cache.remove('lotp:' + key); else cache.put('lotp:' + key, JSON.stringify(o), 600);
+    return { ok: false, error: 'Incorrect OTP.' };
+  }
+  cache.remove('lotp:' + key);
+  const now = new Date(), dev = clip_(d.device, 60);
+  let bonus = 0;
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = custSheet_(), c = custRow_(o.mobile, o.email);
+    if (c) sh.getRange(c.row, 1, 1, 6).setValues([[o.mobile ? "'" + o.mobile : c[0], o.email || c[1], c[2] || safe_(o.name), (Number(c[3]) || 0) + 1, now, safe_(dev)]]);
+    else sh.appendRow([o.mobile ? "'" + o.mobile : '', safe_(o.email), safe_(o.name), 1, now, safe_(dev), '', 'No', now]);
+    const rows = wRows_(), had = rows.some(function (r) { return str_(r[3]) === 'Bonus' && (str_(r[1]).toLowerCase() === o.email || (o.mobile && mob_(r[2]) === o.mobile)); });
+    if (!had && !salesOf_(o.email).length && !(o.mobile && salesOf_(o.mobile).length) && WALLET_BONUS > 0) { wAdd_(o.email, o.mobile, 'Bonus', WALLET_BONUS, 'welcome', 'Welcome bonus'); bonus = WALLET_BONUS; }
+  } finally { lock.releaseLock(); }
+  const body = Utilities.base64EncodeWebSafe(JSON.stringify({ k: o.email, t: now.getTime() }));
+  const token = body + '.' + Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(body, acctSecret_()));
+  return Object.assign(walletMe_({ token: token }), { token: token, bonus: bonus });
+}
+/* Is mobile ke custom orders (track page wala hi data) */
+function wOrders_(mobile) {
+  if (!/^[6-9]\d{9}$/.test(mobile)) return [];
+  const custom = {}; rows_(customSheet_()).forEach(function (r) { custom[str_(r[0])] = r; });
+  return rows_(sheet_('Orders', ORDER_HEAD)).filter(function (x) { return mob_(x[3]) === mobile; }).reverse().slice(0, 100).map(function (x) {
+    const c = custom[String(x[1])];
+    return { id: String(x[1]), time: iso_(x[0]), topic: str_(x[5]), slides: str_(x[7]), status: str_(x[13]) || 'New', ready: !!(c && str_(c[2])), price: c ? Number(c[1]) || 0 : 0 };
+  });
 }
 
 /* ---------- admin: sabke balance + haath se jodna / kaatna ---------- */
