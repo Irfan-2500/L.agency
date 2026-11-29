@@ -194,7 +194,7 @@ a.item{color:inherit}
 .dnav button:hover{color:var(--text);background:var(--card2)}
 .dnav button.on{color:#fff;background:var(--grad);box-shadow:0 8px 20px -10px rgba(139,44,255,.7)}
 .dnav em{position:absolute;top:4px;right:calc(50% - 20px);min-width:17px;padding:1px 5px;font-size:.62rem;background:#ef4444;color:#fff;border:0}
-.dpane{padding:18px}.ph{font-size:1.05rem;gap:9px}.ph svg{width:20px;height:20px;color:var(--violet)}
+.dpane{padding:18px}.ph{font-size:1.05rem;gap:9px}.ph svg{width:20px;height:20px;color:var(--violet)}.ph .phact{margin-left:auto;width:auto;font-family:inherit}.ph .phact svg{color:inherit;width:16px;height:16px}
 .sh{display:flex;align-items:center;gap:8px;font-size:.95rem}.sh svg{width:17px;height:17px;color:var(--violet)}.sh .more{margin:0 0 0 auto;display:inline-flex;align-items:center;gap:2px}.sh .more svg{width:15px;height:15px}
 .more{display:inline-flex;align-items:center;gap:6px}.more svg{width:15px;height:15px}
 .btn svg{width:16px;height:16px}
@@ -482,7 +482,8 @@ function draw(){
   const cnt = { noti:unread() };
   $("#dnav").innerHTML = TABS.map(([k, ic, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? "on" : ""}" aria-current="${k === TAB}" title="${l}">${icon(ic)}<b>${l}</b>${cnt[k] ? `<em>${cnt[k]}</em>` : ""}</button>`).join("");
   const T = TAB === "set" ? ["set", "i-gear", "Settings"] : TABS.find(x => x[0] === TAB) || TABS[0];
-  $("#dpane").innerHTML = (TAB === "home" ? "" : `<h2 class="ph">${icon(T[1])} ${T[2]}</h2>`) + (PANES[TAB] || PANES.home)();
+  const PACT = { orders:`<a class="btn btn-gold btn-sm phact" href="order.html">${icon("i-plus")} New order</a>` };   /* section ka main button upar right */
+  $("#dpane").innerHTML = (TAB === "home" ? "" : `<h2 class="ph">${icon(T[1])} ${T[2]}${PACT[TAB] || ""}</h2>`) + (PANES[TAB] || PANES.home)();
   document.body.dataset.view = TAB;
 }
 document.addEventListener("click", e => {
@@ -550,7 +551,7 @@ const PANES = {
     if (!(ORD && ORD.orders)) return needOrd();
     const L = ORD.orders, P = payments(), NEWO = `<a class="btn btn-gold btn-sm" href="order.html">${icon("i-plus")} New order</a>`;
     return `${L.length ? `${curOrder()}<div class="ol">${L.map(o => `<a href="track.html#id=${encodeURIComponent(o.id)}" data-oid="${esc(o.id)}"><b>#${esc(o.id)}</b><span><em>${esc(o.topic)}</em><small>${dt(o.time)}${o.price ? " · " + inr(o.price) : ""}</small></span><span class="ost ${stCls(o.status)}">${esc(MST[o.status] || o.status)}</span></a>`).join("")}</div>
-      <div class="na" style="margin-top:12px">${NEWO}</div>` : empty("No orders yet", NEWO, "i-receipt")}
+` : empty("No orders yet", NEWO, "i-receipt")}
       ${P.length ? `<h3 class="sh">${icon("i-card")} Payments</h3><div class="ol pl">${P.map((x, i) => `<div><b>${icon(x.kind === "Custom PPT" ? "i-zap" : "i-folder")}</b><span><em>${esc(x.items.map(p => p.title).join(", "))}</em><small>${dt(x.t)}</small></span><span class="amt">${x.amt ? inr(x.amt) : "—"}<button type="button" class="rcpt" data-rc="${i}" title="Receipt" aria-label="Receipt">${icon("i-dl")}</button></span></div>`).join("")}</div>` : ""}`;
   },
   saved(){
