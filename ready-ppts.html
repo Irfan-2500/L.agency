@@ -418,6 +418,19 @@ html.light .pdfpill{color:#b45309}
 @media(max-width:760px){.bspec{grid-template-columns:1fr}.bspec div:nth-last-child(2){border-bottom:1px dashed var(--line)}
   .bacts{grid-template-columns:1fr 44px 44px}.bacts .btn-gold{grid-column:1/-1}.ch{grid-template-columns:22px 64px 1fr}.ch .mini{width:64px}.ch>span:last-child{grid-column:3}}
 @media(prefers-reduced-motion:reduce){.bsl{transition:none}}
+/* Bundle rows: ek class+subject ki ek line, side mein swipe; card chhota */
+.bgroups{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:flex-start}.brow{margin-bottom:14px;min-width:0;max-width:100%}
+@media(max-width:560px){.bgroups{display:block}}.brh{font-family:'Space Grotesk','Hind';font-size:1rem;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.brh small{font-size:.7rem;font-weight:800;color:var(--violet);background:rgba(139,44,255,.12);padding:2px 8px;border-radius:99px}
+.btrack{display:grid;grid-auto-flow:column;grid-auto-columns:280px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.btrack>.bcard{scroll-snap-align:start}
+.btrack .bstage{aspect-ratio:2/1}
+.btrack .bbody{padding:10px 12px 12px;gap:6px}
+.btrack .bbody h3{font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btrack .bbody .price b{font-size:1.1rem}
+.btrack .bacts{grid-template-columns:1fr 38px 38px 38px;gap:6px}.btrack .bacts .bbuy{grid-column:auto}.btrack .bacts .btn{padding:8px 0;font-size:.82rem}
+.btrack .bacts .bl{display:none}
+@media(max-width:560px){.btrack{grid-auto-columns:86%;gap:10px}.btrack .bbody h3{font-size:.86rem}.btrack .bacts .btn-gold{grid-column:auto}}
 
 /* Scroll down par upar wali patti chhupe, upar scroll par wapas */
 body.hdr-hide header{transform:translateY(-100%)}
@@ -898,10 +911,8 @@ function makeBundles(){
 }
 function bundleCard(b, k){
   const off = b.mrp > b.price ? Math.round((1 - b.price / b.mrp) * 100) : 0;
-  const allIn = b.ids.every(id => cart.includes(id)), board = b.boards.join(" / ") || "—";
+  const allIn = b.ids.every(id => cart.includes(id));
   const covers = b.items.map((p, j) => `<span class="bsl" data-p="${j < 4 ? j : "x"}" style="${thumbStyle(p)}">${p.thumb ? "" : `<span class="gt">${esc(p.title)}</span>`}</span>`).join("");
-  const spec = [["Product Type","Complete Subject"],["Board",board],["Class",b.cls.replace(/^class\s*/i,"") || "—"],["Subject",b.subject],["Chapters",b.items.length],
-    ["Slides",b.slides ? b.slides.toLocaleString("en-IN") : "—"],["Language",langTxt(b.lang)],["Format","Editable PPT"]];
   return `<article class="bcard">
     <button class="bstage" data-bund="${k}" onclick="openBundle(${k})" aria-label="${esc(b.title)}: saare chapters dekhein">
       <span class="bbadges"><span>COMPLETE SUBJECT</span>${off ? `<span class="bv">BEST VALUE</span>` : ""}</span>
@@ -911,13 +922,12 @@ function bundleCard(b, k){
     <div class="bbody">
       <h3>${esc(b.title)}</h3>
       <div class="bsub">${esc(langTxt(b.lang))} Medium · ${b.items.length} Chapters${b.slides ? ` · ${b.slides.toLocaleString("en-IN")} Slides` : ""}</div>
-      <details class="bmore"><summary>Details</summary><dl class="bspec">${spec.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></details>
       <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="bacts">
+        <button class="btn btn-gold btn-sm bbuy" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy</button>
         <button class="btn btn-ghost btn-sm" onclick="openBundle(${k})" aria-label="Saare chapters dekhein" title="Saare chapters dekhein">${icon("i-layers","width:15px")}<span class="bl">Chapters</span></button>
         <button class="btn btn-ghost btn-sm add ${allIn ? "added" : ""}" onclick="bundleCart(${k})" aria-label="${allIn ? "Bundle cart se hatayein" : "Poora bundle cart mein daalein"}" title="${allIn ? "Cart mein hai" : "Add Bundle to Cart"}">${icon(allIn ? "i-check" : "i-bag","width:16px")}</button>
         <a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(b.title)}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(b.title)}">${icon("i-pen","width:15px")}</a>
-        <button class="btn btn-gold btn-sm bbuy" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Bundle</button>
       </div>
     </div></article>`;
 }
@@ -925,8 +935,14 @@ function renderBundles(list){
   const box = $("#bundles"), seen = new Set(list.map(p => p.id));
   BUNDLES = makeBundles().filter(b => b.ids.some(id => seen.has(id)));
   box.hidden = !BUNDLES.length;
-  box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Poore subject ke saare chapters ek saath, ek hi payment mein.</p></div>
-    <div class="bgrid">${BUNDLES.map(bundleCard).join("")}</div>` : "";
+  const SUBJ = { "गणित":"maths", "math":"maths", "mathematics":"maths", "विज्ञान":"science", "हिंदी":"hindi", "hindi":"hindi", "अंग्रेजी":"english", "सामाजिक विज्ञान":"sst", "social science":"sst",
+    "भौतिकी":"physics", "रसायन":"chemistry", "जीव विज्ञान":"biology", "मानसिक योग्यता":"mental ability" };
+  const sk = b => { const x = String(b.subject || "").trim().toLowerCase(); return SUBJ[x] || x; }, ck = b => (String(b.cls).match(/\d+/) || [b.cls])[0];
+  const rows = [], at = {};
+  BUNDLES.forEach((b, k) => { const key = ck(b) + "|" + sk(b); if (!(key in at)) { at[key] = rows.length; rows.push({ b, ks:[] }); } rows[at[key]].ks.push(k); });
+  box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Poore subject ke saare chapters, ek payment mein.</p></div>
+    <div class="bgroups">${rows.map(r => `<div class="brow"><h3 class="brh">${esc(r.b.cls)} · ${esc(r.b.subject)}${r.ks.length > 1 ? `<small>${r.ks.length} ↔</small>` : ""}</h3>
+      <div class="btrack">${r.ks.map(k => bundleCard(BUNDLES[k], k)).join("")}</div></div>`).join("")}</div>` : "";
   BSTK.k = {};
 }
 function bundleCart(k){
