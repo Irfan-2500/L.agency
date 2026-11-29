@@ -170,6 +170,17 @@ a.item{color:inherit}
 .wcard{display:grid;gap:2px;padding:18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#8b2cff,#06b6d4)}.wcard small{opacity:.85;font-weight:700}.wcard b{font-size:2rem;line-height:1.1}.wcard span{font-size:.78rem;opacity:.85}
 .wadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wadd .chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}.wadd .chip.on{border-color:#8b2cff;box-shadow:inset 0 0 0 1px #8b2cff}
 .wadd input{width:130px;padding:8px 12px;border-radius:10px}.wadd .btn{width:auto}
+.wpay{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);text-align:center}
+.wpay h4{font-size:.98rem}.wpay h4 b{color:var(--gold)} html.light .wpay h4 b{color:#a16207}
+.wqr{width:190px;max-width:100%;aspect-ratio:1;margin:0 auto;background:#fff;border-radius:12px;padding:6px;display:grid;place-items:center;overflow:hidden}
+.wqr img,.wqr svg{width:100%;height:100%;object-fit:contain;display:block}.wqr .wait{color:#555;font-size:.8rem;font-weight:600;padding:10px}
+.wlive{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.wlive::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:wblink 1.2s infinite}@keyframes wblink{50%{opacity:.25}}
+.wor{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.74rem;font-weight:700}.wor::before,.wor::after{content:"";flex:1;height:1px;background:var(--line2)}
+.wapps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wapps button{display:grid;gap:4px;justify-items:center;padding:8px 2px;border-radius:10px;background:var(--card);border:1px solid var(--line2);font-size:.68rem;font-weight:700;line-height:1.2;color:var(--text)}
+.wapps button:disabled{opacity:.5}.wapps i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800;overflow:hidden}.wapps i img{width:28px;height:28px}
+.wpay .lnk{background:none;border:0;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer}
 .wl>div{grid-template-columns:1fr auto}.wl .amt{font-weight:800}.wl .amt.pos{color:#16a34a}.wl .amt.neg{color:var(--text)}.dnav em.wb{background:none;border-color:transparent;color:#16a34a;font-size:.72rem}
 .wbonus{padding:10px 12px;border-radius:12px;background:rgba(22,163,74,.1);border:1px dashed rgba(22,163,74,.5);font-size:.86rem}
 </style>
@@ -438,13 +449,18 @@ function curOrder(){
 }
 const PANES = {
   wallet(){
-    if (!ME.wallet) return W_ON === false ? empty("Wallet is coming soon.")
-      : `<div class="wcard"><small>Wallet</small><b>🎁 ₹100 free</b><span>Activate your wallet with your email. One-time welcome bonus.</span></div>
+    if (!ME.wallet) return `<div class="wcard"><small>Wallet</small><b>🎁 ₹100 free</b><span>Activate your wallet with your email. One-time welcome bonus.</span></div>
         <button type="button" class="btn btn-gold" id="toNew2" style="margin-top:12px;width:100%">Activate wallet</button>`;
     const H = ME.history || [], lbl = { Bonus:"🎁 Welcome bonus", "Top-up":"➕ Money added", Purchase:"📥 PPT download", Admin:"🛠️ Adjustment" };
     return `<div class="wcard"><small>Balance</small><b>${inr(ME.balance)}</b><span>${esc(ME.email || "")}</span></div>
       <h3 class="sh">Add money</h3><div class="wadd">${[100, 200, 500].map(a => `<button type="button" class="chip" data-wamt="${a}">₹${a}</button>`).join("")}
         <input id="wAmt" inputmode="numeric" maxlength="5" placeholder="Other amount"><button type="button" class="btn btn-gold btn-sm" id="wAdd">Add</button></div>
+      ${WQ.amt ? `<div class="wpay" id="wPay"><h4>Add <b>${inr(WQ.amt)}</b> to wallet</h4>
+        <div class="wqr" id="wQr">${WQ.html || `<div class="wait">Creating QR…</div>`}</div>
+        <span class="wlive" id="wLive"${WQ.html ? "" : " hidden"}>${esc(WQ.live || "Scan with PhonePe / GPay / Paytm · waiting for payment")}</span>
+        <div class="wor">or pay with an app</div>
+        <div class="wapps">${WAPPS.map(a => `<button type="button" data-wapp="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}</div>
+        <button type="button" class="lnk" id="wCancel">Cancel</button></div>` : ""}
       <h3 class="sh">History</h3>${H.length ? `<div class="ol wl">${H.map(x => `<div><span><em>${esc(lbl[x.type] || x.type)}</em><small>${dt(x.time)}${x.note && x.type === "Purchase" ? " · " + esc(x.note) : ""}</small></span><span class="amt ${x.amount < 0 ? "neg" : "pos"}">${x.amount < 0 ? "−" : "+"}${inr(Math.abs(x.amount))}</span></div>`).join("")}</div>` : empty("No transactions yet.")}
       <p class="hint">Wallet money can be used to buy PPTs on this website.</p>`;
   },
@@ -625,16 +641,54 @@ document.addEventListener("click", e => { if (e.target.closest("#toNew") || e.ta
 document.addEventListener("click", e => { const c = e.target.closest("[data-wamt]"); if (!c) return;
   document.querySelectorAll("[data-wamt]").forEach(x => x.classList.toggle("on", x === c)); $("#wAmt").value = c.dataset.wamt; });
 function loadRzp(){ return new Promise((ok, no) => { if (window.Razorpay) return ok(); const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(); document.head.appendChild(s); }); }
+/* Paisa add: amount chuno → UPI QR (scan) ya PhonePe / GPay / Paytm button → paisa aate hi balance update */
+const WAPPS = [
+  { id:"phonepe", name:"PhonePe", ic:`<i><img src="uploads/brand/apps/phonepe.webp" alt="" width="28" height="28"></i>`, rzp:"phonepe" },
+  { id:"gpay", name:"Google Pay", ic:`<i><img src="uploads/brand/apps/gpay.webp" alt="" width="28" height="28"></i>`, rzp:"google_pay" },
+  { id:"paytm", name:"Paytm", ic:`<i><img src="uploads/brand/apps/paytm.webp" alt="" width="28" height="28"></i>`, rzp:"paytm" },
+  { id:"other", name:"UPI / Card", ic:`<i style="background:linear-gradient(135deg,#8b2cff,#06b6d4)">₹</i>`, rzp:"" }
+];
+let WQ = {};
+const wStop = () => { clearTimeout(WQ.timer); WQ = {}; };
+function wAdded(r, amt){ wStop(); ME = r; toast(`✓ ${inr(amt)} added to your wallet`); TAB = "wallet"; draw(); }
+function loadQrLib(){ return new Promise((ok, no) => { if (window.qrcode) return ok(); const sc = document.createElement("script"); sc.src = "js/qrcode.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+async function wMakeQr(){
+  const amt = WQ.amt, r = await wgas("walletQr", { token:tok(), amount:amt });
+  if (WQ.amt !== amt) return;
+  if (!r.ok) { if (r.noQr || !r.error) { WQ.html = `<div class="wait">QR not available. Use an app button below.</div>`; return draw(); } toast("⚠ " + r.error); wStop(); return draw(); }
+  if (r.demo) { WQ.html = `<img src="uploads/payment/upi-qr.png" alt="Demo QR">`; WQ.live = "Demo: tap any app button to add money"; return draw(); }
+  if (r.image) WQ.html = `<img src="${esc(r.image)}" alt="UPI QR code, ${inr(amt)}">`;
+  else { try { await loadQrLib(); const q = qrcode(0, "M"); q.addData(r.link); q.make(); WQ.html = q.createSvgTag({ cellSize:4, margin:0, alt:`Payment QR, ${inr(amt)}` }); WQ.live = "Scan with your phone camera · waiting for payment"; }
+    catch(e) { WQ.html = `<div class="wait">QR not available. Use an app button below.</div>`; return draw(); } }
+  WQ.id = r.qrId; WQ.until = Date.now() + 25 * 6e4; draw(); wPoll();
+}
+function wPoll(){
+  clearTimeout(WQ.timer);
+  WQ.timer = setTimeout(async () => {
+    if (!WQ.id) return;
+    if (Date.now() > WQ.until) { WQ.id = ""; WQ.html = `<button type="button" class="wait" id="wQrNew">QR expired. Tap to create a new one</button>`; WQ.live = ""; return draw(); }
+    if (!document.hidden) { const amt = WQ.amt, r = await wgas("walletQrStatus", { token:tok(), qrId:WQ.id }); if (r.ok && r.paid) return wAdded(r, r.added || amt); }
+    wPoll();
+  }, 4000);
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#wAdd")) { const amt = Math.round(+$("#wAmt").value || 0); if (amt < 10 || amt > 10000) { toast("Enter an amount from ₹10 to ₹10,000"); return $("#wAmt").focus(); }
+    if (WQ.amt === amt) return; wStop(); WQ = { amt }; draw(); wMakeQr(); setTimeout(() => { const p = $("#wPay"); if (p) p.scrollIntoView({ behavior:"smooth", block:"center" }); }, 50); }
+  else if (e.target.closest("#wCancel")) { wStop(); draw(); }
+  else if (e.target.closest("#wQrNew")) { const amt = WQ.amt; wStop(); WQ = { amt }; draw(); wMakeQr(); }
+});
 document.addEventListener("click", async e => {
-  const b = e.target.closest("#wAdd"); if (!b) return;
-  const amt = Math.round(+$("#wAmt").value || 0); if (amt < 10) { toast("Enter an amount (min ₹10)"); return $("#wAmt").focus(); }
-  b.disabled = true; const o = await wgas("walletTopup", { token:tok(), amount:amt }); b.disabled = false;
-  if (!o.ok) return toast("⚠ " + o.error);
-  if (o.demo) { ME = o.me; toast(`✓ ₹${amt} added`); return draw(); }
-  try { await loadRzp(); } catch(err) { return toast("⚠ Payment page did not load. Check your internet."); }
-  new Razorpay({ key:o.key, amount:o.amount, currency:"INR", name:"PPT Store", description:"Wallet top-up", order_id:o.rzpOrderId, prefill:o.prefill, theme:{ color:"#8b2cff" },
-    handler: async resp => { toast("Verifying payment…"); const v = await wgas("walletTopupVerify", { token:tok(), ...resp });
-      if (!v.ok) return toast("⚠ " + v.error); ME = v; toast(`✓ ₹${amt} added to your wallet`); draw(); } }).open();
+  const b = e.target.closest("[data-wapp]"); if (!b || !WQ.amt) return;
+  const app = WAPPS.find(a => a.id === b.dataset.wapp), amt = WQ.amt, busy = on => document.querySelectorAll("[data-wapp]").forEach(x => x.disabled = on);
+  busy(true); const o = await wgas("walletTopup", { token:tok(), amount:amt });
+  if (!o.ok) { busy(false); return toast("⚠ " + o.error); }
+  if (o.demo) return wAdded(o.me, amt);
+  try { await loadRzp(); } catch(err) { busy(false); return toast("⚠ Payment page did not load. Check your internet."); }
+  const opts = { key:o.key, amount:o.amount, currency:"INR", name:"PPT Store", description:"Wallet top-up", order_id:o.rzpOrderId, prefill:o.prefill, theme:{ color:"#8b2cff" }, modal:{ ondismiss:() => busy(false) },
+    handler: async resp => { toast("Verifying payment…"); const v = await wgas("walletTopupVerify", { token:tok(), ...resp }); busy(false);
+      if (!v.ok) return toast("⚠ " + v.error); wAdded(v, amt); } };
+  if (app.rzp) opts.config = { display:{ blocks:{ app:{ name:`Pay with ${app.name}`, instruments:[{ method:"upi", flows:["intent","qr"], apps:[app.rzp] }] } }, sequence:["block.app"], preferences:{ show_default_blocks:false } } };
+  const rz = new Razorpay(opts); rz.on("payment.failed", r => { busy(false); toast("⚠ Payment failed: " + ((r.error && r.error.description) || "please try again")); }); rz.open();
 });
 /* Preview (bina server): wallet ka demo */
 function wDemo(a, d){
@@ -647,6 +701,7 @@ function wDemo(a, d){
   if (a === "walletSend") return { ok:true, to:d.email.replace(/^(.).*@/, "$1***@") + " (Demo OTP: 123456)" };
   if (a === "walletVerify") { if (d.otp !== "123456") return { ok:false, error:"Incorrect OTP. (Demo OTP: 123456)" };
     const first = !W.on; W.on = true; if (first) { W.bal = 100; W.h.push({ time:now, type:"Bonus", amount:100, balance:100 }); } save(); return { ...me(), token:"demo", bonus:first ? 100 : 0 }; }
+  if (a === "walletQr") return { ok:true, demo:true };
   if (a === "walletTopup") { W.bal += d.amount; W.h.push({ time:now, type:"Top-up", amount:d.amount, balance:W.bal }); save(); return { ok:true, demo:true, me:me() }; }
   return { ok:false, error:"Demo" };
 }
