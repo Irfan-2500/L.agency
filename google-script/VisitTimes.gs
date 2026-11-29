@@ -24,7 +24,7 @@ function adminVisitTimes_(d) {
       if (k > day) continue;
       const h = +fmt(r[0], 'H');
       hours[h].v++; hours[h].u[r[1]] = 1; seen[r[1]] = 1;
-      if (list.length < 500) list.push({ t: fmt(r[0], 'HH:mm'), who: String(r[1]).slice(-4).toUpperCase(), page: String(r[2] || '/'), src: String(r[3] || ''),
+      if (list.length < 500) list.push({ t: fmt(r[0], 'HH:mm:ss'), who: String(r[1]).slice(-4).toUpperCase(), page: String(r[2] || '/'), src: String(r[3] || ''),
         place: [r[6], r[4] === 'IN' ? r[5] : r[4]].filter(function (x) { return String(x || '').trim(); }).join(', '), device: String(r[7] || ''), browser: String(r[8] || ''), os: String(r[9] || ''), model: String(r[10] || ''), ip: String(r[11] || '') });
     }
     end = start - 1;
