@@ -912,12 +912,12 @@ function bundleCard(b, k){
       <h3>${esc(b.title)}</h3>
       <div class="bsub">${esc(langTxt(b.lang))} Medium · ${b.items.length} Chapters${b.slides ? ` · ${b.slides.toLocaleString("en-IN")} Slides` : ""}</div>
       <details class="bmore"><summary>Details</summary><dl class="bspec">${spec.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></details>
-      <div class="price"><b>${inr(b.price)}</b>${off ? `<s>${inr(b.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
+      <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="bacts">
         <button class="btn btn-ghost btn-sm" onclick="openBundle(${k})" aria-label="Saare chapters dekhein" title="Saare chapters dekhein">${icon("i-layers","width:15px")}<span class="bl">Chapters</span></button>
         <button class="btn btn-ghost btn-sm add ${allIn ? "added" : ""}" onclick="bundleCart(${k})" aria-label="${allIn ? "Bundle cart se hatayein" : "Poora bundle cart mein daalein"}" title="${allIn ? "Cart mein hai" : "Add Bundle to Cart"}">${icon(allIn ? "i-check" : "i-bag","width:16px")}</button>
         <a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(b.title)}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(b.title)}">${icon("i-pen","width:15px")}</a>
-        <button class="btn btn-gold btn-sm bbuy" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Bundle${off ? `<span class="bsv">&nbsp;· Save ${inr(b.mrp - b.price)}</span>` : ""}</button>
+        <button class="btn btn-gold btn-sm bbuy" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Bundle</button>
       </div>
     </div></article>`;
 }
@@ -950,7 +950,7 @@ function openBundle(k){
     <div class="chs">${b.items.map((p, j) => `<button type="button" class="ch" onclick="PV_FROM=${k};openPreview(${p.id || b.pid})"><i>${j + 1}</i><span class="mini" style="${thumbStyle(p)}"></span>
       <span><b>${esc(String(p.title).replace(/_/g, " "))}</b><small>${p.slides ? p.slides + " slides · " : ""}👁 Preview</small></span><span>${b.manual ? "" : `<small>${inr(p.price)}</small>`}</span></button>`).join("")}</div>
     <div class="m-buy">
-      <div class="price"><b>${inr(b.price)}</b>${off ? `<s>${inr(b.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
+      <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="grow"><button class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Complete Bundle</button></div>
     </div></div>`;
   showModal("previewModal");
@@ -1234,6 +1234,7 @@ async function walletBox(){
   if (!me.loggedIn || !me.wallet) { box.innerHTML = `<a class="wal-new" href="account.html#t=wallet">🎁 New user? <b>Get ₹100 free</b> in your wallet →</a>`; box.hidden = false; return; }
   /* Wallet wala user: naam / mobile / email nahi poochhna, sirf Confirm */
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id)), low = me.balance < payTotal;
+  if (low) return;                                                            // wallet mein kam paisa: seedha normal payment (UPI / card), koi "Add money" popup nahi
   box.innerHTML = `<div class="wq">
       <h3>${items.length > 1 ? `${items.length} PPTs` : esc(items[0].title)}</h3>
       <div class="wq-row"><span>Price</span><b>${inr(payTotal)}</b></div>
