@@ -111,6 +111,9 @@
     "api/ai-ppt.js": {
       "maxDuration": 120
     },
+    "api/site.js": {
+      "includeFiles": "config.js"
+    },
     "api/feed.js": {
       "includeFiles": "config.js"
     }
