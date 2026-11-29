@@ -223,9 +223,10 @@ function teamCheck_(who, d) {
 function teamUpStart_(who, d) {
   const size = Math.round(+d.size || 0), name = tStr_(d.name, 180) || 'file', mime = tStr_(d.mime, 100) || 'application/octet-stream';
   if (!(size > 0) || size > 2 * 1024 * 1048576) throw new Error('File 2 GB tak ki ho sakti hai');
-  if (!/\.(pptx?|pdf|zip|png|jpe?g|webp|psd|ai|cdr|svg|mp4|docx?|xlsx?|key)$/i.test(name)) throw new Error('Ye file type allowed nahi hai');
-  const forLib = !!d.lib; if (!forLib) tMine_(who, d.id);
-  const folder = forLib ? libFolder_() : teamFolder_();
+  if (!/\.(pptx?|pdf|zip|rar|png|jpe?g|webp|gif|psd|ai|cdr|svg|mp4|mp3|docx?|xlsx?|txt|key)$/i.test(name)) throw new Error('Ye file type allowed nahi hai');
+  const forRef = !!d.ref && who.admin;                        // admin: task assign karte waqt team ke liye file
+  const forLib = !!d.lib || forRef; if (!forLib) tMine_(who, d.id);
+  const folder = forLib && !forRef ? libFolder_() : teamFolder_();
   const origin = TEAM_ORIGINS.test(String(d.origin || '')) ? String(d.origin) : '';
   const opt = { method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true, payload: JSON.stringify({ name, parents: [folder.getId()], mimeType: mime }),
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) } };

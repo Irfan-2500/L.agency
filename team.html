@@ -267,7 +267,7 @@ function openTask(id, keep) {
     <div class="kv">${[["Slides", d.slides], ["Language", d.lang], ["Theme", d.theme], ["Class", d.cls], ["Subject", d.subject], ["Order", t.orderId ? "#" + t.orderId : ""]].filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join("")}</div>
     ${d.brief ? `<div class="sec"><b>Admin ka message</b><div class="det">${esc(d.brief)}</div></div>` : ""}
     ${d.details ? `<div class="sec"><b>Customer ki details</b><div class="det">${esc(d.details)}</div></div>` : ""}
-    ${(t.refs || []).length ? `<div class="sec"><b>Customer ki files</b>${t.refs.map(r => `<div class="file">📎 <b>${esc(r.name)}</b><button class="btn sm" data-dl="${esc(r.id)}" data-n="${esc(r.name)}">⬇ Download</button></div>`).join("")}</div>` : ""}
+    ${(t.refs || []).length ? `<div class="sec"><b>Files · inse PPT banani hai</b>${t.refs.map(r => `<div class="file">📎 <b>${esc(r.name)}</b><button class="btn sm" data-dl="${esc(r.id)}" data-n="${esc(r.name)}">⬇ Download</button></div>`).join("")}</div>` : ""}
     <div class="sec" id="simSec"></div>
     ${ck.length ? `<div class="sec chk"><b>Checklist · ${ck.filter(c => c.on).length}/${ck.length}</b>${ck.map((c, i) => `<label class="${c.on ? "on" : ""}"><input type="checkbox" data-ck="${i}" ${c.on ? "checked" : ""} ${locked ? "disabled" : ""}><span>${esc(c.x)}</span></label>`).join("")}</div>` : ""}
     <div class="sec"><b>Final file</b>

@@ -78,6 +78,8 @@ label.f span{font-weight:500;color:var(--dim)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
 .note{font-size:.8rem;color:var(--dim)}
+.as-drop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px;border:1.5px dashed var(--line2);border-radius:12px;cursor:pointer;background:var(--card2)}.as-drop:hover,.as-drop.on{border-color:var(--violet,#8b2cff)}
+.as-fl{display:grid;gap:6px;margin-top:6px}.as-f{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:.86rem}.as-f b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .err{color:var(--bad);font-size:.85rem;min-height:1.2em}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:700;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
 .pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:var(--ok-soft)}
@@ -2296,16 +2298,34 @@ async function tmAssign(o, t) {
       <label class="fl"><span class="phead">Details</span><textarea id="asDt" rows="3" maxlength="4000">${esc(d.details || "")}</textarea></label>`}
     <label class="fl"><span class="phead">Brief · optional</span><textarea id="asB" rows="2" maxlength="2000" placeholder="e.g. Use the Physics theme, keep formula slides large">${esc(d.brief || "")}</textarea></label>
     ${t && (t.checklist || []).length ? "" : `<label class="fl"><span class="phead">Checklist · ek line = ek point</span><textarea id="asCk" rows="4">${TM_CHECK.PPT.join("\n")}</textarea></label>`}
-    ${o && tmRefs(o).length ? `<p class="note">📎 ${tmRefs(o).length} customer file(s) will be shared with the team.</p>` : ""}
+    <div class="fl"><span class="phead">Files for the team · optional</span>
+      <label class="as-drop" id="asDrop"><input type="file" id="asF" multiple hidden>📎 <b>Upload files</b><span class="note">PPT, PDF, images, ZIP, Word… the team can download these</span></label>
+      <div id="asFl" class="as-fl"></div></div>
     <div class="err" id="asE"></div>
     <div class="row"><button class="btn pri" id="asGo">${ic("i-check")} Assign</button><button class="btn" data-x>Cancel</button></div><div id="asOk"></div>`);
+  /* files: customer ki (order se) + pehle se task mein + abhi chuni hui (Assign par upload) */
+  let REFS = (t ? t.refs || [] : o ? tmRefs(o) : []).slice(), NEWF = [];
+  const drawF = () => { $("#asFl").innerHTML = REFS.map((r, i) => `<div class="as-f">📄 <b>${esc(r.name)}</b><span class="note">uploaded</span><button type="button" class="btn sm" data-rr="${i}" aria-label="Remove file">✕</button></div>`).join("")
+      + NEWF.map((f, i) => `<div class="as-f">🆕 <b>${esc(f.name)}</b><span class="note" data-fs="${i}">${(f.size / 1048576).toFixed(1)} MB</span><button type="button" class="btn sm" data-rf="${i}" aria-label="Remove file">✕</button></div>`).join("");
+    $$("#asFl [data-rr]").forEach(b => b.onclick = () => { REFS.splice(+b.dataset.rr, 1); drawF(); });
+    $$("#asFl [data-rf]").forEach(b => b.onclick = () => { NEWF.splice(+b.dataset.rf, 1); drawF(); }); };
+  const addF = list => { for (const f of list) { if (f.size > 2 * 1024 * 1048576) { toast(f.name + ": max 2 GB", true); continue; } if (!NEWF.some(x => x.name === f.name && x.size === f.size)) NEWF.push(f); } drawF(); };
+  $("#asF").onchange = e => { addF(e.target.files); e.target.value = ""; };
+  const dz = $("#asDrop"); dz.ondragover = e => { e.preventDefault(); dz.classList.add("on"); }; dz.ondragleave = () => dz.classList.toggle("on", false);
+  dz.ondrop = e => { e.preventDefault(); dz.classList.toggle("on", false); addF(e.dataTransfer.files); };
+  drawF();
   $("#asK").value = d.kind || "PPT"; if (t && t.member && act.some(m => m.id === t.member)) $("#asM").value = t.member;
   const ckEl = $("#asCk"); $("#asK").onchange = () => { if (ckEl && !ckEl.dataset.edited) ckEl.value = (TM_CHECK[$("#asK").value] || []).join("\n"); }; if (ckEl) ckEl.oninput = () => ckEl.dataset.edited = "1";
   $("#asGo").onclick = async () => {
     const b = $("#asGo"), dl = $("#asD").value; b.disabled = true; $("#asE").textContent = "";
     const data = Object.assign({}, d, { kind: $("#asK").value, topic: $("#asT").value.trim(), cls: $("#asC").value.trim(), subject: $("#asS").value.trim(), brief: $("#asB").value.trim() });
     if (!o) Object.assign(data, { slides: $("#asSl2").value.trim(), theme: $("#asTh").value.trim(), details: $("#asDt").value.trim() });
-    if (o) data.refs = tmRefs(o);
+    for (let i = 0; i < NEWF.length; i++) {
+      const f = NEWF[i], lab = $(`#asFl [data-fs="${i}"]`);
+      try { const id = await tmUpload(f, p => { if (lab) lab.textContent = "Uploading " + p + "%"; }); REFS.push({ id, name: f.name }); NEWF.splice(i--, 1); }
+      catch (x) { b.disabled = false; drawF(); return $("#asE").textContent = f.name + ": " + x.message; }
+    }
+    drawF(); data.refs = REFS;
     const r = await call("teamAssign", { task: { id: t ? t.id : "", orderId: o ? String(o.id) : t ? t.orderId : "", member: $("#asM").value, deadline: dl ? new Date(dl).toISOString() : "", data,
       checklist: ckEl ? ckEl.value.split("\n").map(x => x.trim()).filter(Boolean) : undefined } });
     b.disabled = false; if (!r.ok) return $("#asE").textContent = r.error;
@@ -2314,6 +2334,23 @@ async function tmAssign(o, t) {
     $("#asOk").innerHTML = `<div class="warnbox" style="margin:0">✓ ${esc(r.task.memberName)} assigned. Returns to the queue if not accepted within ${TEAM.acceptMin} minutes.<div class="row" style="margin-top:8px">${wa ? `<a class="btn sm wa" href="${wa}" target="_blank" rel="noopener">${ic("i-msg")} Notify ${esc(r.task.memberName.split(" ")[0])} on WhatsApp</a>` : `<span class="note">No WhatsApp number on file.</span>`}<button class="btn sm" data-x>Done</button></div></div>`;
     $("#asOk [data-x]").onclick = close; $("#asGo").hidden = true;
   };
+}
+/* Admin → team ke liye file: browser seedha Drive par (tez), na chale to 8 MB tukdon mein Script ke through */
+async function tmUpload(file, prog) {
+  const start = async origin => { const s = await call("teamUpStart", { ref: true, name: file.name, size: file.size, mime: file.type || "application/octet-stream", origin }); if (!s.ok) throw new Error(s.error); return s; };
+  let s = await start(location.origin), id = "";
+  if (s.url) { try { id = await new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open("PUT", s.url);
+      x.upload.onprogress = e => e.lengthComputable && prog(Math.min(99, Math.round(e.loaded / file.size * 100)));
+      x.onload = () => { if (x.status === 200 || x.status === 201) { try { ok(JSON.parse(x.responseText).id); } catch (e) { no(e); } } else no(new Error("HTTP " + x.status)); };
+      x.onerror = () => no(new Error("network")); x.send(file); }); } catch (e) { s = await start(""); } }
+  for (let at = 0; !id;) {
+    const part = file.slice(at, Math.min(file.size, at + 8 * 1048576)); let r, tries = 0; const data = await b64(part);
+    do { r = await call("teamUpChunk", { sid: s.sid, start: at, total: file.size, data }); } while (!r.ok && !r.stop && ++tries < 4);
+    if (!r.ok) throw new Error(r.error);
+    if (r.done) id = r.id; else { at = r.next || at + part.size; prog(Math.min(99, Math.round(at / file.size * 100))); }
+  }
+  const d = await call("teamUpDone", { sid: s.sid, file: id }); if (!d.ok) throw new Error(d.error);
+  prog(100); return d.file;
 }
 function tmRefresh() {
   if (tab === "team") return tmPane();
