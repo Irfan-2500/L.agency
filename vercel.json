@@ -81,6 +81,24 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/uploads/(brand|themes|previews|notes)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/videos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ],
   "functions": {
@@ -92,6 +110,9 @@
     },
     "api/ai-ppt.js": {
       "maxDuration": 120
+    },
+    "api/feed.js": {
+      "includeFiles": "config.js"
     }
   }
 }

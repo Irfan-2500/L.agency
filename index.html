@@ -35,7 +35,7 @@ var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("dat
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How will I receive my PowerPoint presentation after payment?", "acceptedAnswer": {"@type": "Answer", "text": "Instant digital delivery! Once your payment is confirmed, we send the editable .pptx download link on WhatsApp and email right away."}}, {"@type": "Question", "name": "Can I edit the presentations in Google Slides or Apple Keynote?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every deck is a standard .pptx file, so it opens and edits in PowerPoint, Google Slides and Keynote. Fonts used are free Google Fonts."}}, {"@type": "Question", "name": "How does the Custom Presentation service work?", "acceptedAnswer": {"@type": "Answer", "text": "Send us your topic, syllabus or brief, number of slides and deadline via the form or WhatsApp. We share a quote, design the deck, and include revisions until you're happy."}}, {"@type": "Question", "name": "Are the icons and diagrams included in the presentation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — all icons, charts, diagrams and shapes are fully editable vectors included inside the file."}}, {"@type": "Question", "name": "What is your refund or replacement policy?", "acceptedAnswer": {"@type": "Answer", "text": "Since files are digital, we don't offer cash refunds after download — but if a file is broken or not as described, we'll replace or fix it free of cost."}}, {"@type": "Question", "name": "Do you have Class 10 Science PPTs in Hindi and English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ready-made Class 10 Science PPTs (Light – Reflection and Refraction, The Human Eye, Life Processes, Heredity, Metals and Non-metals and more) are available in Hindi medium and English medium, along with PDF study notes."}}, {"@type": "Question", "name": "Are these PPTs useful for CBSE and State Board teachers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our PPTs follow the NCERT / CBSE syllabus and work for State Boards too. They are made for classroom teaching, smart boards, coaching classes and YouTube lessons."}}, {"@type": "Question", "name": "Which payment methods do you accept?", "acceptedAnswer": {"@type": "Answer", "text": "UPI (Google Pay, PhonePe, Paytm), debit/credit cards and net banking."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* =========================================================
    1. THEME / VARIABLES  (yahan se colors badal sakte ho)
@@ -3128,7 +3128,7 @@ const pvSlots = (pics, n, full) => { const src = full && full.some(Boolean) ? fu
   return Array.from({ length:N }, (_, k) => ({ src:src[k] || "", lock:k >= FREE_N || !src[k] })); };
 const PVS = {};
 const pvsFetch = id => { const U = String((window.LA_CONFIG || {}).orderUrl || "").trim();
-  return PVS[id] || (PVS[id] = !U ? Promise.resolve([]) : fetch(U + "?action=pvsGet&id=" + encodeURIComponent(id)).then(r => r.json()).then(j => j && j.ok && Array.isArray(j.imgs) ? j.imgs : []).catch(() => [])); };
+  return PVS[id] || (PVS[id] = !U ? Promise.resolve([]) : laFeed("pvsGet", id).then(j => j && j.ok && Array.isArray(j.imgs) ? j.imgs : []).catch(() => [])); };
 /* Admin ki "Card ki photo" CARD_MARK se pehle aati hai, PPT ki slides uske baad: card par photo, Preview mein slides */
 const CARD_MARK = "https://pptstore.in/#card-end";
 const splitPv = a => { a = (a || []).filter(Boolean); const i = a.indexOf(CARD_MARK); return i < 0 ? { card:[], slides:a } : { card:a.slice(0, i), slides:a.slice(i + 1) }; };
@@ -3141,7 +3141,7 @@ function rdBuy(id){ location.href = "ready-ppts.html?pay=" + id; }
   let cached = null; try { cached = !window.claude && JSON.parse(localStorage.getItem("la_ppts") || "null"); } catch(e) {}
   if (Array.isArray(cached) && cached.length) rdShow(cached);
   let list = [];
-  if (SCR) try { const j = await (await fetch(SCR + "?action=ppts", { cache:"no-store" })).json(); if (j.ok && j.products) list = j.products.map(p => { const s = splitPv(p.previews); return { ...p, thumb:s.card[0] || s.slides[0] || "", cards:s.card, previews:s.slides }; }); } catch(e) {}
+  if (SCR) try { const j = await laFeed("ppts"); if (j.ok && j.products) list = j.products.map(p => { const s = splitPv(p.previews); return { ...p, thumb:s.card[0] || s.slides[0] || "", cards:s.card, previews:s.slides }; }); } catch(e) {}
   if (list.length) { try { localStorage.setItem("la_ppts", JSON.stringify(list)); } catch(e) {} return rdShow(list); }
   if (cached && cached.length) return;
   if (window.LA_CATALOG) list = LA_CATALOG.map(p => ({ ...p, thumb:`uploads/previews/demo-${p.slug}-1.webp`, previews:p.previews || [1, 2, 3, 4].map(n => `uploads/previews/demo-${p.slug}-${n}.webp`) }));
@@ -3388,9 +3388,7 @@ async function boot(){
   // 2) Google Sheet se taaza data
   if (!GS_URL) return;
   try {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000);
-    const r = await fetch(GS_URL + (GS_URL.includes("?") ? "&" : "?") + "action=data", { signal: ctl.signal });
-    const j = await r.json();
+    const j = await laFeed("data");   /* Vercel cache se turant; na mile to Google Script */
     if (j && j.ok) {
       const txt = JSON.stringify(j.themes) + JSON.stringify(j.prices) + JSON.stringify(j.reviews) + JSON.stringify(j.settings);
       const old = cached ? JSON.stringify(cached.themes) + JSON.stringify(cached.prices) + JSON.stringify(cached.reviews) + JSON.stringify(cached.settings) : "";
