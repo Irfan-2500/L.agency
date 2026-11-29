@@ -3402,7 +3402,7 @@ async function loadVT() {
   const rl = $("#rvLive"); if (rl) { const live = day === ymd(day0(0)); rl.hidden = !live; rl.textContent = live ? `Live · updated ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : ""; }
   if (rv) { const N = 8, dIc = d => /Mobile/.test(d) ? "📱" : /Tablet/.test(d) ? "📲" : d ? "💻" : "",
       row = x => `<tr><td>${tm(x.t)}</td><td>${esc(PAGE_NAMES[x.page] || x.page)}</td><td>${esc(x.src || "Direct")}</td><td>${esc(x.place || "—")}</td>
-        <td class="rvdev">${x.model || x.device ? `${dIc(x.device)} <b>${esc(x.model || x.device)}</b><small>${esc([x.model ? x.device : "", x.os, x.browser].filter(Boolean).join(" · "))}</small>` : "—"}</td>
+        <td class="rvdev">${x.model || x.device ? `${dIc(x.device)} <b>${esc(pcName(x.model) || x.device)}</b><small>${esc([x.model ? x.device : "", x.os, x.browser].filter(Boolean).join(" · "))}</small>` : "—"}</td>
         <td class="rvip">${x.ip ? `<code>${esc(x.ip)}</code>` : "—"}</td></tr>`;
     rv.innerHTML = list.length ? `<div class="rtbl"><table><thead><tr><th>Time</th><th>Page</th><th>Source</th><th>Location</th><th>Device / model</th><th>IP address</th></tr></thead><tbody>${list.slice(0, N).map(row).join("")}</tbody>
       ${list.length > N ? `<tbody class="rvmore" hidden>${list.slice(N).map(row).join("")}</tbody>` : ""}</table></div>
@@ -3889,6 +3889,7 @@ const SBZ_SUBJ = [["social science", "Social Science"], ["sst", "Social Science"
   ["telugu", "Telugu"], ["kannada", "Kannada"], ["malayalam", "Malayalam"], ["assamese", "Assamese"], ["nepali", "Nepali"], ["french", "French"], ["german", "German"]];
 const SBZ_SUBJ_L = SBZ_SUBJ.slice().sort((a, b) => b[0].length - a[0].length);   // lamba pehle: "home science" se pehle "science" na pakde
 /* naam me se state / class / board jaise shabd hata kar jo bacha, wahi subject (jaise "Home Science") */
+const pcName = m => ({ "Windows PC": "Windows Laptop / PC", "Linux PC": "Linux Laptop / PC", "Mac": "Mac / MacBook" })[m] || m;
 const SBZ_NOISE = new Set("board bseb cbse ncert exam exams examination question questions paper papers model modal sample set sets pdf doc docx ppt pptx inter intermediate matric matriculation secondary senior higher annual final new latest important imp with without solution solutions answer answers ans key and of for the in on medium class std kaksha part vol volume objective subjective full complete copy version v hd normal print printable free download by www com pariksha prashn patra varshik sabhi all subject subjects wise level state govt government school".split(" "));
 function sbzGuessSubj(t) {
   const w = t.trim().split(/\s+/).filter(x => x && !SBZ_NOISE.has(x) && !/^\d+$/.test(x) && !/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/.test(x) && !/^\d+(st|nd|rd|th)$/.test(x));
