@@ -31,9 +31,13 @@ a{color:var(--accent2)}
 .login{max-width:380px;margin:12vh auto 0;display:flex;flex-direction:column;gap:14px}
 .login h1{font-size:1.5rem}.login p{color:var(--muted);font-size:.9rem}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:.82rem;color:var(--muted);font-weight:600}
-input[type=text],input[type=password],input[type=search],input[type=number],select,textarea{background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%;font-size:.95rem;color:var(--text)}
+input[type=text],input[type=password],input[type=tel],input[type=search],input[type=number],select,textarea{background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%;font-size:.95rem;color:var(--text)}
 textarea{resize:vertical;min-height:70px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.pw{position:relative;display:block}.pw input{width:100%;padding-right:64px}
+.pw .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-size:.78rem;font-weight:700;padding:6px 8px;cursor:pointer;border-radius:8px}
+.pw .eye:hover{color:var(--text)}.lnk{background:none;border:0;padding:0;color:var(--pri,#7c3aed);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.okm{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:10px;padding:10px 12px;font-size:.88rem}
 .err{color:var(--bad);font-size:.88rem;min-height:1.2em}
 .tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;scrollbar-width:none}
 .tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;cursor:pointer;white-space:nowrap}
@@ -133,23 +137,53 @@ const isRed = t => t.deadline && !/^(Approved|Cancelled|Review)$/.test(t.status)
 const ST = { Assigned: "Naya · Accept karein", Accepted: "Accepted", Working: "Kaam chal raha", Changes: "Changes chahiye", Review: "Admin check kar rahe", Approved: "Ho gaya ✓", Unassigned: "Wapas gaya", Cancelled: "Cancel" };
 
 /* ---------- login ---------- */
+const pwBox = (id, ac, extra) => `<span class="pw"><input type="password" id="${id}" autocomplete="${ac}" ${extra || ""} required><button type="button" class="eye" data-eye="${id}" aria-label="Password dikhayein" aria-pressed="false">Show</button></span>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-eye]"); if (!b) return;
+  const i = document.getElementById(b.dataset.eye), on = i.type === "password"; i.type = on ? "text" : "password";
+  b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Password chhupayein" : "Password dikhayein"); i.focus(); });
 function loginView(msg) {
   $("#who").textContent = ""; $("#topActs").innerHTML = "";
   $("#app").innerHTML = `<form class="card login" id="lf" autocomplete="on">
     <h1>👋 Team Login</h1><p>Apna Login ID aur password daalein. Ye admin ne diya hai.</p>
     <label class="f">Login ID<input type="text" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-    <label class="f">Password<input type="password" id="lp" autocomplete="current-password" required></label>
+    <label class="f">Password${pwBox("lp", "current-password")}</label>
     <div class="err" id="le" role="alert">${esc(msg || "")}</div>
     <button class="btn pri" id="lb">Login</button>
-    <p style="font-size:.8rem">Password bhool gaye? Admin se naya password lijiye.</p></form>`;
+    <p style="font-size:.85rem;margin:0"><button type="button" class="lnk" id="lfg">Password bhool gaye?</button></p></form>`;
   $("#lu").focus();
+  $("#lfg").onclick = () => forgotView($("#lu").value.trim());
   $("#lf").onsubmit = async e => {
     e.preventDefault(); const b = $("#lb"); b.disabled = true; b.textContent = "Checking…"; $("#le").textContent = "";
-    const r = await api("teamLogin", { login: $("#lu").value.trim(), password: $("#lp").value });
+    const pw = $("#lp").value, r = await api("teamLogin", { login: $("#lu").value.trim(), password: pw });
     b.disabled = false; b.textContent = "Login";
     if (!r.ok) return $("#le").textContent = r.error;
     TT = r.tt; try { localStorage.setItem("la_team", TT); } catch (x) { }
-    ME = r.me; load();
+    ME = r.me; await load();
+    if (r.changePw) { passView(); const h = $("#pf h2"); if (h) h.insertAdjacentHTML("afterend", `<p class="okm" style="margin:0">Aap temporary password se aaye hain. Ab apna naya password bana lein.</p>`); $("#p0").value = pw; $("#p1").focus(); }
+  };
+}
+/* Password bhool gaye: Login ID + WhatsApp number → admin ko temporary password jaata hai, wo WhatsApp par bhejte hain */
+function forgotView(login) {
+  const wa = String(LA.whatsapp || "").replace(/\D/g, "");
+  $("#app").innerHTML = `<form class="card login" id="ff">
+    <h1>🔑 Password bhool gaye?</h1><p>Apna Login ID aur WhatsApp number daalein. Admin aapko WhatsApp par naya temporary password bhejenge.</p>
+    <label class="f">Login ID<input type="text" id="fu" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(login || "")}"></label>
+    <label class="f">WhatsApp number<input type="tel" id="fw" inputmode="numeric" maxlength="14" placeholder="10 digit mobile" required></label>
+    <div class="err" id="fe" role="alert"></div>
+    <button class="btn pri" id="fb">Request bhejein</button>
+    <p style="font-size:.85rem;margin:0"><button type="button" class="lnk" id="fbk">← Login par wapas</button></p></form>`;
+  (login ? $("#fw") : $("#fu")).focus();
+  $("#fbk").onclick = () => loginView();
+  $("#ff").onsubmit = async e => {
+    e.preventDefault(); const b = $("#fb"); b.disabled = true; b.textContent = "Bhej rahe hain…"; $("#fe").textContent = "";
+    const u = $("#fu").value.trim(), r = await api("teamForgot", { login: u, wa: $("#fw").value });
+    b.disabled = false; b.textContent = "Request bhejein";
+    if (!r.ok) return $("#fe").textContent = r.error;
+    $("#ff").innerHTML = `<h1>✅ Request chali gayi</h1>
+      <p class="okm">Admin aapko WhatsApp par temporary password bhejenge${r.demoTmp ? ` (Demo: <b>${esc(r.demoTmp)}</b>)` : ""}. Usse login karke apna naya password bana lein. Purana password yaad aa jaye to wo bhi chalega.</p>
+      ${wa ? `<a class="btn" href="https://wa.me/${wa}?text=${encodeURIComponent("Hi, main " + u + " (team). Maine password reset request bheji hai, temporary password bhej dijiye.")}" target="_blank" rel="noopener">💬 Admin ko WhatsApp karein</a>` : ""}
+      <button type="button" class="btn pri" id="fbk2">Login par wapas</button>`;
+    $("#fbk2").onclick = () => loginView();
   };
 }
 function logout(expired) { TT = ""; ME = null; try { localStorage.removeItem("la_team"); } catch (e) { } closeModal(); loginView(expired ? "Login expire ho gaya, dobara login karein." : ""); }
@@ -436,8 +470,8 @@ function libForm(l, fromTask) {
 function passView() {
   closeModal(); const m = document.createElement("div"); m.className = "modal"; m.id = "tm"; document.body.appendChild(m);
   m.innerHTML = `<form class="mbox" id="pf" style="max-width:420px"><h2>🔑 Password badlein</h2>
-    <label class="f">Purana password<input type="password" id="p0" autocomplete="current-password" required></label>
-    <label class="f">Naya password (6+ akshar)<input type="password" id="p1" autocomplete="new-password" minlength="6" required></label>
+    <label class="f">Purana password${pwBox("p0", "current-password")}</label>
+    <label class="f">Naya password (6+ akshar)${pwBox("p1", "new-password", 'minlength="6"')}</label>
     <div class="err" id="pe"></div><div class="row"><button class="btn pri">Save</button><button type="button" class="btn" data-x>Cancel</button></div></form>`;
   m.querySelector("[data-x]").onclick = closeModal;
   $("#pf").onsubmit = async e => { e.preventDefault(); const r = await api("teamPass", { old: $("#p0").value, password: $("#p1").value });
