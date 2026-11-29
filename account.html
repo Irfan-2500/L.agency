@@ -183,6 +183,54 @@ a.item{color:inherit}
 .wpay .lnk{background:none;border:0;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer}
 .wl>div{grid-template-columns:1fr auto}.wl .amt{font-weight:800}.wl .amt.pos{color:#16a34a}.wl .amt.neg{color:var(--text)}.dnav em.wb{background:none;border-color:transparent;color:#16a34a;font-size:.72rem}
 .wbonus{padding:10px 12px;border-radius:12px;background:rgba(22,163,74,.1);border:1px dashed rgba(22,163,74,.5);font-size:.86rem}
+/* ===== Simple icon dashboard (sab screens par ek jaisa) ===== */
+.top{margin-bottom:14px}.top .acts{gap:6px}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--muted)}
+.ib:hover{color:var(--text);border-color:var(--violet)}.ib svg{width:19px;height:19px}
+.dash{grid-template-columns:1fr;gap:14px}
+.dnav{position:sticky;top:76px;z-index:20;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line2);box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
+.dnav button{position:relative;flex-direction:column;justify-content:center;gap:4px;padding:9px 2px;border-radius:12px;color:var(--muted);text-align:center;min-height:0}
+.dnav button svg{width:22px;height:22px}.dnav button b{font-size:.72rem;font-weight:700;line-height:1}
+.dnav button:hover{color:var(--text);background:var(--card2)}
+.dnav button.on{color:#fff;background:var(--grad);box-shadow:0 8px 20px -10px rgba(139,44,255,.7)}
+.dnav em{position:absolute;top:4px;right:calc(50% - 20px);min-width:17px;padding:1px 5px;font-size:.62rem;background:#ef4444;color:#fff;border:0}
+.dpane{padding:18px}.ph{font-size:1.05rem;gap:9px}.ph svg{width:20px;height:20px;color:var(--violet)}
+.sh{display:flex;align-items:center;gap:8px;font-size:.95rem}.sh svg{width:17px;height:17px;color:var(--violet)}.sh .more{margin:0 0 0 auto;display:inline-flex;align-items:center;gap:2px}.sh .more svg{width:15px;height:15px}
+.more{display:inline-flex;align-items:center;gap:6px}.more svg{width:15px;height:15px}
+.btn svg{width:16px;height:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.stats button{display:grid;justify-items:start;gap:2px;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);text-align:left;color:var(--text);transition:.2s}
+.stats button:hover{border-color:var(--violet);transform:translateY(-1px)}
+.stats svg{width:22px;height:22px;color:var(--violet);margin-bottom:4px}.stats b{font-family:'Space Grotesk';font-size:1.35rem;line-height:1.1}.stats small{color:var(--muted);font-size:.74rem;font-weight:700}
+.stats button:first-child{background:var(--grad);border-color:transparent;color:#fff}.stats button:first-child svg,.stats button:first-child small{color:#fff;opacity:.9}
+.steps{display:flex;align-items:flex-start}.steps>i{flex:1;height:2px;margin-top:15px;background:var(--line2)}
+.steps span{display:grid;justify-items:center;gap:3px;color:var(--dim)}.steps span svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--card2);border:1px solid var(--line2)}
+.steps span small{font-size:.66rem;font-weight:700}.steps span.on{color:#16a34a}.steps span.on svg{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.5)}
+.steps span.now{color:var(--violet)}.steps span.now svg{background:var(--grad);color:#fff;border-color:transparent}
+.none{display:grid;justify-items:center;gap:10px;padding:34px 10px;text-align:center;color:var(--muted)}
+.none>svg{width:44px;height:44px;padding:10px;border-radius:16px;background:var(--card2);color:var(--violet)}.none>b{color:var(--text);font-size:.95rem}
+.na{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.na .btn{width:auto}
+.ni{align-items:center}.ni>svg{width:16px;height:16px;color:var(--dim);margin-left:auto}
+.ol.pl b svg{width:18px;height:18px;color:var(--violet)}
+.rcpt{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line2);background:var(--card)}.rcpt svg{width:15px;height:15px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--line2);margin-bottom:14px}
+.seg button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;font-weight:800;font-size:.85rem;color:var(--muted)}.seg button svg{width:17px;height:17px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.hg a{display:grid;justify-items:center;gap:6px;padding:16px 6px;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);font-size:.8rem}.hg a:hover{border-color:var(--violet)}
+.hg svg{width:24px;height:24px;color:var(--violet)}.hg a.wa svg{color:#22c55e}
+.dpane .item{min-width:0;grid-template-columns:minmax(0,1fr)}.dpane .item .b>*{min-width:0;overflow-wrap:anywhere}.dpane .stats+.sh{margin-top:18px}
+label.fs{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line2)}label.fs input{border:0;background:none;padding:10px 0;box-shadow:none}label.fs svg{color:var(--dim)}
+@media(max-width:760px){
+  .dash{gap:10px}.dnav{display:grid!important;position:sticky;top:68px;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px;gap:2px;border-radius:14px;background:var(--card);border:1px solid var(--line2)}
+  .dnav button{flex-direction:column;padding:8px 0;min-height:0;border:0;background:none}.dnav button.on{background:var(--grad)}
+  .dnav button svg{width:20px;height:20px}.dnav button b{font-size:.6rem}
+  .dpane{display:block!important;padding:14px}.pback{display:none!important}
+  .stats{gap:8px}.stats button{padding:11px}.stats b{font-size:1.1rem}
+  .hg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top h1{font-size:1.1rem}
+}
+@media(max-width:380px){.dnav button b{display:none}.dnav button{padding:10px 0}}
 </style>
 <script src="js/protect.js"></script>
 </head>
@@ -205,6 +253,23 @@ a.item{color:inherit}
   <symbol id="b-phonepe" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.206 9.941h2.949v4.692c-.402.201-.938.268-1.34.268-1.072 0-1.609-.536-1.609-1.743V9.941zm13.47 4.816c-1.523 6.449-7.985 10.442-14.433 8.919C2.794 22.154-1.199 15.691.324 9.243 1.847 2.794 8.309-1.199 14.757.324c6.449 1.523 10.442 7.985 8.919 14.433zm-6.231-5.888a.887.887 0 0 0-.871-.871h-1.609l-3.686-4.222c-.335-.402-.871-.536-1.407-.402l-1.274.401c-.201.067-.268.335-.134.469l4.021 3.82H6.386c-.201 0-.335.134-.335.335v.67c0 .469.402.871.871.871h.938v3.217c0 2.413 1.273 3.82 3.418 3.82.67 0 1.206-.067 1.877-.335v2.145c0 .603.469 1.072 1.072 1.072h.938a.432.432 0 0 0 .402-.402V9.874h1.542c.201 0 .335-.134.335-.335v-.67z"/></symbol>
   <symbol id="b-gpay" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.963 7.235A3.963 3.963 0 00.422 9.419a3.963 3.963 0 000 3.559 3.963 3.963 0 003.541 2.184c1.07 0 1.97-.352 2.627-.957.748-.69 1.18-1.71 1.18-2.916a4.722 4.722 0 00-.07-.806H3.964v1.526h2.14a1.835 1.835 0 01-.79 1.205c-.356.241-.814.379-1.35.379-1.034 0-1.911-.697-2.225-1.636a2.375 2.375 0 010-1.517c.314-.94 1.191-1.636 2.225-1.636a2.152 2.152 0 011.52.594l1.132-1.13a3.808 3.808 0 00-2.652-1.033zm6.501.55v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z"/></symbol>
   <symbol id="b-paytm" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M15.85 8.167a.204.204 0 0 0-.04.004c-.68.19-.543 1.148-1.781 1.23h-.12a.23.23 0 0 0-.052.005h-.001a.24.24 0 0 0-.184.235v1.09c0 .134.106.241.237.241h.645v4.623c0 .132.104.238.233.238h1.058a.236.236 0 0 0 .233-.238v-4.623h.6c.13 0 .236-.107.236-.241v-1.09a.239.239 0 0 0-.236-.24h-.612V8.386a.218.218 0 0 0-.216-.22zm4.225 1.17c-.398 0-.762.15-1.042.395v-.124a.238.238 0 0 0-.234-.224h-1.07a.24.24 0 0 0-.236.242v5.92a.24.24 0 0 0 .236.242h1.07c.12 0 .217-.091.233-.209v-4.25a.393.393 0 0 1 .371-.408h.196a.41.41 0 0 1 .226.09.405.405 0 0 1 .145.319v4.074l.004.155a.24.24 0 0 0 .237.241h1.07a.239.239 0 0 0 .235-.23l-.001-4.246c0-.14.062-.266.174-.34a.419.419 0 0 1 .196-.068h.198c.23.02.37.2.37.408.005 1.396.004 2.8.004 4.224a.24.24 0 0 0 .237.241h1.07c.13 0 .236-.108.236-.241v-4.543c0-.31-.034-.442-.08-.577a1.601 1.601 0 0 0-1.51-1.09h-.015a1.58 1.58 0 0 0-1.152.5c-.291-.308-.7-.5-1.153-.5zM.232 9.4A.234.234 0 0 0 0 9.636v5.924c0 .132.096.238.216.241h1.09c.13 0 .237-.107.237-.24l.004-1.658H2.57c.857 0 1.453-.605 1.453-1.481v-1.538c0-.877-.596-1.484-1.453-1.484H.232zm9.032 0a.239.239 0 0 0-.237.241v2.47c0 .94.657 1.608 1.579 1.608h.675s.016 0 .037.004a.253.253 0 0 1 .222.253c0 .13-.096.235-.219.251l-.018.004-.303.006H9.739a.239.239 0 0 0-.236.24v1.09a.24.24 0 0 0 .236.242h1.75c.92 0 1.577-.669 1.577-1.608v-4.56a.239.239 0 0 0-.236-.24h-1.07a.239.239 0 0 0-.236.24c-.005.787 0 1.525 0 2.255a.253.253 0 0 1-.25.25h-.449a.253.253 0 0 1-.25-.255c.005-.754-.005-1.5-.005-2.25a.239.239 0 0 0-.236-.24zm-4.004.006a.232.232 0 0 0-.238.226v1.023c0 .132.113.24.252.24h1.413c.112.017.2.1.213.23v.14c-.013.124-.1.214-.207.224h-.7c-.93 0-1.594.63-1.594 1.515v1.269c0 .88.57 1.506 1.495 1.506h1.94c.348 0 .63-.27.63-.6v-4.136c0-1.004-.508-1.637-1.72-1.637zm-3.713 1.572h.678c.139 0 .25.115.25.256v.836a.253.253 0 0 1-.25.256h-.1c-.192.002-.386 0-.578 0zm4.67 1.977h.445c.139 0 .252.108.252.24v.932a.23.23 0 0 1-.014.076.25.25 0 0 1-.238.164h-.445a.247.247 0 0 1-.252-.24v-.933c0-.132.113-.239.252-.239Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.2l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1A2 2 0 1 1 19.8 7l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14 4 6 6-9 9H5v-6z"/><path d="m12 6 6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
 </svg>
 
@@ -264,7 +329,7 @@ a.item{color:inherit}
     <div class="top">
       <span class="av" aria-hidden="true"><svg class="i"><use href="#i-user"/></svg></span>
       <div><h1 id="hi">My Account</h1><p id="who"></p></div>
-      <div class="acts"><button class="btn btn-ghost btn-sm" id="logout">Logout</button></div>
+      <div class="acts"><button type="button" class="ib" data-tab="set" title="Settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button><button type="button" class="ib" id="logout" title="Logout" aria-label="Logout"><svg class="i"><use href="#i-out"/></svg></button></div>
     </div>
     <div class="dash"><nav class="dnav" id="dnav" aria-label="My Account menu"></nav><div class="dpane" id="dpane"></div></div>
   </section>
@@ -362,12 +427,12 @@ if (!CAT.length && window.claude) CAT = [1,2,3,4,5].map(i => ({ id:i, title:["",
 const pOf = id => CAT.find(p => +p.id === +id);
 const thumbOf = p => p && (p.thumb || ((p.previews || []).find(u => u && !/#card-end$/.test(u))) || "");
 
-const TABS = [
-  ["home", "📂", "Home", ""], ["wallet", "👛", "Wallet", ""], ["noti", "🔔", "Notifications", ""], ["ppts", "🗂️", "My PPTs", ""],
-  ["orders", "🧾", "Orders", ""], ["pay", "💳", "Payments", ""], ["fav", "❤️", "Favourites", ""],
-  ["recent", "🕘", "Recent", ""], ["set", "⚙️", "Settings", ""], ["help", "💬", "Help", ""]
-];
-let TAB = (location.hash.match(/^#t=(\w+)/) || [])[1] || "home", ME = { loggedIn:false }, ORD = null;   /* ME: kharidi PPTs (OTP) · ORD: { phone, id, orders } custom orders */
+/* Menu: sirf icons + ek shabd. Purane links (#t=pay / fav / recent) naye hisson par chale jaate hain */
+const TABS = [["home", "i-home", "Home"], ["ppts", "i-folder", "PPTs"], ["orders", "i-receipt", "Orders"], ["wallet", "i-wallet", "Wallet"],
+  ["saved", "i-heart", "Saved"], ["noti", "i-bell", "Alerts"], ["help", "i-help", "Help"]];
+const OLDTAB = { pay:"orders", fav:"saved", recent:"saved" };
+let SAVED = "fav";
+let TAB = (k => OLDTAB[k] || k)((location.hash.match(/^#t=(\w+)/) || [])[1] || "home"), ME = { loggedIn:false }, ORD = null;   /* ME: kharidi PPTs (OTP) · ORD: { phone, id, orders } custom orders */
 
 function notifs(){
   const L = [];
@@ -407,26 +472,25 @@ function show(me){
   $("#login").hidden = any; $("#mine").hidden = !any;
   if (!any) { if (ME.otp !== undefined) OTP = !!ME.otp; resetLogin(); if (TAB === "wallet" && !$("#toNew").hidden) newStep(""); return; }
   if (NEW) TAB = "home";
-  draw(); if (innerWidth < 760 && !NEW && !/^#t=/.test(location.hash)) document.body.dataset.view = "menu";
+  draw();
 }
 function draw(){
   const prof = LSG("la_profile", {}), inP = !!ME.loggedIn, inO = !!(ORD && ORD.orders);
   const ph = inO ? "******" + String(ORD.phone).slice(-4) : ME.phone || "";
   $("#hi").textContent = "Hello " + (prof.name || (ORD && ORD.name) || "") + (prof.name || (ORD && ORD.name) ? "" : "👋");
   $("#who").textContent = ph;
-  const cnt = { home:0, noti:unread(), ppts:buys().length + customPaid().length, orders:inO ? ORD.orders.length : 0, pay:payments().length,
-    fav:LSG("la_fav", []).length, recent:LSG("la_recent", []).length, wallet:ME.wallet ? inr(ME.balance) : 0 };
-  $("#dnav").innerHTML = TABS.map(([k, e, l, s]) => `<button type="button" data-tab="${k}" class="${k === TAB ? "on" : ""}" aria-current="${k === TAB}"><i>${e}</i><span><b>${l}</b></span>${cnt[k] ? `<em class="${k === "noti" ? "hot" : k === "wallet" ? "wb" : ""}">${cnt[k]}</em>` : ""}</button>`).join("");
-  const T = TABS.find(x => x[0] === TAB) || TABS[0];
-  $("#dpane").innerHTML = `<h2 class="ph"><button type="button" class="pback" data-tab="menu" aria-label="Menu">←</button>${T[1]} ${T[2]}</h2>` + (PANES[TAB] || PANES.home)();
+  const cnt = { noti:unread() };
+  $("#dnav").innerHTML = TABS.map(([k, ic, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? "on" : ""}" aria-current="${k === TAB}" title="${l}">${icon(ic)}<b>${l}</b>${cnt[k] ? `<em>${cnt[k]}</em>` : ""}</button>`).join("");
+  const T = TAB === "set" ? ["set", "i-gear", "Settings"] : TABS.find(x => x[0] === TAB) || TABS[0];
+  $("#dpane").innerHTML = (TAB === "home" ? "" : `<h2 class="ph">${icon(T[1])} ${T[2]}</h2>`) + (PANES[TAB] || PANES.home)();
   document.body.dataset.view = TAB;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button[data-tab],a[data-tab]"); if (!b) return; e.preventDefault();
-  if (b.dataset.tab === "menu") { document.body.dataset.view = "menu"; scrollTo({ top:0 }); return; }
-  TAB = b.dataset.tab; history.replaceState(null, "", "#t=" + TAB);
+  if (b.dataset.saved) { SAVED = b.dataset.saved; }
+  TAB = OLDTAB[b.dataset.tab] || b.dataset.tab; history.replaceState(null, "", "#t=" + TAB);
   if (TAB === "noti") LSS("la_noti_seen", Date.now() + 1000);
-  draw(); if (innerWidth < 760) $("#dpane").scrollIntoView({ block:"start" });
+  draw(); if (innerWidth < 760 && b.closest("#dpane")) scrollTo({ top:0 });
 });
 
 /* ---------- har hissa ---------- */
@@ -436,16 +500,16 @@ const pptRow = (p, k) => `<div class="item${k ? " new" : ""}">
       ${p.url ? `<a class="btn btn-gold btn-sm" href="${esc(dlUrl(p.url))}" download data-slug="${esc(p.slug || "")}">${icon("i-dl")} Download PPT</a>` : `<span class="btn btn-ghost btn-sm" style="cursor:default">${p.pending ? "⏳ Verifying payment" : "Preparing file"}</span>`}</div></div>`;
 const needPpt = () => `<div class="nudge">Sign in with email OTP to view your purchased PPTs.<button type="button" class="btn btn-gold btn-sm" id="linkPpt">Sign in with OTP</button></div>`;
 const needOrd = () => `<div class="nudge">No custom orders linked.<button type="button" class="btn btn-ghost btn-sm" id="linkOrd">Link order</button></div>`;
-const BROWSE = `<a class="btn btn-gold btn-sm" href="ready-ppts.html">Browse PPTs</a>`;
-const empty = (t, a) => `<div class="nudge">${t}${a || ""}</div>`;
+const BROWSE = `<a class="btn btn-gold btn-sm" href="ready-ppts.html">${icon("i-bag")} Shop PPTs</a>`;
+const empty = (t, a, ic) => `<div class="none">${icon(ic || "i-inbox")}<b>${t}</b>${a ? `<div class="na">${a}</div>` : ""}</div>`;
 const cardList = ids => { const L = ids.map(pOf).filter(Boolean); return L.length ? `<div class="list">${L.map(p => { const off = +p.mrp > +p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
   return `<a class="item" href="ready-ppts.html?id=${p.id}"><div class="thumb" style="background-image:url('${esc(thumbOf(p)).replace(/'/g,"")}')"></div><div class="b"><b>${esc(p.title)}</b><small>${inr(p.price)}${off ? ` · ${off}% OFF` : ""}</small><span class="btn btn-ghost btn-sm">View</span></div></a>`; }).join("")}</div>` : ""; };
 function curOrder(){
   const L = ORD.orders, cur = L.find(o => o.status !== "Paid" && o.status !== "Cancelled") || L[0], n = STEP[cur.status] || 0;
   return `<div class="oc"><div class="r1"><b>#${esc(cur.id)}</b><small>${dt(cur.time)}${cur.slides && cur.slides !== "—" ? " · " + esc(cur.slides) + " slides" : ""}</small><span class="ost ${stCls(cur.status)}">${esc(MST[cur.status] || cur.status)}</span></div>
     <div class="tp">${esc(cur.topic)}</div>
-    ${cur.status === "Cancelled" ? "" : `<div class="dots" aria-label="Step ${n} / 4">${[1,2,3,4].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>`}
-    <a class="btn ${cur.status === "Done" ? "btn-gold" : "btn-ghost"} btn-sm" href="track.html#id=${encodeURIComponent(cur.id)}" data-oid="${esc(cur.id)}">${cur.status === "Done" ? "View demo · Pay & Download" : cur.status === "Paid" ? "Download / Details" : "View status"} →</a></div>`;
+    ${cur.status === "Cancelled" ? "" : `<div class="steps" aria-label="Step ${n} / 4">${[["i-inbox","Received"],["i-brush","Making"],["i-eye","Ready"],["i-check","Paid"]].map(([ic, l], i) => `<span class="${i < n ? "on" : ""}${i + 1 === n ? " now" : ""}">${icon(ic)}<small>${l}</small></span>`).join("<i></i>")}</div>`}
+    <a class="btn ${cur.status === "Done" ? "btn-gold" : "btn-ghost"} btn-sm" href="track.html#id=${encodeURIComponent(cur.id)}" data-oid="${esc(cur.id)}">${cur.status === "Done" ? `${icon("i-eye")} View &amp; Pay` : cur.status === "Paid" ? `${icon("i-dl")} Download` : `${icon("i-eye")} Track`}</a></div>`;
 }
 const PANES = {
   wallet(){
@@ -466,38 +530,42 @@ const PANES = {
   },
   home(){
     const fresh = NEW ? buys().filter(p => String(p.orderId) === NEW || NEW === "demo").map(p => p.id) : [];
-    const L = allBought(fresh);
-    return `${NEW ? `<div class="congrats"><span>🎉</span><div><b>Payment successful</b><p>Your PPT is ready below.</p></div></div>` : ""}
-      ${ORD && ORD.orders && ORD.orders.length ? `<h3 class="sh">Current order</h3>${curOrder()}` : ""}
-      ${L.length ? `<h3 class="sh">Your PPTs</h3><div class="list">${L.slice(0, 6).join("")}</div>${L.length > 6 ? `<button type="button" class="more" data-tab="ppts">View all ${L.length} →</button>` : ""}` : (ORD && ORD.orders && ORD.orders.length ? "" : empty("No PPTs yet.", BROWSE))}`;
+    const L = allBought(fresh), O = ORD && ORD.orders || [];
+    const st = [["wallet", "i-wallet", ME.wallet ? inr(ME.balance) : "₹100", ME.wallet ? "Wallet" : "Free"], ["ppts", "i-folder", L.length, "PPTs"], ["orders", "i-receipt", O.length, "Orders"]];
+    return `${NEW ? `<div class="congrats"><span>🎉</span><div><b>Payment successful</b><p>Download below.</p></div></div>` : ""}
+      <div class="stats">${st.map(([k, ic, v, l]) => `<button type="button" data-tab="${k}">${icon(ic)}<b>${v}</b><small>${l}</small></button>`).join("")}</div>
+      ${O.length ? `<h3 class="sh">${icon("i-clock")} Current order</h3>${curOrder()}` : ""}
+      ${L.length ? `<h3 class="sh">${icon("i-folder")} Your PPTs ${L.length > 6 ? `<button type="button" class="more" data-tab="ppts">All ${L.length} ${icon("i-right")}</button>` : ""}</h3><div class="list">${L.slice(0, 6).join("")}</div>`
+        : (O.length ? "" : empty("No PPTs yet", BROWSE + `<a class="btn btn-ghost btn-sm" href="order.html">${icon("i-zap")} Custom PPT</a>`, "i-folder"))}`;
   },
   noti(){
     const L = notifs(), seen = LSG("la_noti_prev", 0);
-    return L.length ? `<div class="nl">${L.map(n => `<a class="ni" ${n.href ? `href="${esc(n.href)}"` : `href="#" data-tab="${n.go}"`}><i>${n.ic}</i><span><b>${esc(n.b)}</b><small>${esc(n.s || "")}${n.t && dt(n.t) ? " · " + dt(n.t) : ""}</small></span></a>`).join("")}</div>` : empty("No notifications.");
+    return L.length ? `<div class="nl">${L.map(n => `<a class="ni" ${n.href ? `href="${esc(n.href)}"` : `href="#" data-tab="${n.go}"`}><i>${n.ic}</i><span><b>${esc(n.b)}</b><small>${esc(n.s || "")}${n.t && dt(n.t) ? " · " + dt(n.t) : ""}</small></span>${icon("i-right")}</a>`).join("")}</div>` : empty("All caught up", "", "i-bell");
   },
   ppts(){
-    const L = allBought(); if (!L.length) return empty("No PPTs yet.", BROWSE) + otpHint();
-    return `${L.length > 6 ? `<input type="search" class="fs" id="pq" placeholder="Search…" aria-label="Search purchased PPTs">` : ""}<div class="list" id="pl">${L.join("")}</div>${otpHint()}`;
+    const L = allBought(); if (!L.length) return empty("No PPTs yet", BROWSE, "i-folder") + otpHint();
+    return `${L.length > 6 ? `<label class="fs">${icon("i-search")}<input type="search" id="pq" placeholder="Search" aria-label="Search purchased PPTs"></label>` : ""}<div class="list" id="pl">${L.join("")}</div>${otpHint()}`;
   },
   orders(){
     if (!(ORD && ORD.orders)) return needOrd();
-    const L = ORD.orders; if (!L.length) return empty("No orders yet.", `<a class="btn btn-gold btn-sm" href="order.html">Order custom PPT</a>`);
-    return `${curOrder()}<div class="ol">${L.map(o => `<a href="track.html#id=${encodeURIComponent(o.id)}" data-oid="${esc(o.id)}"><b>#${esc(o.id)}</b><span><em>${esc(o.topic)}</em><small>${dt(o.time)}${o.slides && o.slides !== "—" ? " · " + esc(o.slides) + " slides" : ""}${o.price ? " · " + inr(o.price) : ""}</small></span><span class="ost ${stCls(o.status)}">${esc(MST[o.status] || o.status)}</span></a>`).join("")}</div>
-      <a class="btn btn-ghost btn-sm" href="order.html" style="margin-top:12px">+ New order</a>`;
+    const L = ORD.orders, P = payments(), NEWO = `<a class="btn btn-gold btn-sm" href="order.html">${icon("i-plus")} New order</a>`;
+    return `${L.length ? `${curOrder()}<div class="ol">${L.map(o => `<a href="track.html#id=${encodeURIComponent(o.id)}" data-oid="${esc(o.id)}"><b>#${esc(o.id)}</b><span><em>${esc(o.topic)}</em><small>${dt(o.time)}${o.price ? " · " + inr(o.price) : ""}</small></span><span class="ost ${stCls(o.status)}">${esc(MST[o.status] || o.status)}</span></a>`).join("")}</div>
+      <div class="na" style="margin-top:12px">${NEWO}</div>` : empty("No orders yet", NEWO, "i-receipt")}
+      ${P.length ? `<h3 class="sh">${icon("i-card")} Payments</h3><div class="ol pl">${P.map((x, i) => `<div><b>${icon(x.kind === "Custom PPT" ? "i-zap" : "i-folder")}</b><span><em>${esc(x.items.map(p => p.title).join(", "))}</em><small>${dt(x.t)}</small></span><span class="amt">${x.amt ? inr(x.amt) : "—"}<button type="button" class="rcpt" data-rc="${i}" title="Receipt" aria-label="Receipt">${icon("i-dl")}</button></span></div>`).join("")}</div>` : ""}`;
   },
-  pay(){
-    const L = payments(); if (!L.length) return empty("No payments.");
-    return `<div class="ol pl">${L.map((x, i) => `<div><b>${x.kind === "Custom PPT" ? "🧾" : "💳"}</b><span><em>${esc(x.items.map(p => p.title).join(", "))}</em><small>${dt(x.t)} · ${esc(x.kind)} · ID ${esc(x.id)}</small></span><span class="amt">${x.amt ? inr(x.amt) : "—"}<button type="button" class="rcpt" data-rc="${i}">Receipt</button></span></div>`).join("")}</div>`;
+  saved(){
+    const F = LSG("la_fav", []), R = LSG("la_recent", []), fav = SAVED === "fav";
+    const seg = `<div class="seg"><button type="button" data-tab="saved" data-saved="fav" class="${fav ? "on" : ""}">${icon("i-heart")} ${F.length}</button><button type="button" data-tab="saved" data-saved="recent" class="${fav ? "" : "on"}">${icon("i-clock")} ${R.length}</button></div>`;
+    if (fav) return seg + (cardList(F) || empty("No favourites", BROWSE, "i-heart"));
+    return seg + (R.length ? cardList(R.map(x => x.id)) + `<button type="button" class="more" id="clrRecent">${icon("i-trash")} Clear</button>` : empty("Nothing viewed", BROWSE, "i-clock"));
   },
-  fav(){ const ids = LSG("la_fav", []); return cardList(ids) || empty("No favourites yet.", BROWSE); },
-  recent(){ const L = LSG("la_recent", []); return L.length ? cardList(L.map(x => x.id)) + `<button type="button" class="more" id="clrRecent">Clear ✕</button>` : empty("Nothing viewed yet.", BROWSE); },
   set(){
     const prof = LSG("la_profile", {}), on = "Notification" in window && Notification.permission === "granted";
     return `<form class="setf" id="setF"><label>Name<input id="sName" maxlength="40" value="${esc(prof.name || (ORD && ORD.name) || "")}" placeholder="e.g. Rahul"></label><button class="btn btn-gold btn-sm">Save</button></form>
       <div class="sr"><span><b>Mobile / Email</b><small>${esc(ORD ? "******" + String(ORD.phone).slice(-4) : "")}${ORD && ME.loggedIn ? " · " : ""}${esc(ME.loggedIn ? ME.phone || "" : "")}</small></span>
         <a class="btn btn-ghost btn-sm" href="${waL("Hi PPT Store! I would like to change my mobile number / email.\nOld: " + (ORD ? ORD.phone : ME.phone || "") + "\nNew: ")}" target="_blank" rel="noopener">Change</a></div>
       <div class="sr"><span><b>Notifications</b><small>${on ? "On" : "Off"}</small></span>${on ? "" : `<button type="button" class="btn btn-ghost btn-sm" id="nOn">Enable</button>`}</div>
-      <div class="sr"><span><b>Logout</b></span><button type="button" class="btn btn-ghost btn-sm" id="logout2">Logout</button></div>`;
+      <div class="sr"><span><b>Logout</b></span><button type="button" class="btn btn-ghost btn-sm" id="logout2">${icon("i-out")} Logout</button></div>`;
   },
   help(){
     const F = [["PPT not downloading?", "Check your Downloads folder, or WhatsApp us."],
@@ -505,8 +573,9 @@ const PANES = {
       ["Custom PPT delivery time?", "Usually within 1 hour."],
       ["Need changes?", "Open the order in My Orders."],
       ["Refund?", "See Refund Policy or WhatsApp us."]];
-    return `<div class="faq">${F.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
-      <div class="hl"><a href="${waL("Hi PPT Store! I need help.")}" target="_blank" rel="noopener">💬 WhatsApp</a>${MAIL ? `<a href="mailto:${esc(MAIL)}">✉️ Email</a>` : ""}<a href="contact.html">📞 Contact</a><a href="refund.html">↩️ Refund</a></div>`;
+    const H = [[waL("Hi PPT Store! I need help."), "i-msg", "WhatsApp", " wa", 1], MAIL ? ["mailto:" + MAIL, "i-mail", "Email", ""] : null, ["contact.html", "i-phone", "Contact", ""], ["refund.html", "i-undo", "Refund", ""]].filter(Boolean);
+    return `<div class="hg">${H.map(([h, ic, l, c, nw]) => `<a class="${c}" href="${esc(h)}"${nw ? ` target="_blank" rel="noopener"` : ""}>${icon(ic)}<b>${l}</b></a>`).join("")}</div>
+      <div class="faq">${F.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`;
   }
 };
 document.addEventListener("input", e => { if (e.target.id !== "pq") return; const q = e.target.value.trim().toLowerCase();
