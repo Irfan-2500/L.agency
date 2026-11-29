@@ -34,7 +34,7 @@ function model(raw, ua){
   if (/iPhone/.test(ua)) return "iPhone"; if (/iPad/.test(ua)) return "iPad";
   const a = /Android [\d.]+; ([^;)]+)\)/.exec(ua); if (a && a[1] !== "K" && !/Build|wv/.test(a[1])) return a[1].trim().slice(0, 40);
   if (/Android/.test(ua)) return /Mobi/.test(ua) ? "Android phone" : "Android tablet";
-  if (/Windows/.test(ua)) return "Windows PC"; if (/Macintosh/.test(ua)) return "Mac"; if (/CrOS/.test(ua)) return "Chromebook"; if (/Linux/.test(ua)) return "Linux PC";
+  if (/Windows/.test(ua)) return "Windows Laptop / PC"; if (/Macintosh/.test(ua)) return "Mac / MacBook"; if (/CrOS/.test(ua)) return "Chromebook"; if (/Linux/.test(ua)) return "Linux Laptop / PC";
   return "";
 }
 const ipOf = h => String(h["x-forwarded-for"] || h["x-real-ip"] || "").split(",")[0].trim().slice(0, 45);
