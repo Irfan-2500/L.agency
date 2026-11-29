@@ -64,6 +64,11 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .btn.sm{padding:6px 11px;font-size:.8rem;border-radius:8px;gap:5px}
 .btn.sm svg.i{width:15px;height:15px}
 .btn.icon{padding:8px;width:38px;height:38px}
+.sitebtn{height:38px;padding:0 12px;gap:7px;font-weight:700;font-size:13px;white-space:nowrap}
+.sitebtn i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.sitebtn.off{color:#dc2626;border-color:rgba(220,38,38,.45)}
+.sitebtn.off i{background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+@media (max-width:560px){.sitebtn span{display:none}.sitebtn{padding:0;width:38px;justify-content:center}}
 .btn.ghost{background:transparent}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 .btn.danger:hover{background:var(--bad-soft)}
@@ -997,6 +1002,7 @@ body.noscroll{overflow:hidden}
         <div><div class="crumb" id="crumb">Admin</div><h2 id="pageTitle">Dashboard</h2></div>
         <span class="sp"></span>
         <span class="note hide-m" id="lastSync"></span>
+        <button class="btn sitebtn" id="siteBtn" type="button" hidden title="Website ON / OFF"><i></i><span>Website</span></button>
         <button class="btn icon" data-pal aria-label="Search sections (Ctrl+K)" title="Search (Ctrl+K)"><svg class="i"><use href="#i-search"/></svg></button>
         <button class="btn icon" id="refresh" aria-label="Refresh" title="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
         <div class="tgl js-tgl" aria-label="Theme"></div>
@@ -1296,6 +1302,7 @@ async function demoCall(a, d) {
     case "adminCouponSave": { const exp = d.expiry ? new Date(d.expiry + "T23:59:00+05:30").toISOString() : ""; let c = D.coupons.find(x => x.code === (d.old || d.code));
       if (!c) { c = { used: 0 }; D.coupons.unshift(c); } Object.assign(c, { code: d.code, type: d.type, value: d.value, min: d.min, max: d.max, expiry: exp, active: d.active, note: d.note }); return ok({ coupon: Object.assign({}, c) }); }
     case "adminCouponDelete": D.coupons = D.coupons.filter(c => c.code !== d.code); return ok();
+    case "adminSite": if (d.on === true || d.on === false) D.siteOn = d.on; return ok({ on: D.siteOn !== false });
     case "adminWallets": return ok(D.wal || (D.wal = { bonus: 100, wallets: [{ email: "neha@example.com", mobile: "9876500022", balance: 151, added: 200, spent: 149, bonus: 100, last: new Date(Date.now() - 36e5).toISOString() }, { email: "amit@example.com", mobile: "9876500033", balance: 100, added: 0, spent: 0, bonus: 100, last: new Date(Date.now() - 864e5).toISOString() }],
       recent: [{ time: new Date(Date.now() - 36e5).toISOString(), email: "neha@example.com", mobile: "9876500022", type: "Purchase", amount: -49, balance: 151, ref: "WALLET-1", note: "Photosynthesis — Class 10" }, { time: new Date(Date.now() - 2 * 36e5).toISOString(), email: "neha@example.com", mobile: "9876500022", type: "Top-up", amount: 200, balance: 200, ref: "pay_X", note: "Added via Razorpay" }, { time: new Date(Date.now() - 864e5).toISOString(), email: "amit@example.com", mobile: "9876500033", type: "Bonus", amount: 100, balance: 100, ref: "welcome", note: "Welcome bonus" }] }));
     case "adminWalletAdjust": { let w = D.wal.wallets.find(x => x.email === d.email);
@@ -1455,7 +1462,23 @@ async function startApp() {
   go(Object.keys(TITLES).includes(h) || h === "books" ? h : "dash");
   resumeUQ();
   setTimeout(leadsPing, 1500);
+  siteLoad();
 }
+/* Website ON / OFF: OFF par poori public website "404 Not Found" dikhati hai (Google se hat jaati hai), ON par sab pehle jaisa */
+function siteUi(on) {
+  const b = $("#siteBtn"); b.hidden = false; b.classList.toggle("off", !on); b.dataset.on = on ? "1" : "";
+  b.querySelector("span").textContent = on ? "Website Live" : "Website OFF";
+  b.title = on ? "Website chal rahi hai. Click karke OFF karein." : "Website band hai (404). Click karke ON karein.";
+}
+async function siteLoad() { const r = await call("adminSite"); if (r.ok) siteUi(r.on); }
+$("#siteBtn").onclick = async () => {
+  const b = $("#siteBtn"), turnOn = !b.dataset.on;
+  if (!confirm(turnOn ? "Website wapas ON karein? Sab pages pehle jaisa khulne lagenge." :
+    "Website OFF karein?\n\nHar page par \"404 Not Found\" dikhega aur Google dheere-dheere website ko search se hata dega.\nAdmin aur Team panel chalte rahenge, yahin se wapas ON kar sakte ho.")) return;
+  b.disabled = true; const r = await call("adminSite", { on: turnOn }); b.disabled = false;
+  if (!r.ok) return toast(r.error || "Nahi hua, dobara try karein", true);
+  siteUi(r.on); toast(r.on ? "✓ Website ON. 30 sec me sab pages khul jayenge." : "✓ Website OFF. 30 sec me sab pages 404 dikhayenge.");
+};
 function badge(id, n) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
 const V = html => { $("#view").innerHTML = html; };
 const loading = () => V(`<div class="loading"><i></i><i></i><i></i></div>`);
