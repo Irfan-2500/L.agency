@@ -17,6 +17,7 @@ const CUSTOM_HEAD = ['Order #', 'Price (₹)', 'File (Drive ID)', 'File name', '
 const CUSTOM_FOLDER = 'Lakshay Agency - Custom PPT Delivery';
 const CUSTOM_DEMO = 10;            // customer kitni slides free mein dekh sakta hai
 const CUSTOM_UPI = { id: '7290933116@ybl', name: 'MOHAMMAD IRFAN' };   // Settings sheet mein upiId / upiName ho to wo chalega
+const CUSTOM_ORIGINS = /^https:\/\/(www\.)?pptstore\.in$|^https:\/\/[\w-]+\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;   // in website se seedha Drive upload
 const CUSTOM_LOCK = 300;           // baaki slides ki dhundhli (blur) photo, Track page par lock ke saath
 
 function customSheet_() { return sheet_('CustomPPTs', CUSTOM_HEAD); }
@@ -93,15 +94,18 @@ function adminCustomStart_(d) {
   const name = clip_(d.name, 200), ext = (name.split('.').pop() || '').toLowerCase(), size = Number(d.size) || 0;
   if (PPT_EXT.indexOf(ext) < 0) return { ok: false, error: 'Sirf PPT, PPTX, PDF ya ZIP file' };
   if (size < 1 || size > MAX_FILE_MB * 1048576) return { ok: false, error: 'File khaali hai ya ' + MAX_FILE_MB + ' MB se badi hai' };
+  // origin (pptstore.in) mile to Drive is website ko seedha upload karne deta hai (browser → Drive, Script beech mein nahi = bahut tez)
+  const origin = CUSTOM_ORIGINS.test(String(d.origin || '')) ? String(d.origin) : '';
+  const headers = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Length': String(size), 'X-Upload-Content-Type': clip_(d.mime, 100) || 'application/octet-stream' };
+  if (origin) headers.Origin = origin;
   const res = UrlFetchApp.fetch(DRIVE_INIT, {
     method: 'post', contentType: 'application/json; charset=UTF-8',
     payload: JSON.stringify({ name: 'Order ' + clip_(d.id, 30) + ' - ' + name, parents: [customFolder_().getId()] }),
-    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Length': String(size), 'X-Upload-Content-Type': clip_(d.mime, 100) || 'application/octet-stream' },
-    muteHttpExceptions: true, followRedirects: false
+    headers: headers, muteHttpExceptions: true, followRedirects: false
   });
   const loc = header_(res, 'Location');
   if (res.getResponseCode() !== 200 || !loc) return { ok: false, error: 'Drive upload shuru nahi hua (code ' + res.getResponseCode() + ')' };
-  return { ok: true, session: loc };
+  return { ok: true, session: loc, direct: !!origin };
 }
 function adminCustomSave_(d) {
   const id = clip_(d.id, 30), order = orderRow_(id);

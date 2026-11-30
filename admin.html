@@ -2567,17 +2567,11 @@ function bindFin(box) {
 /* Demo slides: Google se PPT ki PDF (badi / mushkil PPT par bhi), phir PDF ke pehle 10 page ki photo */
 async function finDemo(box, o, set) {
   const id = String(o.id), c = CUST[id];
-  if (/\.zip$/i.test(c.fileName || "")) throw new Error('Re-upload the ZIP via "Replace file" to generate a preview');
+  if (/\.zip$/i.test(c.fileName || "")) return finZipDemo(box, o, set);
   set("Converting to PDF (1–2 min for large files)…");
   const p = await call("adminCustomPdf", { id });
   if (!p.ok) throw new Error(/Unknown admin action/.test(p.error || "") ? "Apps Script update required" : p.error);
-  const parts = []; let start = 0, total = 1;
-  while (start < total) {
-    const r = await call("adminCustomFile", { file: p.pdf, start, len: 8 * 1048576 });
-    if (!r.ok) throw new Error(r.error);
-    const b = Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)); total = r.total; if (!b.length) break;
-    parts.push(b); start += b.length; set(`Downloading PDF ${Math.min(100, Math.round(start / total * 100))}%…`);
-  }
+  const parts = [await finRange(p.pdf, 0, 0, n => set(`Downloading PDF ${n}%…`))];
   const pdf = new File(parts, "demo.pdf", { type: "application/pdf" });
   set("Generating preview slides…");
   const x = await pdfShots(pdf, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), set, null);
@@ -2588,6 +2582,88 @@ async function finDemo(box, o, set) {
   if (!r.ok) throw new Error(r.error);
   CUST[id] = r.item; box.innerHTML = finHtml(o); bindFin(box);
   toast(`✅ ${x.refs.length} preview + ${lock.length} locked slides generated`);
+}
+/* Drive file ke bytes [start, start+len) Script ke through, 8 MB ke tukde 4 ek saath. len 0 = poori file */
+async function finRange(file, start, len, prog) {
+  const CH = 8 * 1048576, get = async (at, n) => { let r, t = 0;
+    do { r = await call("adminCustomFile", { file, start: at, len: n }); } while (!r.ok && ++t < 3);
+    if (!r.ok) throw new Error(r.error); return { b: Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)), total: r.total }; };
+  const first = await get(start, Math.min(CH, len || CH)); if (!len) len = Math.max(0, first.total - start);
+  const out = new Uint8Array(len); out.set(first.b.subarray(0, len)); let got = first.b.length;
+  const offs = []; for (let at = start + CH; at < start + len; at += CH) offs.push(at);
+  if (prog) prog(Math.min(100, Math.round(got / Math.max(1, len) * 100)));
+  for (let i = 0; i < offs.length; i += 4) {
+    const rs = await Promise.all(offs.slice(i, i + 4).map(at => get(at, Math.min(CH, start + len - at))));
+    rs.forEach((r, k) => { out.set(r.b, offs[i + k] - start); got += r.b.length; });
+    if (prog) prog(Math.min(100, Math.round(got / len * 100)));
+  }
+  return out;
+}
+async function finSize(file) { const r = await call("adminCustomFile", { file, start: 0, len: 1 }); if (!r.ok) throw new Error(r.error); return r.total; }
+/* Drive par padi ZIP: poori ZIP download nahi karte. Sirf aakhir ki file-list padhte hain, phir pehli 1-2 PPT / PDF ke bytes */
+async function finZipList(fileId, set) {
+  set("Reading ZIP file list…");
+  const total = await finSize(fileId), tl = Math.min(total, 256 * 1024), tail = await finRange(fileId, total - tl, tl);
+  const dv = new DataView(tail.buffer); let e = -1;
+  for (let i = tail.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("ZIP end not found");
+  let cdSize = dv.getUint32(e + 12, true), cdOff = dv.getUint32(e + 16, true);
+  if (cdOff === 0xffffffff || cdSize === 0xffffffff) {   // ZIP64 (badi ZIP)
+    const L = e - 20; if (L < 0 || dv.getUint32(L, true) !== 0x07064b50) throw new Error("ZIP64 locator missing");
+    const z64 = Number(dv.getBigUint64(L + 8, true)), rec = z64 >= total - tl ? new DataView(tail.buffer, z64 - (total - tl)) : new DataView((await finRange(fileId, z64, 56)).buffer);
+    cdSize = Number(rec.getBigUint64(40, true)); cdOff = Number(rec.getBigUint64(48, true));
+  }
+  const cd = cdOff >= total - tl ? tail.subarray(cdOff - (total - tl), cdOff - (total - tl) + cdSize) : await finRange(fileId, cdOff, cdSize);
+  const v = new DataView(cd.buffer, cd.byteOffset, cd.byteLength), td = new TextDecoder(), ents = [];
+  for (let p = 0; p + 46 <= cd.length && v.getUint32(p, true) === 0x02014b50;) {
+    const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true);
+    const ent = { method: v.getUint16(p + 10, true), comp: v.getUint32(p + 20, true), size: v.getUint32(p + 24, true), off: v.getUint32(p + 42, true), name: td.decode(cd.subarray(p + 46, p + 46 + nl)) };
+    for (let x = p + 46 + nl; x + 4 <= p + 46 + nl + xl;) {   // ZIP64 extra: 0xffffffff wale size / offset
+      const id = v.getUint16(x, true), sz = v.getUint16(x + 2, true);
+      if (id === 1) { let q = x + 4; for (const k of ["size", "comp", "off"]) if (ent[k] === 0xffffffff) { ent[k] = Number(v.getBigUint64(q, true)); q += 8; } }
+      x += 4 + sz;
+    }
+    ents.push(ent); p += 46 + nl + xl + cl;
+  }
+  return ents.filter(x => !x.name.endsWith("/") && !/(^|\/)(__MACOSX|\.)/.test(x.name) && /\.(pptx|pdf)$/i.test(x.name))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+    .map(x => ({ name: x.name, file: async prog => {
+      const h = new DataView((await finRange(fileId, x.off, 30)).buffer);
+      if (h.getUint32(0, true) !== 0x04034b50) throw new Error("Bad ZIP entry");
+      const raw = await finRange(fileId, x.off + 30 + h.getUint16(26, true) + h.getUint16(28, true), x.comp, prog);
+      let b = raw;
+      if (x.method === 8) b = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+      else if (x.method !== 0) throw new Error("ZIP compression not supported");
+      const nm = x.name.split("/").pop(), pdf = /\.pdf$/i.test(nm);
+      return new File([b], nm, { type: pdf ? "application/pdf" : "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
+    } }));
+}
+/* Pehle se upload hui ZIP ka preview: pehli file(s) se 10 demo + kuch locked photo */
+async function finZipDemo(box, o, set) {
+  const id = String(o.id), c = CUST[id];
+  let x;
+  try {
+    const ents = await finZipList(c.file, set);
+    if (!ents.length) throw new Error("No PPTX or PDF found in the ZIP");
+    x = { refs: [], lock: [], slides: 0 };
+    for (const e of ents) {
+      if (x.refs.length >= FIN_DEMO && x.lock.length >= FIN_ZIP_LOCK) break;
+      const nm = e.name.split("/").pop();
+      const f = await e.file(n => set(`${nm}: downloading ${n}%…`));
+      await finZipDoc(f, x, set);
+    }
+  } catch (err) {   // file-list wala tareeka na chale to poori ZIP mangao
+    if (/No PPTX/.test(err.message)) throw err;
+    console.warn("zip range read failed, full download", err);
+    const zip = new File([await finRange(c.file, 0, 0, n => set(`Downloading ZIP ${n}%…`))], c.fileName, { type: "application/zip" });
+    x = await finZipShots(zip, set);
+  }
+  if (!x.refs.length) throw new Error("Could not make preview slides from the ZIP");
+  set("Saving…");
+  const r = await call("adminCustomSave", { id, price: c.price, slides: c.slides || x.slides, refs: x.refs, lock: x.lock });
+  if (!r.ok) throw new Error(r.error);
+  CUST[id] = r.item; box.innerHTML = finHtml(o); bindFin(box);
+  toast(`✅ ${x.refs.length} preview + ${x.lock.length} locked slides generated`);
 }
 /* Baaki (locked) slides: chhoti dhundhli photo, Track page par lock ke saath poori PPT dikhe */
 async function finLockShots(pdf, count, set) {
@@ -2615,24 +2691,60 @@ async function finZipShots(zip, set) {
     out.slides += n; docs.push({ f, pdf, n });
   }
   for (const d of docs) {
-    const needD = FIN_DEMO - out.refs.length, needL = FIN_ZIP_LOCK - out.lock.length;
-    if (needD <= 0 && needL <= 0) break;
-    const take = Math.min(d.n || PV_AUTO, Math.max(needD, 0) + Math.max(needL, 0)); if (take < 1) continue;
-    let pdf = d.f;
-    if (!d.pdf) {   // PPTX → zaroori slides ki chhoti copy → Google Slides se PDF
-      try {
-        set(`${d.f.name}: converting to PDF…`);
-        const b = await trimPptx(d.f, take), tmp = new File([b], "zip-src-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
-        const src = await sendFile(tmp, pc => set(`${d.f.name}: uploading ${pc}%`), { key }); dropJob({ key });
-        const r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
-        pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], d.f.name.replace(/\.\w+$/, "") + ".pdf", { type: "application/pdf" });
-      } catch (x) { console.error(x); continue; }
-    }
-    const dN = Math.min(Math.max(needD, 0), take), all = Array.from({ length: take }, (_, i) => i + 1);
-    if (dN) out.refs.push(...(await pdfShots(pdf, all.slice(0, dN), t => set(`${d.f.name}: demo ${t}`), null)).refs);
-    if (take > dN && needL > 0) out.lock.push(...(await pdfShots(pdf, all.slice(dN, dN + needL), t => set(`${d.f.name}: locked ${t}`), null, 150)).refs);
+    if (out.refs.length >= FIN_DEMO && out.lock.length >= FIN_ZIP_LOCK) break;
+    await finZipDoc(d.f, out, set, d.n);
   }
   return out;
+}
+/* ZIP ki ek file (PPTX / PDF) se jitni demo / locked photo chahiye utni bana kar out mein jodo */
+async function finZipDoc(f, out, set, n) {
+  const isPdf = /\.pdf$/i.test(f.name);
+  if (n == null) { n = 0; try { if (isPdf) { const lib = await loadPdfJs(); n = (await lib.getDocument({ data: await f.arrayBuffer() }).promise).numPages; } else { const m = await pptxMeta(f); n = m ? m.slides : 0; } } catch (x) {} }
+  const needD = FIN_DEMO - out.refs.length, needL = FIN_ZIP_LOCK - out.lock.length;
+  if (needD <= 0 && needL <= 0) return;
+  const take = Math.min(n || PV_AUTO, Math.max(needD, 0) + Math.max(needL, 0)); if (take < 1) return;
+  let pdf = f;
+  if (!isPdf) {   // PPTX → zaroori slides ki chhoti copy → Google Slides se PDF
+    try {
+      set(`${f.name}: converting to PDF…`);
+      const b = await trimPptx(f, take), tmp = new File([b], "zip-src-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
+      const src = await sendFile(tmp, pc => set(`${f.name}: uploading ${pc}%`), { key }); dropJob({ key });
+      const r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
+      pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], f.name.replace(/\.\w+$/, "") + ".pdf", { type: "application/pdf" });
+    } catch (x) { console.error(x); return; }
+  }
+  const dN = Math.min(Math.max(needD, 0), take), all = Array.from({ length: take }, (_, i) => i + 1);
+  if (dN) out.refs.push(...(await pdfShots(pdf, all.slice(0, dN), t => set(`${f.name}: demo ${t}`), null)).refs);
+  if (take > dN && needL > 0) out.lock.push(...(await pdfShots(pdf, all.slice(dN, dN + needL), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
+}
+/* Final file upload: browser seedha Google Drive par (Script beech mein nahi, base64 nahi = kai guna tez).
+   Na chale (purana Apps Script / network) to pehle jaisa 8 MB tukdon mein Script ke through */
+async function finUpload(id, file, set) {
+  const t0 = Date.now(), mbs = n => (n / 1048576).toFixed(1);
+  const prog = n => { const sp = n / Math.max(0.5, (Date.now() - t0) / 1000); set(`Upload ${Math.min(99, Math.round(n / file.size * 100))}% · ${mbs(n)} / ${mbs(file.size)} MB · ${mbs(sp)} MB/s`); };
+  const begin = async origin => { const s = await call("adminCustomStart", { id, name: file.name, size: file.size, mime: file.type || "application/octet-stream", origin }); if (!s.ok) throw new Error(s.error); return s; };
+  let s = await begin(location.origin), fileId = "";
+  if (s.direct && s.session && s.session !== "demo") {
+    try { fileId = await putDirect(s.session, file, prog); }
+    catch (e) { console.warn("direct upload failed, fallback", e); s = await begin(""); }
+  }
+  let start = 0;
+  while (!fileId) {
+    const part = file.slice(start, Math.min(file.size, start + 8 * 1048576)); let r, tries = 0; const data = await b64(part);
+    do { r = await call("chunk", { session: s.session, start, total: file.size, data }); } while (!r.ok && !r.stop && ++tries < 4);
+    if (!r.ok) throw new Error(r.error);
+    if (r.done) fileId = r.id; else { start = r.next || start + part.size; prog(start); }
+  }
+  return fileId;
+}
+function putDirect(url, file, prog) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open("PUT", url);
+    x.upload.onprogress = e => e.lengthComputable && prog(e.loaded);
+    x.onload = () => { if (x.status === 200 || x.status === 201) { try { ok(JSON.parse(x.responseText).id); } catch (e) { no(e); } } else no(new Error("HTTP " + x.status)); };
+    x.onerror = () => no(new Error("network")); x.ontimeout = () => no(new Error("timeout"));
+    x.send(file);
+  });
 }
 function finForm(box, o, el, priceOnly) {
   if (!CUST_ON) return toast("CustomPay.gs is not deployed in Apps Script yet", true);
@@ -2654,22 +2766,19 @@ function finForm(box, o, el, priceOnly) {
     try {
       const body = { id: String(o.id), price };
       if (file) {
-        const s0 = await call("adminCustomStart", { id: String(o.id), name: file.name, size: file.size, mime: file.type || "application/octet-stream" });
-        if (!s0.ok) throw new Error(s0.error);
-        let start = 0, fileId = "";
-        while (!fileId) {
-          const part = file.slice(start, Math.min(file.size, start + 8 * 1048576)); let r, tries = 0;
-          do { r = await call("chunk", { session: s0.session, start, total: file.size, data: await b64(part) }); } while (!r.ok && !r.stop && ++tries < 4);
-          if (!r.ok) throw new Error(r.error);
-          if (r.done) fileId = r.id; else { start = r.next || start + part.size; set(`Upload ${Math.min(99, Math.round(start / file.size * 100))}%…`); }
-        }
-        set("Generating preview slides…");
+        // upload aur preview slides ek saath chalte hain (pehle ek ke baad ek hote the)
+        let upT = "Upload 0%…", pvT = ""; const show = () => set(upT + (pvT ? " · " + pvT : ""));
         let refs = [], slides = 0;
-        try {
-          if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), set, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, set); }
-          else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
-          else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, set); refs = x.refs; slides = x.slides; body.lock = x.lock; }
-        } catch (x) { console.error(x); }
+        const pv = (async () => { const ps = t => { pvT = t; show(); };
+          try {
+            if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), ps, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, ps); }
+            else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
+            else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, ps); refs = x.refs; slides = x.slides; body.lock = x.lock; }
+          } catch (x) { console.error(x); }
+          pvT = refs.length ? `Preview ✓` : ""; show(); })();
+        const fileId = await finUpload(String(o.id), file, t => { upT = t; show(); });
+        upT = "Upload ✓"; show(); if (!pvT) pvT = "Generating preview slides…"; show();
+        await pv;
         Object.assign(body, { file: fileId, fileName: file.name, slides, refs });
         if (!refs.length && /\.pptx?$/i.test(file.name)) body.later = true;   // PPT → Google se PDF → demo + locked slides ki photo
       } else Object.assign(body, { slides: c.slides });
