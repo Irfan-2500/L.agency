@@ -13,7 +13,7 @@ document.documentElement.classList.toggle("light",l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#07080c;--card:#0f121b;--card2:#151927;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--text:#f4f5fb;--muted:#9aa1b8;--c:#f97316}
 html.light{--bg:#eeedf5;--card:#fff;--card2:#f4f3fa;--line:rgba(20,16,40,.08);--line2:rgba(20,16,40,.14);--text:#16131f;--muted:#5d5873}
@@ -259,7 +259,7 @@ function product(){const id=+rec.product||0;if(!id)return null;let list=[];try{l
  return list.find(p=>p.id===id)||pp.find(p=>p.id===id)||(window.LA_CATALOG||[]).find(p=>p.id===id)||{id};}
 /* Admin wali PPT ka daam (shop page na khola ho tab bhi) */
 function loadPrice(){const p=product(),U=String((window.LA_CONFIG||{}).orderUrl||"").trim();if(!p||p.price||!U)return;
- fetch(U+(U.includes("?")?"&":"?")+"action=ppts").then(r=>r.json()).then(j=>{if(!j.ok||!j.products)return;
+ laFeed("ppts").then(j=>{if(!j.ok||!j.products)return;
   try{localStorage.setItem("la_pprice",JSON.stringify(j.products.map(x=>({id:x.id,price:x.price,mrp:x.mrp,title:x.title}))));}catch(_){}
   if(product().price)document.querySelectorAll(".bb").forEach(b=>b.innerHTML=buyBtns());}).catch(()=>{});}
 function inCart(id){try{return (JSON.parse(localStorage.getItem("la_cart"))||[]).includes(id);}catch(_){return false;}}

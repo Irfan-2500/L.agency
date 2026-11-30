@@ -29,7 +29,7 @@ var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("dat
 <meta name="twitter:image" content="https://www.pptstore.in/uploads/brand/og-image.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* Same look as the main website: dark + RGB glow */
 @property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
@@ -280,7 +280,7 @@ form{gap:10px;margin-top:12px}
       <div style="margin:8px 0 2px"><button type="button" class="hv-btn"><i>▶</i>Order kaise karein? <small>Video dekhein</small></button></div>
 
       <form id="orderForm" novalidate>
-        <div class="picked" id="picked" hidden><img id="pickedImg" alt="" hidden><span>🎨 Selected theme: <b id="pickedName"></b> <a href="./#themes">Change</a></span></div>
+        <div class="picked" id="picked" hidden><img id="pickedImg" alt="" hidden><span>🎨 Selected theme: <b id="pickedName"></b> <a href="./#themes-all">Change</a></span></div>
         <div class="row2">
         <div class="q" id="q-name">
           <label for="name">Name <b>*</b></label>

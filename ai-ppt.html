@@ -20,7 +20,7 @@ var l=m==="light"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-
 var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("data-mode",m);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Hind:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Hind:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Hind:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#07080c;--card:#0f121b;--card2:#141826;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.16);--text:#f4f5fb;--muted:#9aa1b8;--accent:#c084fc;--cyan:#06b6d4;--grad:linear-gradient(90deg,#8b2cff,#06b6d4);--err:#f87171}
 html.light{--bg:#f6f6fa;--card:#fff;--card2:#f1f2f8;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.16);--text:#14151c;--muted:#5b6070;--accent:#7c3aed;--err:#dc2626}

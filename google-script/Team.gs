@@ -19,6 +19,7 @@ function team_(d) {
 function teamRoute_(d) {
   const a = String(d.action || '');
   if (a === 'teamLogin') return teamLogin_(d);
+  if (a === 'teamForgot') return teamForgot_(d);
   if (a === 'teamUpChunk') return teamUpChunk_(d);          // session id hi chaabi hai
   if (/^teamAdmin|^teamMember|^teamAssign$|^teamReview$|^teamLibDelete$/.test(a)) {
     if (!tokenOk_(d.token)) return { ok: false, auth: true, error: 'Login expired. Please login again.' };
@@ -114,13 +115,37 @@ function teamLogin_(d) {
   const c = CacheService.getScriptCache(), k = 'tl_' + login, fails = +(c.get(k) || 0);
   if (fails >= 8) return { ok: false, error: 'Bahut baar galat password. 15 minute baad try karein.' };
   const m = tMembers_().find(x => String(x.login).toLowerCase() === login);
-  if (!m || !m.hash || tHash_(pw, m.salt) !== m.hash) { c.put(k, String(fails + 1), 900); return { ok: false, error: 'Login ID ya password galat hai' }; }
+  const temp = !!(m && m.tmpHash && +m.tmpUntil > Date.now() && tHash_(pw, m.tmpSalt) === m.tmpHash);    // "password bhool gaye" wala temporary password
+  if (!m || ((!m.hash || tHash_(pw, m.salt) !== m.hash) && !temp)) { c.put(k, String(fails + 1), 900); return { ok: false, error: 'Login ID ya password galat hai' }; }
   if (!m.active) return { ok: false, error: 'Aapka login band hai. Admin se baat karein.' };
   c.remove(k);
+  if (temp) { m.salt = m.tmpSalt; m.hash = m.tmpHash; m.tv = (+m.tv || 0) + 1; }     // temporary hi ab password; purane login band
+  if (m.tmpHash) { delete m.tmpSalt; delete m.tmpHash; delete m.tmpUntil; }
   m.lastLogin = tNow_(); tSaveMem_(m);
-  return { ok: true, tt: tToken_(m), me: tMemPublic_(m) };
+  return { ok: true, tt: tToken_(m), me: tMemPublic_(m), changePw: temp };
 }
 const tMemPublic_ = m => ({ id: m.id, name: m.name, role: m.role, login: m.login, wa: m.wa, active: !!m.active, added: m.added, lastLogin: m.lastLogin || '' });
+/* Password bhool gaye: Login ID + apna WhatsApp number → temporary password admin ko email; admin WhatsApp par bhejte hain.
+   Purana password tab tak chalta rehta hai (koi aur reset karke login band nahi kar sakta). 24 ghante valid. */
+function teamForgot_(d) {
+  const login = tStr_(d.login, 60).toLowerCase(), wa = String(d.wa || '').replace(/\D/g, '').slice(-10);
+  if (!login || wa.length !== 10) return { ok: false, error: 'Login ID aur apna WhatsApp number (10 digit) daalein' };
+  const c = CacheService.getScriptCache(), k = 'tf_' + login, n = +(c.get(k) || 0);
+  if (n >= 3) return { ok: false, error: 'Request pehle hi bhej di hai. Thodi der baad try karein ya admin ko WhatsApp karein.' };
+  c.put(k, String(n + 1), 3600);
+  const m = tMembers_().find(x => String(x.login).toLowerCase() === login);
+  if (!m || String(m.wa || '').replace(/\D/g, '').slice(-10) !== wa) return { ok: false, error: 'Login ID aur WhatsApp number match nahi hue' };
+  if (!m.active) return { ok: false, error: 'Aapka login band hai. Admin se baat karein.' };
+  const tmp = Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+  m.tmpSalt = Utilities.getUuid(); m.tmpHash = tHash_(tmp, m.tmpSalt); m.tmpUntil = Date.now() + 864e5; tSaveMem_(m);
+  if (typeof mail_ === 'function') mail_('🔑 Team password reset — ' + m.name,
+    '<p><b>' + tEsc_(m.name) + '</b> (Login ID: <b>' + tEsc_(m.login) + '</b>) ne password reset maanga hai.</p>' +
+    '<p>Temporary password: <b style="font-size:18px">' + tmp + '</b> (24 ghante valid)</p>' +
+    '<p><a href="https://wa.me/91' + wa + '?text=' + encodeURIComponent('Aapka naya temporary password: ' + tmp + '\nLogin karke turant apna password badal lein.') + '">WhatsApp par bhejein</a></p>' +
+    '<p style="color:#666">Aapne nahi maanga to ignore karein. Purana password bhi chalta rahega.</p>');
+  return { ok: true, demoTmp: typeof mail_ === 'function' ? undefined : tmp };
+}
+const tEsc_ = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 function teamPass_(who, d) {
   if (who.admin) return { ok: false, error: 'Admin password Settings se badlein' };
   const m = who.member, nw = String(d.password || '');
@@ -198,9 +223,10 @@ function teamCheck_(who, d) {
 function teamUpStart_(who, d) {
   const size = Math.round(+d.size || 0), name = tStr_(d.name, 180) || 'file', mime = tStr_(d.mime, 100) || 'application/octet-stream';
   if (!(size > 0) || size > 2 * 1024 * 1048576) throw new Error('File 2 GB tak ki ho sakti hai');
-  if (!/\.(pptx?|pdf|zip|png|jpe?g|webp|psd|ai|cdr|svg|mp4|docx?|xlsx?|key)$/i.test(name)) throw new Error('Ye file type allowed nahi hai');
-  const forLib = !!d.lib; if (!forLib) tMine_(who, d.id);
-  const folder = forLib ? libFolder_() : teamFolder_();
+  if (!/\.(pptx?|pdf|zip|rar|png|jpe?g|webp|gif|psd|ai|cdr|svg|mp4|mp3|docx?|xlsx?|txt|key)$/i.test(name)) throw new Error('Ye file type allowed nahi hai');
+  const forRef = !!d.ref && who.admin;                        // admin: task assign karte waqt team ke liye file
+  const forLib = !!d.lib || forRef; if (!forLib) tMine_(who, d.id);
+  const folder = forLib && !forRef ? libFolder_() : teamFolder_();
   const origin = TEAM_ORIGINS.test(String(d.origin || '')) ? String(d.origin) : '';
   const opt = { method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true, payload: JSON.stringify({ name, parents: [folder.getId()], mimeType: mime }),
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) } };

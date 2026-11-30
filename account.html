@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>My PPTs — PPT Store</title>
+<title>My Account (My PPTs + Orders) — PPT Store</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/uploads/brand/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/uploads/brand/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/uploads/brand/icon-192.png"><link rel="apple-touch-icon" href="uploads/brand/apple-touch-icon.png">
 <script>
@@ -12,7 +12,7 @@
 var l=m==="light"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);
 var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("data-mode",m);})();
 </script>
-<meta name="description" content="Apni khareedi hui PPTs mobile number se login karke kabhi bhi dobara download karein." />
+<meta name="description" content="Sign in to access and re-download your purchased PPTs anytime." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
@@ -110,9 +110,127 @@ input:focus-visible{outline:none}
 .theme-sw:not(.open) button:not([aria-checked="true"]){display:none}
 /* Theme sirf Home page par chuni jaati hai; baaki pages wahi theme follow karte hain */
 .theme-sw{display:none!important}
+/* Chhota account page: abhi ka order upar, kharidi PPTs, purane orders band list mein */
+.alt-in{justify-self:center;color:var(--cyan);font-weight:700;font-size:.85rem}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;flex:none}.av svg{width:22px;height:22px}
+.top{margin-bottom:12px}.top h1{font-size:1.3rem}.top p{font-size:.82rem}
+.qk{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.qk a{padding:7px 12px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line2);cursor:pointer}.qk a:hover{border-color:var(--violet)}
+.sh{font-size:1.05rem;margin:18px 0 10px;display:flex;align-items:baseline;gap:8px}.sh small{color:var(--muted);font-size:.78rem;font-weight:600}
+.oc{display:grid;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+.oc .r1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.oc .r1 b{font-size:1rem}.oc .r1 small{color:var(--muted);font-size:.78rem;font-weight:600}
+.oc .tp{font-weight:600;font-size:.9rem}
+.ost{margin-left:auto;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line2);white-space:nowrap}.ost.ready{color:#1a1200;background:#fde047;border-color:transparent}.ost.paid{color:#052e16;background:#4ade80;border-color:transparent}.ost.cx{color:#fff;background:#ef4444;border-color:transparent}
+.dots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.dots i{height:5px;border-radius:9px;background:var(--line2)}.dots i.on{background:linear-gradient(90deg,#22c55e,#06b6d4)}
+.oc .btn{width:auto;justify-self:start}
+.olist{margin-top:10px}.olist summary{cursor:pointer;font-weight:700;font-size:.85rem;color:var(--violet);list-style:none}.olist summary::-webkit-details-marker{display:none}.olist summary::after{content:" ▾"}.olist[open] summary::after{content:" ▴"}
+.olist a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:.84rem}
+.olist a b{color:var(--muted)}.olist a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nudge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted);font-size:.85rem}.nudge .btn{width:auto;margin-left:auto}
+.list{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.item .b{padding:12px;gap:8px}.item b{font-size:.92rem}
+/* ===== Dashboard ===== */
+main:has(#mine:not([hidden])){padding-top:22px}
+.dash{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.dnav{display:grid;gap:4px;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line2);position:sticky;top:84px}
+.dnav button{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:11px;text-align:left;color:var(--text);background:none;border:0;cursor:pointer;font:inherit}
+.dnav button:hover{background:var(--card2)}.dnav button.on{background:linear-gradient(135deg,rgba(139,44,255,.16),rgba(6,182,212,.14));box-shadow:inset 0 0 0 1px rgba(139,44,255,.4)}
+.dnav i{font-style:normal;font-size:1rem;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--card2);flex:none}
+.dnav span{min-width:0;flex:1}.dnav b{display:block;font-size:.88rem}.dnav small{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnav em{font-style:normal;font-size:.7rem;font-weight:800;min-width:22px;text-align:center;padding:2px 6px;border-radius:99px;background:var(--card2);border:1px solid var(--line2)}.dnav em.hot{background:#ef4444;color:#fff;border-color:transparent}
+.dpane{min-width:0;padding:16px 18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
+.ph{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}.pback{display:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:var(--card2);color:var(--text);cursor:pointer;font-weight:800}
+.dpane .sh{font-size:.98rem;margin:16px 0 8px}.dpane .sh:first-of-type{margin-top:0}
+.more{margin-top:10px;color:var(--violet);font-weight:700;font-size:.85rem;background:none;border:0;cursor:pointer}
+.fs{margin-bottom:12px}
+.nl{display:grid;gap:6px}.ni{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}.ni:hover{border-color:var(--violet)}
+.ni i{font-style:normal;font-size:1.2rem}.ni b{display:block;font-size:.88rem}.ni small{color:var(--muted);font-size:.76rem}
+.hint{font-size:.8rem;color:var(--muted);margin-top:12px}.hint a{color:var(--cyan);font-weight:700}
+.ol{display:grid;gap:6px;margin-top:12px}.ol>a,.ol>div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:.85rem}
+.ol>a:hover{border-color:var(--violet)}.ol b{color:var(--muted)}.ol em{display:block;font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ol small{color:var(--muted);font-size:.74rem}.ol span{min-width:0}
+.pl .amt{display:grid;justify-items:end;gap:4px;font-weight:800}.rcpt{font-size:.72rem;font-weight:700;color:var(--cyan);background:none;border:0;cursor:pointer}
+.setf{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}.setf label{flex:1;min-width:200px}.setf .btn{width:auto}
+.sr{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.sr span{flex:1;min-width:0}.sr b{display:block;font-size:.9rem}.sr small{color:var(--muted);font-size:.78rem}.sr .btn{width:auto}
+.faq{display:grid;gap:6px}.faq details{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}.faq summary{cursor:pointer;font-weight:700;font-size:.88rem}.faq p{margin-top:6px;color:var(--muted);font-size:.84rem}
+.hl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.hl a{padding:8px 13px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--bg2);border:1px solid var(--line2)}.hl a:hover{border-color:var(--violet)}
+a.item{color:inherit}
+.cthumb{display:grid;place-items:center;background:linear-gradient(135deg,#8b2cff,#06b6d4)}.cthumb span{color:#fff;font-weight:800;font-size:.9rem}
+/* Phone: pehle 9 tiles (3x3), tile dabane par us hisse ka page, ← se wapas tiles */
+@media(max-width:760px){
+  .dash{grid-template-columns:1fr}.dnav{position:static;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;background:none;border:0}
+  .dnav button{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 6px;border:1px solid var(--line2);background:var(--card);position:relative;min-height:78px}
+  .dnav button.on{box-shadow:none}.dnav i{width:38px;height:38px;font-size:1.3rem}.dnav b{font-size:.74rem;line-height:1.2}.dnav small{display:none}
+  .dnav em{position:absolute;top:6px;right:6px}
+  body:not([data-view="menu"]) .dnav{display:none}body[data-view="menu"] .dpane{display:none}
+  .pback{display:grid;place-items:center}.dpane{padding:14px}.dpane .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dpane .item .b{padding:10px}.dpane .item b{font-size:.8rem}.dpane .item .btn{font-size:.74rem;padding:7px 4px}
+}
 .otp-note{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:9px;font-weight:800;color:#7c2d12;background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:0 0 0 2px rgba(251,191,36,.35);animation:otpPulse 1.6s ease-in-out infinite;transform-origin:left center}
 @keyframes otpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07);box-shadow:0 0 0 5px rgba(251,191,36,.25)}}
 @media(prefers-reduced-motion:reduce){.otp-note{animation:none}}
+
+/* Wallet */
+.wcard{display:grid;gap:2px;padding:18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#8b2cff,#06b6d4)}.wcard small{opacity:.85;font-weight:700}.wcard b{font-size:2rem;line-height:1.1}.wcard span{font-size:.78rem;opacity:.85}
+.wadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wadd .chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}.wadd .chip.on{border-color:#8b2cff;box-shadow:inset 0 0 0 1px #8b2cff}
+.wadd input{width:130px;padding:8px 12px;border-radius:10px}.wadd .btn{width:auto}
+.wpay{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);text-align:center}
+.wpay h4{font-size:.98rem}.wpay h4 b{color:var(--gold)} html.light .wpay h4 b{color:#a16207}
+.wqr{width:190px;max-width:100%;aspect-ratio:1;margin:0 auto;background:#fff;border-radius:12px;padding:6px;display:grid;place-items:center;overflow:hidden}
+.wqr img,.wqr svg{width:100%;height:100%;object-fit:contain;display:block}.wqr .wait{color:#555;font-size:.8rem;font-weight:600;padding:10px}
+.wlive{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.wlive::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:wblink 1.2s infinite}@keyframes wblink{50%{opacity:.25}}
+.wor{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.74rem;font-weight:700}.wor::before,.wor::after{content:"";flex:1;height:1px;background:var(--line2)}
+.wapps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wapps button{display:grid;gap:4px;justify-items:center;padding:8px 2px;border-radius:10px;background:var(--card);border:1px solid var(--line2);font-size:.68rem;font-weight:700;line-height:1.2;color:var(--text)}
+.wapps button:disabled{opacity:.5}.wapps i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800;overflow:hidden}.wapps i img{width:28px;height:28px}
+.wpay .lnk{background:none;border:0;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer}
+.wl>div{grid-template-columns:1fr auto}.wl .amt{font-weight:800}.wl .amt.pos{color:#16a34a}.wl .amt.neg{color:var(--text)}.dnav em.wb{background:none;border-color:transparent;color:#16a34a;font-size:.72rem}
+.wbonus{padding:10px 12px;border-radius:12px;background:rgba(22,163,74,.1);border:1px dashed rgba(22,163,74,.5);font-size:.86rem}
+/* ===== Simple icon dashboard (sab screens par ek jaisa) ===== */
+.top{margin-bottom:14px}.top .acts{gap:6px}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--muted)}
+.ib:hover{color:var(--text);border-color:var(--violet)}.ib svg{width:19px;height:19px}
+.dash{grid-template-columns:1fr;gap:14px}
+.dnav{position:sticky;top:76px;z-index:20;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line2);box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
+.dnav button{position:relative;flex-direction:column;justify-content:center;gap:4px;padding:9px 2px;border-radius:12px;color:var(--muted);text-align:center;min-height:0}
+.dnav button svg{width:22px;height:22px}.dnav button b{font-size:.72rem;font-weight:700;line-height:1}
+.dnav button:hover{color:var(--text);background:var(--card2)}
+.dnav button.on{color:#fff;background:var(--grad);box-shadow:0 8px 20px -10px rgba(139,44,255,.7)}
+.dnav em{position:absolute;top:4px;right:calc(50% - 20px);min-width:17px;padding:1px 5px;font-size:.62rem;background:#ef4444;color:#fff;border:0}
+.dpane{padding:18px}.ph{font-size:1.05rem;gap:9px}.ph svg{width:20px;height:20px;color:var(--violet)}.ph .phact{margin-left:auto;width:auto;font-family:inherit}.ph .phact svg{color:inherit;width:16px;height:16px}
+.sh{display:flex;align-items:center;gap:8px;font-size:.95rem}.sh svg{width:17px;height:17px;color:var(--violet)}.sh .more{margin:0 0 0 auto;display:inline-flex;align-items:center;gap:2px}.sh .more svg{width:15px;height:15px}
+.more{display:inline-flex;align-items:center;gap:6px}.more svg{width:15px;height:15px}
+.btn svg{width:16px;height:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.stats button{display:grid;justify-items:start;gap:2px;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);text-align:left;color:var(--text);transition:.2s}
+.stats button:hover{border-color:var(--violet);transform:translateY(-1px)}
+.stats svg{width:22px;height:22px;color:var(--violet);margin-bottom:4px}.stats b{font-family:'Space Grotesk';font-size:1.35rem;line-height:1.1}.stats small{color:var(--muted);font-size:.74rem;font-weight:700}
+.stats button:first-child{background:var(--grad);border-color:transparent;color:#fff}.stats button:first-child svg,.stats button:first-child small{color:#fff;opacity:.9}
+.steps{display:flex;align-items:flex-start}.steps>i{flex:1;height:2px;margin-top:15px;background:var(--line2)}
+.steps span{display:grid;justify-items:center;gap:3px;color:var(--dim)}.steps span svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--card2);border:1px solid var(--line2)}
+.steps span small{font-size:.66rem;font-weight:700}.steps span.on{color:#16a34a}.steps span.on svg{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.5)}
+.steps span.now{color:var(--violet)}.steps span.now svg{background:var(--grad);color:#fff;border-color:transparent}
+.none{display:grid;justify-items:center;gap:10px;padding:34px 10px;text-align:center;color:var(--muted)}
+.none>svg{width:44px;height:44px;padding:10px;border-radius:16px;background:var(--card2);color:var(--violet)}.none>b{color:var(--text);font-size:.95rem}
+.na{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.na .btn{width:auto}
+.ni{align-items:center}.ni>svg{width:16px;height:16px;color:var(--dim);margin-left:auto}
+.ol.pl b svg{width:18px;height:18px;color:var(--violet)}
+.rcpt{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line2);background:var(--card)}.rcpt svg{width:15px;height:15px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--line2);margin-bottom:14px}
+.seg button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;font-weight:800;font-size:.85rem;color:var(--muted)}.seg button svg{width:17px;height:17px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.hg a{display:grid;justify-items:center;gap:6px;padding:16px 6px;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);font-size:.8rem}.hg a:hover{border-color:var(--violet)}
+.hg svg{width:24px;height:24px;color:var(--violet)}.hg a.wa svg{color:#22c55e}
+.dpane .item{min-width:0;grid-template-columns:minmax(0,1fr)}.dpane .item .b>*{min-width:0;overflow-wrap:anywhere}.dpane .stats+.sh{margin-top:18px}
+label.fs{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line2)}label.fs input{border:0;background:none;padding:10px 0;box-shadow:none}label.fs svg{color:var(--dim)}
+@media(max-width:760px){
+  .dash{gap:10px}.dnav{display:grid!important;position:sticky;top:68px;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px;gap:2px;border-radius:14px;background:var(--card);border:1px solid var(--line2)}
+  .dnav button{flex-direction:column;padding:8px 0;min-height:0;border:0;background:none}.dnav button.on{background:var(--grad)}
+  .dnav button svg{width:20px;height:20px}.dnav button b{font-size:.6rem}
+  .dpane{display:block!important;padding:14px}.pback{display:none!important}
+  .stats{gap:8px}.stats button{padding:11px}.stats b{font-size:1.1rem}
+  .hg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top h1{font-size:1.1rem}
+}
+@media(max-width:380px){.dnav button b{display:none}.dnav button{padding:10px 0}}
 </style>
 <script src="js/protect.js"></script>
 </head>
@@ -135,6 +253,23 @@ input:focus-visible{outline:none}
   <symbol id="b-phonepe" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.206 9.941h2.949v4.692c-.402.201-.938.268-1.34.268-1.072 0-1.609-.536-1.609-1.743V9.941zm13.47 4.816c-1.523 6.449-7.985 10.442-14.433 8.919C2.794 22.154-1.199 15.691.324 9.243 1.847 2.794 8.309-1.199 14.757.324c6.449 1.523 10.442 7.985 8.919 14.433zm-6.231-5.888a.887.887 0 0 0-.871-.871h-1.609l-3.686-4.222c-.335-.402-.871-.536-1.407-.402l-1.274.401c-.201.067-.268.335-.134.469l4.021 3.82H6.386c-.201 0-.335.134-.335.335v.67c0 .469.402.871.871.871h.938v3.217c0 2.413 1.273 3.82 3.418 3.82.67 0 1.206-.067 1.877-.335v2.145c0 .603.469 1.072 1.072 1.072h.938a.432.432 0 0 0 .402-.402V9.874h1.542c.201 0 .335-.134.335-.335v-.67z"/></symbol>
   <symbol id="b-gpay" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.963 7.235A3.963 3.963 0 00.422 9.419a3.963 3.963 0 000 3.559 3.963 3.963 0 003.541 2.184c1.07 0 1.97-.352 2.627-.957.748-.69 1.18-1.71 1.18-2.916a4.722 4.722 0 00-.07-.806H3.964v1.526h2.14a1.835 1.835 0 01-.79 1.205c-.356.241-.814.379-1.35.379-1.034 0-1.911-.697-2.225-1.636a2.375 2.375 0 010-1.517c.314-.94 1.191-1.636 2.225-1.636a2.152 2.152 0 011.52.594l1.132-1.13a3.808 3.808 0 00-2.652-1.033zm6.501.55v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z"/></symbol>
   <symbol id="b-paytm" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M15.85 8.167a.204.204 0 0 0-.04.004c-.68.19-.543 1.148-1.781 1.23h-.12a.23.23 0 0 0-.052.005h-.001a.24.24 0 0 0-.184.235v1.09c0 .134.106.241.237.241h.645v4.623c0 .132.104.238.233.238h1.058a.236.236 0 0 0 .233-.238v-4.623h.6c.13 0 .236-.107.236-.241v-1.09a.239.239 0 0 0-.236-.24h-.612V8.386a.218.218 0 0 0-.216-.22zm4.225 1.17c-.398 0-.762.15-1.042.395v-.124a.238.238 0 0 0-.234-.224h-1.07a.24.24 0 0 0-.236.242v5.92a.24.24 0 0 0 .236.242h1.07c.12 0 .217-.091.233-.209v-4.25a.393.393 0 0 1 .371-.408h.196a.41.41 0 0 1 .226.09.405.405 0 0 1 .145.319v4.074l.004.155a.24.24 0 0 0 .237.241h1.07a.239.239 0 0 0 .235-.23l-.001-4.246c0-.14.062-.266.174-.34a.419.419 0 0 1 .196-.068h.198c.23.02.37.2.37.408.005 1.396.004 2.8.004 4.224a.24.24 0 0 0 .237.241h1.07c.13 0 .236-.108.236-.241v-4.543c0-.31-.034-.442-.08-.577a1.601 1.601 0 0 0-1.51-1.09h-.015a1.58 1.58 0 0 0-1.152.5c-.291-.308-.7-.5-1.153-.5zM.232 9.4A.234.234 0 0 0 0 9.636v5.924c0 .132.096.238.216.241h1.09c.13 0 .237-.107.237-.24l.004-1.658H2.57c.857 0 1.453-.605 1.453-1.481v-1.538c0-.877-.596-1.484-1.453-1.484H.232zm9.032 0a.239.239 0 0 0-.237.241v2.47c0 .94.657 1.608 1.579 1.608h.675s.016 0 .037.004a.253.253 0 0 1 .222.253c0 .13-.096.235-.219.251l-.018.004-.303.006H9.739a.239.239 0 0 0-.236.24v1.09a.24.24 0 0 0 .236.242h1.75c.92 0 1.577-.669 1.577-1.608v-4.56a.239.239 0 0 0-.236-.24h-1.07a.239.239 0 0 0-.236.24c-.005.787 0 1.525 0 2.255a.253.253 0 0 1-.25.25h-.449a.253.253 0 0 1-.25-.255c.005-.754-.005-1.5-.005-2.25a.239.239 0 0 0-.236-.24zm-4.004.006a.232.232 0 0 0-.238.226v1.023c0 .132.113.24.252.24h1.413c.112.017.2.1.213.23v.14c-.013.124-.1.214-.207.224h-.7c-.93 0-1.594.63-1.594 1.515v1.269c0 .88.57 1.506 1.495 1.506h1.94c.348 0 .63-.27.63-.6v-4.136c0-1.004-.508-1.637-1.72-1.637zm-3.713 1.572h.678c.139 0 .25.115.25.256v.836a.253.253 0 0 1-.25.256h-.1c-.192.002-.386 0-.578 0zm4.67 1.977h.445c.139 0 .252.108.252.24v.932a.23.23 0 0 1-.014.076.25.25 0 0 1-.238.164h-.445a.247.247 0 0 1-.252-.24v-.933c0-.132.113-.239.252-.239Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.2l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1A2 2 0 1 1 19.8 7l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14 4 6 6-9 9H5v-6z"/><path d="m12 6 6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
 </svg>
 
@@ -154,33 +289,49 @@ input:focus-visible{outline:none}
 </header>
 
 <main class="container">
-  <!-- Login -->
+  <!-- Login: PPT kharidne wale (OTP email par) + custom order wale (order number) — dono yahin -->
   <section class="box" id="login" hidden>
     <span class="ic"><svg class="i"><use href="#i-user"/></svg></span>
-    <div><h1>My PPTs</h1><p>वही मोबाइल नंबर या ईमेल डालें जो PPT खरीदते समय भरा था। <b class="otp-note">📧 OTP आपके ईमेल पर आएगा।</b><span class="en">Use the mobile / email you bought with. OTP comes on email.</span></p></div>
+    <div><h1>My Account</h1><p>Your PPTs, orders and wallet in one place. Sign in with your mobile number or email.</p></div>
     <form id="fPhone" novalidate style="display:grid;gap:14px">
-      <label>Mobile Number / Email<input id="phone" type="text" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Mobile no. or Email"></label>
+      <label>Mobile Number / Email<input id="phone" type="text" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Mobile number or email"></label>
       <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button class="btn btn-gold" id="sendBtn">OTP भेजें / Send OTP</button>
+      <button class="btn btn-gold" id="sendBtn">Continue</button>
     </form>
     <form id="fOtp" novalidate hidden style="display:grid;gap:14px">
       <p id="sentTo"></p>
-      <label>6 अंकों का OTP / 6-digit OTP<input id="otp" class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
-      <button class="btn btn-gold" id="verifyBtn">Verify करें / Login</button>
-      <div class="links"><button type="button" id="changeNo">← बदलें / Change</button><button type="button" id="resend" disabled>OTP दोबारा भेजें</button></div>
+      <label>6-digit OTP<input id="otp" class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
+      <button class="btn btn-gold" id="verifyBtn">Verify &amp; Sign in</button>
+      <div class="links"><button type="button" class="chg-no">← Change</button><button type="button" id="resend" disabled>Resend OTP</button></div>
+    </form>
+    <form id="fOrd" novalidate hidden style="display:grid;gap:14px">
+      <p id="ordNote">Enter your mobile number and <b>any one order number</b> (sent via WhatsApp / SMS).</p>
+      <label>Order number<input id="ordId" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="e.g. 15"></label>
+      <button class="btn btn-gold" id="ordBtn">Sign in</button>
+      <div class="links"><button type="button" class="chg-no">← Change number</button></div>
+    </form>
+    <form id="fNew" novalidate hidden style="display:grid;gap:14px">
+      <p id="newNote" class="wbonus">🎁 New here? Create your account and get <b>₹100 free</b> in your wallet.</p>
+      <label>Order number<input id="nOrd" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Any one order number (e.g. 15)"></label>
+      <label>Name<input id="nName" maxlength="80" autocomplete="name"></label>
+      <label>Mobile<input id="nPhone" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="10-digit"></label>
+      <label>Email<input id="nEmail" type="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+      <button class="btn btn-gold" id="newBtn">Create account</button>
+      <div class="links"><button type="button" class="chg-no">← Back to sign in</button></div>
     </form>
     <p class="msg" id="msg" role="alert"></p>
-    <a class="btn btn-ghost" href="track.html">📦 Custom PPT order track करें / Track order</a>
+    <button type="button" class="alt-in" id="toNew">🎁 New user? Get ₹100 free</button>
+    <button type="button" class="alt-in" id="toOrd">📦 Ordered a custom PPT? Sign in with order number</button>
   </section>
 
-  <!-- My PPTs -->
+  <!-- Login ke baad: My Account dashboard — 9 hisse (desktop par left menu, phone par tiles) -->
   <section id="mine" hidden>
-    <div class="congrats" id="congrats" hidden><span>🎉</span><div><b>बधाई हो! पेमेंट सफल रहा। / Payment successful</b><p>आपकी PPT नीचे तैयार है, <b>Download PPT</b> दबाएँ। यह पेज कभी भी "My PPTs" में मोबाइल या ईमेल से दोबारा खोल सकते हैं।<span class="en">Your PPT is ready below. Open it anytime from My PPTs.</span></p></div></div>
     <div class="top">
-      <div><h1>My PPTs 📂</h1><p id="who"></p></div>
-      <div class="acts"><a class="btn btn-gold btn-sm" href="track.html">📦 PPT Order Track करें</a><button class="btn btn-ghost btn-sm" id="logout">Logout</button></div>
+      <span class="av" aria-hidden="true"><svg class="i"><use href="#i-user"/></svg></span>
+      <div><h1 id="hi">My Account</h1><p id="who"></p></div>
+      <div class="acts"><button type="button" class="ib" data-tab="set" title="Settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button><button type="button" class="ib" id="logout" title="Logout" aria-label="Logout"><svg class="i"><use href="#i-out"/></svg></button></div>
     </div>
-    <div class="list" id="list"></div>
+    <div class="dash"><nav class="dnav" id="dnav" aria-label="My Account menu"></nav><div class="dpane" id="dpane"></div></div>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -196,7 +347,8 @@ const dlUrl = u => { const m = /drive\.google\.com\/.*(?:[?&]id=|\/d\/)([\w-]{20
 const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
 let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); };
 const msg = m => { $("#msg").textContent = m || ""; };
-let phone = "", timer = 0, API = true, OTP = false;
+let phone = "", timer = 0, API = true, OTP = false, W_ON = null, NEWU = null, LMODE = "";
+const ONE = () => W_ON || !SCRIPT || !!window.claude;   /* naya ek-login (Wallet.gs) chalu hai */
 const NEW = new URLSearchParams(location.search).get("new");   // payment ke turant baad aaye
 
 /* Google Script (admin panel wali PPTs): login OTP email par, token isi browser mein */
@@ -204,6 +356,9 @@ const SCRIPT = String((window.LA_CONFIG || {}).orderUrl || "").trim();
 let SAPI = false;
 const tok = v => { try { if (v === undefined) return localStorage.getItem("la_acct") || ""; v ? localStorage.setItem("la_acct", v) : localStorage.removeItem("la_acct"); } catch(e) { return ""; } };
 async function sapi(fields){
+  if (!fields && W_ON !== false) { const w = await gas("walletMe", { token:tok() });   /* Wallet.gs ho to: balance + PPTs ek saath */
+    if (w && w.ok) { W_ON = true; if (!w.loggedIn) tok(""); return w; }
+    if (w && !/Unknown action/i.test(w.error || "") && !w.net) return { ok:false, error:w.error }; W_ON = false; }
   const a = !fields ? "acctMe" : { send:"acctSend", login:"acctSend", verify:"acctVerify" }[fields.action];
   if (fields && fields.action === "logout") { tok(""); return { ok:true }; }
   const body = !fields ? { token:tok() } : { id:fields.id, otp:fields.otp, website:fields.website, device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Computer" };
@@ -212,8 +367,8 @@ async function sapi(fields){
     const j = await r.json();
     if (j.token) tok(j.token);
     if (!fields && j.ok && !j.loggedIn) tok("");
-    return j.ok ? j : { ok:false, error:j.error || "Kuch gadbad ho gayi." };
-  } catch(e) { return { ok:false, error:"इंटरनेट चेक करके दोबारा try करें। / Check internet and retry.", offline:true }; }
+    return j.ok ? j : { ok:false, error:j.error || "Something went wrong. Please try again." };
+  } catch(e) { return { ok:false, error:"Please check your internet connection and try again.", offline:true }; }
 }
 async function api(fields){
   if (SAPI) return sapi(fields);
@@ -221,8 +376,8 @@ async function api(fields){
   try {
     const r = await (fields ? fetch("api/account.php", { method:"POST", body:Object.entries(fields).reduce((f,[k,v]) => (f.append(k,v), f), new FormData()), headers:{ Accept:"application/json" } })
                             : fetch("api/account.php", { headers:{ Accept:"application/json" }, cache:"no-store" }));
-    const j = await r.json(); return j.ok ? j : { ok:false, error:j.error || "Kuch gadbad ho gayi." };
-  } catch(e) { return { ok:false, error:"इंटरनेट चेक करके दोबारा try करें। / Check internet and retry.", offline:true }; }
+    const j = await r.json(); return j.ok ? j : { ok:false, error:j.error || "Something went wrong. Please try again." };
+  } catch(e) { return { ok:false, error:"Please check your internet connection and try again.", offline:true }; }
 }
 /* Preview (bina server) */
 let demoIn = false;
@@ -234,62 +389,410 @@ function demoApi(f){
   if (!f) return demoIn ? { ok:true, loggedIn:true, phone:phone.includes("@") ? phone.replace(/^(.).*@/,"$1***@") : "******" + phone.slice(-4), items } : { ok:true, loggedIn:false, otp:true };
   if (f.action === "login") { demoIn = true; return demoApi(); }
   if (f.action === "send") return { ok:true, via:"email", to:(phone.includes("@") ? phone.replace(/^(.).*@/,"$1***@") : "a***@gmail.com") + " (Demo OTP: 123456)" };
-  if (f.action === "verify") { if (f.otp !== "123456") return { ok:false, error:"OTP गलत है। / Wrong OTP. (Demo OTP: 123456)" }; demoIn = true; return demoApi(); }
+  if (f.action === "verify") { if (f.otp !== "123456") return { ok:false, error:"Incorrect OTP. (Demo OTP: 123456)" }; demoIn = true; return demoApi(); }
   if (f.action === "logout") { demoIn = false; return { ok:true }; }
 }
 
-function show(me){
-  $("#login").hidden = me.loggedIn; $("#mine").hidden = !me.loggedIn;
-  if (!me.loggedIn) { if (me.otp !== undefined) OTP = !!me.otp; $("#sendBtn").textContent = OTP ? "OTP भेजें / Send OTP" : "Login करें / Login"; $("#fPhone").hidden = false; $("#fOtp").hidden = true; return; }
-  $("#who").textContent = `${me.phone} · ${me.items.length} PPT`;
-  const fresh = NEW && me.items.filter(p => String(p.orderId) === NEW || NEW === "demo").map(p => p.id);
-  $("#congrats").hidden = !NEW;
-  if (fresh && fresh.length) me.items.sort((a,b) => fresh.includes(b.id) - fresh.includes(a.id));
-  $("#list").innerHTML = me.items.length ? me.items.map(p => `<div class="item${fresh && fresh.includes(p.id) ? " new" : ""}">
-      <div class="thumb" style="background-image:url('${esc(p.thumb).replace(/'/g,"")}')"></div>
-      <div class="b"><b>${esc(p.title)}</b><small>Order #${p.orderId} · ${new Date(p.date.replace(" ","T")).toLocaleDateString("en-IN",{ day:"numeric", month:"short", year:"numeric" })}</small>
-        ${p.url ? `<a class="btn btn-gold btn-sm" href="${esc(dlUrl(p.url))}" download data-slug="${esc(p.slug || "")}">${icon("i-dl")} Download PPT</a>` : `<span class="btn btn-ghost btn-sm" style="cursor:default">${p.pending ? "⏳ पेमेंट चेक हो रहा है / Verifying" : "File तैयार हो रही है"}</span>`}</div></div>`).join("")
-    : `<div class="empty" style="grid-column:1/-1"><p>इस मोबाइल / ईमेल पर अभी कोई PPT नहीं है।<span class="en">No PPT found yet.</span></p><a class="btn btn-gold" href="ready-ppts.html">Ready PPTs देखें</a></div>`;
+/* Custom order login (track.html wala hi): mobile + koi ek order number. Is phone par yaad rehta hai (la_track) */
+const TSAVE = "la_track";
+const tsaved = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem(TSAVE) || "null"); v ? localStorage.setItem(TSAVE, JSON.stringify(v)) : localStorage.removeItem(TSAVE); } catch(e) { return null; } };
+async function gas(action, body){
+  try { const r = await fetch(SCRIPT, { method:"POST", body:JSON.stringify({ action, ...body }), headers:{ "Content-Type":"text/plain;charset=utf-8" } }); return await r.json(); }
+  catch(e) { return { ok:false, net:true, error:"Please check your internet connection and try again." }; }
 }
+const DEMO_ORD = [{ id:"12", time:new Date(Date.now() - 5 * 36e5).toISOString(), topic:"Physics Class 12 — Electric Charges", slides:"25", status:"Done", ready:true, price:250 },
+  { id:"9", time:new Date(Date.now() - 9 * 864e5).toISOString(), topic:"Class 8 Science — Cell", slides:"18", status:"Paid", ready:true, price:180 }];
+async function ordersOf(w){
+  if (!w || !w.id || !w.phone) return null;
+  if (!SCRIPT || window.claude) return w.id === "12" ? { ok:true, orders:DEMO_ORD } : { ok:false, error:"Demo: enter order number 12." };
+  return gas("customMine", w);
+}
+/* ===== Login ke baad: My Account dashboard (9 hisse) =====
+   PPT · Notifications · Purchased PPTs · My Orders · Payment History · Favourite · Recently Viewed · Settings · Help
+   Favourite / Recently Viewed / naam / notification "padh liya" isi phone (localStorage) mein rehte hain. */
+const LSG = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch(e) { return d; } };
+const LSS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const WA_NO = String((window.LA_CONFIG || {}).whatsapp || "919711069435").replace(/\D/g, "");
+const MAIL = String((window.LA_CONFIG || {}).email || "");
+const waL = m => "https://wa.me/" + WA_NO + "?text=" + encodeURIComponent(m);
+const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const dt = t => { const d = new Date(String(t || "").replace(" ", "T")); return isNaN(d) ? "" : d.toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }); };
+const MST = { New:"Received", "In Progress":"In progress", Done:"Ready · Pay now", Paid:"Paid ✓", Cancelled:"Cancelled" };
+const STEP = { New:1, "In Progress":2, Done:3, Paid:4 };
+const stCls = s => s === "Done" ? "ready" : s === "Paid" ? "paid" : s === "Cancelled" ? "cx" : "";
+/* Store ki PPT list (daam, photo, naye PPT ke liye) — pichhli baar ki, warna ek baar Google Script se */
+let CAT = LSG("la_ppts", []);
+if (!CAT.length && SCRIPT && !window.claude) fetch(SCRIPT + "?action=ppts").then(r => r.json()).then(j => { if (j && j.ok && j.products) { CAT = j.products; if (!$("#mine").hidden) draw(); } }).catch(() => {});
+if (!CAT.length && window.claude) CAT = [1,2,3,4,5].map(i => ({ id:i, title:["","Photosynthesis — Class 10 Science","भारत का संविधान — Class 8 SST","Newton's Laws of Motion — Class 9","Fractions Made Easy — Class 5 Maths","Startup Business Plan Pitch Deck"][i], price:[0,49,39,59,1,99][i], mrp:[0,99,79,119,59,199][i], thumb:`uploads/previews/demo-${["","photosynthesis","samvidhan","newton","fractions","pitch"][i]}-1.webp`, added:i }));
+const pOf = id => CAT.find(p => +p.id === +id);
+const thumbOf = p => p && (p.thumb || ((p.previews || []).find(u => u && !/#card-end$/.test(u))) || "");
+
+/* Menu: sirf icons + ek shabd. Purane links (#t=pay / fav / recent) naye hisson par chale jaate hain */
+const TABS = [["home", "i-home", "Home"], ["ppts", "i-folder", "PPTs"], ["orders", "i-receipt", "Orders"], ["wallet", "i-wallet", "Wallet"],
+  ["saved", "i-heart", "Saved"], ["noti", "i-bell", "Alerts"], ["help", "i-help", "Help"]];
+const OLDTAB = { pay:"orders", fav:"saved", recent:"saved" };
+let SAVED = "fav";
+let TAB = (k => OLDTAB[k] || k)((location.hash.match(/^#t=(\w+)/) || [])[1] || "home"), ME = { loggedIn:false }, ORD = null;   /* ME: kharidi PPTs (OTP) · ORD: { phone, id, orders } custom orders */
+
+function notifs(){
+  const L = [];
+  (ORD && ORD.orders || []).slice(0, 10).forEach(o => L.push({ t:o.time, ic:o.status === "Done" ? "🎉" : o.status === "Paid" ? "✅" : o.status === "Cancelled" ? "❌" : "📦",
+    b:`Order #${o.id}: ${MST[o.status] || o.status}`, s:o.topic, go:"orders" }));
+  buys().forEach(p => L.push({ t:p.date, ic:"💳", b:"Payment received. Your PPT is ready to download.", s:p.title, go:"ppts" }));
+  CAT.filter(p => +p.mrp > +p.price).slice().sort((a, b) => String(b.added || "").localeCompare(String(a.added || ""), undefined, { numeric:true })).slice(0, 3)
+    .forEach(p => L.push({ t:typeof p.added === "string" ? p.added : "", ic:"🏷️", b:`Offer: ${Math.round((1 - p.price / p.mrp) * 100)}% OFF — ${inr(p.price)}`, s:p.title, href:"ready-ppts.html?id=" + p.id }));
+  return L.sort((a, b) => (new Date(b.t) - new Date(a.t)) || 0);
+}
+const unread = () => { const seen = LSG("la_noti_seen", 0); return notifs().filter(n => n.t && new Date(n.t) > seen && n.ic !== "🏷️").length; };
+let BUY = [];   /* order number login: isi mobile se kharidi Ready PPTs (Apps Script "acctByOrder") */
+const buys = () => ME.loggedIn ? (ME.items || []) : BUY;
+async function loadBuys(){
+  if (ME.loggedIn || !ORD || !SCRIPT || window.claude) return;
+  const r = await gas("acctByOrder", { id:ORD.id, phone:ORD.phone });
+  if (r && r.ok && Array.isArray(r.items)) { BUY = r.items; if (!$("#mine").hidden) draw(); }
+}
+/* Purchased list: Ready PPTs + paid custom PPT orders, ek hi jagah */
+const customPaid = () => (ORD && ORD.orders || []).filter(o => o.status === "Paid");
+const custRow = o => `<div class="item"><div class="thumb cthumb"><span>✨ Custom PPT</span></div>
+    <div class="b"><b>${esc(o.topic)}</b><small>Order #${esc(o.id)} · ${dt(o.time)}</small>
+      <a class="btn btn-gold btn-sm" href="track.html#id=${encodeURIComponent(o.id)}" data-oid="${esc(o.id)}">${icon("i-dl")} Download PPT</a></div></div>`;
+const allBought = fresh => buys().slice().sort((a, b) => (fresh || []).includes(b.id) - (fresh || []).includes(a.id)).map(p => pptRow(p, (fresh || []).includes(p.id))).concat(customPaid().map(custRow));
+const otpHint = () => ME.loggedIn ? "" : `<p class="hint"><a href="#" id="linkPpt">Missing a PPT? Sign in with email</a></p>`;
+function payments(){
+  const g = {};
+  buys().forEach(p => { const k = String(p.orderId || p.date); (g[k] = g[k] || { id:k, t:p.date, items:[], kind:"Ready PPT" }).items.push(p); });
+  const L = Object.values(g).map(x => ({ ...x, amt:x.items.reduce((s, p) => s + (+(pOf(p.id) || {}).price || 0), 0) }));
+  (ORD && ORD.orders || []).filter(o => o.status === "Paid").forEach(o => L.push({ id:"Order #" + o.id, t:o.time, kind:"Custom PPT", items:[{ title:o.topic }], amt:+o.price || 0 }));
+  return L.sort((a, b) => new Date(b.t) - new Date(a.t));
+}
+
+function show(me){
+  if (me) ME = me;
+  const inP = !!ME.loggedIn, inO = !!(ORD && ORD.orders), any = inP || inO;
+  $("#login").hidden = any; $("#mine").hidden = !any;
+  if (!any) { if (ME.otp !== undefined) OTP = !!ME.otp; resetLogin(); if (TAB === "wallet" && !$("#toNew").hidden) newStep(""); return; }
+  if (NEW) TAB = "home";
+  draw();
+}
+function draw(){
+  const prof = LSG("la_profile", {}), inP = !!ME.loggedIn, inO = !!(ORD && ORD.orders);
+  const ph = inO ? "******" + String(ORD.phone).slice(-4) : ME.phone || "";
+  $("#hi").textContent = "Hello " + (prof.name || (ORD && ORD.name) || "") + (prof.name || (ORD && ORD.name) ? "" : "👋");
+  $("#who").textContent = ph;
+  const cnt = { noti:unread() };
+  $("#dnav").innerHTML = TABS.map(([k, ic, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? "on" : ""}" aria-current="${k === TAB}" title="${l}">${icon(ic)}<b>${l}</b>${cnt[k] ? `<em>${cnt[k]}</em>` : ""}</button>`).join("");
+  const T = TAB === "set" ? ["set", "i-gear", "Settings"] : TABS.find(x => x[0] === TAB) || TABS[0];
+  const PACT = { orders:`<a class="btn btn-gold btn-sm phact" href="order.html">${icon("i-plus")} New order</a>` };   /* section ka main button upar right */
+  $("#dpane").innerHTML = (TAB === "home" ? "" : `<h2 class="ph">${icon(T[1])} ${T[2]}${PACT[TAB] || ""}</h2>`) + (PANES[TAB] || PANES.home)();
+  document.body.dataset.view = TAB;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-tab],a[data-tab]"); if (!b) return; e.preventDefault();
+  if (b.dataset.saved) { SAVED = b.dataset.saved; }
+  TAB = OLDTAB[b.dataset.tab] || b.dataset.tab; history.replaceState(null, "", "#t=" + TAB);
+  if (TAB === "noti") LSS("la_noti_seen", Date.now() + 1000);
+  draw(); if (innerWidth < 760 && b.closest("#dpane")) scrollTo({ top:0 });
+});
+
+/* ---------- har hissa ---------- */
+const pptRow = (p, k) => `<div class="item${k ? " new" : ""}">
+    <div class="thumb" style="background-image:url('${esc(p.thumb || thumbOf(pOf(p.id))).replace(/'/g,"")}')"></div>
+    <div class="b"><b>${esc(p.title)}</b><small>Order #${esc(p.orderId)} · ${dt(p.date)}</small>
+      ${p.url ? `<a class="btn btn-gold btn-sm" href="${esc(dlUrl(p.url))}" download data-slug="${esc(p.slug || "")}">${icon("i-dl")} Download PPT</a>` : `<span class="btn btn-ghost btn-sm" style="cursor:default">${p.pending ? "⏳ Verifying payment" : "Preparing file"}</span>`}</div></div>`;
+const needPpt = () => `<div class="nudge">Sign in with email OTP to view your purchased PPTs.<button type="button" class="btn btn-gold btn-sm" id="linkPpt">Sign in with OTP</button></div>`;
+const needOrd = () => `<div class="nudge">No custom orders linked.<button type="button" class="btn btn-ghost btn-sm" id="linkOrd">Link order</button></div>`;
+const BROWSE = `<a class="btn btn-gold btn-sm" href="ready-ppts.html">${icon("i-bag")} Shop PPTs</a>`;
+const empty = (t, a, ic) => `<div class="none">${icon(ic || "i-inbox")}<b>${t}</b>${a ? `<div class="na">${a}</div>` : ""}</div>`;
+const cardList = ids => { const L = ids.map(pOf).filter(Boolean); return L.length ? `<div class="list">${L.map(p => { const off = +p.mrp > +p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  return `<a class="item" href="ready-ppts.html?id=${p.id}"><div class="thumb" style="background-image:url('${esc(thumbOf(p)).replace(/'/g,"")}')"></div><div class="b"><b>${esc(p.title)}</b><small>${inr(p.price)}${off ? ` · ${off}% OFF` : ""}</small><span class="btn btn-ghost btn-sm">View</span></div></a>`; }).join("")}</div>` : ""; };
+function curOrder(){
+  const L = ORD.orders, cur = L.find(o => o.status !== "Paid" && o.status !== "Cancelled") || L[0], n = STEP[cur.status] || 0;
+  return `<div class="oc"><div class="r1"><b>#${esc(cur.id)}</b><small>${dt(cur.time)}${cur.slides && cur.slides !== "—" ? " · " + esc(cur.slides) + " slides" : ""}</small><span class="ost ${stCls(cur.status)}">${esc(MST[cur.status] || cur.status)}</span></div>
+    <div class="tp">${esc(cur.topic)}</div>
+    ${cur.status === "Cancelled" ? "" : `<div class="steps" aria-label="Step ${n} / 4">${[["i-inbox","Received"],["i-brush","Making"],["i-eye","Ready"],["i-check","Paid"]].map(([ic, l], i) => `<span class="${i < n ? "on" : ""}${i + 1 === n ? " now" : ""}">${icon(ic)}<small>${l}</small></span>`).join("<i></i>")}</div>`}
+    <a class="btn ${cur.status === "Done" ? "btn-gold" : "btn-ghost"} btn-sm" href="track.html#id=${encodeURIComponent(cur.id)}" data-oid="${esc(cur.id)}">${cur.status === "Done" ? `${icon("i-eye")} View &amp; Pay` : cur.status === "Paid" ? `${icon("i-dl")} Download` : `${icon("i-eye")} Track`}</a></div>`;
+}
+const PANES = {
+  wallet(){
+    if (!ME.wallet) return `<div class="wcard"><small>Wallet</small><b>🎁 ₹100 free</b><span>Activate your wallet with your email. One-time welcome bonus.</span></div>
+        <button type="button" class="btn btn-gold" id="toNew2" style="margin-top:12px;width:100%">Activate wallet</button>`;
+    const H = ME.history || [], lbl = { Bonus:"🎁 Welcome bonus", "Top-up":"➕ Money added", Purchase:"📥 PPT download", Admin:"🛠️ Adjustment" };
+    return `<div class="wcard"><small>Balance</small><b>${inr(ME.balance)}</b><span>${esc(ME.email || "")}</span></div>
+      <h3 class="sh">Add money</h3><div class="wadd">${[100, 200, 500].map(a => `<button type="button" class="chip" data-wamt="${a}">₹${a}</button>`).join("")}
+        <input id="wAmt" inputmode="numeric" maxlength="5" placeholder="Other amount"><button type="button" class="btn btn-gold btn-sm" id="wAdd">Add</button></div>
+      ${WQ.amt ? `<div class="wpay" id="wPay"><h4>Add <b>${inr(WQ.amt)}</b> to wallet</h4>
+        <div class="wqr" id="wQr">${WQ.html || `<div class="wait">Creating QR…</div>`}</div>
+        <span class="wlive" id="wLive"${WQ.html ? "" : " hidden"}>${esc(WQ.live || "Scan with PhonePe / GPay / Paytm · waiting for payment")}</span>
+        <div class="wor">or pay with an app</div>
+        <div class="wapps">${WAPPS.map(a => `<button type="button" data-wapp="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}</div>
+        <button type="button" class="lnk" id="wCancel">Cancel</button></div>` : ""}
+      <h3 class="sh">History</h3>${H.length ? `<div class="ol wl">${H.map(x => `<div><span><em>${esc(lbl[x.type] || x.type)}</em><small>${dt(x.time)}${x.note && x.type === "Purchase" ? " · " + esc(x.note) : ""}</small></span><span class="amt ${x.amount < 0 ? "neg" : "pos"}">${x.amount < 0 ? "−" : "+"}${inr(Math.abs(x.amount))}</span></div>`).join("")}</div>` : empty("No transactions yet.")}
+      <p class="hint">Wallet money can be used to buy PPTs on this website.</p>`;
+  },
+  home(){
+    const fresh = NEW ? buys().filter(p => String(p.orderId) === NEW || NEW === "demo").map(p => p.id) : [];
+    const L = allBought(fresh), O = ORD && ORD.orders || [];
+    const st = [["wallet", "i-wallet", ME.wallet ? inr(ME.balance) : "₹100", ME.wallet ? "Wallet" : "Free"], ["ppts", "i-folder", L.length, "PPTs"], ["orders", "i-receipt", O.length, "Orders"]];
+    return `${NEW ? `<div class="congrats"><span>🎉</span><div><b>Payment successful</b><p>Download below.</p></div></div>` : ""}
+      <div class="stats">${st.map(([k, ic, v, l]) => `<button type="button" data-tab="${k}">${icon(ic)}<b>${v}</b><small>${l}</small></button>`).join("")}</div>
+      ${O.length ? `<h3 class="sh">${icon("i-clock")} Current order</h3>${curOrder()}` : ""}
+      ${L.length ? `<h3 class="sh">${icon("i-folder")} Your PPTs ${L.length > 6 ? `<button type="button" class="more" data-tab="ppts">All ${L.length} ${icon("i-right")}</button>` : ""}</h3><div class="list">${L.slice(0, 6).join("")}</div>`
+        : (O.length ? "" : empty("No PPTs yet", BROWSE + `<a class="btn btn-ghost btn-sm" href="order.html">${icon("i-zap")} Custom PPT</a>`, "i-folder"))}`;
+  },
+  noti(){
+    const L = notifs(), seen = LSG("la_noti_prev", 0);
+    return L.length ? `<div class="nl">${L.map(n => `<a class="ni" ${n.href ? `href="${esc(n.href)}"` : `href="#" data-tab="${n.go}"`}><i>${n.ic}</i><span><b>${esc(n.b)}</b><small>${esc(n.s || "")}${n.t && dt(n.t) ? " · " + dt(n.t) : ""}</small></span>${icon("i-right")}</a>`).join("")}</div>` : empty("All caught up", "", "i-bell");
+  },
+  ppts(){
+    const L = allBought(); if (!L.length) return empty("No PPTs yet", BROWSE, "i-folder") + otpHint();
+    return `${L.length > 6 ? `<label class="fs">${icon("i-search")}<input type="search" id="pq" placeholder="Search" aria-label="Search purchased PPTs"></label>` : ""}<div class="list" id="pl">${L.join("")}</div>${otpHint()}`;
+  },
+  orders(){
+    if (!(ORD && ORD.orders)) return needOrd();
+    const L = ORD.orders, P = payments(), NEWO = `<a class="btn btn-gold btn-sm" href="order.html">${icon("i-plus")} New order</a>`;
+    return `${L.length ? `${curOrder()}<div class="ol">${L.map(o => `<a href="track.html#id=${encodeURIComponent(o.id)}" data-oid="${esc(o.id)}"><b>#${esc(o.id)}</b><span><em>${esc(o.topic)}</em><small>${dt(o.time)}${o.price ? " · " + inr(o.price) : ""}</small></span><span class="ost ${stCls(o.status)}">${esc(MST[o.status] || o.status)}</span></a>`).join("")}</div>
+` : empty("No orders yet", NEWO, "i-receipt")}
+      ${P.length ? `<h3 class="sh">${icon("i-card")} Payments</h3><div class="ol pl">${P.map((x, i) => `<div><b>${icon(x.kind === "Custom PPT" ? "i-zap" : "i-folder")}</b><span><em>${esc(x.items.map(p => p.title).join(", "))}</em><small>${dt(x.t)}</small></span><span class="amt">${x.amt ? inr(x.amt) : "—"}<button type="button" class="rcpt" data-rc="${i}" title="Receipt" aria-label="Receipt">${icon("i-dl")}</button></span></div>`).join("")}</div>` : ""}`;
+  },
+  saved(){
+    const F = LSG("la_fav", []), R = LSG("la_recent", []), fav = SAVED === "fav";
+    const seg = `<div class="seg"><button type="button" data-tab="saved" data-saved="fav" class="${fav ? "on" : ""}">${icon("i-heart")} ${F.length}</button><button type="button" data-tab="saved" data-saved="recent" class="${fav ? "" : "on"}">${icon("i-clock")} ${R.length}</button></div>`;
+    if (fav) return seg + (cardList(F) || empty("No favourites", BROWSE, "i-heart"));
+    return seg + (R.length ? cardList(R.map(x => x.id)) + `<button type="button" class="more" id="clrRecent">${icon("i-trash")} Clear</button>` : empty("Nothing viewed", BROWSE, "i-clock"));
+  },
+  set(){
+    const prof = LSG("la_profile", {}), on = "Notification" in window && Notification.permission === "granted";
+    return `<form class="setf" id="setF"><label>Name<input id="sName" maxlength="40" value="${esc(prof.name || (ORD && ORD.name) || "")}" placeholder="e.g. Rahul"></label><button class="btn btn-gold btn-sm">Save</button></form>
+      <div class="sr"><span><b>Mobile / Email</b><small>${esc(ORD ? "******" + String(ORD.phone).slice(-4) : "")}${ORD && ME.loggedIn ? " · " : ""}${esc(ME.loggedIn ? ME.phone || "" : "")}</small></span>
+        <a class="btn btn-ghost btn-sm" href="${waL("Hi PPT Store! I would like to change my mobile number / email.\nOld: " + (ORD ? ORD.phone : ME.phone || "") + "\nNew: ")}" target="_blank" rel="noopener">Change</a></div>
+      <div class="sr"><span><b>Notifications</b><small>${on ? "On" : "Off"}</small></span>${on ? "" : `<button type="button" class="btn btn-ghost btn-sm" id="nOn">Enable</button>`}</div>
+      <div class="sr"><span><b>Logout</b></span><button type="button" class="btn btn-ghost btn-sm" id="logout2">${icon("i-out")} Logout</button></div>`;
+  },
+  help(){
+    const F = [["PPT not downloading?", "Check your Downloads folder, or WhatsApp us."],
+      ["Paid but no PPT?", "Refresh after 2–5 minutes, or WhatsApp us your UTR."],
+      ["Custom PPT delivery time?", "Usually within 1 hour."],
+      ["Need changes?", "Open the order in My Orders."],
+      ["Refund?", "See Refund Policy or WhatsApp us."]];
+    const H = [[waL("Hi PPT Store! I need help."), "i-msg", "WhatsApp", " wa", 1], MAIL ? ["mailto:" + MAIL, "i-mail", "Email", ""] : null, ["contact.html", "i-phone", "Contact", ""], ["refund.html", "i-undo", "Refund", ""]].filter(Boolean);
+    return `<div class="hg">${H.map(([h, ic, l, c, nw]) => `<a class="${c}" href="${esc(h)}"${nw ? ` target="_blank" rel="noopener"` : ""}>${icon(ic)}<b>${l}</b></a>`).join("")}</div>
+      <div class="faq">${F.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`;
+  }
+};
+document.addEventListener("input", e => { if (e.target.id !== "pq") return; const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#pl .item").forEach(x => x.hidden = q && !x.textContent.toLowerCase().includes(q)); });
+document.addEventListener("submit", e => { if (e.target.id !== "setF") return; e.preventDefault(); LSS("la_profile", { ...LSG("la_profile", {}), name:$("#sName").value.trim() }); toast("✓ Saved"); draw(); });
+document.addEventListener("click", async e => {
+  if (e.target.closest("#clrRecent")) { LSS("la_recent", []); draw(); }
+  if (e.target.closest("#logout2")) $("#logout").click();
+  if (e.target.closest("#nOn")) { if (!("Notification" in window)) return toast("Notifications are not supported in this browser."); const p = await Notification.requestPermission(); toast(p === "granted" ? "🔔 Notifications enabled" : "Please allow notifications in browser settings"); draw(); }
+  const r = e.target.closest("[data-rc]"); if (r) receipt(payments()[+r.dataset.rc]);
+});
+/* Payment receipt: naye tab mein, wahan se Print / PDF save */
+function receipt(x){
+  if (!x) return; const w = open("", "_blank"); if (!w) return toast("Pop-ups are blocked. Please allow them.");
+  const prof = LSG("la_profile", {});
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt ${esc(x.id)} — PPT Store</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#111;max-width:640px;margin:30px auto;padding:0 16px}h1{font-size:20px;margin:0}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}th:last-child,td:last-child{text-align:right}.t{font-weight:700}.m{color:#666;font-size:12px}button{margin-top:16px;padding:8px 16px}@media print{button{display:none}}</style></head><body>
+    <h1>PPT Store — Payment Receipt</h1><p class="m">pptstore.in · WhatsApp +${esc(WA_NO)}${MAIL ? " · " + esc(MAIL) : ""}</p>
+    <p><b>Receipt / Order:</b> ${esc(x.id)}<br><b>Date:</b> ${dt(x.t)}<br><b>Customer:</b> ${esc(prof.name || (ORD && ORD.name) || "")} ${esc(ORD ? "******" + String(ORD.phone).slice(-4) : ME.phone || "")}<br><b>Type:</b> ${esc(x.kind)}</p>
+    <table><tr><th>Item</th><th>Amount</th></tr>${x.items.map(p => { const c = pOf(p.id); return `<tr><td>${esc(p.title)}</td><td>${c ? inr(c.price) : x.items.length === 1 && x.amt ? inr(x.amt) : "—"}</td></tr>`; }).join("")}<tr class="t"><td>Total</td><td>${x.amt ? inr(x.amt) : "—"}</td></tr></table>
+    <p class="m">This is a computer-generated receipt. For a GST invoice, contact us on WhatsApp.</p><button onclick="print()">Print / Save PDF</button></body></html>`);
+  w.document.close();
+}
+/* Order card se track page: wahi login aage (dobara number nahi poochhega) */
+document.addEventListener("click", e => { const a = e.target.closest("[data-oid]"); if (!a || !ORD) return; tsaved({ id:a.dataset.oid, phone:ORD.phone }); });
+function resetLogin(){ $("#sendBtn").hidden = false; $("#sendBtn").textContent = "Continue"; $("#fPhone").hidden = false; $("#fOtp").hidden = true; $("#fOrd").hidden = true; $("#toOrd").hidden = ONE(); $("#fNew").hidden = true; $("#toNew").hidden = true; NEWU = null; LMODE = ""; }
+/* Login ke baad bhi doosra hissa jodna (PPT ↔ order) */
+document.addEventListener("click", e => {
+  if (e.target.closest("#linkOrd") || e.target.closest("#toOrd")) { e.preventDefault(); $("#mine").hidden = true; $("#login").hidden = false; ordStep(""); }
+  if (e.target.closest("#linkPpt")) { e.preventDefault(); $("#mine").hidden = true; $("#login").hidden = false; resetLogin(); if (ORD) $("#phone").value = ORD.phone; $("#phone").focus(); }
+});
+function ordStep(note){
+  $("#fPhone").hidden = false; $("#fOtp").hidden = true; $("#fOrd").hidden = false; $("#toOrd").hidden = true;
+  $("#sendBtn").hidden = true; if (note) $("#ordNote").innerHTML = note;
+  ($("#phone").value.trim() ? $("#ordId") : $("#phone")).focus();
+}
+$("#fOrd").onsubmit = async e => {
+  e.preventDefault();
+  const v = $("#phone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""), id = $("#ordId").value.replace(/\D/g, "");
+  if (!/^[6-9]\d{9}$/.test(v)) { msg("Please enter your 10-digit mobile number."); $("#phone").focus(); return; }
+  if (!id) { msg("Please enter your order number (e.g. 15)."); $("#ordId").focus(); return; }
+  const b = $("#ordBtn"); b.disabled = true; b.textContent = "Checking…";
+  const r = await ordersOf({ id, phone:v }); b.disabled = false; b.textContent = "Sign in";
+  if (!r || !r.ok) { msg((r && r.error) || "No order found for this order number and mobile."); return; }
+  tsaved({ id, phone:v }); ORD = { id, phone:v, orders:r.orders || [], name:r.name || "" };
+  msg(""); $("#sendBtn").hidden = false; toast("✓ Signed in"); show(); loadBuys();
+};
 function startTimer(){
   let n = 30; const b = $("#resend"); b.disabled = true; clearInterval(timer);
-  b.textContent = `OTP दोबारा भेजें (${n}s)`;
-  timer = setInterval(() => { n--; b.textContent = n > 0 ? `OTP दोबारा भेजें (${n}s)` : "OTP दोबारा भेजें"; if (n <= 0) { clearInterval(timer); b.disabled = false; } }, 1000);
+  b.textContent = `Resend OTP (${n}s)`;
+  timer = setInterval(() => { n--; b.textContent = n > 0 ? `Resend OTP (${n}s)` : "Resend OTP"; if (n <= 0) { clearInterval(timer); b.disabled = false; } }, 1000);
 }
 async function send(){
+  if (ONE()) return oneStart();
   const v = $("#phone").value.trim();
   phone = v.includes("@") ? v.toLowerCase() : v.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,"");
-  if (!(phone.includes("@") ? /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(phone) : /^[6-9]\d{9}$/.test(phone))) { msg("सही मोबाइल नंबर या ईमेल डालें। / Enter a valid mobile or email."); $("#phone").focus(); return; }
-  msg(""); const b = $("#sendBtn"); b.disabled = true; b.textContent = OTP ? "भेज रहे हैं… / Sending…" : "Check हो रहा है…";
+  if (!(phone.includes("@") ? /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(phone) : /^[6-9]\d{9}$/.test(phone))) { msg("Please enter a valid mobile number or email."); $("#phone").focus(); return; }
+  msg(""); const b = $("#sendBtn"); b.disabled = true; b.textContent = OTP ? "Sending…" : "Checking…";
   const r = await api({ action:OTP ? "send" : "login", id:phone, phone, website:$("#hp").value });
-  b.disabled = false; b.textContent = OTP ? "OTP भेजें / Send OTP" : "Login करें / Login";
-  if (!r.ok) { msg(r.error); return; }
-  if (!OTP) { toast("✓ Login हो गया"); show(r); return; }
-  $("#sentTo").innerHTML = `OTP <b>${esc(r.to)}</b> पर भेजा गया है।<span class="en">OTP sent${r.via === "email" ? " to your email" : ""}. Check inbox / spam.</span>`;
+  b.disabled = false; b.textContent = "Continue";
+  if (!r.ok) {
+    if (W_ON && (r.noBuy || /No purchase|nahi khareedi|नहीं खरीदी/i.test(r.error || ""))) { msg(""); return newStep(phone, "No purchases yet. Create your account and get <b>₹100 free</b> in your wallet."); }
+    if (!phone.includes("@") && (r.noBuy || /No purchase|nahi khareedi|नहीं खरीदी/i.test(r.error || ""))) { msg(""); return ordStep("No purchases found for this number. <b>Ordered a custom PPT?</b> Enter any one order number."); }
+    msg(r.error); return; }
+  if (!OTP) { toast("✓ Signed in"); show(r); return; }
+  $("#sentTo").innerHTML = `OTP sent to <b>${esc(r.to)}</b>. Please check your inbox / spam.`;
   $("#fPhone").hidden = true; $("#fOtp").hidden = false; $("#otp").value = ""; $("#otp").focus(); startTimer();
 }
 $("#fPhone").onsubmit = e => { e.preventDefault(); send(); };
-$("#resend").onclick = send;
-$("#changeNo").onclick = () => { $("#fOtp").hidden = true; $("#fPhone").hidden = false; msg(""); $("#phone").focus(); };
+$("#resend").onclick = () => LMODE ? oneStart(true) : NEWU ? newSend() : send();
+document.querySelectorAll(".chg-no").forEach(x => x.onclick = () => { resetLogin(); $("#sendBtn").hidden = false; msg(""); $("#phone").focus(); });
 $("#otp").oninput = e => { e.target.value = e.target.value.replace(/\D/g,""); if (e.target.value.length === 6) $("#fOtp").requestSubmit(); };
 $("#fOtp").onsubmit = async e => {
   e.preventDefault(); const otp = $("#otp").value;
-  if (otp.length !== 6) { msg("6 अंकों का OTP डालें। / Enter 6-digit OTP."); return; }
-  const b = $("#verifyBtn"); b.disabled = true; b.textContent = "Check हो रहा है…";
-  const r = await api({ action:"verify", id:phone, phone, otp });
-  b.disabled = false; b.textContent = "Verify करें / Login";
+  if (otp.length !== 6) { msg("Please enter the 6-digit OTP."); return; }
+  const b = $("#verifyBtn"); b.disabled = true; b.textContent = "Checking…";
+  const r = LMODE ? await wgas("loginVerify", { id:phone, otp, device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Computer" }) : NEWU ? await wgas("walletVerify", { email:NEWU.email, otp, device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Computer" }) : await api({ action:"verify", id:phone, phone, otp });
+  if (r.ok && r.token) tok(r.token);
+  b.disabled = false; b.textContent = "Verify & Sign in";
   if (!r.ok) { msg(r.error); $("#otp").select(); return; }
-  msg(""); toast("✓ Login हो गया"); show(r);
+  msg(""); toast(r.bonus ? `🎁 ₹${r.bonus} added to your wallet` : "✓ Signed in"); if (r.bonus) TAB = "wallet"; NEWU = null; LMODE = ""; setOrd(r); show(r); linkOrders();
 };
-$("#logout").onclick = async () => { await api({ action:"logout" }); show({ loggedIn:false }); toast("Logout हो गया"); };
-document.addEventListener("click", e => { if (e.target.closest('a[href="#demo"]')) { e.preventDefault(); toast("✓ असली वेबसाइट पर यहाँ से PPT download होगी"); } });
+/* ---------- Wallet: naya account (₹100 free) + paisa add ---------- */
+async function wgas(action, body){
+  if (!SCRIPT || window.claude) return wDemo(action, body || {});
+  const r = await gas(action, body); if (r && r.auth) { tok(""); show({ loggedIn:false }); }
+  return r || { ok:false, error:"Something went wrong. Please try again." };
+}
+function newStep(v, note){
+  $("#mine").hidden = true; $("#login").hidden = false;
+  $("#fPhone").hidden = true; $("#fOtp").hidden = true; $("#fOrd").hidden = true; $("#fNew").hidden = false; $("#toNew").hidden = true; msg("");
+  if (note) $("#newNote").innerHTML = "🎁 " + note;
+  v = String(v || ""); if (v.includes("@")) $("#nEmail").value = v; else if (v) $("#nPhone").value = v;
+  ($("#nName").value ? ($("#nPhone").value ? $("#nEmail") : $("#nPhone")) : $("#nName")).focus();
+}
+/* Ek hi login: mobile / email → (zaroorat ho to ek baar extra jaankari) → OTP → sab kuch */
+function setOrd(r){
+  if (r && Array.isArray(r.orders) && r.orders.length && r.phoneFull) { ORD = { id:r.orders[0].id, phone:r.phoneFull, orders:r.orders, name:r.name || "" }; tsaved({ id:ORD.id, phone:ORD.phone }); }
+}
+const fld = (id, on) => { $(id).closest("label").hidden = !on; };
+async function oneStart(again){
+  const v = $("#phone").value.trim();
+  phone = v.includes("@") ? v.toLowerCase() : v.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,"");
+  if (!(phone.includes("@") ? /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(phone) : /^[6-9]\d{9}$/.test(phone))) { msg("Please enter a valid mobile number or email."); $("#phone").focus(); return; }
+  const extra = LMODE && LMODE !== "otp" ? { name:$("#nName").value.trim(), email:$("#nEmail").value.trim().toLowerCase(), phone:$("#nPhone").value.replace(/\D/g, "").slice(-10), orderId:$("#nOrd").value.replace(/\D/g, "") } : {};
+  msg(""); const b = LMODE && LMODE !== "otp" ? $("#newBtn") : $("#sendBtn"); b.disabled = true; const lbl = b.textContent; b.textContent = "Please wait…";
+  let r = await wgas("loginStart", { id:phone, ...extra, website:$("#hp").value }); b.disabled = false; b.textContent = lbl;
+  if (!r.ok && /Unknown action/i.test(r.error || "")) { W_ON = false; resetLogin(); return send(); }   /* Wallet.gs abhi live nahi: purana login */
+  if (!r.ok) return msg(r.error);
+  if (r.step === "otp") { LMODE = "otp"; $("#sentTo").innerHTML = `OTP sent to <b>${esc(r.to)}</b>. Please check your inbox / spam.`;
+    $("#fPhone").hidden = true; $("#fNew").hidden = true; $("#fOtp").hidden = false; $("#otp").value = ""; $("#otp").focus(); startTimer(); return; }
+  LMODE = r.step; $("#fPhone").hidden = true; $("#fNew").hidden = false; $("#fOtp").hidden = true;
+  const link = r.step === "link";
+  fld("#nOrd", link); fld("#nName", !link); fld("#nEmail", link || r.need !== "mobile"); fld("#nPhone", !link && r.need === "mobile");
+  $("#newNote").innerHTML = link ? "📦 First time here? Enter any one order number and your email. Next time, just your mobile." : "🎁 Welcome! Create your account and get <b>₹100 free</b> in your wallet.";
+  $("#newBtn").textContent = link ? "Send OTP" : "Create account";
+  (link ? $("#nOrd") : $("#nName")).focus();
+}
+async function newSend(){
+  if (LMODE && LMODE !== "otp") return oneStart();
+  const d = { name:$("#nName").value.trim(), phone:$("#nPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""), email:$("#nEmail").value.trim().toLowerCase() };
+  if (d.name.length < 2) { msg("Please enter your name."); return $("#nName").focus(); }
+  if (!/^[6-9]\d{9}$/.test(d.phone)) { msg("Please enter a valid 10-digit mobile number."); return $("#nPhone").focus(); }
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(d.email)) { msg("Please enter a valid email."); return $("#nEmail").focus(); }
+  msg(""); const b = $("#newBtn"); b.disabled = true; b.textContent = "Sending…";
+  const r = await wgas("walletSend", d); b.disabled = false; b.textContent = "Create account";
+  if (!r.ok) return msg(r.error);
+  NEWU = d; $("#sentTo").innerHTML = `OTP sent to <b>${esc(r.to)}</b>. Please check your inbox / spam.`;
+  $("#fNew").hidden = true; $("#fOtp").hidden = false; $("#otp").value = ""; $("#otp").focus(); startTimer();
+}
+$("#fNew").onsubmit = e => { e.preventDefault(); newSend(); };
+document.addEventListener("click", e => { if (e.target.closest("#toNew") || e.target.closest("#toNew2")) { e.preventDefault(); if (ORD && ORD.name && !$("#nName").value) $("#nName").value = ORD.name; newStep(ORD ? ORD.phone : ""); } });
+document.addEventListener("click", e => { const c = e.target.closest("[data-wamt]"); if (!c) return;
+  document.querySelectorAll("[data-wamt]").forEach(x => x.classList.toggle("on", x === c)); $("#wAmt").value = c.dataset.wamt; });
+function loadRzp(){ return new Promise((ok, no) => { if (window.Razorpay) return ok(); const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(); document.head.appendChild(s); }); }
+/* Paisa add: amount chuno → UPI QR (scan) ya PhonePe / GPay / Paytm button → paisa aate hi balance update */
+const WAPPS = [
+  { id:"phonepe", name:"PhonePe", ic:`<i><img src="uploads/brand/apps/phonepe.webp" alt="" width="28" height="28"></i>`, rzp:"phonepe" },
+  { id:"gpay", name:"Google Pay", ic:`<i><img src="uploads/brand/apps/gpay.webp" alt="" width="28" height="28"></i>`, rzp:"google_pay" },
+  { id:"paytm", name:"Paytm", ic:`<i><img src="uploads/brand/apps/paytm.webp" alt="" width="28" height="28"></i>`, rzp:"paytm" },
+  { id:"other", name:"UPI / Card", ic:`<i style="background:linear-gradient(135deg,#8b2cff,#06b6d4)">₹</i>`, rzp:"" }
+];
+let WQ = {};
+const wStop = () => { clearTimeout(WQ.timer); WQ = {}; };
+function wAdded(r, amt){ wStop(); ME = r; toast(`✓ ${inr(amt)} added to your wallet`); TAB = "wallet"; draw(); }
+function loadQrLib(){ return new Promise((ok, no) => { if (window.qrcode) return ok(); const sc = document.createElement("script"); sc.src = "js/qrcode.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+async function wMakeQr(){
+  const amt = WQ.amt, r = await wgas("walletQr", { token:tok(), amount:amt });
+  if (WQ.amt !== amt) return;
+  if (!r.ok) { if (r.noQr || !r.error) { WQ.html = `<div class="wait">QR not available. Use an app button below.</div>`; return draw(); } toast("⚠ " + r.error); wStop(); return draw(); }
+  if (r.demo) { WQ.html = `<img src="uploads/payment/upi-qr.png" alt="Demo QR">`; WQ.live = "Demo: tap any app button to add money"; return draw(); }
+  if (r.image) WQ.html = `<img src="${esc(r.image)}" alt="UPI QR code, ${inr(amt)}">`;
+  else { try { await loadQrLib(); const q = qrcode(0, "M"); q.addData(r.link); q.make(); WQ.html = q.createSvgTag({ cellSize:4, margin:0, alt:`Payment QR, ${inr(amt)}` }); WQ.live = "Scan with your phone camera · waiting for payment"; }
+    catch(e) { WQ.html = `<div class="wait">QR not available. Use an app button below.</div>`; return draw(); } }
+  WQ.id = r.qrId; WQ.until = Date.now() + 25 * 6e4; draw(); wPoll();
+}
+function wPoll(){
+  clearTimeout(WQ.timer);
+  WQ.timer = setTimeout(async () => {
+    if (!WQ.id) return;
+    if (Date.now() > WQ.until) { WQ.id = ""; WQ.html = `<button type="button" class="wait" id="wQrNew">QR expired. Tap to create a new one</button>`; WQ.live = ""; return draw(); }
+    if (!document.hidden) { const amt = WQ.amt, r = await wgas("walletQrStatus", { token:tok(), qrId:WQ.id }); if (r.ok && r.paid) return wAdded(r, r.added || amt); }
+    wPoll();
+  }, 4000);
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#wAdd")) { const amt = Math.round(+$("#wAmt").value || 0); if (amt < 10 || amt > 10000) { toast("Enter an amount from ₹10 to ₹10,000"); return $("#wAmt").focus(); }
+    if (WQ.amt === amt) return; wStop(); WQ = { amt }; draw(); wMakeQr(); setTimeout(() => { const p = $("#wPay"); if (p) p.scrollIntoView({ behavior:"smooth", block:"center" }); }, 50); }
+  else if (e.target.closest("#wCancel")) { wStop(); draw(); }
+  else if (e.target.closest("#wQrNew")) { const amt = WQ.amt; wStop(); WQ = { amt }; draw(); wMakeQr(); }
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-wapp]"); if (!b || !WQ.amt) return;
+  const app = WAPPS.find(a => a.id === b.dataset.wapp), amt = WQ.amt, busy = on => document.querySelectorAll("[data-wapp]").forEach(x => x.disabled = on);
+  busy(true); const o = await wgas("walletTopup", { token:tok(), amount:amt });
+  if (!o.ok) { busy(false); return toast("⚠ " + o.error); }
+  if (o.demo) return wAdded(o.me, amt);
+  try { await loadRzp(); } catch(err) { busy(false); return toast("⚠ Payment page did not load. Check your internet."); }
+  const opts = { key:o.key, amount:o.amount, currency:"INR", name:"PPT Store", description:"Wallet top-up", order_id:o.rzpOrderId, prefill:o.prefill, theme:{ color:"#8b2cff" }, modal:{ ondismiss:() => busy(false) },
+    handler: async resp => { toast("Verifying payment…"); const v = await wgas("walletTopupVerify", { token:tok(), ...resp }); busy(false);
+      if (!v.ok) return toast("⚠ " + v.error); wAdded(v, amt); } };
+  if (app.rzp) opts.config = { display:{ blocks:{ app:{ name:`Pay with ${app.name}`, instruments:[{ method:"upi", flows:["intent","qr"], apps:[app.rzp] }] } }, sequence:["block.app"], preferences:{ show_default_blocks:false } } };
+  const rz = new Razorpay(opts); rz.on("payment.failed", r => { busy(false); toast("⚠ Payment failed: " + ((r.error && r.error.description) || "please try again")); }); rz.open();
+});
+/* Preview (bina server): wallet ka demo */
+function wDemo(a, d){
+  const W = LSG("la_wdemo", null) || { bal:0, h:[] }, save = () => LSS("la_wdemo", W), now = new Date().toISOString();
+  const me = () => ({ ok:true, loggedIn:true, wallet:true, email:"d***@gmail.com", phone:"******3210", balance:W.bal, history:W.h.slice().reverse(), items:ME.items || [] });
+  if (a === "walletMe") return W.on ? me() : { ok:true, loggedIn:false };
+  if (a === "loginStart") { const known = /3116$|@gmail/.test(d.id) && !W.fresh; if (known || d.email || d.orderId) return { ok:true, step:"otp", to:(d.email || "d***@gmail.com") + " (Demo OTP: 123456)" };
+    return /^\d+$/.test(d.id) && d.id.endsWith("12") ? { ok:true, step:"link" } : { ok:true, step:"new", need:d.id.includes("@") ? "mobile" : "email" }; }
+  if (a === "loginVerify") return wDemo("walletVerify", d);
+  if (a === "walletSend") return { ok:true, to:d.email.replace(/^(.).*@/, "$1***@") + " (Demo OTP: 123456)" };
+  if (a === "walletVerify") { if (d.otp !== "123456") return { ok:false, error:"Incorrect OTP. (Demo OTP: 123456)" };
+    const first = !W.on; W.on = true; if (first) { W.bal = 100; W.h.push({ time:now, type:"Bonus", amount:100, balance:100 }); } save(); return { ...me(), token:"demo", bonus:first ? 100 : 0 }; }
+  if (a === "walletQr") return { ok:true, demo:true };
+  if (a === "walletTopup") { W.bal += d.amount; W.h.push({ time:now, type:"Top-up", amount:d.amount, balance:W.bal }); save(); return { ok:true, demo:true, me:me() }; }
+  return { ok:false, error:"Demo" };
+}
+$("#logout").onclick = async () => { await api({ action:"logout" }); tok(""); { const W = LSG("la_wdemo", null); if (W) { W.on = false; LSS("la_wdemo", W); } } ORD = null; BUY = []; tsaved(null); show({ loggedIn:false }); toast("Signed out"); };
+/* OTP login ke baad: isi mobile ke custom orders bhi (naya Apps Script ho to bina order number ke) */
+async function linkOrders(){
+  if (ORD || !SAPI) return;
+  const r = await gas("acctOrders", { token:tok() });
+  if (r && r.ok && r.phone && Array.isArray(r.orders) && r.orders.length) { ORD = { id:r.orders[0].id, phone:r.phone, orders:r.orders, name:r.name || "" }; show(); }
+}
+document.addEventListener("click", e => { if (e.target.closest('a[href="#demo"]')) { e.preventDefault(); toast("✓ On the live site, the PPT downloads from here"); } });
 
 (async function boot(){
   let me = await api();
   if (!me.ok && SCRIPT && !window.claude) { SAPI = true; const s = await api(); if (s.ok) me = s; else SAPI = false; }   /* Vercel: asli login Google Script se */
   if (!me.ok && CONFIG.demo) { API = false; me = await api(); }
   if (NEW === "demo" && !API) { demoIn = true; me = await api(); }
-  show(me.ok ? me : { loggedIn:false });
+  if ((!SCRIPT || window.claude) && !me.loggedIn) { const w = wDemo("walletMe"); if (w.loggedIn) me = w; }
+  const w = tsaved(); if (w && w.id && w.phone) { const r = await ordersOf(w); if (r && r.ok) ORD = { id:w.id, phone:w.phone, orders:r.orders || [], name:r.name || "" }; }
+  if (me.ok && me.loggedIn) setOrd(me);
+  show(me.ok ? me : { loggedIn:false }); if (me.loggedIn) linkOrders(); else loadBuys();
   if (NEW && me.loggedIn) { history.replaceState(null, "", location.pathname); const a = document.querySelector(".item.new a.btn"); if (a && a.getAttribute("href") !== "#demo") setTimeout(() => a.click(), 800); }
   if (!me.ok && !CONFIG.demo) msg(me.error);
 })();

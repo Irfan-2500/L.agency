@@ -32,7 +32,7 @@ var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("dat
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pptstore.in/"}, {"@type": "ListItem", "position": 2, "name": "Ready PPTs", "item": "https://www.pptstore.in/ready-ppts.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ===== COLORS (homepage jaise) ===== */
 :root{
@@ -72,7 +72,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 
 /* ===== HEADER ===== */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;transition:transform .25s ease;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:14px;height:68px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box}
@@ -88,12 +88,15 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .cart-count[data-n="0"]{display:none}
 
 /* ===== HERO ===== */
-.hero{padding:16px 0 6px}
+.hero{padding:10px 0 4px}
+/* Heading + Note kam jagah lein: tabs aur Note patti ek hi line mein */
+.h-row2{display:flex;align-items:center;gap:10px;margin-top:6px}.h-row2 .kind{margin-top:0;flex:none}.h-row2 .ticker{flex:1;min-width:0;margin-top:0;font-size:.8rem}.h-row2 .ticker b{padding:4px 9px;font-size:.66rem}.h-row2 .tk-run span{padding:4px 0}.h-row2 .kind{padding:3px}.h-row2 .kind button{padding:5px 12px;font-size:.84rem}
+@media(max-width:860px){.h-row2{flex-wrap:wrap;gap:6px}.h-row2 .ticker{flex-basis:100%;order:2;font-size:.74rem;border-radius:8px}.h-row2 .ticker b{padding:3px 7px;font-size:.6rem}.h-row2 .tk-run span{padding:3px 0}}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(253,224,71,.12);color:#facc15;border:1px solid rgba(253,224,71,.35)}
 html.light .kicker{color:#a16207;background:#fef9c3}
 .kicker i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1s steps(2,start) infinite}
 @keyframes blink{to{visibility:hidden}}
-.hero h1{font-size:clamp(1rem,3vw,2.1rem);margin:0 0 4px;white-space:nowrap}
+.hero h1{font-size:clamp(.95rem,2.4vw,1.45rem);margin:0 0 2px;white-space:nowrap}
 .h-row{display:flex;align-items:center;gap:8px;margin:0 0 4px}.h-row h1{flex:1;min-width:0;margin:0}
 .h-back{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:var(--card2);border:1px solid var(--line2)}
 .h-back svg.i{width:16px;height:16px;stroke-width:2.6}.h-back:hover{border-color:var(--violet);color:var(--violet)}
@@ -113,7 +116,7 @@ html.light .kicker{color:#a16207;background:#fef9c3}
 .perks svg{color:var(--green);width:14px;height:14px}
 
 /* ===== FILTERS ===== */
-.toolbar{position:sticky;top:68px;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
+.toolbar{position:sticky;top:68px;z-index:30;transition:top .25s ease;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
 .trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .search{flex:1 1 160px;min-width:0;position:relative}
 .search input{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:11px 14px 11px 40px;font-size:.9rem;outline:none}
@@ -146,6 +149,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 
 /* ===== CARDS ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding-bottom:60px}
+.card.sk{pointer-events:none}.card.sk .thumb{aspect-ratio:16/9;background:linear-gradient(90deg,var(--card2) 0,rgba(139,44,255,.14) 50%,var(--card2) 100%) 0 0/200% 100%;animation:skM 1.2s linear infinite}.card.sk i{display:block;height:12px;border-radius:6px;background:var(--card2)}.card.sk i:nth-child(2){width:70%}.card.sk i:nth-child(3){width:45%;height:30px;margin-top:8px}@keyframes skM{to{background-position:-200% 0}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
 .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--shadow)}
 .thumb{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;cursor:zoom-in;display:block;width:100%}
@@ -160,9 +164,10 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 .thumb:hover .peek,.thumb:focus-visible .peek{opacity:1}
 .c-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
 /* "🔥 12 Sold" pill: chhota aur chamakdaar */
-.sold{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;white-space:nowrap;font-size:.7rem;font-weight:800;letter-spacing:.02em;line-height:1;
-  padding:4px 9px 4px 7px;border-radius:99px;color:#fff;background:linear-gradient(135deg,#f97316,#ef4444);box-shadow:0 4px 14px -4px rgba(239,68,68,.7)}
+.sold{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;justify-self:start;width:max-content;white-space:nowrap;font-size:.62rem;font-weight:800;letter-spacing:.02em;line-height:1;
+  padding:3px 7px 3px 5px;border-radius:99px;color:#fff;background:linear-gradient(135deg,#f97316,#ef4444);box-shadow:none}
 .sold b{font-weight:800}
+.srow{display:flex;align-items:center;gap:8px}.fav{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:var(--card2);font-size:.85rem;cursor:pointer;line-height:1;padding:0}.fav:hover,.fav.on{border-color:#ef4444}.fv{font-size:.9rem}
 .sold.fresh{background:linear-gradient(135deg,#06b6d4,#8b2cff);box-shadow:0 4px 14px -4px rgba(6,182,212,.6)}
 .card h3{font-size:1.02rem;font-weight:700}
 .card p{font-size:.84rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -176,16 +181,22 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 .price b{font-size:1.35rem;font-family:'Space Grotesk'}
 .price s{color:var(--dim);font-size:.86rem}
 .price em{font-style:normal;font-size:.74rem;font-weight:800;color:var(--green)}
-.acts{display:grid;grid-template-columns:44px 44px 1fr;gap:8px}.acts>*{min-width:0}.acts .add{padding-inline:0}.acts .add .lbl{display:none}
+.acts{display:grid;grid-template-columns:44px 44px 44px 1fr;gap:8px}.acts.nocus{grid-template-columns:44px 44px 1fr}.shr{padding-inline:0}.m-buy .shr{width:42px;flex:none;justify-content:center}.acts>*{min-width:0}.acts .add{padding-inline:0}.acts .add .lbl{display:none}
+.acts.nocus{grid-template-columns:44px 1fr}
+.pdfpill{align-self:flex-start;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:8px;color:#fbbf24;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45)}
+html.light .pdfpill{color:#b45309}
+.pdfnote{font-size:.82rem;font-weight:600;line-height:1.45;padding:9px 12px;border-radius:12px;color:var(--text);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5);margin:8px 0}.pdfnote[hidden]{display:none}
+.cats.subcats{margin-top:8px;align-items:center}.cats.subcats[hidden]{display:none}.cats.subcats button{font-size:.8rem;padding:6px 11px}.sc-h{font-size:.8rem;font-weight:700;color:var(--muted);margin-right:2px;white-space:nowrap;flex:none}
 .acts .ed{padding-inline:0;color:#fff;background:linear-gradient(135deg,#ec4899,#f97316);border:0}.acts .ed span{display:none}.acts .ed:hover{filter:brightness(1.08)}
 .add.added{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.45);color:var(--green)}
 .empty{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--muted);background:var(--card);border:1px dashed var(--line2);border-radius:18px}
 .empty b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:6px}
 .more{display:flex;justify-content:center;padding-bottom:60px;margin-top:-30px}
 /* PPTs / Notes switch + A4 (khade) notes cards */
-.kind{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line2);margin-top:10px}
+.kind{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line2);margin-top:10px}
 .kind button{padding:7px 14px;border-radius:10px;font-weight:700;font-size:.9rem;color:var(--muted);background:none;border:0;cursor:pointer}
 .kind button.on{color:#fff;background:var(--grad);box-shadow:0 0 14px rgba(139,44,255,.4)}
+@media (max-width:480px){.kind{flex-wrap:nowrap;max-width:100%}.kind button{padding:7px 9px;font-size:.78rem;white-space:nowrap}}
 .grid.notes{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .grid.notes .thumb{aspect-ratio:210/297;background-position:top center}
 .grid.notes .thumb .wipe{background-position:top center}
@@ -235,10 +246,22 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 .strip button{flex:0 0 110px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.65}
 .strip button.on{border-color:var(--violet);opacity:1}
 .strip button{position:relative}.strip button span{position:absolute;left:4px;bottom:3px;font-size:.62rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.stage.bl #stageImg,.strip.bl button.lk img{filter:blur(9px) saturate(.9);transform:scale(1.04)}
+#shareBox{position:fixed;z-index:200;display:none;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line2);box-shadow:0 20px 50px -14px rgba(0,0,0,.55)}#shareBox.on{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#shareBox .sh-row{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+#shareBox .sh-row i{flex:none;width:58px;height:36px;border-radius:6px;background:center/cover no-repeat}#shareBox .sh-row div{min-width:0;flex:1}
+#shareBox b{display:block;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shareBox small{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shareBox .sh-row{cursor:pointer}#shareBox .sh-row.ok{border-color:#22c55e;background:rgba(34,197,94,.1)}#shareBox .sh-row.ok small{color:#16a34a;font-weight:700}#shareBox .sh-row.ok .sh-cp{color:#fff;background:#22c55e;border-color:#22c55e}
+#shareBox .sh-cp{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--text);cursor:pointer}
+#shareBox .sh-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shareBox .sh-go a{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:10px;font-weight:700;font-size:.84rem;color:#fff;text-decoration:none}
+#shareBox .sh-wa{background:#22c55e}#shareBox .sh-tg{background:#229ed9}#shareBox .sh-tg svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pv-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 12px;border-radius:10px;font-weight:700;font-size:.84rem;color:var(--text);background:var(--card2);border:1px solid var(--line2)}.pv-back:hover{border-color:var(--violet)}
 .strip button.lk::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:1rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .strip button{background:var(--card2)}#stageImg[hidden]{display:none}   /* blur nahi: customer poora chapter saaf dekhe, sirf lock + Buy */
-.lk-cta{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:86%;background:rgba(12,10,30,.66);border-radius:16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;color:#fff;padding:16px 22px;text-shadow:0 2px 10px rgba(0,0,0,.6);z-index:2}
-.lk-cta[hidden]{display:none}.lk-cta b{font-size:1.2rem}.lk-cta span{font-size:.85rem}
+.lk-cta{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:rgba(12,10,30,.78);backdrop-filter:blur(4px);border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);display:flex;align-items:center;gap:10px;text-align:left;color:#fff;padding:7px 8px 7px 12px;z-index:2}
+.lk-cta[hidden]{display:none}.lk-cta b{font-size:.9rem;white-space:nowrap}.lk-cta span{font-size:.76rem;opacity:.85}.lk-cta .btn{flex:none}
+.stage.nos #stageImg{filter:blur(10px) saturate(.8) brightness(.8);transform:scale(1.06)}
+@media(max-width:560px){.lk-cta{bottom:8px;gap:8px;padding:6px 6px 6px 10px}.lk-cta span{display:none}.lk-cta b{font-size:.8rem}}
 .strip img{width:100%;height:100%;object-fit:cover}
 .m-info{display:grid;gap:10px;margin-top:16px}
 .m-info h3{font-size:1.35rem;padding-right:40px}
@@ -320,7 +343,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
   .card h3{font-size:.9rem}
   .card p,.tags{display:none}
   .price b{font-size:1.1rem}
-  .acts{grid-template-columns:1fr 1fr}.acts>*{min-width:0}.acts .btn-gold{grid-column:1/-1}.acts .add .lbl{display:none}
+  .acts,.acts.nocus{grid-template-columns:1fr 1fr 1fr}.acts.nocus{grid-template-columns:1fr 1fr}.acts>*{min-width:0}.acts .btn-gold{grid-column:1/-1}.acts .add .lbl{display:none}
   .acts .btn{padding:8px 6px;font-size:.78rem}
 }
 /* Phone: ek screen par 2 card, upar-neeche scroll */
@@ -352,14 +375,16 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 /* Theme sirf Home page par chuni jaati hai; baaki pages wahi theme follow karte hain */
 .theme-sw{display:none!important}
 @media(max-width:420px){.nav .my-btn{margin-left:auto}}
-/* ===== SUBJECT BUNDLES: ek subject ke saare chapters ek saath (2 card ek line mein) ===== */
+/* ===== SUBJECT BUNDLES: ek subject ke saare chapters ek saath (chhote card, 4 ek line mein; details "Details" dabane par) ===== */
 .bundles{margin:22px 0 6px}.bundles[hidden]{display:none}
 .b-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .b-head h2{font-family:'Space Grotesk','Hind';font-size:1.35rem;font-weight:800}.b-head p{color:var(--muted);font-size:.86rem}
-.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:560px){.bgrid{gap:10px}.bbody{padding:10px;gap:6px}.bbody h3{font-size:.84rem}.bsub{font-size:.7rem}.bbadges{top:6px;left:6px;gap:3px}.bbadges span{font-size:.5rem;padding:2px 5px}.bpos{font-size:.6rem;right:6px;bottom:6px}.bbody .price b{font-size:1rem}.bbody .price s,.bbody .price em{font-size:.7rem}.bacts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.bacts .bl{display:none}.bacts .btn{padding:7px 0;justify-content:center}.bacts .bbuy{font-size:.76rem}.bacts .bsv{display:none}}
 .bcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
 .bcard:hover{border-color:var(--line2);box-shadow:var(--shadow)}
-.bstage{position:relative;aspect-ratio:16/8.4;overflow:hidden;perspective:1100px;cursor:pointer;border:0;width:100%;display:block;
+.bstage{position:relative;aspect-ratio:16/10;overflow:hidden;perspective:1100px;cursor:pointer;border:0;width:100%;display:block;
   background:radial-gradient(120% 90% at 30% 20%,rgba(139,44,255,.35),transparent 60%),radial-gradient(90% 80% at 90% 100%,rgba(6,182,212,.28),transparent 60%),linear-gradient(135deg,#140c2b,#0b1324)}
 .bstage.bstage{background:radial-gradient(120% 90% at 25% 15%,rgba(196,181,253,.9),transparent 60%),radial-gradient(90% 80% at 90% 100%,rgba(165,243,252,.85),transparent 60%),linear-gradient(135deg,#f5f3ff,#e0f2fe)}
 .bstk{position:absolute;inset:12% 22% 13% 9%;transform-style:preserve-3d}
@@ -375,23 +400,53 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 .bbadges span{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:6px;color:#fff;background:linear-gradient(135deg,#8b2cff,#ec4899)}
 .bbadges .bv{background:linear-gradient(135deg,#f59e0b,#ef4444)}
 .bpos{position:absolute;right:12px;bottom:12px;z-index:9;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.62);color:#fff;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:11px;flex:1}
-.bbody h3{font-family:'Space Grotesk','Hind';font-size:1.15rem;font-weight:800;line-height:1.25}
-.bsub{color:var(--muted);font-size:.84rem;font-weight:600}
+.bbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bbody h3{font-family:'Space Grotesk','Hind';font-size:.98rem;font-weight:800;line-height:1.25}
+.bbody .price{margin-top:auto;padding-top:2px;flex-wrap:wrap;row-gap:2px}.bbody .price b{font-size:1.2rem}
+.bmore{font-size:.8rem}.bmore summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--violet);padding:2px 0}.bmore summary::-webkit-details-marker{display:none}.bmore summary::after{content:"▾";transition:.2s}.bmore[open] summary::after{transform:rotate(180deg)}.bmore .bspec{margin-top:6px;grid-template-columns:1fr}.bmore .bspec div:nth-last-child(2){border-bottom:1px dashed var(--line)}
+.bsub{color:var(--muted);font-size:.76rem;font-weight:600}
 .bspec{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:0;font-size:.82rem;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--card2)}
 .bspec div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .bspec div:nth-last-child(-n+2){border-bottom:0}
 .bspec dt{color:var(--dim)}.bspec dd{margin:0;font-weight:700;text-align:right}
 .bsave{font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:7px;color:#052e16;background:#4ade80;align-self:center}
-.bacts{display:grid;grid-template-columns:auto 44px 44px 1fr;gap:8px}.bacts>*{min-width:0}
+.bacts{display:grid;grid-template-columns:1fr 40px 40px;gap:6px}.bacts>*{min-width:0}.bacts .bbuy{grid-column:1/-1}.bacts .btn{padding-block:8px;font-size:.8rem}
 .bacts .add,.bacts .ed{padding-inline:0}.bacts .ed{color:#fff;background:linear-gradient(135deg,#ec4899,#f97316);border:0}
 .chs{display:flex;flex-direction:column;gap:8px;margin:12px 0}
 .ch{display:grid;grid-template-columns:28px 88px 1fr auto;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card2);text-align:left;color:inherit;font:inherit;cursor:pointer}
 .ch:hover{border-color:var(--line2)}.ch i{font-style:normal;font-weight:800;color:var(--dim);text-align:center}
 .ch .mini{width:88px}.ch b{font-size:.88rem;display:block}.ch small{color:var(--dim);font-size:.74rem}
-@media(max-width:760px){.bgrid{grid-template-columns:1fr}.bspec{grid-template-columns:1fr}.bspec div:nth-last-child(2){border-bottom:1px dashed var(--line)}
+@media(max-width:760px){.bspec{grid-template-columns:1fr}.bspec div:nth-last-child(2){border-bottom:1px dashed var(--line)}
   .bacts{grid-template-columns:1fr 44px 44px}.bacts .btn-gold{grid-column:1/-1}.ch{grid-template-columns:22px 64px 1fr}.ch .mini{width:64px}.ch>span:last-child{grid-column:3}}
 @media(prefers-reduced-motion:reduce){.bsl{transition:none}}
+/* Bundle rows: ek class+subject ki ek line, side mein swipe; card chhota */
+.bgroups{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:flex-start}.brow{margin-bottom:14px;min-width:0;max-width:100%}
+@media(max-width:560px){.bgroups{display:block}}.brh{font-family:'Space Grotesk','Hind';font-size:1rem;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.brh small{font-size:.7rem;font-weight:800;color:var(--violet);background:rgba(139,44,255,.12);padding:2px 8px;border-radius:99px}
+.btrack{display:grid;grid-auto-flow:column;grid-auto-columns:280px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.btrack>.bcard{scroll-snap-align:start}
+.btrack .bstage{aspect-ratio:2/1}
+.btrack .bbody{padding:10px 12px 12px;gap:6px}
+.btrack .bbody h3{font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btrack .bbody .price b{font-size:1.1rem}
+.btrack .bacts{grid-template-columns:1fr 38px 38px 38px;gap:6px}.btrack .bacts .bbuy{grid-column:auto}.btrack .bacts .btn{padding:8px 0;font-size:.82rem}
+.btrack .bacts .bl{display:none}
+@media(max-width:560px){.btrack{grid-auto-columns:86%;gap:10px}.btrack .bbody h3{font-size:.86rem}.btrack .bacts .btn-gold{grid-column:auto}}
+
+/* Scroll down par upar wali patti chhupe, upar scroll par wapas */
+body.hdr-hide header{transform:translateY(-100%)}
+body.hdr-hide .toolbar{top:0}
+
+/* Wallet se pay */
+.walbox{margin-bottom:12px}.wal{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(139,44,255,.12),rgba(6,182,212,.12));border:1px solid rgba(139,44,255,.35)}
+.wal .btn{width:auto}.walbox .note{margin-top:6px;font-size:.8rem}.walbox .or{margin-top:12px}
+.wal-new{display:block;padding:10px 12px;border-radius:12px;background:rgba(22,163,74,.1);border:1px dashed rgba(22,163,74,.5);font-size:.86rem;color:var(--text)}
+
+#payMain.wmode>:not(#walBox):not(#payTitle){display:none!important}
+.wq{display:grid;gap:10px;padding:4px 2px}.wq h3{font-size:1.1rem;margin:0 36px 4px 0}
+.wq-row{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--card2,rgba(127,127,127,.08));font-size:.92rem}
+.wq-btn{width:100%;margin-top:4px}.wq-low{color:#ef4444;font-size:.86rem;font-weight:600}
+.wq-other{background:none;border:0;color:var(--muted);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;justify-self:center}
 </style>
 <script src="js/protect.js"></script>
 </head>
@@ -402,7 +457,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -410,6 +465,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M12 12v9M8 17l4 4 4-4"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.4A8.5 8.5 0 1 1 21 11.5z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
@@ -440,8 +496,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 <section class="hero container">
   <div class="h-row"><a href="index.html" class="h-back" id="hBack" aria-label="Back" title="Back"><svg class="i"><use href="#i-left"/></svg></a>
   <h1 id="hTitle">PPT तैयार है, <span class="grad-text">अब बस अपनी क्लास में जान डालिए!</span></h1></div>
-  <div class="ticker" role="marquee" aria-label="Updates"><b>Note</b><div class="tk-win"><div class="tk-run" id="hText"><span>Choose your PPT by class, subject and language. Editable file on your screen and email right after payment.</span></div></div></div>
-  <div class="kind" role="tablist" aria-label="Kya dekhna hai"><button type="button" role="tab" data-kind="ppt">📊 Ready PPTs</button><button type="button" role="tab" data-kind="notes">📝 PDF Study Notes</button></div>
+  <div class="h-row2"><div class="kind" role="tablist" aria-label="Kya dekhna hai"><button type="button" role="tab" data-kind="ppt">📊 Ready PPTs</button><button type="button" role="tab" data-kind="notes">📝 PDF Study Notes</button><button type="button" role="tab" data-kind="books">📚 Books</button></div><div class="ticker" role="marquee" aria-label="Updates"><b>Note</b><div class="tk-win"><div class="tk-run" id="hText"><span>Choose your PPT by class, subject and language. Editable file on your screen and email right after payment.</span></div></div></div></div>
 </section>
 <section class="samples" id="samples" hidden aria-label="Sample slides aur pages"><div class="s-track" id="sTrack"></div></section>
 
@@ -452,6 +507,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
       <button class="btn btn-ghost btn-sm ftoggle" id="ftoggle"><svg class="i" style="width:15px"><use href="#i-sliders"/></svg>Filters <span id="fcount"></span></button>
     </div>
     <div class="trow" style="margin-top:10px"><div class="cats" id="cats"></div></div>
+    <div class="cats subcats" id="subcats" hidden></div>
     <div class="mnf" id="mnf" hidden></div>
     <div class="filters" id="filters"></div>
   </div>
@@ -462,7 +518,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 <main class="container">
   <section class="bundles" id="bundles" aria-label="Complete subject bundles" hidden></section>
   <div class="result"><span id="resultTxt"></span><button class="clear" id="clear" hidden>Clear all filters ✕</button></div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article><article class="card sk" aria-hidden="true"><div class="thumb"></div><div class="c-body"><i></i><i></i><i></i></div></article></div>
   <div class="more"><button class="btn btn-ghost" id="more" hidden>Load more PPTs</button></div>
 </main>
 <section class="container seo-about" aria-label="About our ready PPTs">
@@ -481,6 +537,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
     <div class="total"><span>Total</span><b id="cartTotal">₹0</b></div>
     <button class="btn btn-gold" id="checkout"><svg class="i"><use href="#i-card"/></svg>Checkout</button>
     <p class="note">Payment ke turant baad download link milega.</p>
+    <div class="pdfnote" id="cartBook" hidden>📄 Cart ki Books <b>PDF eBook</b> hain, hard copy nahi. Ghar par kitab nahi aayegi.</div>
   </div>
 </aside>
 
@@ -497,6 +554,8 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
     <div id="payMain">
       <h3 id="payTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Checkout</h3>
       <div class="pay-items" id="payItems" hidden></div>
+      <div class="pdfnote" id="payBook" hidden></div>
+      <div class="walbox" id="walBox" hidden></div>
       <div class="pay-alert" id="payAlert" role="alert" hidden>⚠ Pehle apna <b>Name</b>, <b>Mobile number</b> aur <b>Email</b> bharein, tab QR aur payment khulega.</div>
       <form class="form" id="payForm" novalidate>
         <div class="row2">
@@ -539,6 +598,7 @@ html:not(.light) .fsel select{color:#fff;font-weight:700}
 
 <script src="config.js"></script>
 <script src="catalog.js"></script>
+<script src="js/book-cats.js"></script>
 <script>
 /* =========================================================
    ⚙️ SETTINGS (live website par ye admin panel / config.php se aate hain)
@@ -579,21 +639,32 @@ async function postS(action, body){   /* Google Script (admin panel) */
 }
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("la_cart")) || []; } catch(e) {}
-const st = { menu:"", menuT:"", q:"", cat:"all", f:{}, sort:"random", shown:CONFIG.perPage };
+const st = { menu:"", menuT:"", q:"", cat:"all", sub:"", f:{}, sort:"random", shown:CONFIG.perPage };
 /* PPTs ya Notes: admin panel mein category "Notes" wali PDF yahan "Notes" tab mein dikhti hai */
-let NOTES = /\/notes/.test(location.pathname) || new URLSearchParams(location.search).get("type") === "notes";
+/* Teen tab: "ppt" · "notes" · "books". NOTES / BOOKS bas chhote shortcut hain */
+let KIND = /\/notes/.test(location.pathname) || new URLSearchParams(location.search).get("type") === "notes" ? "notes"
+  : /\/books/.test(location.pathname) || new URLSearchParams(location.search).get("type") === "books" ? "books" : "ppt";
+let NOTES = KIND === "notes", BOOKS = KIND === "books";
 /* Notes ki pehchaan: category "notes" (naya Google Script) ya class list mein "Study Notes" tag (purana Script bhi chalta rahe) */
 const NOTE_TAG = "Study Notes";
 const brd = p => arr(p.board).filter(x => String(x)[0] !== "#");   // "#..." = Category menu tag (chhupa)
-const isNote = p => p.cat === "notes" || arr(p.level).includes(NOTE_TAG);
-const lv = p => arr(p.level).filter(l => l !== NOTE_TAG);
-const VIEW = () => PRODUCTS.filter(p => isNote(p) === NOTES);
-const W = () => NOTES ? { one:"Notes", many:"Notes", all:"All Study Notes" } : { one:"PPT", many:"PPTs", all:"All PPTs" };
+const isBook = p => isBookP(p);   /* Books: admin panel ke "📚 Books" se aayi kitabein (js/book-cats.js) */
+const isNote = p => !isBook(p) && (p.cat === "notes" || arr(p.level).includes(NOTE_TAG));
+const tall = p => isNote(p) || isBook(p);   /* khadi (A4 / kitab) cover wale cards */
+const kindOf = p => isBook(p) ? "books" : isNote(p) ? "notes" : "ppt";
+const lv = p => arr(p.level).filter(l => l !== NOTE_TAG && !isBookTag(l));
+const PDF_NOTE = "📄 Ye PDF eBook hai, hard copy (chhapi hui kitab) nahi. Payment ke baad PDF download hogi, ghar par kuch nahi aayega.";
+const pdfNote = (cls = "") => `<div class="pdfnote ${cls}">${PDF_NOTE}</div>`;
+const bkLabel = p => { const b = bookOf(p); return b.cat ? b.cat.name + (b.sub ? " › " + b.sub[1] : "") : "Book"; };
+const VIEW = () => PRODUCTS.filter(p => kindOf(p) === KIND);
+const W = () => NOTES ? { one:"Notes", many:"Notes", all:"All Study Notes" } : BOOKS ? { one:"Book", many:"Books", all:"All Books" } : { one:"PPT", many:"PPTs", all:"All PPTs" };
 const HERO = {
   ppt:{ kick:"Ready to Use PPT", title:`PPT तैयार है, <span class="grad-text">अब बस अपनी क्लास में जान डालिए!</span>`, text:["Choose your PPT by class, subject and language. Editable file on your screen and email right after payment.", "क्लास, विषय और भाषा से अपनी PPT चुनिए। पेमेंट होते ही एडिटेबल फाइल आपकी स्क्रीन और ईमेल पर।"],
     perks:["100% Editable .pptx","Instant Download","UPI Payment","High & Best Quality"], q:"Search: topic, subject, class… (e.g. Physics, Class 10, Hindi)" },
   notes:{ kick:"Study Notes", title:`Har class aur exam ke <span class="grad-text">Study Notes</span>`, text:["Chapter-wise notes for school boards and competitive exams, in Hindi and English medium. A4 PDF, download right after payment.", "स्कूल बोर्ड और प्रतियोगी परीक्षाओं के अध्याय-वार नोट्स, हिंदी और इंग्लिश मीडियम में। A4 PDF, पेमेंट होते ही डाउनलोड करें।"],
-    perks:["A4 size PDF (print ready)","Hindi & English Medium","Instant Download","Definitions, formulas, solved questions"], q:"Search: chapter, subject, class, exam… (e.g. Science, Class 10, SSC)" } };
+    perks:["A4 size PDF (print ready)","Hindi & English Medium","Instant Download","Definitions, formulas, solved questions"], q:"Search: chapter, subject, class, exam… (e.g. Science, Class 10, SSC)" },
+  books:{ kick:"Books", title:`हर पाठक के लिए <span class="grad-text">Books</span>`, text:["All books here are PDF eBooks (digital), not printed hard copies. Pick a category, pay by UPI and download the PDF instantly.", "यहाँ सभी किताबें PDF eBook हैं, छपी हुई हार्ड कॉपी नहीं। कैटेगरी चुनिए, UPI से पेमेंट कीजिए और तुरंत PDF डाउनलोड कीजिए।"],
+    perks:["PDF eBook (hard copy nahi)","6 categories","Instant PDF Download","UPI Payment"], q:"Search: book name, author, exam… (e.g. Novel, NEET, Ramayan)" } };
 const SAMPLES = [1,2,3,4,5,6,7,8].map(n => `uploads/notes/sample-${n}.webp`);
 /* Ready PPTs: admin mein "⭐ Featured" wali PPT ki slides (warna sabse nayi PPT ki); 10 se kam hon to baaki PPTs se bharte hain */
 function pptSlides(){
@@ -606,10 +677,11 @@ function pptSlides(){
 }
 function drawSamples(){
   let list;
-  if (NOTES) list = SAMPLES.slice(1);   // sirf PDF ke andar ke pages (sample-2..8). Notes ki preview photos sab chapter covers hain, isliye wo yahan nahi
+  if (BOOKS) list = VIEW().map(p => p.thumb).filter(Boolean).slice(0, 12);   // kitabon ke cover
+  else if (NOTES) list = SAMPLES.slice(1);   // sirf PDF ke andar ke pages (sample-2..8). Notes ki preview photos sab chapter covers hain, isliye wo yahan nahi
   else list = pptSlides();
-  $("#samples").hidden = !list.length; $("#sTrack").classList.toggle("wide", !NOTES);
-  $("#sTrack").innerHTML = [...list, ...list].map((u,k) => `<img src="${esc(u)}" alt="${k < list.length ? `Sample ${NOTES ? "page" : "slide"} ${k+1}` : ""}" loading="lazy" decoding="async" draggable="false">`).join("");
+  $("#samples").hidden = !list.length; $("#sTrack").classList.toggle("wide", KIND === "ppt");
+  $("#sTrack").innerHTML = [...list, ...list].map((u,k) => `<img src="${esc(u)}" alt="${k < list.length ? `${BOOKS ? "Book cover" : NOTES ? "Sample page" : "Sample slide"} ${k+1}` : ""}" loading="lazy" decoding="async" draggable="false">`).join("");
   SP.pos = 0; $("#samples").scrollLeft = 0;
 }
 /* Sample pages: apne aap dheere chalte hain; mouse se pakad kar (ya ungli se) aage-peeche khiska sakte hain */
@@ -656,18 +728,19 @@ $("#hBack").onclick = goBack;
 })();
 document.fonts && document.fonts.ready.then(() => fitTitle());
 function setKind(n, push){
-  NOTES = n; st.cat = "all"; st.f = {}; st.shown = CONFIG.perPage;
-  const h = HERO[n ? "notes" : "ppt"];
+  KIND = n === true ? "notes" : n === false || !HERO[n] ? "ppt" : n;   /* purana true/false bhi chalta hai */
+  NOTES = KIND === "notes"; BOOKS = KIND === "books"; st.cat = "all"; st.sub = ""; st.f = {}; st.shown = CONFIG.perPage;
+  const h = HERO[KIND];
   $("#hTitle").innerHTML = h.title; fitTitle(); heroLines(h.text); $("#q").placeholder = h.q;
   $("#hPerks").innerHTML = h.perks.map(t => `<span>${icon("i-check")}${esc(t)}</span>`).join("");
-  document.querySelectorAll(".kind button").forEach(b => { const on = (b.dataset.kind === "notes") === n; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-  document.title = (n ? "Study Notes" : "Ready to Use PPTs") + " — PPT Store";
+  document.querySelectorAll(".kind button").forEach(b => { const on = b.dataset.kind === KIND; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  document.title = (NOTES ? "Study Notes" : BOOKS ? "Books" : "Ready to Use PPTs") + " — PPT Store";
   drawSamples();
   $("#more").textContent = `Load more ${W().many}`;
   /* URL saaf: page dobara khulne / refresh par hamesha Ready PPTs hi khule */
   if (push) history.replaceState(null, "", location.pathname);
 }
-document.querySelector(".kind").onclick = e => { const b = e.target.closest("button"); if (!b) return; setKind(b.dataset.kind === "notes", true); render(); };
+document.querySelector(".kind").onclick = e => { const b = e.target.closest("button"); if (!b) return; setKind(b.dataset.kind, true); render(); };
 
 /* ---------- FILTERS ---------- */
 const PRICE = [[29,"₹29 tak"],[49,"₹49 tak"],[99,"₹99 tak"],[199,"₹199 tak"],[Infinity,"₹199 se zyada"]];
@@ -677,35 +750,44 @@ const SUBJ_ALL = ["Hindi","English","Maths","Science","Physics","Chemistry","Bio
 const FILTERS = [
   { key:"level",   label:"Class",    nl:"Class / Exam", get:p => lv(p), all:CLASS_ALL, order:v => { const m = /Class (\d+)/.exec(v); return m ? +m[1] : 99; } },
   { key:"subject", label:"Subject",  get:p => arr(p.subject), all:SUBJ_ALL },
-  { key:"lang",    label:"Language", get:p => p.lang === "Both" ? ["Hindi + English","Hindi","English"] : [p.lang], fixed:["Hindi","English","Hindi + English"], ppt:true },
+  { key:"lang",    label:"Language", get:p => p.lang === "Both" ? ["Hindi + English","Hindi","English"] : [p.lang], fixed:["Hindi","English","Hindi + English"], ppt:true, bk:true },
   { key:"board",   label:"Board",    nl:"Board / Exam", get:p => brd(p) },
   { key:"theme",   label:"Theme",    get:p => [p.theme === "Light" ? "☀️ Light" : "🌙 Dark"], ppt:true },
   { key:"style",   label:"Style",    get:p => [p.anim ? "Animated" : "Without Animation"], ppt:true },
-  { key:"price",   label:"Price",    get:p => PRICE.filter(b => p.price <= b[0]).map(b => b[1]), fixed:PRICE.map(b => b[1]) }
+  { key:"price",   label:"Price",    get:p => PRICE.filter(b => p.price <= b[0]).map(b => b[1]), fixed:PRICE.map(b => b[1]), bk:true }
 ];
 const matchQ = p => { const q = st.q.trim().toLowerCase(); if (!q) return true;
-  const hay = [p.title, p.desc, p.subject, langOf(p), ...lv(p), ...brd(p)].join(" ").toLowerCase();
+  const hay = [p.title, p.desc, p.subject, langOf(p), ...lv(p), ...brd(p), isBook(p) ? bkLabel(p) : ""].join(" ").toLowerCase();
   return q.split(/\s+/).every(w => hay.includes(w)); };
-const matchF = (p, skip) => FILTERS.every(f => f.key === skip || (NOTES && f.ppt) || !st.f[f.key] || f.get(p).includes(st.f[f.key]));
+const fOn = f => BOOKS ? !!f.bk : !(NOTES && f.ppt);   /* Books mein sirf Language + Price; category upar ke buttons se */
+const matchF = (p, skip) => FILTERS.every(f => f.key === skip || !fOn(f) || !st.f[f.key] || f.get(p).includes(st.f[f.key]));
 const MEDIUM = [["Hindi","Hindi Medium"],["English","English Medium"],["Both","Hindi + English"]];
-const matchC = p => (!st.menu || arr(p.board).includes(st.menu)) && (st.cat === "all" || (st.cat.startsWith("m:") ? p.lang === st.cat.slice(2) : p.cat === st.cat || (st.cat === "anim" && p.anim)));
+const matchC = p => (!st.menu || arr(p.board).includes(st.menu)) && (st.cat === "all" || (st.cat.startsWith("b:") ? (b => b.c === st.cat.slice(2) && (!st.sub || b.s === st.sub))(bookOf(p))
+  : st.cat.startsWith("m:") ? p.lang === st.cat.slice(2) : p.cat === st.cat || (st.cat === "anim" && p.anim)));
 /* Har baar page khulne par PPTs naye random order mein (render dobara hone par order wahi rahe) */
 const RND = new Map(), rnd = p => RND.get(p.id) ?? (RND.set(p.id, Math.random()), RND.get(p.id));
 const SORTS = { random:(a,b) => rnd(a) - rnd(b), popular:(a,b) => b.sales - a.sales || b.added - a.added, low:(a,b) => a.price - b.price, high:(a,b) => b.price - a.price, new:(a,b) => b.added - a.added };
 
 function renderCats(){
   const V = VIEW(), used = NOTES ? MEDIUM.map(([v,t]) => ({ id:"m:" + v, name:`${t} (${V.filter(p => p.lang === v).length})` })).filter(c => !c.name.endsWith("(0)"))
+    : BOOKS ? BOOK_CATS.map(c => ({ id:"b:" + c.id, name:`${c.e} ${c.name} (${V.filter(p => bookOf(p).c === c.id).length})`, hi:c.hi }))   /* 6 category hamesha dikhein */
     : [];
   /* Ready PPTs mein Educational / Business wale button nahi: Class aur Subject se hi chunte hain */
-  $("#cats").parentElement.hidden = !NOTES;
+  $("#cats").parentElement.hidden = KIND === "ppt";
   $("#cats").innerHTML = [{id:"all",name:`${W().all} (${V.length})`}, ...used]
-    .map(c => `<button class="${st.cat === c.id ? "on" : ""}" data-cat="${c.id}">${esc(c.name)}</button>`).join("");
+    .map(c => `<button class="${st.cat === c.id ? "on" : ""}" data-cat="${c.id}"${c.hi ? ` title="${esc(c.hi)}"` : ""}>${esc(c.name)}</button>`).join("");
+  /* Books: category chuni ho to uske andar ke type (Novel, NEET, Coloring Books…) */
+  const bc = BOOKS && st.cat.startsWith("b:") && BOOK_CATS.find(c => c.id === st.cat.slice(2)), sb = $("#subcats");
+  sb.hidden = !bc;
+  sb.innerHTML = bc ? `<span class="sc-h">${esc(bc.hi)}:</span>` + [["", "All " + bc.name], ...bc.sub].map(([id, t]) => { const n = V.filter(p => { const b = bookOf(p); return b.c === bc.id && (!id || b.s === id); }).length;
+      return `<button class="${st.sub === id ? "on" : ""}" data-sub="${esc(id)}">${esc(t)} (${n})</button>`; }).join("") : "";
 }
-$("#cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.cat = b.dataset.cat; st.shown = CONFIG.perPage; render(); };
+$("#cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.cat = b.dataset.cat; st.sub = ""; st.shown = CONFIG.perPage; render(); };
+$("#subcats").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.sub = b.dataset.sub; st.shown = CONFIG.perPage; render(); };
 
 function renderFilters(){
   const V = VIEW();
-  $("#filters").innerHTML = FILTERS.filter(f => !(NOTES && f.ppt)).map(f => {
+  $("#filters").innerHTML = FILTERS.filter(fOn).map(f => {
     const base = V.filter(p => matchC(p) && matchQ(p) && matchF(p, f.key));
     let vals = f.fixed || [...new Set([...(f.all || []), ...V.flatMap(f.get)])];
     if (f.order) vals = [...vals].sort((a,b) => f.order(a) - f.order(b) || a.localeCompare(b));
@@ -716,7 +798,7 @@ function renderFilters(){
       vals.map(v => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(v)} (${base.filter(p => f.get(p).includes(v)).length})</option>`).join("")}</select></label>`;
   }).join("") + `<label class="fsel"><span>Sort by</span><select id="sort">${[["random","Random Mix"],["popular","Most Popular"],["low","Price: Low to High"],["high","Price: High to Low"],["new","Newest"]]
       .map(([v,t]) => `<option value="${v}" ${st.sort === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
-  const n = Object.values(st.f).filter(Boolean).length + (st.cat !== "all" ? 1 : 0);
+  const n = Object.values(st.f).filter(Boolean).length + (st.cat !== "all" ? 1 : 0) + (st.sub ? 1 : 0);
   $("#fcount").textContent = n ? `(${n})` : "";
   $("#clear").hidden = !(n || st.q);
 }
@@ -759,21 +841,23 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
 function card(p){
   const off = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0, inCart = cart.includes(p.id);
   return `<article class="card">
-    <button class="thumb" style="${thumbStyle(p)}"${cardPics(p).length > 1 ? ` data-wipe="${p.id}"` : ""} onclick="openPreview(${p.id})" aria-label="Preview ${esc(p.title)}">
+    <button class="thumb" style="${thumbStyle(p)}"${cardPics(p).length > 1 ? ` data-wipe="${p.id}"` : ""} onclick="PV_FROM=null;openPreview(${p.id})" aria-label="Preview ${esc(p.title)}">
       ${ribbon(p.badge || (p.type === "zip" ? "pack" : ""))}${p.thumb ? "" : `<span class="gt">${esc(p.title)}</span>`}
-      ${!isNote(p) && p.type !== "pdf" ? PPT_LOGO : ""}
+      ${!tall(p) && p.type !== "pdf" ? PPT_LOGO : ""}
       <span class="peek">👁 Preview</span>
-      ${isNote(p) ? `<span class="sl-badge">📄 A4 PDF${p.slides ? ` · ${p.slides} Pages` : ""}</span>` : p.slides ? `<span class="sl-badge">${icon("i-layers")}${p.slides} Slides</span>` : p.type === "pdf" ? `<span class="sl-badge">PDF</span>` : ""}
+      ${isBook(p) ? `<span class="sl-badge">📄 PDF eBook${p.slides ? ` · ${p.slides} Pages` : ""}</span>` : isNote(p) ? `<span class="sl-badge">📄 A4 PDF${p.slides ? ` · ${p.slides} Pages` : ""}</span>` : p.slides ? `<span class="sl-badge">${icon("i-layers")}${p.slides} Slides</span>` : p.type === "pdf" ? `<span class="sl-badge">PDF</span>` : ""}
     </button>
     <div class="c-body">
-      ${soldTag(p)}
+      <div class="srow">${soldTag(p)}${favBtn(p.id)}</div>
       <h3>${esc(p.title)}</h3>
+      ${isBook(p) ? `<span class="pdfpill">📄 PDF eBook · hard copy nahi</span>` : ""}
       <p>${esc(p.desc)}</p>
-      <div class="tags">${[langOf(p), ...lv(p).filter(l => l !== "Other"), p.subject, p.anim ? "Animated" : ""].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="tags">${(isBook(p) ? [bkLabel(p), langTxt(p.lang), ...lv(p).filter(l => l !== "Other"), p.subject] : [langOf(p), ...lv(p).filter(l => l !== "Other"), p.subject, p.anim ? "Animated" : ""]).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <div class="price"><b>${inr(p.price)}</b>${off ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
-      <div class="acts">
+      <div class="acts${isBook(p) ? " nocus" : ""}">
         <button class="btn btn-ghost btn-sm add ${inCart ? "added" : ""}" onclick="toggleCart(${p.id})" aria-label="${inCart ? "In cart" : "Add to cart"}" title="${inCart ? "Cart mein hai" : "Add to Cart"}">${icon(inCart ? "i-check" : "i-bag","width:16px")}<span class="lbl">${inCart ? "In Cart" : "Add to Cart"}</span></button>
-        <a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(p.title)}${p.thumb ? "&img=" + encodeURIComponent(p.thumb) : ""}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(p.title)}">${icon("i-pen","width:15px")}<span>Custom</span></a>
+        ${isBook(p) ? "" : `<a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(p.title)}${p.thumb ? "&img=" + encodeURIComponent(p.thumb) : ""}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(p.title)}">${icon("i-pen","width:15px")}<span>Custom</span></a>`}
+        <button class="btn btn-ghost btn-sm shr" onclick="sharePpt(${p.id},event)" aria-label="Share ${esc(p.title)}" title="Share">${icon("i-share","width:16px")}</button>
         <button class="btn btn-gold btn-sm" onclick="buyNow(${p.id})">${icon("i-dl","width:15px")}Buy Now</button>
       </div>
     </div></article>`;
@@ -803,7 +887,7 @@ function adminBundles(){
   });
 }
 function makeBundles(){
-  if (NOTES) return [];
+  if (KIND !== "ppt") return [];
   const own = adminBundles(), taken = new Set(own.map(b => [b.cls, b.subject, b.lang].join("|")));
   const g = {};
   VIEW().forEach(p => {
@@ -828,10 +912,8 @@ function makeBundles(){
 }
 function bundleCard(b, k){
   const off = b.mrp > b.price ? Math.round((1 - b.price / b.mrp) * 100) : 0;
-  const allIn = b.ids.every(id => cart.includes(id)), board = b.boards.join(" / ") || "—";
+  const allIn = b.ids.every(id => cart.includes(id));
   const covers = b.items.map((p, j) => `<span class="bsl" data-p="${j < 4 ? j : "x"}" style="${thumbStyle(p)}">${p.thumb ? "" : `<span class="gt">${esc(p.title)}</span>`}</span>`).join("");
-  const spec = [["Product Type","Complete Subject"],["Board",board],["Class",b.cls.replace(/^class\s*/i,"") || "—"],["Subject",b.subject],["Chapters",b.items.length],
-    ["Slides",b.slides ? b.slides.toLocaleString("en-IN") : "—"],["Language",langTxt(b.lang)],["Format","Editable PPT"]];
   return `<article class="bcard">
     <button class="bstage" data-bund="${k}" onclick="openBundle(${k})" aria-label="${esc(b.title)}: saare chapters dekhein">
       <span class="bbadges"><span>COMPLETE SUBJECT</span>${off ? `<span class="bv">BEST VALUE</span>` : ""}</span>
@@ -840,15 +922,13 @@ function bundleCard(b, k){
     </button>
     <div class="bbody">
       <h3>${esc(b.title)}</h3>
-      <div class="bsub">${esc(board)} | ${esc(langTxt(b.lang))} Medium | ${b.items.length} Chapters</div>
-      <div class="tags">${[`${b.items.length} Chapters`, b.slides ? `${b.slides} Slides` : "", "Editable Slides", b.anim ? "Animated" : ""].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      <dl class="bspec">${spec.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <div class="price"><b>${inr(b.price)}</b>${off ? `<s>${inr(b.mrp)}</s><em>${off}% OFF</em><span class="bsave">Save ${inr(b.mrp - b.price)}</span>` : ""}</div>
+      <div class="bsub">${esc(langTxt(b.lang))} Medium · ${b.items.length} Chapters${b.slides ? ` · ${b.slides.toLocaleString("en-IN")} Slides` : ""}</div>
+      <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="bacts">
-        <button class="btn btn-ghost btn-sm" onclick="openBundle(${k})">${icon("i-layers","width:15px")}View All Chapters</button>
+        <button class="btn btn-gold btn-sm bbuy" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy</button>
+        <button class="btn btn-ghost btn-sm" onclick="openBundle(${k})" aria-label="Saare chapters dekhein" title="Saare chapters dekhein">${icon("i-layers","width:15px")}<span class="bl">Chapters</span></button>
         <button class="btn btn-ghost btn-sm add ${allIn ? "added" : ""}" onclick="bundleCart(${k})" aria-label="${allIn ? "Bundle cart se hatayein" : "Poora bundle cart mein daalein"}" title="${allIn ? "Cart mein hai" : "Add Bundle to Cart"}">${icon(allIn ? "i-check" : "i-bag","width:16px")}</button>
         <a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(b.title)}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(b.title)}">${icon("i-pen","width:15px")}</a>
-        <button class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Complete Bundle</button>
       </div>
     </div></article>`;
 }
@@ -856,8 +936,14 @@ function renderBundles(list){
   const box = $("#bundles"), seen = new Set(list.map(p => p.id));
   BUNDLES = makeBundles().filter(b => b.ids.some(id => seen.has(id)));
   box.hidden = !BUNDLES.length;
-  box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Poore subject ke saare chapters ek saath, ek hi payment mein.</p></div>
-    <div class="bgrid">${BUNDLES.map(bundleCard).join("")}</div>` : "";
+  const SUBJ = { "गणित":"maths", "math":"maths", "mathematics":"maths", "विज्ञान":"science", "हिंदी":"hindi", "hindi":"hindi", "अंग्रेजी":"english", "सामाजिक विज्ञान":"sst", "social science":"sst",
+    "भौतिकी":"physics", "रसायन":"chemistry", "जीव विज्ञान":"biology", "मानसिक योग्यता":"mental ability" };
+  const sk = b => { const x = String(b.subject || "").trim().toLowerCase(); return SUBJ[x] || x; }, ck = b => (String(b.cls).match(/\d+/) || [b.cls])[0];
+  const rows = [], at = {};
+  BUNDLES.forEach((b, k) => { const key = ck(b) + "|" + sk(b); if (!(key in at)) { at[key] = rows.length; rows.push({ b, ks:[] }); } rows[at[key]].ks.push(k); });
+  box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Poore subject ke saare chapters, ek payment mein.</p></div>
+    <div class="bgroups">${rows.map(r => `<div class="brow"><h3 class="brh">${esc(r.b.cls)} · ${esc(r.b.subject)}${r.ks.length > 1 ? `<small>${r.ks.length} ↔</small>` : ""}</h3>
+      <div class="btrack">${r.ks.map(k => bundleCard(BUNDLES[k], k)).join("")}</div></div>`).join("")}</div>` : "";
   BSTK.k = {};
 }
 function bundleCart(k){
@@ -872,16 +958,16 @@ function buyBundle(k){
   hideModal("previewModal"); openPay(b.ids);
 }
 function openBundle(k){
-  const b = BUNDLES[k]; if (!b) return;
+  const b = BUNDLES[k]; if (!b) return; PV_FROM = null;
   const off = b.mrp > b.price ? Math.round((1 - b.price / b.mrp) * 100) : 0;
   $("#previewBody").innerHTML = `<div class="m-info">
     <span class="bbadges" style="position:static"><span>COMPLETE SUBJECT</span>${off ? `<span class="bv">BEST VALUE</span>` : ""}</span>
     <h3>${esc(b.title)}</h3>
     <p>${b.items.length} chapters · ${b.slides ? b.slides + " slides · " : ""}${esc(langTxt(b.lang))} Medium${b.boards.length ? " · " + esc(b.boards.join(" / ")) : ""}. Kisi bhi chapter par click karke uski slides dekhein.</p>
-    <div class="chs">${b.items.map((p, j) => `<button type="button" class="ch" onclick="openPreview(${p.id || b.pid})"><i>${j + 1}</i><span class="mini" style="${thumbStyle(p)}"></span>
+    <div class="chs">${b.items.map((p, j) => `<button type="button" class="ch" onclick="PV_FROM=${k};openPreview(${p.id || b.pid})"><i>${j + 1}</i><span class="mini" style="${thumbStyle(p)}"></span>
       <span><b>${esc(String(p.title).replace(/_/g, " "))}</b><small>${p.slides ? p.slides + " slides · " : ""}👁 Preview</small></span><span>${b.manual ? "" : `<small>${inr(p.price)}</small>`}</span></button>`).join("")}</div>
     <div class="m-buy">
-      <div class="price"><b>${inr(b.price)}</b>${off ? `<s>${inr(b.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
+      <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="grow"><button class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Complete Bundle</button></div>
     </div></div>`;
   showModal("previewModal");
@@ -905,10 +991,11 @@ function render(){
   const V = VIEW(), w = W();
   const list = V.filter(p => matchC(p) && matchQ(p) && matchF(p)).sort(SORTS[st.sort]);
   const show = list;   // saare cards ek saath, "Load more" button nahi
-  $("#grid").classList.toggle("notes", NOTES);
-  $("#resultTxt").textContent = V.length ? "K-12" : "";
-  const grid = NOTES ? show : show.filter(p => !isZipP(p));
+  $("#grid").classList.toggle("notes", KIND !== "ppt"); $("#grid").classList.toggle("books", BOOKS);
+  $("#resultTxt").textContent = V.length && !BOOKS ? "K-12" : "";
+  const grid = KIND !== "ppt" ? show : show.filter(p => !isZipP(p));
   $("#grid").innerHTML = grid.length ? grid.map(card).join("") : show.length ? ""
+    : BOOKS ? `<div class="empty"><b>${V.length ? "Is category mein abhi koi Book nahi hai" : "Books jald aa rahi hain"}</b>Doosri category dekhiye, ya WhatsApp par apni pasand ki kitab maangiye. <a class="clear" href="${waURL("Hi PPT Store! Mujhe ye Book chahiye: ")}" target="_blank" rel="noopener">WhatsApp par poochhein →</a></div>`
     : NOTES ? `<div class="empty"><b>${V.length ? "Is filter mein koi Notes nahi mile" : "Notes jald aa rahe hain"}</b>Tab tak Ready PPTs dekhiye, ya WhatsApp par apne chapter ke notes maangiye. <button class="clear" type="button" onclick="setKind(false,true);render()">Ready PPTs dekhein →</button></div>`
     : `<div class="empty"><b>${V.length ? "Is filter mein koi PPT nahi mili" : "Ready PPTs jald aa rahi hain"}</b>Filter badal kar dekhiye, ya apni custom PPT banwaiye. <a class="clear" href="order.html">PPT Order Now →</a></div>`;
   renderBundles(list);
@@ -968,12 +1055,13 @@ function buyNow(id){
 function renderCart(){
   const items = cart.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
   $("#cartCount").textContent = items.length; $("#cartCount").dataset.n = items.length;
-  $("#cartBody").innerHTML = items.length ? items.map(p => `<div class="ci"><span class="mini${isNote(p) ? " a4" : ""}" style="${thumbStyle(p)}"></span>
-      <div><b>${esc(p.title)}</b><small>${inr(p.price)}</small></div>
+  $("#cartBody").innerHTML = items.length ? items.map(p => `<div class="ci"><span class="mini${tall(p) ? " a4" : ""}" style="${thumbStyle(p)}"></span>
+      <div><b>${esc(p.title)}</b><small>${isBook(p) ? "📄 PDF eBook (hard copy nahi) · " : ""}${inr(p.price)}</small></div>
       <button onclick="toggleCart(${p.id})" aria-label="Remove ${esc(p.title)}">${icon("i-trash")}</button></div>`).join("")
     : `<div class="empty" style="padding:40px 10px"><b>Cart khaali hai</b>PPT par "Add to Cart" dabaiye.</div>`;
   const total = items.reduce((s,p) => s + p.price, 0);
   $("#cartTotal").textContent = inr(total);
+  $("#cartBook").hidden = !items.some(isBook);
   $("#checkout").innerHTML = `${icon("i-card")} ${items.length ? `Proceed to Pay ${inr(total)}` : "Checkout"}`;
   $("#checkout").disabled = !items.length; $("#checkout").style.opacity = items.length ? 1 : .5;
 }
@@ -1000,31 +1088,75 @@ const FREE_N = 8;
 const pvSlots = (pics, n, full) => { const src = full && full.some(Boolean) ? full : pics, N = Math.max(n || 0, src.length); if (!src.length) return [];
   return Array.from({ length:N }, (_, k) => ({ src:src[k] || "", lock:k >= FREE_N || !src[k] })); };
 const PVS = {}, PVS_V = {};
-const pvsFetch = id => PVS[id] || (PVS[id] = !SCRIPT ? Promise.resolve([]) : fetch(SCRIPT + "?action=pvsGet&id=" + encodeURIComponent(id)).then(r => r.json()).then(j => j && j.ok && Array.isArray(j.imgs) ? j.imgs : []).catch(() => []));
-let pv = { p:null, k:0, slots:[] };
+const pvsFetch = id => PVS[id] || (PVS[id] = !SCRIPT ? Promise.resolve([]) : laFeed("pvsGet", id).then(j => j && j.ok && Array.isArray(j.imgs) ? j.imgs : []).catch(() => []));
+let pv = { p:null, k:0, slots:[] }, PV_FROM = null;   /* PV_FROM: bundle se khula chapter (Back = chapter list) */
+/* Share (website changes #10): click karte hi link copy + chhota box: chapter ki slide, naam, link,
+   aur sirf WhatsApp / Telegram. Link /ppt/<id>-<naam> wala hai — WhatsApp par usi chapter ki slide ki photo dikhti hai,
+   aur kholne par seedha yahi PPT ka preview khulta hai. */
+const slugT = t => String(t || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+const shareUrl = p => { const live = /pptstore\.in$/.test(location.hostname);
+  return live ? `${location.origin}/ppt/${p.id}-${slugT(p.title)}?s=1` : location.origin + location.pathname + "?id=" + p.id + (KIND !== "ppt" ? "&type=" + KIND : ""); };
+function copyTxt(t){
+  if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => false);
+  const x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(x); x.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e) {} x.remove(); return Promise.resolve(ok);
+}
+function sharePpt(id, ev){
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  const url = shareUrl(p), text = `${p.title} — ${inr(p.price)} | PPT Store`, pic = (p.previews || [])[0] || p.thumb || "";
+  let bx = $("#shareBox"); if (!bx) { bx = document.createElement("div"); bx.id = "shareBox"; bx.setAttribute("role", "dialog"); bx.setAttribute("aria-label", "Share"); document.body.appendChild(bx);
+    document.addEventListener("click", e => { if (bx.classList.contains("on") && !e.target.closest("#shareBox,.shr")) bx.classList.remove("on"); });
+    addEventListener("scroll", () => bx.classList.remove("on"), { passive:true }); }
+  bx.innerHTML = `<div class="sh-row"><i style="${pic ? `background-image:${cssUrl(pic)}` : thumbStyle(p)}"></i><div><b>${esc(p.title)}</b><small>${esc(url.replace(/^https?:\/\//, ""))}</small></div>
+      <button type="button" class="sh-cp" title="Copy link" aria-label="Copy link">${icon("i-link","width:16px")}</button></div>
+    <div class="sh-go"><a class="sh-wa" href="${waShare(text + "\n" + url)}" target="_blank" rel="noopener">${icon("i-msg","width:16px")}WhatsApp</a><a class="sh-tg" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><svg class="i" style="width:16px" viewBox="0 0 24 24"><path d="m22 3-20 8 6 2.5M22 3l-4 18-9.9-8.4M22 3 8 13.5V19l3.4-3.3"/></svg>Telegram</a></div>`;
+  /* Poori link wali line par click = link copy; button par ✓ Copied dikhe */
+  const row = bx.querySelector(".sh-row"), cpd = ok => { row.classList.toggle("ok", !!ok); bx.querySelector(".sh-cp").innerHTML = ok ? icon("i-check","width:16px") : icon("i-link","width:16px");
+    bx.querySelector(".sh-row small").textContent = ok ? "✓ Link copied" : url.replace(/^https?:\/\//, ""); if (ok) setTimeout(() => { if (row.isConnected) cpd(false); }, 2500); };
+  row.onclick = () => copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copy ho gaya" : "Copy nahi hua"); });
+  const btn = ev && ev.currentTarget || (ev && ev.target && ev.target.closest(".shr")), r = btn ? btn.getBoundingClientRect() : null, W = Math.min(340, innerWidth - 16);
+  bx.style.width = W + "px";
+  if (r && innerWidth > 560) { bx.style.left = Math.max(8, Math.min(innerWidth - W - 8, r.right - W)) + "px"; bx.style.top = (r.bottom + 8 + 150 > innerHeight ? r.top - 8 - 132 : r.bottom + 8) + "px"; bx.style.bottom = ""; }
+  else { bx.style.left = ((innerWidth - W) / 2) + "px"; bx.style.top = ""; bx.style.bottom = "14px"; }
+  bx.classList.add("on");
+  copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copy ho gaya" : "Link par click karke copy karein"); });
+}
+const waShare = m => `https://wa.me/?text=${encodeURIComponent(m)}`;
+/* Favourite (♡) aur Recently Viewed: My Account mein dikhte hain (isi phone par yaad) */
+const favs = () => { try { return JSON.parse(localStorage.getItem("la_fav") || "[]"); } catch(e) { return []; } };
+const favBtn = (id, cls = "fav") => { const on = favs().includes(id); return `<button type="button" class="${cls} fv${on ? " on" : ""}" data-fav="${id}" onclick="event.stopPropagation();toggleFav(${id})" aria-pressed="${on}" aria-label="${on ? "Favourite se hatayein" : "Favourite mein save karein"}" title="${on ? "Saved ❤️" : "Save (Favourite)"}">${on ? "❤️" : "🤍"}</button>`; };
+function toggleFav(id){
+  let f = favs(); const on = !f.includes(id); f = on ? [id, ...f].slice(0, 100) : f.filter(x => x !== id);
+  try { localStorage.setItem("la_fav", JSON.stringify(f)); } catch(e) {}
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => { b.classList.toggle("on", on); b.textContent = on ? "❤️" : "🤍"; b.setAttribute("aria-pressed", on); b.title = on ? "Saved ❤️" : "Save (Favourite)"; });
+  toast(on ? "❤️ Favourite mein save — My Account mein dikhegi" : "Favourite se hata diya");
+}
+function seen(id){ try { const L = JSON.parse(localStorage.getItem("la_recent") || "[]").filter(x => x.id !== id); L.unshift({ id, t:Date.now() }); localStorage.setItem("la_recent", JSON.stringify(L.slice(0, 30))); } catch(e) {} }
 function openPreview(id, full){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  if (!full) seen(id);
   const imgs = p.previews && p.previews.length ? p.previews : (p.thumb ? [p.thumb] : []);
   if (!full && PVS_V[id]) full = PVS_V[id];
-  const slots = pvSlots(imgs, +p.slides || 0, full), N = slots.length, all = !!(full && full.some(Boolean));
-  pv = { p, k:0, slots };
+  const slots = pvSlots(imgs, +p.slides || 0, full), N = slots.length, all = !!(full && full.some(Boolean)), bk = PV_FROM != null && BUNDLES[PV_FROM];
+  pv = { p, k:0, slots, bl:!!bk };
   const off = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
-  $("#previewBody").innerHTML = `
-    <div class="stage${isNote(p) ? " a4" : ""}" id="stage" style="${imgs.length ? "" : thumbStyle(p)}">
+  $("#previewBody").innerHTML = `${bk ? `<button type="button" class="pv-back" onclick="openBundle(${PV_FROM})">${icon("i-left","width:15px")}Back to chapters</button>` : ""}
+    <div class="stage${tall(p) ? " a4" : ""}${bk && slots[0] && slots[0].lock ? " bl" : ""}" id="stage" style="${imgs.length ? "" : thumbStyle(p)}">
       ${imgs.length ? `<img id="stageImg" src="${esc(slots[0].src || imgs[0])}" alt="${esc(p.title)} slide 1">` : `<span class="gt" style="position:absolute;inset:auto 20px 20px;color:#fff;font:700 1.5rem 'Space Grotesk','Hind'">${esc(p.title)}</span>`}
-      <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>Poori ${N} ${isNote(p) ? "pages" : "slides"} ke liye kharidein</span><button type="button" class="btn btn-gold btn-sm" onclick="hideModal('previewModal');buyNow(${p.id})">${icon("i-dl","width:15px")}Buy ${inr(p.price)}</button></div>
+      <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>Poori ${N} ${tall(p) ? "pages" : "slides"} ke liye kharidein</span><button type="button" class="btn btn-gold btn-sm" onclick="hideModal('previewModal');buyNow(${p.id})">${icon("i-dl","width:15px")}Buy ${inr(p.price)}</button></div>
       ${N > 1 ? `<button class="s-nav s-prev" onclick="slide(-1)" aria-label="Previous slide">${icon("i-left")}</button><button class="s-nav s-next" onclick="slide(1)" aria-label="Next slide">${icon("i-right")}</button><span class="s-pos" id="spos">1 / ${N}</span>` : ""}
     </div>
-    ${N > 1 ? `<div class="strip${isNote(p) ? " a4" : ""}">${slots.map((x,k) => `<button class="${k ? "" : "on"}${x.lock ? " lk" : ""}" onclick="slide(${k},true)" aria-label="${isNote(p) ? "Page" : "Slide"} ${k+1}${x.lock ? " (locked)" : ""}">${x.src ? `<img src="${esc(x.src)}" alt="" loading="lazy">` : ""}<span>${k+1}</span></button>`).join("")}</div>` : ""}
+    ${N > 1 ? `<div class="strip${tall(p) ? " a4" : ""}${bk ? " bl" : ""}">${slots.map((x,k) => `<button class="${k ? "" : "on"}${x.lock ? " lk" : ""}" onclick="slide(${k},true)" aria-label="${tall(p) ? "Page" : "Slide"} ${k+1}${x.lock ? " (locked)" : ""}">${x.src ? `<img src="${esc(x.src)}" alt="" loading="lazy">` : ""}<span>${k+1}</span></button>`).join("")}</div>` : ""}
     <div class="m-info">
       ${soldTag(p)}
-      <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
-      <div class="tags">${(isNote(p) ? [p.slides ? `${p.slides} Pages` : "", "A4 size PDF", "Print ready", langOf(p), ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p)] : [p.slides ? `${p.slides} Slides` : "", langTxt(p.lang), `${p.theme} Theme`, ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p), p.type === "pdf" ? "PDF file" : p.type === "zip" ? "📦 PPT Bundle (ZIP)" : "16:9 HD", p.type === "pdf" || p.type === "zip" ? "" : "Editable .pptx"]).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      ${N && all ? `<p style="font-size:.78rem;color:var(--dim)">👀 Poora chapter preview: saari ${N} ${isNote(p) ? "pages" : "slides"} dekhein · ${isNote(p) ? "PDF" : "editable file"} kharidne ke baad download hogi.</p>` : N ? `<p style="font-size:.78rem;color:var(--dim)">🔒 ${slots.filter(x => !x.lock).length} ${isNote(p) ? "page" : "slides"} free preview · baaki ${slots.filter(x => x.lock).length} kharidne ke baad khulengi (kul ${N}).</p>` : ""}
+      <h3>${esc(p.title)}</h3>${isBook(p) ? pdfNote() : ""}<p>${esc(p.desc)}</p>
+      <div class="tags">${(isBook(p) ? [bkLabel(p), p.slides ? `${p.slides} Pages` : "", "PDF eBook", langTxt(p.lang), ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p)] : isNote(p) ? [p.slides ? `${p.slides} Pages` : "", "A4 size PDF", "Print ready", langOf(p), ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p)] : [p.slides ? `${p.slides} Slides` : "", langTxt(p.lang), `${p.theme} Theme`, ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p), p.type === "pdf" ? "PDF file" : p.type === "zip" ? "📦 PPT Bundle (ZIP)" : "16:9 HD", p.type === "pdf" || p.type === "zip" ? "" : "Editable .pptx"]).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      ${N && all ? `<p style="font-size:.78rem;color:var(--dim)">👀 Poora chapter preview: saari ${N} ${tall(p) ? "pages" : "slides"} dekhein · ${tall(p) ? "PDF" : "editable file"} kharidne ke baad download hogi.</p>` : N ? `<p style="font-size:.78rem;color:var(--dim)">🔒 ${slots.filter(x => !x.lock).length} ${isNote(p) ? "page" : "slides"} free preview · baaki ${slots.filter(x => x.lock).length} kharidne ke baad khulengi (kul ${N}).</p>` : ""}
       <div class="m-buy">
         <div class="price"><b>${inr(p.price)}</b>${off ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
         <div class="grow">
           <button class="btn btn-ghost btn-sm" onclick="toggleCart(${p.id});hideModal('previewModal')">${cart.includes(p.id) ? "Remove from Cart" : "+ Add to Cart"}</button>
+          ${favBtn(p.id, "btn btn-ghost btn-sm")}<button class="btn btn-ghost btn-sm shr" onclick="sharePpt(${p.id},event)" aria-label="Share" title="Share">${icon("i-share","width:16px")}</button>
           <button class="btn btn-gold btn-sm" onclick="hideModal('previewModal');buyNow(${p.id})">${icon("i-dl","width:15px")}Buy Now</button>
         </div>
       </div>
@@ -1035,9 +1167,12 @@ function openPreview(id, full){
 function slide(d, abs){
   const sl = pv.slots, N = sl.length; if (N < 2) return;
   pv.k = (((abs ? d : pv.k + d) % N) + N) % N; const x = sl[pv.k];
-  $("#stageImg").hidden = !x.src; if (x.src) $("#stageImg").src = x.src; $("#stageImg").alt = `${pv.p.title} slide ${pv.k+1}`;
-  $("#stage").classList.toggle("lk", x.lock); $("#lkCta").hidden = !x.lock;
-  if (x.lock) $("#lkT").textContent = `🔒 ${isNote(pv.p) ? "Page" : "Slide"} ${pv.k+1} locked`;
+  /* Locked slide: asli slide dikhe + Buy patti. Poore chapter ki photo abhi na bani ho to koi free slide dhundhli peeche (khaali dabba nahi) */
+  const free = sl.filter(y => y.src && !y.lock), src = x.src || (free.length ? free[pv.k % free.length].src : "");
+  $("#stageImg").hidden = !src; if (src) $("#stageImg").src = src; $("#stageImg").alt = `${pv.p.title} slide ${pv.k+1}`;
+  $("#stage").classList.toggle("nos", !x.src && !!src);
+  $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("bl", pv.bl && x.lock); $("#lkCta").hidden = !x.lock;
+  if (x.lock) $("#lkT").textContent = `🔒 ${tall(pv.p) ? "Page" : "Slide"} ${pv.k+1} locked`;
   $("#spos").textContent = `${pv.k+1} / ${N}`;
   document.querySelectorAll(".strip button").forEach((b,k) => b.classList.toggle("on", k === pv.k));
   const on = document.querySelector(".strip button.on"); if (on) on.scrollIntoView({ block:"nearest", inline:"nearest" });
@@ -1064,7 +1199,9 @@ const upiLink = (scheme, total) => `${scheme}?` + new URLSearchParams({ pa:CONFI
 function openPay(ids){
   payIds = ids.filter(id => PRODUCTS.some(p => p.id === id)); if (!payIds.length) return;
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id)); payTotal = items.reduce((s,p) => s + p.price, 0);
-  COUPON = null; $("#cpnBox").hidden = !SPAY; $("#cpnIn").value = ""; $("#cpnMsg").textContent = "";
+  const bks = items.filter(isBook); $("#payBook").hidden = !bks.length;
+  if (bks.length) $("#payBook").innerHTML = `📄 <b>Dhyan dein:</b> ${bks.length > 1 ? "Ye books" : `"${esc(bks[0].title)}"`} <b>PDF eBook</b> hai, <b>hard copy (chhapi hui kitab) nahi</b>. Payment ke baad sirf PDF download milegi, courier se kuch nahi aayega.`;
+  COUPON = null; $("#cpnBox").hidden = true;   /* Coupon box hataya (website changes #11) */ $("#cpnIn").value = ""; $("#cpnMsg").textContent = "";
   $("#payItems").innerHTML = items.map(p => `<div class="pi"><b>${esc(p.title)}</b><span>${inr(p.price)}</span></div>`).join("") + (items.length > 1 ? `<div class="pi tot"><span>Total</span><span>${inr(payTotal)}</span></div>` : "");
   const m = payMode(), u = CONFIG.upi || {}, hasId = /@/.test(u.id || ""), showApps = m !== "upi" || hasId;
   stopQr(); qrSt = { orderId:0, busy:false, timer:0 };
@@ -1088,9 +1225,61 @@ function openPay(ids){
   try { const s = JSON.parse(localStorage.getItem("la_buyer") || "{}"); ["payName","payEmail","payPhone"].forEach(k => { if (s[k] && !$("#"+k).value) $("#"+k).value = s[k]; }); } catch(e) {}
   $("#payAlert").hidden = true; ["p-name","p-phone","p-email"].forEach(id => $("#"+id).classList.remove("bad"));
   showModal("payModal"); $("#payModal .m-box").scrollTop = 0;
-  lockQr();
+  lockQr(); walletBox();
   if (m === "rzp" && !VPAY) makeQr();
 }
+/* ---------- Wallet se pay: login ho to balance dikhe, ek tap mein PPT ---------- */
+const WTOK = () => { try { return localStorage.getItem("la_acct") || ""; } catch(e) { return ""; } };
+const W_DEMO = () => !SCRIPT || !!window.claude;
+async function wCall(action, body){
+  if (!W_DEMO()) return postS(action, body);
+  let W = {}; try { W = JSON.parse(localStorage.getItem("la_wdemo") || "{}"); } catch(e) {}
+  if (!W.on) return { ok:true, loggedIn:false };
+  if (action === "walletMe") return { ok:true, loggedIn:true, wallet:true, balance:W.bal };
+  if (action === "walletBuy") { const t = body.items.map(id => PRODUCTS.find(p => p.id === id)).reduce((s, p) => s + p.price, 0);
+    if (t > W.bal) return { ok:false, low:true, need:t - W.bal, error:`Not enough wallet balance. Please add ₹${Math.ceil(t - W.bal)} or more.` };
+    W.bal -= t; W.h.push({ time:new Date().toISOString(), type:"Purchase", amount:-t, balance:W.bal, note:body.items.map(id => PRODUCTS.find(p => p.id === id).title).join(", ") }); localStorage.setItem("la_wdemo", JSON.stringify(W));
+    return { ok:true, paid:t, balance:W.bal, orderId:"WALLET-demo", links:body.items.map(id => { const p = PRODUCTS.find(x => x.id === id); return { title:p.title, url:p.slug ? `demo/ppt/${p.slug}.pptx` : "#" }; }) }; }
+  return { ok:false, error:"Demo" };
+}
+async function walletBox(){
+  const box = $("#walBox"); box.hidden = true; box.innerHTML = ""; $("#payMain").classList.remove("wmode");
+  if (!SPAY && !W_DEMO()) return;
+  const ids = payIds.slice(), t = WTOK();
+  if (t) { $("#payMain").classList.add("wmode"); box.hidden = false; box.innerHTML = `<p class="note" style="text-align:center;padding:24px 0">Loading wallet…</p>`; }
+  const me = (t || W_DEMO()) ? await wCall("walletMe", { token:t }) : { ok:true, loggedIn:false };
+  if (ids.join() !== payIds.join()) return;                                   // beech mein doosri PPT khul gayi
+  $("#payMain").classList.remove("wmode"); box.hidden = true; box.innerHTML = "";
+  if (!me.ok) return;                                                         // Wallet.gs abhi live nahi
+  if (!me.loggedIn || !me.wallet) { box.innerHTML = `<a class="wal-new" href="account.html#t=wallet">🎁 New user? <b>Get ₹100 free</b> in your wallet →</a>`; box.hidden = false; return; }
+  /* Wallet wala user: naam / mobile / email nahi poochhna, sirf Confirm */
+  const items = payIds.map(id => PRODUCTS.find(p => p.id === id)), low = me.balance < payTotal;
+  if (low) return;                                                            // wallet mein kam paisa: seedha normal payment (UPI / card), koi "Add money" popup nahi
+  box.innerHTML = `<div class="wq">
+      <h3>${items.length > 1 ? `${items.length} PPTs` : esc(items[0].title)}</h3>
+      <div class="wq-row"><span>Price</span><b>${inr(payTotal)}</b></div>
+      <div class="wq-row"><span>👛 Wallet balance</span><b>${inr(me.balance)}</b></div>
+      ${low ? `<p class="wq-low">Not enough balance. Add ₹${Math.ceil(payTotal - me.balance)} or more.</p>
+        <a class="btn btn-gold wq-btn" href="account.html#t=wallet">Add money</a>`
+      : `<div class="wq-row"><span>Balance after</span><b>${inr(me.balance - payTotal)}</b></div>
+        <button type="button" class="btn btn-gold wq-btn" id="walPay">Confirm &amp; Download</button>`}
+      <button type="button" class="wq-other" id="walOther">Pay another way</button></div>`;
+  $("#payMain").classList.add("wmode"); box.hidden = false;
+}
+document.addEventListener("click", e => { if (e.target.closest("#walOther")) { $("#payMain").classList.remove("wmode"); $("#walBox").hidden = true; } });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("#walPay"); if (!b) return;
+  b.disabled = true; b.textContent = "Paying…";
+  const v = await wCall("walletBuy", { token:WTOK(), items:payIds }); b.disabled = false; b.textContent = "Confirm & Download";
+  if (!v.ok) { toast("⚠ " + v.error); if (v.low || v.auth) walletBox(); return; }
+  stopQr(); cart = cart.filter(id => !payIds.includes(id)); saveCart();
+  $("#payMain").hidden = true; $("#payDone").hidden = false;
+  $("#payDone").innerHTML = `<div class="tick">${icon("i-check")}</div><h3>🎉 Done! Paid from wallet</h3>
+    <p style="color:var(--muted)">${v.paid ? `${inr(v.paid)} deducted · ` : ""}Balance left: <b>${inr(v.balance)}</b></p>
+    ${v.links.map(l => `<a class="btn btn-gold" style="width:100%;margin-top:8px" href="${esc(dlUrl(l.url))}" download>${icon("i-dl")} ${esc(l.title)}</a>`).join("")}
+    <p style="color:var(--dim);font-size:.82rem;margin-top:12px">Also saved in My PPTs.</p>`;
+  const a = $("#payDone a.btn-gold"); if (a) setTimeout(() => a.click(), 900);
+});
 /* Apna UPI QR: amount pehle se bhara (coupon lagne par naya QR) */
 function drawUpiQr(){
   if (!$("#qrImg") || !/@/.test((CONFIG.upi || {}).id || "")) return;
@@ -1272,7 +1461,7 @@ function checking(d, orderId, utr){
 $("#payWa").onclick = () => {
   const d = buyer(); if (!d) return;
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id));
-  window.open(waURL(`Hi PPT Store! Mujhe ye Ready PPT${items.length > 1 ? "s" : ""} chahiye:\n${items.map(p => `• ${p.title} — ${inr(p.price)}`).join("\n")}\nTotal: ${inr(payTotal)}\n\nEmail: ${d.email}\nPhone: ${d.phone}`), "_blank");
+  window.open(waURL(`Hi PPT Store! Mujhe ye${items.some(isBook) ? " (PDF)" : " Ready PPT" + (items.length > 1 ? "s" : "")} chahiye:\n${items.map(p => `• ${p.title} — ${inr(p.price)}`).join("\n")}\nTotal: ${inr(payTotal)}\n\nEmail: ${d.email}\nPhone: ${d.phone}`), "_blank");
 };
 
 let tt; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
@@ -1297,15 +1486,16 @@ function seoList(){
   const QS0 = location.search;   /* pehle hi yaad rakho — purani list dikhate waqt URL saaf ho jata hai, phir menu wala filter kho jata tha */
   /* Pichhli baar ki PPT list turant dikhao (loader jaldi hate); nayi list peeche se aakar update ho jaayegi */
   try { const c = !window.claude && JSON.parse(localStorage.getItem("la_ppts") || "null");
-    if (Array.isArray(c) && c.length) { PRODUCTS = c; setKind(NOTES, true); render(); window.PSLoader && PSLoader.hide(); } } catch(e) {}
-  try {
+    if (Array.isArray(c) && c.length) { PRODUCTS = c; setKind(KIND, true); render(); window.PSLoader && PSLoader.hide(); } } catch(e) {}
+  /* Google backend par PHP server nahi hota — us bekaar request ka wait chhod do (pehle har baar ~1 request ki der lagti thi) */
+  if ((window.LA_CONFIG || {}).backend !== "google") try {
     const r = await fetch("api/data.php", { headers:{ Accept:"application/json" }, cache:"no-store" });
     const j = await r.json();
     if (j.ok) { API = true; PRODUCTS = j.products || []; PAY = !!(j.settings && j.settings.payments); if (j.settings && j.settings.whatsapp) CONFIG.whatsapp = j.settings.whatsapp; if (j.settings && j.settings.upi) CONFIG.upi = j.settings.upi; CONFIG.upiInstant = !!(j.settings && j.settings.upiInstant); }
   } catch(e) { /* server nahi mila: demo PPTs dikhengi */ }
   /* Admin panel se upload ki hui PPTs (Google Script). Ek bhi ho to wahi dikhengi */
   if (!API && SCRIPT && !window.claude) try {
-    const j = await (await fetch(SCRIPT + "?action=ppts", { cache:"no-store" })).json();
+    const j = await laFeed("ppts");
     if (j.ok && j.products && j.products.length) {
       PRODUCTS = j.products.map(p => { const s = splitPv(p.previews);
         return { ...p, thumb:s.card[0] || s.slides[0] || "", cards:s.card, previews:s.slides, colors:["#4c1d95","#a855f7"] }; });
@@ -1317,13 +1507,14 @@ function seoList(){
   if (!API && PRODUCTS === DEMO) try { const v = await (await fetch("api/pay-config", { cache:"no-store" })).json(); if (v.ok && v.payments) VPAY = PAY = true; } catch(e) {}
   const qs = new URLSearchParams(QS0), q = qs.get("q"), mk = qs.get("m");
   const tagged = mk ? PRODUCTS.filter(p => arr(p.board).includes(mk)) : [];
-  if (tagged.length) { st.menu = mk; st.menuT = qs.get("t") || ""; NOTES = tagged.every(isNote); }   /* home page Category menu se aaye: sirf us item ki files */
+  if (tagged.length) { st.menu = mk; st.menuT = qs.get("t") || ""; KIND = tagged.every(isBook) ? "books" : tagged.every(isNote) ? "notes" : "ppt"; }   /* home page Category menu se aaye: sirf us item ki files */
   else if (q) { st.q = q; $("#q").value = q; }
-  setKind(NOTES, true); render(); window.PSLoader && PSLoader.hide(); seoList();
+  setKind(KIND, true); render(); window.PSLoader && PSLoader.hide(); seoList();
   /* homepage se "Buy / Checkout": seedha payment kholo */
   const pay = (qs.get("pay") || "").split(",").map(Number).filter(id => PRODUCTS.some(p => p.id === id));
-  if (pay.length) { pay.forEach(id => { if (!cart.includes(id)) cart.push(id); }); saveCart(); history.replaceState(null, "", location.pathname + (NOTES ? "?type=notes" : "")); openPay(pay); }
-  else if (qs.has("cart")) { history.replaceState(null, "", location.pathname + (NOTES ? "?type=notes" : "")); openCart(true); }   /* homepage ka cart button */
+  if (pay.length) { pay.forEach(id => { if (!cart.includes(id)) cart.push(id); }); saveCart(); history.replaceState(null, "", location.pathname + (KIND !== "ppt" ? "?type=" + KIND : "")); openPay(pay); }
+  else if (qs.get("id") && PRODUCTS.some(p => p.id === +qs.get("id"))) { PV_FROM = null; openPreview(+qs.get("id")); }
+  else if (qs.has("cart")) { history.replaceState(null, "", location.pathname + (KIND !== "ppt" ? "?type=" + KIND : "")); openCart(true); }   /* homepage ka cart button */
 })();
 </script>
 <script>/* Theme switch: homepage wali choice (la_theme) har page par same */
@@ -1347,5 +1538,15 @@ document.addEventListener("click", e => {
 </script>
 <script src="js/track.js" defer></script>
 <script src="js/nav.js"></script>
+<script>/* Header: neeche scroll par chhupe, upar scroll par wapas aaye */
+(function(){ let y = scrollY, tk = false;
+  addEventListener("scroll", () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false;
+    const n = scrollY, open = document.querySelector("header .open, header [aria-expanded=\"true\"]");
+    if (n < 80 || open) document.body.classList.remove("hdr-hide");
+    else if (n > y + 6) document.body.classList.add("hdr-hide");
+    else if (n < y - 6) document.body.classList.remove("hdr-hide");
+    y = n; }); }, { passive:true });
+})();
+</script>
 </body>
 </html>
