@@ -2680,7 +2680,7 @@ async function finZipShots(zip, set) {
   const ents = Object.values(z.files).filter(e => !e.dir && !/(^|\/)(__MACOSX|\.)/.test(e.name) && /\.(pptx|pdf)$/i.test(e.name))
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
   if (!ents.length) throw new Error("No PPTX or PDF found in the ZIP");
-  const out = { refs: [], lock: [], slides: 0, files: ents.length };
+  const out = { refs: [], lock: [], slides: 0, files: ents.length, parts: [] };
   const docs = [];
   for (let i = 0; i < ents.length; i++) {   // pehle saari files ki slides gino
     set(`Reading ZIP: ${i + 1} / ${ents.length}…`);
@@ -2688,7 +2688,7 @@ async function finZipShots(zip, set) {
     const f = new File([await e.async("blob")], nm, { type: pdf ? "application/pdf" : "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
     let n = 0;
     try { if (pdf) { const lib = await loadPdfJs(); n = (await lib.getDocument({ data: await f.arrayBuffer() }).promise).numPages; } else { const m = await pptxMeta(f); n = m ? m.slides : 0; } } catch (x) {}
-    out.slides += n; docs.push({ f, pdf, n });
+    out.slides += n; docs.push({ f, pdf, n }); out.parts.push({ name: nm, slides: n });
   }
   for (const d of docs) {
     if (out.refs.length >= FIN_DEMO && out.lock.length >= FIN_ZIP_LOCK) break;
@@ -2798,7 +2798,7 @@ function finForm(box, o, el, priceOnly) {
           try {
             if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), ps, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, ps); }
             else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
-            else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, ps); refs = x.refs; slides = x.slides; body.lock = x.lock; }
+            else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, ps); refs = x.refs; slides = x.slides; body.lock = x.lock; body.parts = x.parts; }
           } catch (x) { console.error(x); }
           pvT = refs.length ? `Preview ✓` : ""; show(); })();
         const fileId = await finUpload(String(o.id), file, t => { upT = t; show(); });
