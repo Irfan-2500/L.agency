@@ -3,14 +3,20 @@
    Admin → Orders → har order par "Final PPT" upload + daam
      → order "Done" ho jata hai, customer Track page par 10 slide ka demo dekhta hai
      → Razorpay QR / button se pay karta hai → "Order complete" + PPT download
+   QR hamesha asli UPI QR (upi://pay…) hota hai, scan karte hi PhonePe / GPay / Paytm mein amount bhara hua khulta hai:
+     1) Razorpay "QR Codes" chalu ho → Razorpay ka UPI QR, payment hote hi apne aap download
+     2) warna apni UPI ID (Settings sheet: upiId, upiName) ka QR → customer UTR daalta hai
+        → admin Orders mein status "Paid" kare (ya Settings: upiInstant = Yes) → download khul jata hai
+     (Razorpay Payment Link ka QR ab nahi banta: wo rzp.io link kholta tha, "You are leaving PhonePe")
    Sheet: CustomPPTs · Files → Drive folder "Lakshay Agency - Custom PPT Delivery"
    Code.gs mein sirf 2 line judti hain:
      doPost():  if (String(d.action || '').indexOf('custom') === 0) return json_(customPublic_(d));
      admin_():  const y = adminCustom_(a, d); if (y) return y;
    ===================================================================== */
-const CUSTOM_HEAD = ['Order #', 'Price (₹)', 'File (Drive ID)', 'File name', 'Slides', 'Demo slides (ek line = ek image)', 'Updated', 'Payment ID', 'Razorpay order / QR', 'Amount paid (₹)', 'Paid at', 'Locked slides (blur photo)'];
+const CUSTOM_HEAD = ['Order #', 'Price (₹)', 'File (Drive ID)', 'File name', 'Slides', 'Demo slides (ek line = ek image)', 'Updated', 'Payment ID', 'Razorpay order / QR', 'Amount paid (₹)', 'Paid at', 'Locked slides (blur photo)', 'Customer UTR (UPI ID se)', 'UTR kab'];
 const CUSTOM_FOLDER = 'Lakshay Agency - Custom PPT Delivery';
 const CUSTOM_DEMO = 10;            // customer kitni slides free mein dekh sakta hai
+const CUSTOM_UPI = { id: '7290933116@ybl', name: 'MOHAMMAD IRFAN' };   // Settings sheet mein upiId / upiName ho to wo chalega
 const CUSTOM_LOCK = 300;           // baaki slides ki dhundhli (blur) photo, Track page par lock ke saath
 
 function customSheet_() { return sheet_('CustomPPTs', CUSTOM_HEAD); }
@@ -25,7 +31,7 @@ function customObj_(r) {
   const refs = slideList_(r[5]), lockRefs = slideList_(r[11]);
   return { row: r.row, id: str_(r[0]), price: Number(r[1]) || 0, file: str_(r[2]), fileName: str_(r[3]), slides: Number(r[4]) || 0,
     refs: refs, demo: refs.map(imgUrl_), updated: iso_(r[6]), payment: str_(r[7]), ref: str_(r[8]), paid: Number(r[9]) || 0, paidAt: iso_(r[10]),
-    lockRefs: lockRefs, locked: lockRefs.map(imgUrl_) };
+    lockRefs: lockRefs, locked: lockRefs.map(imgUrl_), utr: str_(r[12]), utrAt: iso_(r[13]) };
 }
 function customOf_(id) {
   return rows_(customSheet_()).filter(function (r) { return str_(r[0]) === String(id); }).map(customObj_)[0] || null;
@@ -114,10 +120,10 @@ function adminCustomSave_(d) {
     trashDrive_(old.lockRefs.filter(function (x) { return lock.indexOf(x) < 0; }));
     if (old.file && old.file !== file) { try { DriveApp.getFileById(old.file).setTrashed(true); } catch (e) { } }
   }
-  const vals = [safe_(id), price, file, safe_(clip_(d.fileName, 200) || f.getName()), Math.max(0, Math.round(Number(d.slides) || 0)), refs.join('\n'), new Date(), '', '', '', '', lock.join('\n')];
+  const vals = [safe_(id), price, file, safe_(clip_(d.fileName, 200) || f.getName()), Math.max(0, Math.round(Number(d.slides) || 0)), refs.join('\n'), new Date(), '', '', '', '', lock.join('\n'), '', ''];
   const tmp = clip_(d.tmp, 100);                        // demo ke liye bani temporary PDF hatao
   if (tmp && tmp !== file && inCustomFolder_(tmp)) { try { const tf = DriveApp.getFileById(tmp); if (/ - demo\.pdf$/.test(tf.getName())) tf.setTrashed(true); } catch (e) { } }
-  if (!sh.getRange(1, 12).getValue()) sh.getRange(1, 12).setValue(CUSTOM_HEAD[11]).setFontWeight('bold').setBackground('#ede9fe');
+  [12, 13, 14].forEach(function (k) { if (!sh.getRange(1, k).getValue()) sh.getRange(1, k).setValue(CUSTOM_HEAD[k - 1]).setFontWeight('bold').setBackground('#ede9fe'); });
   if (old) sh.getRange(old.row, 1, 1, vals.length).setValues([vals]);
   else sh.appendRow(vals);
   // PPT ready → order "Done" (customer ko Track page par pay ka option dikhe)
@@ -143,6 +149,7 @@ function customPublic_(d) {
     case 'customPayVerify': return customPayVerify_(d);
     case 'customPayQr': return customPayQr_(d);
     case 'customPayStatus': return customPayStatus_(d);
+    case 'customPayUtr': return customPayUtr_(d);
   }
   return { ok: false, error: 'Unknown action' };
 }
@@ -155,10 +162,61 @@ function customFind_(d) {
 function customTrack_(d) {
   const x = customFind_(d), t = x.t, c = x.c;
   if (!t.ok || !c || !c.file) return t;
-  if (t.status === 'Paid') t.download = customDl_(c);                         // pay ho gaya (online ya admin ne Paid kiya)
+  if (t.status === 'Paid') { if (!c.payment) customAdminPaid_(t, c); t.download = customDl_(c); }   // pay ho gaya (online ya admin ne Paid kiya)
   else if (t.status === 'Done') t.ppt = { price: c.price, slides: c.slides, demo: c.demo.slice(0, CUSTOM_DEMO), locked: c.locked, type: (c.fileName.split('.').pop() || '').toLowerCase(), payments: payOn_() };
+  if (t.ppt && c.utr) t.ppt.utr = c.utr;                                      // UTR bhej chuka: "check ho raha hai" dikhe
   if (t.download) { t.fileName = c.fileName; t.paymentId = c.payment; }
   return t;
+}
+/* Admin ne Orders mein khud "Paid" kiya (UPI ID wala payment): file share karo aur UTR ko payment ID bana do, ek hi baar */
+function customAdminPaid_(t, c) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const n = customOf_(t.id); if (!n || n.payment) { if (n) c.payment = n.payment; return; }
+    const pid = n.utr ? 'UTR ' + n.utr : 'ADMIN';
+    customSheet_().getRange(n.row, 8, 1, 4).setValues([[pid, n.utr ? 'upi' : 'admin', n.price, new Date()]]);
+    try { DriveApp.getFileById(n.file).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) { console.error(e); }
+    c.payment = pid;
+  } finally { lock.releaseLock(); }
+}
+/* Apni UPI ID: Settings sheet (upiId / upiName) warna CUSTOM_UPI */
+function customUpi_() {
+  let s = {}; try { s = settings_(); } catch (e) { }
+  const id = String(s.upiId || CUSTOM_UPI.id).trim(), name = String(s.upiName || CUSTOM_UPI.name).trim();
+  return /^[\w.-]{2,}@[a-z][a-z0-9.]+$/i.test(id) ? { id: id, name: name || 'PPT Store', instant: yes_(s.upiInstant || '') } : null;
+}
+/* upi://pay intent: koi bhi UPI app scan / tap karte hi khulta hai, amount fixed. tn mein order number (UTR milane mein aasani) */
+function customUpiLink_(u, rupees, orderId) {
+  const enc = v => encodeURIComponent(v).replace(/%40/g, '@');
+  return 'upi://pay?pa=' + enc(u.id) + '&pn=' + enc(u.name) + '&am=' + Number(rupees).toFixed(2) + '&cu=INR&tn=' + enc('PPT Store Order ' + orderId);
+}
+/* UPI UTR / RRN: 1st digit = saal ka aakhri digit, agle 3 = saal ka din. Aaj ya kal ki honi chahiye (purani UTR nahi chalegi) */
+function customUtrDateOk_(utr) {
+  const tz = 'Asia/Kolkata';
+  return [0, -86400000].some(function (ms) { const t = new Date(Date.now() + ms);
+    return utr.slice(0, 4) === Utilities.formatDate(t, tz, 'yy').slice(1) + ('00' + Utilities.formatDate(t, tz, 'D')).slice(-3); });
+}
+/* Customer ne apni UPI ID par pay karke 12 digit UTR bheji */
+function customPayUtr_(d) {
+  const r = customReady_(d); if (!r.ok || r.paid) return r;
+  const utr = String(d.utr || '').replace(/\s+/g, '');
+  if (!/^\d{12}$/.test(utr)) return { ok: false, error: 'Sahi 12 digit UTR daalein (payment app ki History mein milega).' };
+  if (!customUpi_()) return { ok: false, error: 'UPI payment abhi band hai. WhatsApp karein.' };
+  const x = r.x, u = customUpi_();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let c;
+  try {
+    const used = rows_(customSheet_()).some(function (row) { return str_(row[0]) !== String(x.t.id) && (str_(row[12]) === utr || str_(row[7]) === 'UTR ' + utr); });
+    if (used) return { ok: false, error: 'Ye UTR pehle hi kisi aur order mein use ho chuki hai. Isi payment ki UTR daalein.' };
+    c = customOf_(x.t.id);
+    if (c.utr !== utr) customSheet_().getRange(c.row, 13, 1, 2).setValues([[utr, new Date()]]);
+  } finally { lock.releaseLock(); }
+  const dateOk = customUtrDateOk_(utr), o = x.order;
+  if (u.instant && dateOk) return customPaid_(x, 'UTR ' + utr, 'upi', Math.round(c.price * 100));
+  if (c.utr !== utr) mail_('🔎 UPI check karo — ₹' + c.price + ' — Order #' + x.t.id,
+    table_([['Order', '#' + esc_(x.t.id)], ['Customer', esc_(o ? str_(o[2]) : '')], ['Mobile', esc_(o ? mob_(o[3]) : '')], ['PPT', esc_(x.t.topic), true], ['Amount', '₹' + c.price],
+      ['UTR', esc_(utr) + (dateOk ? '' : ' ⚠️ date aaj / kal ki nahi lagti')], ['Kya karein', 'Apne UPI app mein ye UTR aur amount milao. Paise aa gaye hon to Admin → Orders mein status "Paid" karo. Customer ke Track page par download apne aap khul jayega.']]));
+  return { ok: true, paid: false, pending: true, utr: utr };
 }
 function customReady_(d) {
   const x = customFind_(d);
@@ -188,22 +246,21 @@ function customPayVerify_(d) {
 /* Razorpay QR: amount fixed, ek baar chalne wala, 30 min tak. Wahi QR dobara mile (har refresh par naya nahi) */
 function customPayQr_(d) {
   const r = customReady_(d); if (!r.ok || r.paid) return r;
-  const t = r.x.t, c = r.x.c, amount = Math.round(c.price * 100), cache = CacheService.getScriptCache(), key = 'cqr_' + t.id + '_' + amount;
+  const t = r.x.t, c = r.x.c, amount = Math.round(c.price * 100), cache = CacheService.getScriptCache(), key = 'cqr2_' + t.id + '_' + amount;
   const hit = cache.get(key); if (hit) return Object.assign({ ok: true }, JSON.parse(hit));
   let out;
   try {
+    if (cache.get('cqr_off')) throw new Error('Razorpay QR Codes band');      // pichhli baar fail hua: 6 ghante seedha UPI ID wala QR
     const q = rzp_('payments/qr_codes', { type: 'upi_qr', name: 'PPT Store', usage: 'single_use', fixed_amount: true, payment_amount: amount,
       description: 'Order #' + t.id, close_by: Math.floor(Date.now() / 1000) + 1800, notes: { custom: t.id } });
     out = { qrId: q.id, image: q.image_url, amount: amount };
   } catch (e) {
-    /* Razorpay account mein "QR Codes" feature band ho to: Payment Link (amount fixed) ka QR — scan karte hi Razorpay page khulta hai */
-    try {
-      const o = r.x.order, ph = mob_(o[3]);
-      const pl = rzp_('payment_links', { amount: amount, currency: 'INR', accept_partial: false, description: ('Order #' + t.id + ' — ' + t.topic).slice(0, 2000),
-        expire_by: Math.floor(Date.now() / 1000) + 1800, customer: { name: str_(o[2]).slice(0, 60), contact: ph ? '+91' + ph : undefined },
-        notify: { sms: false, email: false }, reminder_enable: false, notes: { custom: t.id } });
-      out = { qrId: pl.id, link: pl.short_url, amount: amount };
-    } catch (e2) { return { ok: false, noQr: true, error: 'QR nahi bana: ' + e2.message }; }
+    /* Razorpay account mein "QR Codes" feature band ho to: apni UPI ID ka QR (upi://pay, amount bhara hua).
+       Pehle yahan Payment Link (rzp.io) ka QR tha — wo PhonePe mein "You are leaving PhonePe" dikhata tha. */
+    if (!cache.get('cqr_off')) cache.put('cqr_off', '1', 21600);
+    const u = customUpi_();
+    if (!u) return { ok: false, noQr: true, error: 'QR nahi bana: ' + e.message };
+    return { ok: true, upi: customUpiLink_(u, c.price, t.id), upiId: u.id, upiName: u.name, amount: amount, utr: c.utr || '' };
   }
   cache.put(key, JSON.stringify(out), 1500);
   return Object.assign({ ok: true }, out);
