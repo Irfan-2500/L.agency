@@ -2658,7 +2658,7 @@ async function finZipDemo(box, o, set) {
     const zip = new File([await finRange(c.file, 0, 0, n => set(`Downloading ZIP ${n}%…`))], c.fileName, { type: "application/zip" });
     x = await finZipShots(zip, set);
   }
-  if (!x.refs.length) throw new Error("Could not make preview slides from the ZIP");
+  if (!x.refs.length) throw new Error("Could not make preview slides from the ZIP" + (x.err ? " (" + x.err + ")" : ""));
   set("Saving…");
   const r = await call("adminCustomSave", { id, price: c.price, slides: c.slides || x.slides, refs: x.refs, lock: x.lock });
   if (!r.ok) throw new Error(r.error);
@@ -2674,7 +2674,7 @@ async function finLockShots(pdf, count, set) {
   return x.refs;
 }
 /* ZIP (kai chapter ek saath): andar ki PPTX / PDF naam ke kram mein; pehle chapter(s) se demo, aage ke chapters se locked photo */
-const FIN_ZIP_LOCK = 60;   // ZIP mein locked photo ki seema (bahut saare chapter par bhi jaldi ho)
+const FIN_ZIP_LOCK = 40;   // ZIP mein locked photo ki seema (bahut saare chapter par bhi jaldi ho)
 async function finZipShots(zip, set) {
   const JSZip = await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "JSZip"), z = await JSZip.loadAsync(zip);
   const ents = Object.values(z.files).filter(e => !e.dir && !/(^|\/)(__MACOSX|\.)/.test(e.name) && /\.(pptx|pdf)$/i.test(e.name))
@@ -2703,19 +2703,34 @@ async function finZipDoc(f, out, set, n) {
   const needD = FIN_DEMO - out.refs.length, needL = FIN_ZIP_LOCK - out.lock.length;
   if (needD <= 0 && needL <= 0) return;
   const take = Math.min(n || PV_AUTO, Math.max(needD, 0) + Math.max(needL, 0)); if (take < 1) return;
-  let pdf = f;
-  if (!isPdf) {   // PPTX → zaroori slides ki chhoti copy → Google Slides se PDF
-    try {
-      set(`${f.name}: converting to PDF…`);
-      const b = await trimPptx(f, take), tmp = new File([b], "zip-src-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
-      const src = await sendFile(tmp, pc => set(`${f.name}: uploading ${pc}%`), { key }); dropJob({ key });
-      const r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
-      pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], f.name.replace(/\.\w+$/, "") + ".pdf", { type: "application/pdf" });
-    } catch (x) { console.error(x); return; }
+  const dN = Math.min(Math.max(needD, 0), take);
+  if (isPdf) {
+    const all = Array.from({ length: take }, (_, i) => i + 1);
+    if (dN) out.refs.push(...(await pdfShots(f, all.slice(0, dN), t => set(`${f.name}: demo ${t}`), null)).refs);
+    if (take > dN && needL > 0) out.lock.push(...(await pdfShots(f, all.slice(dN, dN + needL), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
+    return;
   }
-  const dN = Math.min(Math.max(needD, 0), take), all = Array.from({ length: take }, (_, i) => i + 1);
-  if (dN) out.refs.push(...(await pdfShots(pdf, all.slice(0, dN), t => set(`${f.name}: demo ${t}`), null)).refs);
-  if (take > dN && needL > 0) out.lock.push(...(await pdfShots(pdf, all.slice(dN, dN + needL), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
+  // PPTX → sirf zaroori slides ki chhoti copy → Google Slides se PDF. Chhote batch (Drive PDF export 10 MB tak hi deta hai).
+  // Naam "preview-src-" se shuru hona zaroori hai, warna Apps Script (adminPptThumbs) file nahi maanta.
+  const conv = async (from, n, label) => {
+    set(`${f.name}: ${label} converting to PDF…`);
+    const b = await trimPptx(f, n, from), tmp = new File([b], "preview-src-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
+    const src = await sendFile(tmp, pc => set(`${f.name}: ${label} uploading ${pc}%`), { key }); dropJob({ key });
+    let r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
+    return new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], "part.pdf", { type: "application/pdf" });
+  };
+  if (dN) {
+    try { const pdf = await conv(0, dN, "preview");
+      out.refs.push(...(await pdfShots(pdf, Array.from({ length: dN }, (_, i) => i + 1), t => set(`${f.name}: demo ${t}`), null)).refs);
+    } catch (x) { console.error(x); out.err = `${f.name}: ${x.message}`; return; }
+  }
+  for (let from = dN, left = Math.min(take - dN, Math.max(needL, 0)); left > 0;) {   // locked (dhundhli) photo, 20-20 ke batch
+    const n = Math.min(20, left);
+    try { const pdf = await conv(from, n, "locked");
+      out.lock.push(...(await pdfShots(pdf, Array.from({ length: n }, (_, i) => i + 1), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
+    } catch (x) { console.error(x); break; }
+    from += n; left -= n;
+  }
 }
 /* Final file upload: browser seedha Google Drive par (Script beech mein nahi, base64 nahi = kai guna tez).
    Na chale (purana Apps Script / network) to pehle jaisa 8 MB tukdon mein Script ke through */
