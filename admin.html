@@ -2765,20 +2765,30 @@ function finForm(box, o, el, priceOnly) {
   if (!CUST_ON) return toast("CustomPay.gs is not deployed in Apps Script yet", true);
   const c = CUST[String(o.id)];
   el.innerHTML = `<div class="fin-form">
-    ${priceOnly ? "" : `<label>PPT / PDF / ZIP file<input type="file" data-f accept=".pptx,.pdf,.ppt,.zip"></label>`}
+    ${priceOnly ? "" : `<label>PPT / PDF / ZIP file <small style="font-weight:400;color:var(--muted)">(ek saath kai file chun sakte hain)</small><input type="file" data-f multiple accept=".pptx,.pdf,.ppt,.zip"></label>`}
     <label>Price (₹)<input type="number" min="1" step="1" inputmode="numeric" data-p value="${c ? esc(c.price) : ""}" placeholder="e.g. 250"></label>
     <div class="row" style="gap:6px"><button class="btn sm pri" data-go>${priceOnly ? "Save" : "Upload &amp; save"}</button><button class="btn sm" data-x>Cancel</button></div>
-    <div class="note" data-st>${priceOnly ? "" : `The first ${FIN_DEMO} slides become the customer preview. For multiple chapters, upload one ZIP. The order is marked Done on save.`}</div>
+    <div class="note" data-st>${priceOnly ? "" : `The first ${FIN_DEMO} slides become the customer preview. For multiple chapters, select all files together (they are packed into one ZIP) or upload one ZIP. The order is marked Done on save.`}</div>
     ${CUST_PAY ? "" : `<div class="note" style="color:var(--warn)">⚠ Razorpay is not configured, so online payment is unavailable.</div>`}</div>`;
   el.querySelector("[data-x]").onclick = () => el.innerHTML = "";
   el.querySelector("[data-go]").onclick = async e => {
     const btn = e.target.closest("button"), st = el.querySelector("[data-st]"), price = +el.querySelector("[data-p]").value;
-    const file = priceOnly ? null : (el.querySelector("[data-f]").files || [])[0];
-    if (!priceOnly && !file) return toast("Choose a file", true);
+    const picked = priceOnly ? [] : [...(el.querySelector("[data-f]").files || [])];
+    if (!priceOnly && !picked.length) return toast("Choose a file", true);
+    if (picked.length > 1 && picked.some(f => /\.zip$/i.test(f.name))) return toast("Choose either one ZIP or multiple PPT / PDF files", true);
+    let file = picked[0] || null;
     if (!(price >= 1)) return toast("Enter a price (min ₹1)", true);
     btn.disabled = true;
     const set = t => st.textContent = t;
     try {
+      if (picked.length > 1) {   // kai PPT / PDF → ek ZIP (bina compress, turant banti hai), customer ko ek hi download
+        set(`Packing ${picked.length} files into one ZIP…`);
+        const JSZip = await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "JSZip"), z = new JSZip();
+        picked.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+          .forEach((f, i) => z.file(z.file(f.name) ? (i + 1) + " - " + f.name : f.name, f));
+        const blob = await z.generateAsync({ type: "blob", compression: "STORE" });
+        file = new File([blob], `Order ${o.id} - ${picked.length} files.zip`, { type: "application/zip" });
+      }
       const body = { id: String(o.id), price };
       if (file) {
         // upload aur preview slides ek saath chalte hain (pehle ek ke baad ek hote the)
