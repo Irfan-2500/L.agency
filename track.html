@@ -186,6 +186,10 @@ html.light .rd-h .pill{color:#a16207}
 .thumbs button.lk img{filter:blur(.5px)} .thumbs button.lr img{filter:none}
 .thumbs button.lk span{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);font-size:.8rem;background:rgba(7,8,12,.75)}
 .lock-n{font-size:.8rem;color:var(--muted);text-align:center}
+.parts{border:1px solid var(--line,rgba(148,163,184,.3));border-radius:12px;padding:8px 12px;font-size:.86rem}
+.parts summary{cursor:pointer;font-weight:700}
+.parts ol{margin:8px 0 2px;padding-left:22px;display:grid;gap:4px;max-height:260px;overflow:auto}
+.parts li span{overflow-wrap:anywhere}.parts li small{color:var(--muted);margin-left:6px;white-space:nowrap}
 .paybox{display:grid;gap:12px;background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:16px}
 .paybox h3{font-size:1.02rem;text-align:center}
 .paybox h3 b{color:var(--gold)} html.light .paybox h3 b{color:#a16207}
@@ -346,12 +350,17 @@ function doneHtml(o){
   return `<div class="okbox" id="okbox"><span class="tick">${icon("i-check")}</span>
     <h2>🎉 Order complete!</h2><p>Payment mil gaya, dhanyavaad! Apni PPT abhi download kar lein.${o.paymentId ? `<br>Payment ID: <b>${esc(o.paymentId)}</b>` : ""}</p>
     <a class="btn btn-gold" id="dlBtn" href="${esc(dlUrl(o.download))}" target="_blank" rel="noopener">${icon("i-dl")} PPT download karein</a>
+    ${partsHtml(o.parts, "Saari PPT is ek ZIP file mein hain. Download ke baad ZIP kholein (Extract).")}
     <p style="font-size:.78rem">Download na ho to kabhi bhi isi page par order number + mobile daal kar dobara download kar sakte hain.</p></div>`;
 }
+/* ZIP mein kai PPT: customer ko list dikhe (naam + slides) */
+const partName = n => String(n || "").replace(/\.(pptx?|pdf)$/i, "").replace(/[_]+/g, " ").trim();
+const partsHtml = (parts, note) => parts && parts.length > 1 ? `<details class="parts" open><summary>📚 Is order mein ${parts.length} PPT hain</summary><ol>${parts.map(x => `<li><span>${esc(partName(x.name))}</span>${x.slides ? `<small>${esc(x.slides)} slides</small>` : ""}</li>`).join("")}</ol>${note ? `<p class="lock-n" style="text-align:left">${note}</p>` : ""}</details>` : "";
 function readyHtml(o){
   const p = o.ppt, d = p.demo || [];
   return `<div class="rd">
     <div class="rd-h"><h2>🎉 Aapki PPT ready hai!</h2><span class="pill">${p.slides ? `${esc(p.slides)} slides · ` : ""}${inr(p.price)}</span></div>
+    ${partsHtml(p.parts, "Pay karne ke baad saari PPT ek ZIP file mein download hongi.")}
     ${d.length ? `<div class="demo">
       <div class="stage" id="stage"><img id="sImg" alt="PPT demo slide">
         <div class="lk-cta" id="lkCta" hidden><span class="lk-ic">🔒</span><b id="lkT"></b><small>${inr(p.price)} pay karke poori PPT paayein</small><button type="button" class="btn btn-gold" id="lkPay">Pay karke unlock karein</button></div>

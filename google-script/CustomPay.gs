@@ -13,7 +13,7 @@
      doPost():  if (String(d.action || '').indexOf('custom') === 0) return json_(customPublic_(d));
      admin_():  const y = adminCustom_(a, d); if (y) return y;
    ===================================================================== */
-const CUSTOM_HEAD = ['Order #', 'Price (₹)', 'File (Drive ID)', 'File name', 'Slides', 'Demo slides (ek line = ek image)', 'Updated', 'Payment ID', 'Razorpay order / QR', 'Amount paid (₹)', 'Paid at', 'Locked slides (blur photo)', 'Customer UTR (UPI ID se)', 'UTR kab'];
+const CUSTOM_HEAD = ['Order #', 'Price (₹)', 'File (Drive ID)', 'File name', 'Slides', 'Demo slides (ek line = ek image)', 'Updated', 'Payment ID', 'Razorpay order / QR', 'Amount paid (₹)', 'Paid at', 'Locked slides (blur photo)', 'Customer UTR (UPI ID se)', 'UTR kab', 'ZIP ke andar ki files (naam|slides)'];
 const CUSTOM_FOLDER = 'Lakshay Agency - Custom PPT Delivery';
 const CUSTOM_DEMO = 10;            // customer kitni slides free mein dekh sakta hai
 const CUSTOM_UPI = { id: '7290933116@ybl', name: 'MOHAMMAD IRFAN' };   // Settings sheet mein upiId / upiName ho to wo chalega
@@ -32,7 +32,47 @@ function customObj_(r) {
   const refs = slideList_(r[5]), lockRefs = slideList_(r[11]);
   return { row: r.row, id: str_(r[0]), price: Number(r[1]) || 0, file: str_(r[2]), fileName: str_(r[3]), slides: Number(r[4]) || 0,
     refs: refs, demo: refs.map(imgUrl_), updated: iso_(r[6]), payment: str_(r[7]), ref: str_(r[8]), paid: Number(r[9]) || 0, paidAt: iso_(r[10]),
-    lockRefs: lockRefs, locked: lockRefs.map(imgUrl_), utr: str_(r[12]), utrAt: iso_(r[13]) };
+    lockRefs: lockRefs, locked: lockRefs.map(imgUrl_), utr: str_(r[12]), utrAt: iso_(r[13]), parts: customPartList_(r[14]) };
+}
+/* ZIP ke andar ki PPT list: har line "naam|slides" */
+function customPartList_(v) {
+  return String(v || '').split('\n').map(function (x) { const i = x.lastIndexOf('|'); return i < 0 ? { name: x.trim(), slides: 0 } : { name: x.slice(0, i).trim(), slides: Number(x.slice(i + 1)) || 0 }; })
+    .filter(function (x) { return x.name; });
+}
+const customPartStr_ = parts => parts.map(function (x) { return x.name + '|' + (x.slides || 0); }).join('\n');
+/* Purani ZIP (list save nahi hui thi): Drive se sirf ZIP ka aakhri hissa padh kar andar ki PPT / PDF ke naam */
+function customZipNames_(fileId) {
+  const tok = ScriptApp.getOAuthToken(), url = 'https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media&supportsAllDrives=true';
+  const total = DriveApp.getFileById(fileId).getSize(), get = function (start, len) {
+    const r = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + tok, Range: 'bytes=' + start + '-' + (start + len - 1) }, muteHttpExceptions: true });
+    if (r.getResponseCode() >= 300) throw new Error('ZIP read ' + r.getResponseCode());
+    return r.getContent();
+  };
+  const tl = Math.min(total, 262144), base = total - tl, tail = get(base, tl);
+  const u8 = function (b, i) { return b[i] & 255; }, u16 = function (b, i) { return u8(b, i) + u8(b, i + 1) * 256; }, u32 = function (b, i) { return u16(b, i) + u16(b, i + 2) * 65536; };
+  const u64 = function (b, i) { return u32(b, i) + u32(b, i + 4) * 4294967296; };
+  let e = -1; for (let i = tail.length - 22; i >= 0; i--) if (u32(tail, i) === 0x06054b50) { e = i; break; }
+  if (e < 0) return [];
+  let cdSize = u32(tail, e + 12), cdOff = u32(tail, e + 16);
+  if (cdOff === 0xffffffff || cdSize === 0xffffffff) {
+    const L = e - 20; if (L < 0 || u32(tail, L) !== 0x07064b50) return [];
+    const z = u64(tail, L + 8), rec = z >= base ? tail.slice(z - base, z - base + 56) : get(z, 56);
+    cdSize = u64(rec, 40); cdOff = u64(rec, 48);
+  }
+  const cd = cdOff >= base ? tail.slice(cdOff - base, cdOff - base + cdSize) : get(cdOff, cdSize), out = [];
+  for (let p = 0; p + 46 <= cd.length && u32(cd, p) === 0x02014b50;) {
+    const nl = u16(cd, p + 28), xl = u16(cd, p + 30), cl = u16(cd, p + 32);
+    const name = Utilities.newBlob(cd.slice(p + 46, p + 46 + nl)).getDataAsString('UTF-8');
+    if (!/\/$/.test(name) && !/(^|\/)(__MACOSX|\.)/.test(name) && /\.(pptx?|pdf)$/i.test(name)) out.push({ name: name.split('/').pop(), slides: 0 });
+    p += 46 + nl + xl + cl;
+  }
+  return out.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
+}
+function customParts_(c) {
+  if (c.parts.length || !/\.zip$/i.test(c.fileName)) return c.parts;
+  let parts = []; try { parts = customZipNames_(c.file); } catch (e) { console.error(e); }
+  if (parts.length) { try { const sh = customSheet_(); if (!sh.getRange(1, 15).getValue()) sh.getRange(1, 15).setValue(CUSTOM_HEAD[14]).setFontWeight('bold').setBackground('#ede9fe'); sh.getRange(c.row, 15).setValue(customPartStr_(parts)); } catch (e) { } }
+  return parts;
 }
 function customOf_(id) {
   return rows_(customSheet_()).filter(function (r) { return str_(r[0]) === String(id); }).map(customObj_)[0] || null;
@@ -124,10 +164,12 @@ function adminCustomSave_(d) {
     trashDrive_(old.lockRefs.filter(function (x) { return lock.indexOf(x) < 0; }));
     if (old.file && old.file !== file) { try { DriveApp.getFileById(old.file).setTrashed(true); } catch (e) { } }
   }
-  const vals = [safe_(id), price, file, safe_(clip_(d.fileName, 200) || f.getName()), Math.max(0, Math.round(Number(d.slides) || 0)), refs.join('\n'), new Date(), '', '', '', '', lock.join('\n'), '', ''];
+  const parts = Array.isArray(d.parts) ? d.parts.slice(0, 200).map(function (x) { return { name: safe_(clip_(String((x && x.name) || '').replace(/[|\n]/g, ' '), 200)), slides: Math.max(0, Math.round(Number(x && x.slides) || 0)) }; }).filter(function (x) { return x.name; })
+    : (old && file === old.file ? old.parts : []);
+  const vals = [safe_(id), price, file, safe_(clip_(d.fileName, 200) || f.getName()), Math.max(0, Math.round(Number(d.slides) || 0)), refs.join('\n'), new Date(), '', '', '', '', lock.join('\n'), '', '', customPartStr_(parts)];
   const tmp = clip_(d.tmp, 100);                        // demo ke liye bani temporary PDF hatao
   if (tmp && tmp !== file && inCustomFolder_(tmp)) { try { const tf = DriveApp.getFileById(tmp); if (/ - demo\.pdf$/.test(tf.getName())) tf.setTrashed(true); } catch (e) { } }
-  [12, 13, 14].forEach(function (k) { if (!sh.getRange(1, k).getValue()) sh.getRange(1, k).setValue(CUSTOM_HEAD[k - 1]).setFontWeight('bold').setBackground('#ede9fe'); });
+  [12, 13, 14, 15].forEach(function (k) { if (!sh.getRange(1, k).getValue()) sh.getRange(1, k).setValue(CUSTOM_HEAD[k - 1]).setFontWeight('bold').setBackground('#ede9fe'); });
   if (old) sh.getRange(old.row, 1, 1, vals.length).setValues([vals]);
   else sh.appendRow(vals);
   // PPT ready → order "Done" (customer ko Track page par pay ka option dikhe)
@@ -170,6 +212,7 @@ function customTrack_(d) {
   else if (t.status === 'Done') t.ppt = { price: c.price, slides: c.slides, demo: c.demo.slice(0, CUSTOM_DEMO), locked: c.locked, type: (c.fileName.split('.').pop() || '').toLowerCase(), payments: payOn_() };
   if (t.ppt && c.utr) t.ppt.utr = c.utr;                                      // UTR bhej chuka: "check ho raha hai" dikhe
   if (t.download) { t.fileName = c.fileName; t.paymentId = c.payment; }
+  if (t.ppt || t.download) { const parts = customParts_(c); if (parts.length > 1) { if (t.ppt) t.ppt.parts = parts; else t.parts = parts; } }   // ZIP: andar ki PPT list
   return t;
 }
 /* Admin ne Orders mein khud "Paid" kiya (UPI ID wala payment): file share karo aur UTR ko payment ID bana do, ek hi baar */
