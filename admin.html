@@ -64,6 +64,11 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .btn.sm{padding:6px 11px;font-size:.8rem;border-radius:8px;gap:5px}
 .btn.sm svg.i{width:15px;height:15px}
 .btn.icon{padding:8px;width:38px;height:38px}
+.sitebtn{height:38px;padding:0 12px;gap:7px;font-weight:700;font-size:13px;white-space:nowrap}
+.sitebtn i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.sitebtn.off{color:#dc2626;border-color:rgba(220,38,38,.45)}
+.sitebtn.off i{background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+@media (max-width:560px){.sitebtn span{display:none}.sitebtn{padding:0;width:38px;justify-content:center}}
 .btn.ghost{background:transparent}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 .btn.danger:hover{background:var(--bad-soft)}
@@ -78,6 +83,8 @@ label.f span{font-weight:500;color:var(--dim)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
 .note{font-size:.8rem;color:var(--dim)}
+.as-drop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px;border:1.5px dashed var(--line2);border-radius:12px;cursor:pointer;background:var(--card2)}.as-drop:hover,.as-drop.on{border-color:var(--violet,#8b2cff)}
+.as-fl{display:grid;gap:6px;margin-top:6px}.as-f{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:.86rem}.as-f b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .err{color:var(--bad);font-size:.85rem;min-height:1.2em}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:700;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
 .pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:var(--ok-soft)}
@@ -223,6 +230,21 @@ label.f span{font-weight:500;color:var(--dim)}
 .order .side2 .row{gap:6px;justify-content:flex-end}
 .order select{width:auto;padding:7px 10px;font-weight:600}
 .order .fin{grid-column:1/-1;font-size:.84rem;min-width:0}
+.order{padding:12px 14px;gap:8px 14px}
+.order .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.order .tags span{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order .det{padding:8px 11px;font-size:.85rem;cursor:pointer}.order .det.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.order .fin-box{padding:8px 10px;gap:6px}
+.order .side2{flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:flex-end}.order .side2>[data-ocf]{flex-basis:100%;text-align:right}
+.order .files{display:flex;flex-wrap:wrap;gap:4px 14px}.order .files br{display:none}
+.order .fin-t{align-items:center;gap:8px}.order .fin-t b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.86rem}.order .fin-t small{display:inline;flex:none;font-size:.78rem}
+.order .fin-t .pill{flex:none;font-size:.72rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}.order .fin-t .pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.order .fin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.order .fin-th img{width:52px;border-radius:4px}
+.order .fin-acts{gap:6px;flex-wrap:wrap;margin-left:auto}
+.order .buys{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}.order .buys>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;border-radius:10px;background:var(--bg2);font-size:.86rem}.order .buys>div>span:first-child{flex:1;min-width:180px}
+#cTab em{font-style:normal;opacity:.7;margin-left:4px}
+.order .chgs{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.order .chg{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.order .chg small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;margin-bottom:2px;white-space:normal}.order .chg.done{opacity:.6;background:var(--bg2);border-color:var(--line)}.order .chg .btn{flex:none}
 .fin .note{color:var(--muted);font-size:.8rem}
 .fin-empty{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fin-box{display:grid;gap:8px;background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:10px 12px}
@@ -241,6 +263,9 @@ label.f span{font-weight:500;color:var(--dim)}
 .tcard.hid{opacity:.55}
 .tcard .pic{aspect-ratio:16/9;background:var(--bg2);position:relative;max-width:100%}
 .tcard .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .ppick{display:inline-flex;vertical-align:-3px;margin-right:7px}.tcard .ppick input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.tcard.sel{box-shadow:0 0 0 2px var(--accent)}
+.pselall{gap:6px;cursor:pointer;user-select:none}.pselall input{width:16px;height:16px;accent-color:var(--accent);margin:0}
 /* Study notes: 2 view — thumbnail grid ya list (".notes" naam analytics ki list se takrata tha, isliye nview / nlist) */
 .vtog{display:flex;gap:4px;padding:3px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);flex:none}
 .vtog button{display:flex;align-items:center;gap:6px;padding:6px 12px;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:600;font-size:.84rem}
@@ -395,6 +420,7 @@ label.f span{font-weight:500;color:var(--dim)}
 .bars.b30 small{white-space:nowrap}
 .warnbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);font-size:.88rem}
 .warnbox .btn{margin-left:auto}
+.psbox{margin-bottom:14px}
 .tcard .nopic{display:grid;place-items:center;height:100%;font-family:var(--display);font-size:1.3rem;color:var(--muted);background:linear-gradient(135deg,var(--accent-soft),var(--card2))}
 .drop .up{display:flex;flex-direction:column;gap:8px;text-align:left}
 .drop .up .tb{height:10px}
@@ -573,6 +599,8 @@ h1[tabindex="-1"]:focus{outline:0}
 .todo b{margin-left:auto;min-width:26px;padding:1px 8px;border-radius:99px;text-align:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-variant-numeric:tabular-nums}
 .allgood{display:flex;align-items:center;gap:8px;color:var(--ok);font-weight:600}
 .recent .pill{flex-shrink:0}
+.rvlive{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;color:var(--dim)}.rvlive::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:rvb 1.2s infinite}@keyframes rvb{50%{opacity:.25}}
+.rvis .rvdev b{font-weight:600}.rvis .rvdev small{display:block;color:var(--dim);font-size:.74rem}.rvis .rvip code{font-size:.78rem;color:var(--muted);background:none;padding:0;white-space:nowrap}
 .quick{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .lh small{color:var(--dim);font-weight:500;font-size:.76rem}
 .stat{border-radius:14px}
@@ -746,6 +774,23 @@ body.noscroll{overflow:hidden}
 /* ===== Team ===== */
 .fl{display:flex;flex-direction:column;gap:6px;min-width:0}.fl>input,.fl>select,.fl>textarea{width:100%}
 #tmOp .mbox>.row:first-child{flex-wrap:nowrap}
+.ld.unread{border-color:color-mix(in srgb,var(--info) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--info) 12%,transparent)}
+.ld-sv{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;scroll-snap-type:x proximity}
+.ld-svt{flex:0 0 auto;min-width:130px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);border-top:3px solid var(--c);background:var(--card);color:var(--text);text-align:left;cursor:pointer;scroll-snap-align:start}
+.ld-svt b{font-size:.92rem}.ld-svt span{font-size:.78rem;color:var(--muted)}.ld-svt em{font-style:normal;color:var(--info);font-weight:700}
+.ld-svt.on{background:color-mix(in srgb,var(--c) 12%,var(--card));border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.ld-svp{margin-right:6px}.ld-ad{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:8px;padding:5px 9px}
+.ld-cats{display:flex;flex-direction:column;gap:8px;margin:10px 0}.ld-cat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:6px;align-items:center}
+@media(max-width:600px){.ld-cat{grid-template-columns:minmax(0,1fr) auto}.ld-cat [data-w]{grid-column:1/-1;grid-row:2}}
+.ld-dot{color:var(--info);font-size:.7rem;vertical-align:middle}
+.ld p{margin:0;white-space:pre-wrap;word-break:break-word}
+.ld-note{background:var(--bg2);border-radius:8px;padding:6px 9px}
+.ld-acts{gap:6px;flex-wrap:wrap}.ld-acts select{width:auto;padding:6px 8px;font-size:.82rem}
+.ld-msgs{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto;padding:2px}
+.ld-m{align-self:flex-start;max-width:85%;background:var(--bg2);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:7px 10px}
+.ld-m.me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.ld-m p{margin:0;white-space:pre-wrap;word-break:break-word}.ld-m small{color:var(--dim);font-size:.72rem}
+.ld-steps{margin:12px 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:.88rem;line-height:1.45}
 .tm-st{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
 .tm-strip{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.84rem}
 .tm-red{border-color:color-mix(in srgb,var(--bad) 55%,transparent)!important;background:color-mix(in srgb,var(--bad) 7%,var(--card))}
@@ -877,6 +922,7 @@ body.noscroll{overflow:hidden}
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
@@ -923,9 +969,10 @@ body.noscroll{overflow:hidden}
         <button data-t="report"><svg class="i"><use href="#i-pie"/></svg>Revenue report</button>
         <span class="lbl">Sales</span>
         <button data-t="orders"><svg class="i"><use href="#i-cart"/></svg>Orders<span class="n" id="nOrders" hidden></span></button>
+        <button data-t="leads"><svg class="i"><use href="#i-phone"/></svg>Leads<span class="n" id="nLeads" hidden></span></button>
         <button data-t="team"><svg class="i"><use href="#i-users"/></svg>Team<span class="n" id="nTeam" hidden></span></button>
-        <button data-t="sales"><svg class="i"><use href="#i-rupee"/></svg>Online sales</button>
-        <button data-t="customers"><svg class="i"><use href="#i-users"/></svg>Customers</button>
+        <button data-t="customers"><svg class="i"><use href="#i-users"/></svg>Customers &amp; sales</button>
+        <button data-t="wallets"><svg class="i"><use href="#i-rupee"/></svg>Wallets</button>
         <button data-t="coupons"><svg class="i"><use href="#i-tag"/></svg>Coupons</button>
         <span class="lbl">Engagement</span>
         <button data-t="messages"><svg class="i"><use href="#i-msg"/></svg>Inbox</button>
@@ -934,6 +981,7 @@ body.noscroll{overflow:hidden}
         <button data-t="ppts"><svg class="i"><use href="#i-upload"/></svg>Ready PPTs</button>
         <button data-t="bundles"><svg class="i"><use href="#i-list"/></svg>Subject bundles</button>
         <button data-t="notes"><svg class="i"><use href="#i-book"/></svg>Study notes</button>
+        <button data-t="sellbooks"><svg class="i"><use href="#i-book"/></svg>Books (sell)</button>
         <button data-t="cfiles"><svg class="i"><use href="#i-folder"/></svg>Category files</button>
         <button data-t="themes"><svg class="i"><use href="#i-image"/></svg>Themes</button>
         <button data-t="prices"><svg class="i"><use href="#i-tag"/></svg>Pricing</button>
@@ -954,6 +1002,7 @@ body.noscroll{overflow:hidden}
         <div><div class="crumb" id="crumb">Admin</div><h2 id="pageTitle">Dashboard</h2></div>
         <span class="sp"></span>
         <span class="note hide-m" id="lastSync"></span>
+        <button class="btn sitebtn" id="siteBtn" type="button" hidden title="Website ON / OFF"><i></i><span>Website</span></button>
         <button class="btn icon" data-pal aria-label="Search sections (Ctrl+K)" title="Search (Ctrl+K)"><svg class="i"><use href="#i-search"/></svg></button>
         <button class="btn icon" id="refresh" aria-label="Refresh" title="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
         <div class="tgl js-tgl" aria-label="Theme"></div>
@@ -1048,8 +1097,10 @@ body.noscroll{overflow:hidden}
       <label class="f">Subject<select id="peSubj"></select></label>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px" id="peCatW"><span class="phead">Category</span><div class="seg" id="peCat"></div></div>
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="phead">Class <span style="text-transform:none;letter-spacing:0;font-weight:500">— multiple allowed</span></span><div class="seg" id="peCls"></div></div>
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="phead">Board / Exam</span><div class="seg" id="peBoard"></div></div>
+    <div style="display:flex;flex-direction:column;gap:6px" id="peBookW" hidden><span class="phead">Book category</span><div class="seg" id="peBkCat"></div>
+      <span class="phead">Type <span style="text-transform:none;letter-spacing:0;font-weight:500">— optional</span></span><div class="seg" id="peBkSub"></div></div>
+    <div style="display:flex;flex-direction:column;gap:6px" id="peClsW"><span class="phead">Class <span style="text-transform:none;letter-spacing:0;font-weight:500">— multiple allowed</span></span><div class="seg" id="peCls"></div></div>
+    <div style="display:flex;flex-direction:column;gap:6px" id="peBoardW"><span class="phead">Board / Exam</span><div class="seg" id="peBoard"></div></div>
     <div class="pmenu" id="peMenuW"><span class="phead">Category menu <span style="text-transform:none;letter-spacing:0;font-weight:500">— where it appears in the home page menu · multiple allowed</span></span>
       <div class="pmsel" id="peMenuSel"></div>
       <div class="pmrow"><select id="peMenuCat" aria-label="Menu category"></select><label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="peMenuQ" placeholder="Search items…" aria-label="Search items"></label></div>
@@ -1080,6 +1131,7 @@ body.noscroll{overflow:hidden}
 
 <script src="config.js"></script>
 <script src="js/catnav.js"></script>
+<script src="js/book-cats.js"></script>
 <script>
 const LA = window.LA_CONFIG || {};
 const API = String(LA.orderUrl || "").trim();
@@ -1090,7 +1142,7 @@ const ic = (id, st) => `<svg class="i"${st ? ` style="${st}"` : ""}><use href="#
 const CLASSES = [...Array.from({ length: 12 }, (_, i) => "Class " + (i + 1)), "Competitive Exams", "College / UG"];
 const SUBJECTS = ["Hindi","English","Maths","Science","Physics","Chemistry","Biology","Social Science","History","Geography","Political Science","Economics","Sanskrit","Computer Science","EVS","GK & Current Affairs","Reasoning / MAT","Accountancy","Business Studies","Physical Education","Corporate / Training"];
 const TONES = ["Dark", "White"], TYPES = ["Questions", "Theory", "Theory + Questions", "Screenshot"], LANGS = [["Hindi","Hindi"], ["English","English"], ["Both","Hindi + English"]];
-const TITLES = { dash: "Dashboard", stats: "Analytics", report: "Revenue report", orders: "Orders", team: "Team", sales: "Online sales", customers: "Customers", coupons: "Coupons", messages: "Inbox", reviews: "Reviews", ppts: "Ready PPTs", bundles: "Subject bundles", notes: "Study notes", cfiles: "Category files", themes: "Themes", prices: "Pricing", menu: "Category menu", site: "Site controls", settings: "Settings" };
+const TITLES = { dash: "Dashboard", stats: "Analytics", report: "Revenue report", orders: "Orders", leads: "Leads", team: "Team", sales: "Online sales", customers: "Customers & sales", wallets: "Wallets", coupons: "Coupons", messages: "Inbox", reviews: "Reviews", ppts: "Ready PPTs", bundles: "Subject bundles", notes: "Study notes", sellbooks: "Books (sell)", cfiles: "Category files", themes: "Themes", prices: "Pricing", menu: "Category menu", site: "Site controls", settings: "Settings" };
 let TOKEN = ""; try { TOKEN = sessionStorage.getItem("la_admin") || ""; } catch (e) {}
 let SUM = {}, tab = "dash";
 
@@ -1171,6 +1223,7 @@ const DEMO = (() => {
 async function demoCall(a, d) {
   await new Promise(r => setTimeout(r, 250));
   const D = DEMO, ok = o => { $("#lastSync").textContent = "Demo data"; return Object.assign({ ok: true }, o || {}); };
+  if (/^leads/.test(a)) return leadsDemoCall(a, d);
   if (/^pvs/.test(a)) { await teamDemo(); return (window.GAS_DEMO_LOAD(), window.pvs_)(JSON.parse(JSON.stringify(Object.assign({}, d, { action: a, token: "demo" })))); }
   if (/^team/.test(a)) { await teamDemo(); return (window.GAS_DEMO_LOAD(), window.team_)(JSON.parse(JSON.stringify(Object.assign({}, d, { action: a, token: "demo" })))); }
   switch (a) {
@@ -1179,6 +1232,13 @@ async function demoCall(a, d) {
       pendingReviews: D.reviews.filter(r => !r.show).length, messages: D.messages.length, sheetUrl: "#", filesUrl: "#", imagesUrl: "#" });
     case "adminOrders": return ok({ orders: D.orders.map(o => Object.assign({}, o)), statuses: D.statuses });
     case "adminOrderStatus": { const o = D.orders.find(x => x.row === d.row); if (o) o.status = d.status; return ok(); }
+    case "adminChanges": return ok({ changes: (D.chg || (D.chg = [{ row: 2, time: new Date(Date.now() - 3 * 36e5).toISOString(), id: String(D.orders[3].id), name: D.orders[3].name, mobile: D.orders[3].mobile, text: "Slide 5 ka color blue karein aur slide 9 mein ek diagram jodein", status: "Open" }])).map(c => Object.assign({}, c)) });
+    case "adminWaCfg": return ok({ wa: D.wa || (D.wa = { on: false, ready: false, phoneId: "", number: "", hasToken: false, tplDone: "", tplCancel: "", lang: "en", site: "" }) });
+    case "adminWaSave": D.wa = { on: !!d.on, ready: !!(d.on && d.phoneId), phoneId: d.phoneId, number: d.phoneId ? "+91 97110 69435 · PPT Store" : "", hasToken: !!d.token || !!(D.wa && D.wa.hasToken), tplDone: d.tplDone, tplCancel: d.tplCancel, lang: d.lang, site: d.site }; return ok({ wa: D.wa });
+    case "adminWaTest": return ok();
+    case "adminOrderNotify": return ok();
+    case "adminChangeSet": { const c = (D.chg || []).find(x => x.row === d.row); if (c) c.status = d.status; return ok(); }
+    case "adminOrderNew": { const id = Math.max(...D.orders.map(o => +o.id || 0)) + 1; D.orders.unshift({ row: D.orders.length + 2, time: new Date().toISOString(), id, name: d.name, mobile: "+91 " + d.phone, wa: "https://wa.me/91" + d.phone, topic: d.topic || "—", theme: d.theme || "—", slides: d.slides || "—", language: d.language || "—", details: d.details || "—", files: "—", failed: "—", from: "Admin panel", status: "New" }); return ok({ id }); }
     case "adminThemes": return ok({ themes: D.themes.map(t => Object.assign({}, t)) });
     case "adminThemeSave": {
       let t = D.themes.find(x => x.id === d.id);
@@ -1224,7 +1284,7 @@ async function demoCall(a, d) {
       const pages = ["/", "/ready-ppts", "/order", "/about", "/contact"], src = ["Google", "Direct", "WhatsApp", "Instagram"], pl = ["Patna, Bihar", "Delhi, Delhi", "Lucknow, Uttar Pradesh", "Jaipur, Rajasthan"];
       let x = [...String(d.day)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0x7fffffff, 7); const rnd = () => (x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
       const hours = Array.from({ length: 24 }, (_, h) => { const w = h < 7 ? .2 : h < 10 ? 1.4 : h < 17 ? 2.4 : h < 22 ? 3 : 1; const v = Math.round(rnd() * w * 2); return { visits: v, visitors: Math.max(0, v - (v > 1 ? 1 : 0)) }; });
-      const list = []; let lm = 0; for (let h = 23; h >= 0; h--) for (let i = 0; i < hours[h].visits; i++) list.push({ t: String(h).padStart(2, "0") + ":" + String(i && rnd() < .35 ? lm : (lm = Math.floor(rnd() * 60))).padStart(2, "0"), who: Math.floor(rnd() * 65535).toString(16).toUpperCase().padStart(4, "0"), page: pages[Math.floor(rnd() * 5)], src: src[Math.floor(rnd() * 4)], place: pl[Math.floor(rnd() * 4)], device: rnd() < .75 ? "Mobile" : "Computer", browser: "Chrome" });
+      const list = []; let lm = 0; for (let h = 23; h >= 0; h--) for (let i = 0; i < hours[h].visits; i++) list.push({ t: String(h).padStart(2, "0") + ":" + String(i && rnd() < .35 ? lm : (lm = Math.floor(rnd() * 60))).padStart(2, "0") + ":" + String(Math.floor(rnd() * 60)).padStart(2, "0"), who: Math.floor(rnd() * 65535).toString(16).toUpperCase().padStart(4, "0"), page: pages[Math.floor(rnd() * 5)], src: src[Math.floor(rnd() * 4)], place: pl[Math.floor(rnd() * 4)], ...(rnd() < .75 ? { device: "Mobile", os: "Android", model: ["Samsung SM-A525F", "Realme RMX3363", "Vivo / iQOO V2111", "Xiaomi / Redmi / POCO 2201117TI"][Math.floor(rnd() * 4)] } : rnd() < .5 ? { device: "Mobile", os: "iPhone / iPad", model: "iPhone" } : { device: "Computer", os: "Windows", model: "Windows PC" }), browser: "Chrome", ip: "49.36." + Math.floor(rnd() * 255) + "." + Math.floor(rnd() * 255) });
       list.sort((a, b) => a.t < b.t ? 1 : -1);
       return ok({ day: d.day, visitors: hours.reduce((s, h) => s + h.visitors, 0), hours, list });
     }
@@ -1242,6 +1302,13 @@ async function demoCall(a, d) {
     case "adminCouponSave": { const exp = d.expiry ? new Date(d.expiry + "T23:59:00+05:30").toISOString() : ""; let c = D.coupons.find(x => x.code === (d.old || d.code));
       if (!c) { c = { used: 0 }; D.coupons.unshift(c); } Object.assign(c, { code: d.code, type: d.type, value: d.value, min: d.min, max: d.max, expiry: exp, active: d.active, note: d.note }); return ok({ coupon: Object.assign({}, c) }); }
     case "adminCouponDelete": D.coupons = D.coupons.filter(c => c.code !== d.code); return ok();
+    case "adminSite": if (d.on === true || d.on === false) D.siteOn = d.on; return ok({ on: D.siteOn !== false });
+    case "adminWallets": return ok(D.wal || (D.wal = { bonus: 100, wallets: [{ email: "neha@example.com", mobile: "9876500022", balance: 151, added: 200, spent: 149, bonus: 100, last: new Date(Date.now() - 36e5).toISOString() }, { email: "amit@example.com", mobile: "9876500033", balance: 100, added: 0, spent: 0, bonus: 100, last: new Date(Date.now() - 864e5).toISOString() }],
+      recent: [{ time: new Date(Date.now() - 36e5).toISOString(), email: "neha@example.com", mobile: "9876500022", type: "Purchase", amount: -49, balance: 151, ref: "WALLET-1", note: "Photosynthesis — Class 10" }, { time: new Date(Date.now() - 2 * 36e5).toISOString(), email: "neha@example.com", mobile: "9876500022", type: "Top-up", amount: 200, balance: 200, ref: "pay_X", note: "Added via Razorpay" }, { time: new Date(Date.now() - 864e5).toISOString(), email: "amit@example.com", mobile: "9876500033", type: "Bonus", amount: 100, balance: 100, ref: "welcome", note: "Welcome bonus" }] }));
+    case "adminWalletAdjust": { let w = D.wal.wallets.find(x => x.email === d.email);
+      if (!w) { w = { email: d.email, mobile: "", balance: 0, added: 0, spent: 0, bonus: 0 }; D.wal.wallets.unshift(w); }
+      if (w.balance + d.amount < 0) return { ok: false, error: "Balance cannot go below ₹0" }; w.balance += d.amount; w.last = new Date().toISOString();
+      D.wal.recent.unshift({ time: w.last, email: d.email, mobile: w.mobile, type: "Admin", amount: d.amount, balance: w.balance, ref: "admin", note: d.note || "" }); return ok(D.wal); }
     case "adminCustomers": return ok({ customers: D.customers.map(c => Object.assign({}, c)) });
     case "adminCustomerSet": { const c = D.customers.find(x => x.key === d.key); if (c && d.blocked != null) c.blocked = d.blocked; return ok(); }
     case "adminSaleResend": return ok({ to: "r***@example.com" });
@@ -1333,17 +1400,85 @@ function go(t, user) {
   try { history.replaceState(null, "", "#" + t); } catch (e) {}
   window.scrollTo(0, 0);
   const v = $("#view"); v.setAttribute("aria-busy", "true");
-  Promise.resolve(({ dash, stats, report, sales, customers, coupons, ppts, bundles, notes, books: stateBooks, cfiles, menu, orders, team, themes, prices, reviews, messages, site, settings })[t]()).finally(() => {
+  Promise.resolve(({ dash, stats, report, sales, customers, wallets, coupons, ppts, bundles, notes, sellbooks, books: stateBooks, cfiles, menu, orders, leads, team, themes, prices, reviews, messages, site, settings })[t]()).finally(() => {
     v.setAttribute("aria-busy", "false");
     if (user && tab === t) { const h = $("#view h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   });
+}
+/* Wallets: sabka balance, history, aur haath se paisa jodna / kaatna */
+let WAL = null, WQ = "";
+async function wallets() {
+  loading(); const r = await call("adminWallets");
+  if (!r.ok) return fail(/Unknown admin action/i.test(r.error || "") ? "Wallet is not live yet. Add Wallet.gs to Apps Script and deploy a new version." : r.error);
+  WAL = r; drawWallets();
+}
+function drawWallets() {
+  const W = WAL.wallets, tot = W.reduce((s, w) => s + (+w.balance || 0), 0), q = WQ.toLowerCase();
+  const list = W.filter(w => !q || (w.email + " " + w.mobile).toLowerCase().includes(q));
+  const lbl = { Bonus: "🎁 Bonus", "Top-up": "➕ Top-up", Purchase: "📥 Purchase", Admin: "🛠️ Admin" };
+  V(head("Wallets", "", `<button class="btn pri" id="wAdj">${ic("i-plus")} Add / deduct</button>`) + `
+  <div class="stats">
+    <div class="stat" style="--c:var(--accent)"><span class="ic">₹</span><b>${rs(tot)}</b><small>Total balance with customers</small></div>
+    <div class="stat" style="--c:var(--ok)"><span class="ic">${ic("i-users")}</span><b>${nf(W.length)}</b><small>Wallets</small></div>
+    <div class="stat" style="--c:var(--info)"><span class="ic">₹</span><b>${rs(W.reduce((s, w) => s + (+w.added || 0), 0))}</b><small>Added by customers</small></div>
+    <div class="stat" style="--c:var(--warn)"><span class="ic">🎁</span><b>${rs(W.reduce((s, w) => s + (+w.bonus || 0), 0))}</b><small>Welcome bonus given (₹${nf(WAL.bonus)} each)</small></div>
+  </div>
+  <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="wq" placeholder="Search email or mobile…" aria-label="Search wallets"></label></div>
+  <div class="card rtbl"><table class="ctbl"><thead><tr><th>Customer</th><th>Balance</th><th>Added</th><th>Spent</th><th>Last activity</th><th></th></tr></thead><tbody>
+    ${list.map(w => `<tr><td><b>${esc(w.email)}</b><div class="note">${esc(w.mobile || "")}</div></td><td><b>${rs(w.balance)}</b></td><td>${rs(w.added)}</td><td>${rs(w.spent)}</td><td>${ago(w.last)}</td>
+      <td><button class="btn sm" data-wadj="${esc(w.email)}">Adjust</button></td></tr>`).join("") || `<tr><td colspan="6" class="note">No wallets yet.</td></tr>`}</tbody></table></div>
+  <h3 style="margin:18px 0 8px">Recent activity</h3>
+  <div class="card rtbl"><table class="ctbl"><thead><tr><th>Time</th><th>Customer</th><th>Type</th><th>Amount</th><th>Balance</th><th>Note</th></tr></thead><tbody>
+    ${WAL.recent.slice(0, 50).map(x => `<tr><td>${ago(x.time)}</td><td>${esc(x.email)}</td><td>${esc(lbl[x.type] || x.type)}</td><td style="color:${x.amount < 0 ? "inherit" : "var(--ok)"}"><b>${x.amount < 0 ? "−" : "+"}${rs(Math.abs(x.amount))}</b></td><td>${rs(x.balance)}</td><td class="note">${esc(x.note || "")}</td></tr>`).join("") || `<tr><td colspan="6" class="note">Nothing yet.</td></tr>`}</tbody></table></div>`);
+  $("#wq").value = WQ; $("#wq").oninput = () => { WQ = $("#wq").value; drawWallets(); const i = $("#wq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
+  $("#wAdj").onclick = () => walletAdjust("");
+  $$("#view [data-wadj]").forEach(b => b.onclick = () => walletAdjust(b.dataset.wadj));
+}
+function walletAdjust(email) {
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+  m.innerHTML = `<form class="mbox" id="waForm" style="width:min(460px,100%)" novalidate><div class="row" style="justify-content:space-between"><h2>Add / deduct money</h2><button type="button" class="btn sm ib" data-x aria-label="Close">${ic("i-x")}</button></div>
+    <label class="f">Customer email<input id="waEmail" type="email" maxlength="120" value="${esc(email)}" required></label>
+    <label class="f">Amount (₹) <small class="note">use minus to deduct, e.g. -50</small><input id="waAmt" inputmode="decimal" maxlength="8" required></label>
+    <label class="f">Note<input id="waNote" maxlength="200" placeholder="Optional"></label>
+    <div class="row"><button class="btn pri" type="submit" id="waSave">Save</button><span class="err" id="waErr" role="alert"></span></div></form>`;
+  document.body.appendChild(m);
+  const close = () => m.parentNode && m.parentNode.removeChild(m);
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-x]")) close(); });
+  m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  (email ? $("#waAmt") : $("#waEmail")).focus();
+  $("#waForm").onsubmit = async e => {
+    e.preventDefault();
+    const d = { email: $("#waEmail").value.trim().toLowerCase(), amount: +$("#waAmt").value, note: $("#waNote").value.trim() };
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(d.email)) return $("#waErr").textContent = "Enter a valid email";
+    if (!d.amount) return $("#waErr").textContent = "Enter an amount";
+    $("#waSave").disabled = true; const r = await call("adminWalletAdjust", d); $("#waSave").disabled = false;
+    if (!r.ok) return $("#waErr").textContent = r.error;
+    WAL = r; close(); drawWallets(); toast(`✓ ${d.amount > 0 ? "Added" : "Deducted"} ${rs(Math.abs(d.amount))}`);
+  };
 }
 async function startApp() {
   $("#app").hidden = false;
   const h = (location.hash || "").slice(1);
   go(Object.keys(TITLES).includes(h) || h === "books" ? h : "dash");
   resumeUQ();
+  setTimeout(leadsPing, 1500);
+  siteLoad();
 }
+/* Website ON / OFF: OFF par poori public website "404 Not Found" dikhati hai (Google se hat jaati hai), ON par sab pehle jaisa */
+function siteUi(on) {
+  const b = $("#siteBtn"); b.hidden = false; b.classList.toggle("off", !on); b.dataset.on = on ? "1" : "";
+  b.querySelector("span").textContent = on ? "Website Live" : "Website OFF";
+  b.title = on ? "Website chal rahi hai. Click karke OFF karein." : "Website band hai (404). Click karke ON karein.";
+}
+async function siteLoad() { const r = await call("adminSite"); if (r.ok) siteUi(r.on); }
+$("#siteBtn").onclick = async () => {
+  const b = $("#siteBtn"), turnOn = !b.dataset.on;
+  if (!confirm(turnOn ? "Website wapas ON karein? Sab pages pehle jaisa khulne lagenge." :
+    "Website OFF karein?\n\nHar page par \"404 Not Found\" dikhega aur Google dheere-dheere website ko search se hata dega.\nAdmin aur Team panel chalte rahenge, yahin se wapas ON kar sakte ho.")) return;
+  b.disabled = true; const r = await call("adminSite", { on: turnOn }); b.disabled = false;
+  if (!r.ok) return toast(r.error || "Nahi hua, dobara try karein", true);
+  siteUi(r.on); toast(r.on ? "✓ Website ON. 1 minute me sab pages khul jayenge." : "✓ Website OFF. 1 minute me sab pages 404 dikhayenge.");
+};
 function badge(id, n) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
 const V = html => { $("#view").innerHTML = html; };
 const loading = () => V(`<div class="loading"><i></i><i></i><i></i></div>`);
@@ -1466,7 +1601,7 @@ async function dash() {
       <div class="legend">${counts.map(([st, n, c]) => `<div><i style="background:${c}"></i>${esc(st)}<b>${n}</b><small>${Math.round(n / (list.length || 1) * 100)}%</small></div>`).join("")}</div>` : `<p class="note">No orders yet.</p>`}</section>
   </div>
   <div class="dgrid">
-    <section class="card" aria-labelledby="roH"><div class="ch"><h3 id="roH">${ic("i-clock", "color:var(--warn)")} Recent orders</h3><button class="btn sm" data-go="orders" style="margin-left:auto">View all</button></div>
+    <section class="card" aria-labelledby="roH"><div class="ch"><h3 id="roH">${ic("i-clock", "color:var(--warn)")} Recent orders</h3><button class="btn sm pri" data-go="orders" data-neword="1" style="margin-left:auto">${ic("i-plus")} New order</button><button class="btn sm" data-go="orders">View all</button></div>
       <div class="recent">${list.slice(0, 6).map(x => `<a href="#orders" data-go="orders" data-q="${esc(x.id)}"><span class="av">${esc(initials(x.name))}</span><span class="tx"><b>#${esc(x.id)} · ${esc(x.name)}</b><small>${esc(x.topic)} · ${ago(x.time)}</small></span><span class="pill" style="color:${stCol(x.status)};border-color:color-mix(in srgb,${stCol(x.status)} 45%,transparent)">${esc(x.status)}</span></a>`).join("") || `<p class="note">No orders yet.</p>`}</div></section>
     <div class="dstack">
       <section class="card" aria-labelledby="tdH"><div class="ch"><h3 id="tdH">${ic("i-check", "color:var(--ok)")} Needs attention</h3></div>
@@ -1483,18 +1618,31 @@ async function dash() {
       <button data-go="prices" style="--c:var(--pink)"><span class="qi">${ic("i-tag")}</span><span>Pricing<small>Smart Board prices</small></span></button>
       <button data-go="settings" style="--c:var(--accent)"><span class="qi">${ic("i-gear")}</span><span>Settings<small>Contact &amp; password</small></span></button>
     </div></section>`);
-  $$("#view [data-go]").forEach(b => b.onclick = e => { e.preventDefault(); if (b.dataset.q) OQ = b.dataset.q; if (b.dataset.add) ADD_AFTER = true; go(b.dataset.go); });
+  $$("#view [data-go]").forEach(b => b.onclick = e => { e.preventDefault(); if (b.dataset.q) OQ = b.dataset.q; if (b.dataset.add) ADD_AFTER = true; if (b.dataset.neword) NEW_ORD = true; go(b.dataset.go); });
 }
 
 /* ---------- Orders ---------- */
-let ORD = [], STAT = [], OQ = "", OST = "", OTM = "", OSORT = "new", CUST = {}, CUST_ON = false, CUST_PAY = false;
+let NEW_ORD = false, ORD = [], STAT = [], OQ = "", OST = "", OTM = "", OSORT = "new", CUST = {}, CUST_ON = false, CUST_PAY = false, CHG = [], CHG_ON = false;
+const chgOf = id => CHG.filter(c => c.id === String(id));
+/* Direct link: order + mobile link mein hi, customer ko kuch type nahi karna padta */
+const mob10 = v => { const m = String(v || "").replace(/\D/g, "").slice(-10); return /^[6-9]\d{9}$/.test(m) ? m : ""; };
+const trackUrl = (id, ph) => location.origin + "/track.html#id=" + encodeURIComponent(id) + (mob10(ph) ? "&m=" + mob10(ph) : "");
 async function orders() {
   loading();
-  const [r, cu] = await Promise.all([call("adminOrders"), call("adminCustomList"), loadTeam(true)]); if (!r.ok) return fail(r.error);
+  const [r, cu, ch] = await Promise.all([call("adminOrders"), call("adminCustomList"), call("adminChanges"), loadTeam(true)]); if (!r.ok) return fail(r.error);
+  CHG_ON = !!ch.ok; CHG = ch.ok ? ch.changes : [];
   ORD = r.orders; STAT = r.statuses;
   CUST = {}; CUST_ON = !!cu.ok; CUST_PAY = !!cu.payments; if (cu.ok) cu.items.forEach(c => CUST[String(c.id)] = c);
   badge("#nOrders", ORD.filter(o => String(o.status).split(" ")[0] === "New").length);
-  V(head("Orders", "Every custom PPT order. Changing a status also updates the Google Sheet.", `<button class="btn sm" id="oCsv">${ic("i-down")} Export CSV</button>`) + `
+  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  const paidM = Object.values(CUST).filter(c => c.payment && c.paidAt && new Date(c.paidAt) >= m0), cnt = s => ORD.filter(o => o.status === s).length;
+  V(head("Orders", "", `<button class="btn sm" id="oCsv">${ic("i-down")} Export CSV</button><button class="btn pri" id="oNew">${ic("i-plus")} New order</button>`) + `
+  <div class="stats">
+    <div class="stat" style="--c:var(--warn)"><span class="ic">${ic("i-zap")}</span><b>${nf(cnt("New"))}</b><small>New</small></div>
+    <div class="stat" style="--c:var(--info)"><span class="ic">${ic("i-clock")}</span><b>${nf(cnt("In Progress"))}</b><small>In progress${CHG_ON ? ` · ${CHG.filter(c => c.status === "Open").length} change requests` : ""}</small></div>
+    <div class="stat" style="--c:var(--accent)"><span class="ic">${ic("i-eye")}</span><b>${nf(cnt("Done"))}</b><small>Ready · awaiting payment</small></div>
+    <div class="stat" style="--c:var(--ok)"><span class="ic">₹</span><b>${rs(paidM.reduce((s, c) => s + (+c.paid || +c.price || 0), 0))}</b><small>Paid this month · ${paidM.length} orders</small></div>
+  </div>
   <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="oq" placeholder="Search name, mobile, topic, order ID…" aria-label="Search orders"></label>
     <select id="osort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
   <div class="chips" id="ochips"></div>
@@ -1504,16 +1652,70 @@ async function orders() {
   $("#oq").value = OQ; $("#osort").value = OSORT;
   $("#oq").oninput = () => { OQ = $("#oq").value; drawOrders(); };
   $("#osort").onchange = () => { OSORT = $("#osort").value; drawOrders(); };
-  $("#oCsv").onclick = exportCsv;
+  $("#oCsv").onclick = exportCsv; $("#oNew").onclick = newOrder;
   drawOrders();
+  if (NEW_ORD) { NEW_ORD = false; newOrder(); }
+}
+/* Admin khud customer ka order banaye (jise order karna nahi aata) → Track link WhatsApp par */
+function newOrder() {
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+  m.innerHTML = `<form class="mbox" id="noForm" style="width:min(620px,100%)" novalidate><div class="row" style="justify-content:space-between"><h2>New order</h2><button type="button" class="btn sm ib" data-x aria-label="Close">${ic("i-x")}</button></div>
+    <div class="grid2"><label class="f">Customer name<input id="noName" maxlength="120" required></label><label class="f">Mobile<input id="noPhone" inputmode="tel" maxlength="16" placeholder="10-digit" required></label></div>
+    <label class="f">PPT topic<input id="noTopic" maxlength="200" placeholder="e.g. Class 10 Science — Light, Chapter 10"></label>
+    <div class="grid2"><label class="f">Slides<input id="noSlides" maxlength="30" placeholder="e.g. 25"></label><label class="f">Language<select id="noLang"><option>Hindi</option><option>English</option><option>Hindi + English</option></select></label><label class="f">Theme<input id="noTheme" maxlength="120" placeholder="Optional"></label></div>
+    <label class="f">Details<textarea id="noDet" rows="4" maxlength="3000" placeholder="Board, chapter, what to include, deadline…"></textarea></label>
+    <div class="grid2" id="noTm" hidden><label class="f">👥 Assign to team · optional<select id="noMem"><option value="">Don't assign now</option></select></label><label class="f">Team deadline<input type="datetime-local" id="noDl" value="${tmLocal()}"></label></div>
+    <div class="row"><button class="btn pri" type="submit" id="noSave">Create order</button><span class="err" id="noErr" role="alert"></span></div></form>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-x]")) close(); });
+  m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  $("#noName").focus();
+  /* team ho to form mein hi member chun lo: order banate hi task assign */
+  loadTeam().then(T => { const act = T.ok ? T.members.filter(x => x.active) : []; if (!act.length || !$("#noMem")) return;
+    const load = id => T.tasks.filter(x => x.member === id && TM_ACTIVE.test(x.status)).length;
+    $("#noMem").insertAdjacentHTML("beforeend", act.map(x => `<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.role)} · ${load(x.id)} active</option>`).join(""));
+    $("#noTm").hidden = false; $("#noMem").onchange = () => $("#noSave").textContent = $("#noMem").value ? "Create & assign" : "Create order"; });
+  $("#noForm").onsubmit = async e => {
+    e.preventDefault();
+    const d = { name: $("#noName").value.trim(), phone: $("#noPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""), topic: $("#noTopic").value.trim(), slides: $("#noSlides").value.trim(), language: $("#noLang").value, theme: $("#noTheme").value.trim(), details: $("#noDet").value.trim() };
+    if (d.name.length < 2) return $("#noErr").textContent = "Enter the customer's name";
+    if (!/^[6-9]\d{9}$/.test(d.phone)) return $("#noErr").textContent = "Enter a valid 10-digit mobile";
+    if (!d.topic && d.details.length < 2) return $("#noErr").textContent = "Enter the topic or details";
+    const mem = $("#noMem") ? $("#noMem").value : "", dl = $("#noDl") ? $("#noDl").value : "";
+    $("#noSave").disabled = true; const r = await call("adminOrderNew", d);
+    if (!r.ok) { $("#noSave").disabled = false; return $("#noErr").textContent = /Unknown admin action/i.test(r.error || "") ? "Deploy the new Apps Script version first" : r.error; }
+    const ord = { id: r.id, topic: d.topic || d.details.slice(0, 120), theme: d.theme || "—", slides: d.slides || "—", language: d.language || "—", details: d.details || "—", files: "" };
+    let tk = null, tErr = "";
+    if (mem) { const a = await call("teamAssign", { task: { id: "", orderId: String(r.id), member: mem, deadline: dl ? new Date(dl).toISOString() : "",
+        data: { kind: "PPT", topic: ord.topic, theme: d.theme, slides: d.slides, lang: d.language, details: d.details, refs: [] }, checklist: TM_CHECK.PPT } });
+      if (a.ok) { tk = a.task; await loadTeam(true); } else tErr = a.error; }
+    $("#noSave").disabled = false;
+    const msg = `Namaste ${d.name.split(" ")[0]}! PPT Store par aapka order #${r.id} ban gaya hai.\nIs link par order dekhein: preview, badlav aur payment:\n${trackUrl(r.id, d.phone)}`;
+    m.querySelector(".mbox").innerHTML = `<h2>Order #${esc(r.id)} created ✓</h2><p class="note">Send this direct link to the customer. It opens order #${esc(r.id)} without login.</p><input class="f" readonly value="${esc(trackUrl(r.id, d.phone))}" onclick="this.select()" style="width:100%;margin:8px 0">
+      <div class="row"><a class="btn pri wa" href="https://wa.me/91${esc(d.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic("i-msg")} Send on WhatsApp</a><button type="button" class="btn" id="noCopy">${ic("i-copy")} Copy link</button><button type="button" class="btn" data-x>Done</button></div>
+      <div class="warnbox" style="margin:12px 0 0">${tk ? `👥 Assigned to <b>${esc(tk.memberName)}</b>${tk.deadline ? ` · ⏰ ${esc(fmtTime(tk.deadline))}` : ""}<div class="row" style="margin-top:8px">${tmWa(tk) ? `<a class="btn sm wa" href="${tmWa(tk)}" target="_blank" rel="noopener">${ic("i-msg")} Notify ${esc(tk.memberName.split(" ")[0])} on WhatsApp</a>` : ""}<button type="button" class="btn sm" id="noTmEdit">📎 Add files / edit task</button></div>`
+        : `${tErr ? `<span class="err">Team assign failed: ${esc(tErr)}</span><br>` : ""}<div class="row"><button type="button" class="btn sm pri" id="noTmAs">👥 Assign to team</button><span class="note">Pick a member, deadline and files for the team.</span></div>`}</div>`;
+    $("#noCopy").onclick = () => copy(trackUrl(r.id, d.phone));
+    const as = $("#noTmAs"), ed = $("#noTmEdit");
+    if (as) as.onclick = () => tmAssign(ord, null);
+    if (ed) ed.onclick = () => tmAssign(ord, tk);
+    orders();
+  };
 }
 function drawChips() {
   const all = [["", "All", ORD.length], ...STAT.map(s => [s, s, ORD.filter(o => o.status === s).length])];
-  const tm = TEAM && TEAM.ok && TEAM.members.length ? [["team", "👥 With team"], ["me", "🙋 Unassigned"], ["review", "✅ To review"]].map(([k, l]) => [k, l, ORD.filter(o => tmOF(o, k)).length]) : [];
+  const nc = new Set(CHG.filter(c => c.status === "Open").map(c => c.id)).size;
+  const tm0 = CHG_ON && nc ? [["chg", "✏️ Change requests", nc]] : [];
+  const tm = tm0.concat(TEAM && TEAM.ok && TEAM.members.length ? [["team", "👥 With team"], ["me", "🙋 Unassigned"], ["review", "✅ To review"]].map(([k, l]) => [k, l, ORD.filter(o => tmOF(o, k)).length]) : []);
   $("#ochips").innerHTML = all.map(([v, l, n]) => `<button class="chip ${v === OST && !OTM ? "on" : ""}" data-st="${esc(v)}">${esc(l)}<em>${n}</em></button>`).join("")
     + tm.map(([k, l, n]) => `<button class="chip ${OTM === k ? "on" : ""}" data-tmf="${k}">${l}<em>${n}</em></button>`).join("");
   $$("#ochips [data-st]").forEach(b => b.onclick = () => { OST = b.dataset.st; OTM = ""; drawOrders(); });
   $$("#ochips [data-tmf]").forEach(b => b.onclick = () => { OTM = OTM === b.dataset.tmf ? "" : b.dataset.tmf; OST = ""; drawOrders(); });
+}
+function chgHtml(o) {
+  const l = chgOf(o.id); if (!l.length) return "";
+  return `<div class="chgs">${l.map(c => `<div class="chg ${c.status === "Done" ? "done" : ""}"><div><small>✏️ Change request · ${fmtTime(c.time)}${c.status === "Done" ? " · done" : ""}</small>${esc(c.text)}</div><button class="btn sm" data-chg="${c.row}">${c.status === "Done" ? "Reopen" : ic("i-check") + " Mark done"}</button></div>`).join("")}</div>`;
 }
 function filteredOrders() {
   const q = OQ.toLowerCase();
@@ -1522,6 +1724,7 @@ function filteredOrders() {
 }
 /* Team filter: team ke paas (kisi member par chal raha), mere paas (kisi ko nahi diya), review (approve ka intezaar) */
 function tmOF(o, k) {
+  if (k === "chg") return chgOf(o.id).some(c => c.status === "Open");
   if (/^(Cancelled)$/.test(o.status)) return false;
   const t = tmTaskOf(o.id), on = t && /^(Assigned|Accepted|Working|Changes|Review)$/.test(t.status);
   return k === "team" ? !!on : k === "review" ? !!(t && t.status === "Review") : !on && !(t && t.status === "Approved") && !/^(Done|Paid)$/.test(String(o.status).split(" ")[0]);
@@ -1550,20 +1753,21 @@ async function delOrders(rows, btn) {
   orders();
 }
 function drawOrders() {
+  if (!drawOrders.wa) { drawOrders.wa = 1; waAutoLoad(); }
   drawChips();
   const list = filteredOrders();
   $("#olist").innerHTML = list.length ? list.map(o => {
     const files = o.files && o.files !== "—" ? o.files.split("\n").map(l => { const m = l.split(" → "); return m[1] ? `📎 <a href="${esc(m[1])}" target="_blank" rel="noopener">${esc(m[0])}</a>` : esc(l); }).join("<br>") : "";
     const wa = /^https:\/\/wa\.me\/\d+$/.test(o.wa) ? o.wa : "";
-    const tel = String(o.mobile || "").replace(/[^\d+]/g, "");
     return `<article class="order s-${esc(String(o.status).split(" ")[0])}${OSEL.has(okey(o)) ? " sel" : ""}">
-      <div><h3><label class="pick" title="Select"><input type="checkbox" data-pick="${esc(okey(o))}" ${OSEL.has(okey(o)) ? "checked" : ""} aria-label="Select order ${esc(o.id)}"></label>#${esc(o.id)} · ${esc(o.name)}</h3><div class="meta">${fmtTime(o.time)} · ${ago(o.time)} · ${esc(o.mobile)} · ${esc(o.from)}</div></div>
+      <div><h3><label class="pick" title="Select"><input type="checkbox" data-pick="${esc(okey(o))}" ${OSEL.has(okey(o)) ? "checked" : ""} aria-label="Select order ${esc(o.id)}"></label>#${esc(o.id)} · ${esc(o.name)}</h3><div class="meta" title="${esc(fmtTime(o.time))}">${ago(o.time)} · ${esc(o.mobile)}${o.from && o.from !== "—" ? " · " + esc(o.from) : ""}</div></div>
       <div class="side2"><select data-row="${o.row}" data-id="${esc(o.id)}" aria-label="Order status">${STAT.map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select>
-        <div class="row">${wa ? `<a class="btn sm wa" href="${wa}" target="_blank" rel="noopener">${ic("i-msg")} WhatsApp</a>` : ""}${tel ? `<a class="btn sm" href="tel:${esc(tel)}">${ic("i-phone")} Call</a>` : ""}${o.mobile ? `<button class="btn sm" data-copy="${esc(o.mobile)}" aria-label="Copy mobile">${ic("i-copy")}</button>` : ""}<button class="btn sm danger" data-odel="${esc(okey(o))}" aria-label="Delete order" title="Delete order">${ic("i-trash")}</button></div><div data-ocf="${esc(okey(o))}"></div></div>
-      <div class="kv"><div><span>PPT:</span> ${esc(o.topic)}</div>${o.theme !== "—" ? `<div><span>Theme:</span> ${esc(o.theme)}</div>` : ""}${o.slides !== "—" ? `<div><span>Slides:</span> ${esc(o.slides)}</div>` : ""}${o.language !== "—" ? `<div><span>Language:</span> ${esc(o.language)}</div>` : ""}</div>
-      <div class="det">${esc(o.details)}</div>
+        <div class="row">${wa ? `<a class="btn sm wa" href="${wa}" target="_blank" rel="noopener">${ic("i-msg")} WhatsApp</a>` : ""}<button class="btn sm" data-otl="${esc(o.id)}" title="Copy tracking link" aria-label="Copy tracking link">${ic("i-link")}</button><button class="btn sm danger" data-odel="${esc(okey(o))}" aria-label="Delete order" title="Delete order">${ic("i-trash")}</button></div><div data-ocf="${esc(okey(o))}"></div></div>
+      <div class="tags">${[o.topic, o.theme, o.slides !== "—" && o.slides ? (/slide/i.test(o.slides) ? o.slides : o.slides + " slides") : "", o.language].filter(v => v && v !== "—").map(v => `<span>${esc(v)}</span>`).join("")}</div>
+      ${o.details && o.details !== "—" ? `<div class="det clamp" data-more title="Click to expand">${esc(o.details)}</div>` : ""}
       ${files ? `<div class="files">${files}</div>` : ""}
       ${o.failed && o.failed !== "—" ? `<div class="files" style="color:var(--warn)">⚠ Not uploaded: ${esc(o.failed)}</div>` : ""}
+      ${chgHtml(o)}
       ${o.status === "Cancelled" || !TEAM || !TEAM.ok ? "" : `<div class="fin" data-tm="${esc(o.id)}">${tmStrip(o)}</div>`}
       ${o.status === "Cancelled" ? "" : `<div class="fin" data-fin="${esc(o.id)}">${finHtml(o)}</div>`}
     </article>`;
@@ -1576,19 +1780,420 @@ function drawOrders() {
     box.querySelector("[data-yes]").onclick = e => delOrders([{ row: +row, id }], e.target);
   });
   drawBulk();
+  $$("#olist [data-otl]").forEach(b => b.onclick = () => {
+    const o = ORD.find(x => String(x.id) === String(b.dataset.otl)); copy(trackUrl(b.dataset.otl, o && o.mobile));
+  });
+  $$("#olist [data-more]").forEach(d => d.onclick = () => d.classList.toggle("clamp"));
+  $$("#olist [data-chg]").forEach(b => b.onclick = async () => {
+    const c = CHG.find(x => x.row === +b.dataset.chg); if (!c) return;
+    b.disabled = true; const st = c.status === "Done" ? "Open" : "Done", r = await call("adminChangeSet", { row: c.row, id: c.id, status: st }); b.disabled = false;
+    if (!r.ok) return toast(r.error, true);
+    c.status = st; drawOrders(); toast(st === "Done" ? "Change marked done" : "Change reopened");
+  });
   $$("#olist [data-fin]").forEach(bindFin);
   $$("#olist [data-tm]").forEach(tmBindStrip);
   $$("#olist select").forEach(s => s.onchange = async () => {
     s.disabled = true;
+    const o0 = ORD.find(x => x.row === +s.dataset.row), wurl = o0 && statusWa(o0, s.value), auto = WA_AUTO && /^(Done|Cancelled)$/.test(s.value);
     const r = await call("adminOrderStatus", { row: +s.dataset.row, id: s.dataset.id, status: s.value });
     s.disabled = false;
     if (!r.ok) return toast(r.error, true);
+    /* WhatsApp apne aap nahi khulta: chahein to button se bhejein */
+    if (wurl && !auto) { const box = s.closest(".order").querySelector("[data-ocf]"); if (box) box.innerHTML = `<div class="row" style="margin-top:6px"><a class="btn sm wa" href="${esc(wurl)}" target="_blank" rel="noopener">${ic("i-msg")} Send update on WhatsApp</a></div>`; }
+    if (auto) {
+      const box = s.closest(".order").querySelector("[data-ocf]");
+      call("adminOrderNotify", { id: s.dataset.id, status: s.value }).then(n => {
+        if (n.ok) return toast("✅ Customer ko WhatsApp chala gaya");
+        toast(n.error || "WhatsApp nahi gaya", true);
+        if (box && wurl) box.innerHTML = `<div class="note" style="margin-top:4px;color:var(--warn)">⚠ ${esc(n.error || "WhatsApp nahi gaya")} · <a href="${esc(wurl)}" target="_blank" rel="noopener">Khud bhejein</a></div>`;
+      });
+    }
     const o = ORD.find(x => x.row === +s.dataset.row); if (o) o.status = s.value;
     s.closest(".order").className = "order s-" + s.value.split(" ")[0];
     const fb = s.closest(".order").querySelector("[data-fin]"); if (fb && o) { fb.innerHTML = finHtml(o); bindFin(fb); }
     drawChips(); badge("#nOrders", ORD.filter(o => String(o.status).split(" ")[0] === "New").length);
     toast("Status: " + s.value);
   });
+}
+/* ---------- LEADS: WhatsApp messages → list here, Call / WhatsApp buttons, status, notes ---------- */
+let LEADS = null, LD_ST = "open", LD_SV = "all", LD_Q = "", LD_TIMER = 0, LD_UNREAD = -1;
+const LD_COL = { New: "var(--info)", Called: "var(--warn)", Interested: "var(--accent)", Converted: "var(--ok)", "Not interested": "var(--dim)" };
+const LD_HI = { New: "New", Called: "Called", Interested: "Interested", Converted: "Converted ✓", "Not interested": "Not interested" };
+const LD_OPEN = /^(New|Called|Interested)$/;
+const ldPill = s => `<span class="pill tm-st" style="--c:${LD_COL[s] || "var(--dim)"}">${esc(LD_HI[s] || s)}</span>`;
+const ldNum = id => /^91\d{10}$/.test(id) ? id.slice(2, 7) + " " + id.slice(7) : "+" + id;
+const ldName = l => l.name || "WhatsApp user";
+const ldWa = l => `https://wa.me/${l.id}?text=${encodeURIComponent(`Namaste ${String(l.name || "").split(" ")[0]}! PPT Store se baat kar rahe hain. `.replace("Namaste !", "Namaste!"))}`;
+const ldHot = l => l.unread || l.status === "New";
+let leadsDemoP = null;
+async function leadsDemoCall(a, d) {
+  await (leadsDemoP || (leadsDemoP = (async () => {
+    if (!window.GAS_DEMO_LOAD) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "js/gas-shim.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    (0, eval)(await (await fetch("google-script/Leads.gs")).text());
+    window.GAS_DEMO_LOAD();
+    if (!window.lAll_().length) ldDemoSeed();
+  })()));
+  window.GAS_DEMO_LOAD();
+  return window.leads_(JSON.parse(JSON.stringify(Object.assign({}, d, { action: a, token: "demo" }))));
+}
+/* Preview only: fake WhatsApp message, same shape Meta sends */
+function ldDemoMsg(from, name, text, minsAgo, ad) {
+  const m = { from, id: "wamid.demo" + Math.random().toString(36).slice(2), timestamp: String(Math.floor(Date.now() / 1000 - minsAgo * 60)), type: "text", text: { body: text } };
+  if (ad) m.referral = { source_type: "ad", source_id: "demo-ad", source_url: "https://fb.me/demo", headline: ad, body: "" };
+  return { object: "whatsapp_business_account", entry: [{ id: "demo", changes: [{ field: "messages", value: { messaging_product: "whatsapp",
+    contacts: [{ wa_id: from, profile: { name } }], messages: [m] } }] }] };
+}
+const LD_DEMO_ADS = ["Professional CV / Resume in 1 hour", "PPT banwayein sirf ₹99 mein", "We are hiring: PPT designers (work from home)", "Computer course: Typing, Excel, Tally"];
+function ldDemoSeed() {
+  const hi = "Hello! Can I get more info on this?";
+  [["919876543210", "Rohit Sharma", "Class 10 Science ki saari chapters ki PPT chahiye. Kitne ki milegi?", 600, LD_DEMO_ADS[1]],
+   ["918210456789", "Priya Verma", hi, 240, LD_DEMO_ADS[0]], ["918210456789", "Priya Verma", "Fresher hoon, B.Com. Kal tak CV mil jayega?", 236],
+   ["917004112233", "Anjali Kumari", "Main apply karna chahti hoon, Canva aata hai", 95, LD_DEMO_ADS[2]],
+   ["919934567812", "Sunil Kumar", hi, 30, LD_DEMO_ADS[3]], ["919934567812", "Sunil Kumar", "Typing course ki fees kitni hai?", 28],
+   ["918877665544", "Neha Singh", "Mera resume update karna hai, 2 saal ka experience", 14, LD_DEMO_ADS[0]],
+   ["917979112200", "Amit Raj", hi, 9, LD_DEMO_ADS[2]],
+   ["916203998877", "", "Price list bhej dijiye please", 6]].forEach(x => window.waIn_(ldDemoMsg(...x)));
+  window.fbRow_(window.lById_(), { id: "demo-form-1", created: new Date(Date.now() - 50 * 6e4).toISOString(), fields: { full_name: "Kavita Devi", phone_number: "+917761234567", city: "Gaya", "which_course?": "Typing + Excel" }, ad: "Typing & Excel course", form: "Computer course form", platform: "fb", src: "Lead form" });
+  const all = window.lAll_(), p = all.find(l => l.id === "919876543210"), a = all.find(l => l.id === "917004112233");
+  Object.assign(p, { status: "Converted", unread: false, calls: 1, calledAt: new Date(Date.now() - 5 * 36e5).toISOString(), notes: "₹499 wala Science bundle le liya, UPI se pay kiya." }); window.lPut_(p);
+  Object.assign(a, { status: "Called", unread: false, calls: 1, calledAt: new Date(Date.now() - 80 * 6e4).toISOString(), notes: "Interview kal 11 baje." }); window.lPut_(a);
+}
+async function loadLeads() {
+  const r = await call("leadsAdmin");
+  if (r.ok) {
+    LEADS = r; const n = r.leads.filter(ldHot).length; badge("#nLeads", n);
+    if (LD_UNREAD >= 0 && r.leads.filter(l => l.unread).length > LD_UNREAD) toast("🔔 New lead");
+    LD_UNREAD = r.leads.filter(l => l.unread).length;
+  }
+  return r;
+}
+/* After login: badge + check for new leads every minute */
+function leadsPing() {
+  loadLeads();
+  clearInterval(LD_TIMER);
+  LD_TIMER = setInterval(async () => {
+    if (document.hidden || !TOKEN) return;
+    const r = await loadLeads();
+    if (r.ok && tab === "leads" && !$("#ldM") && !$("#ldAdd") && !$("#ldSet") && document.activeElement !== $("#ldq")) ldDraw();
+  }, 60000);
+}
+const LD_SVC_COL = ["#8b5cf6", "#0ea5e9", "#f59e0b", "#10b981", "#ec4899", "#6366f1", "#14b8a6", "#ef4444"];
+const ldSvcs = () => (LEADS.rules || []).map(r => r.name).concat([LEADS.other || "Other"]);
+const ldSvc = l => l.service || (LEADS && LEADS.other) || "Other";
+const ldSvcCol = n => { const i = ldSvcs().indexOf(n); return i < 0 || n === (LEADS.other || "Other") ? "var(--dim)" : LD_SVC_COL[i % LD_SVC_COL.length]; };
+const ldSvcPill = n => `<span class="pill tm-st ld-svp" style="--c:${ldSvcCol(n)}">${esc(n)}</span>`;
+async function leads() {
+  loading();
+  const r = await loadLeads();
+  if (!r.ok) return fail(/Unknown action|Unknown leads/.test(r.error || "") ? "Leads.gs is not deployed in Apps Script yet" : r.error);
+  const hooked = r.wa.lastHook || r.wa.verified;
+  if (LD_SV !== "all" && !ldSvcs().includes(LD_SV)) LD_SV = "all";
+  V(head("Leads", "", `<button class="btn sm" id="ldSpB">${ic("i-rupee")} Spend</button><button class="btn sm" id="ldCatB">${ic("i-tag")} Categories</button><button class="btn sm" id="ldFbB">${ic("i-list")} Lead forms</button><button class="btn sm${hooked ? "" : " pri"}" id="ldSetB">${ic("i-msg")} ${hooked ? "WhatsApp setup" : "Connect WhatsApp"}</button><button class="btn sm pri" id="ldAddB">${ic("i-plus")} Lead</button>`) + `
+    ${hooked ? "" : `<div class="warnbox">📲 WhatsApp is not connected yet. Click <b>Connect WhatsApp</b> for the 6 setup steps. Until then you can add leads yourself with <b>+ Lead</b>.</div>`}
+    <div class="ld-sv" id="ldSv" role="tablist" aria-label="Service"></div>
+    <div class="kpis k4" id="ldK"></div>
+    <div class="chips" id="ldTabs"></div>
+    <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="ldq" placeholder="Search name, number or message…" aria-label="Search leads"></label></div>
+    <div class="list" id="ldList"></div>`);
+  $("#ldq").value = LD_Q; $("#ldq").oninput = () => { LD_Q = $("#ldq").value; ldDraw(); };
+  $("#ldSetB").onclick = ldSetup; $("#ldAddB").onclick = ldAddForm; $("#ldCatB").onclick = ldCats; $("#ldSpB").onclick = () => ldSpend(); $("#ldFbB").onclick = ldFbSetup;
+  ldDraw();
+}
+function ldDraw() {
+  if (!LEADS || tab !== "leads" || !$("#ldList")) return;
+  const all = LEADS.leads, q = LD_Q.toLowerCase().trim(), qd = q.replace(/\D/g, "");
+  const svs = ldSvcs().filter(s => s !== (LEADS.other || "Other") || all.some(l => ldSvc(l) === s));
+  $("#ldSv").innerHTML = [["all", "All leads"]].concat(svs.map(s => [s, s])).map(([k, l]) => {
+    const inS = k === "all" ? all : all.filter(x => ldSvc(x) === k), hot = inS.filter(ldHot).length;
+    return `<button class="ld-svt${LD_SV === k ? " on" : ""}" role="tab" aria-selected="${LD_SV === k}" data-k="${esc(k)}" style="--c:${k === "all" ? "var(--accent)" : ldSvcCol(k)}"><b>${esc(l)}</b><span>${inS.length} lead${inS.length === 1 ? "" : "s"}${hot ? ` · <em>${hot} new</em>` : ""}</span></button>`;
+  }).join("");
+  $$("#ldSv .ld-svt").forEach(b => b.onclick = () => { LD_SV = b.dataset.k; ldDraw(); });
+  const L = LD_SV === "all" ? all : all.filter(l => ldSvc(l) === LD_SV), cnt = s => L.filter(l => l.status === s).length;
+  $("#ldK").innerHTML = kpi({ label: "New leads", value: cnt("New"), icon: ic("i-msg"), col: "var(--info)", go: "leads", hot: cnt("New") > 0 })
+    + kpi({ label: "Called", value: cnt("Called"), icon: ic("i-phone"), col: "var(--warn)", go: "leads" })
+    + kpi({ label: "Interested", value: cnt("Interested"), icon: ic("i-star"), col: "var(--accent)", go: "leads" })
+    + kpi({ label: "Converted", value: cnt("Converted"), icon: ic("i-check"), col: "var(--ok)", go: "leads" });
+  $$("#ldK .kpi").forEach((b, i) => b.onclick = e => { e.preventDefault(); LD_ST = ["New", "Called", "Interested", "Converted"][i]; ldDraw(); });
+  const tabs = [["open", "Open", L.filter(l => LD_OPEN.test(l.status)).length]].concat(LEADS.statuses.map(s => [s, LD_HI[s] || s, L.filter(l => l.status === s).length]), [["all", "All", L.length]]);
+  $("#ldTabs").innerHTML = tabs.map(([k, l, n]) => `<button class="chip ${LD_ST === k ? "on" : ""}" data-k="${esc(k)}">${esc(l)} <small>${n}</small></button>`).join("");
+  $$("#ldTabs .chip").forEach(b => b.onclick = () => { LD_ST = b.dataset.k; ldDraw(); });
+  const vis = L.filter(l => (LD_ST === "all" || (LD_ST === "open" ? LD_OPEN.test(l.status) : l.status === LD_ST))
+    && (!q || [l.name, l.last, l.notes, ldSvc(l), l.ad && l.ad.headline].join(" ").toLowerCase().includes(q) || (qd && l.id.includes(qd))));
+  $("#ldList").innerHTML = vis.length ? vis.map(l => `<div class="rv ld${l.unread ? " unread" : ""}" data-id="${esc(l.id)}">
+      <div class="row"><span class="av">${esc(initials(ldName(l)))}</span><div style="min-width:0"><b>${esc(ldName(l))}</b>${l.unread ? ` <span class="ld-dot" title="New message">●</span>` : ""}
+        <div class="note">📞 ${esc(ldNum(l.id))} · ${ago(l.lastAt || l.createdAt)}${l.src === "Manual" ? " · added manually" : /^Lead form/.test(l.src || "") ? " · 📋 lead form" : ""}${l.count > 1 ? ` · ${l.count} messages` : ""}</div></div><span class="sp"></span>${LD_SV === "all" ? ldSvcPill(ldSvc(l)) : ""}${ldPill(l.status)}</div>
+      ${l.ad && l.ad.headline ? `<div class="note ld-ad">📣 From ad: <b>${esc(l.ad.headline)}</b></div>` : ""}
+      ${l.last ? `<p>${esc(l.last)}</p>` : ""}
+      ${l.notes ? `<div class="note ld-note">📝 ${esc(l.notes.length > 140 ? l.notes.slice(0, 140) + "…" : l.notes)}</div>` : ""}
+      <div class="row ld-acts">${l.calls ? `<span class="note">☎ ${l.calls} call${l.calls > 1 ? "s" : ""} · last ${ago(l.calledAt)}</span>` : ""}<span class="sp"></span>
+        <a class="btn sm pri" href="tel:+${esc(l.id)}" data-lcall title="Call via Phone Link / mobile">${ic("i-phone")} Call</a>
+        <a class="btn sm wa" href="${ldWa(l)}" target="_blank" rel="noopener" data-lcall title="Open chat in WhatsApp Desktop (you can call from there too)">${ic("i-msg")} WhatsApp</a>
+        <select class="ld-st" aria-label="Status">${LEADS.statuses.map(s => `<option value="${esc(s)}"${s === l.status ? " selected" : ""}>${esc(LD_HI[s] || s)}</option>`).join("")}</select>
+        <button class="btn sm" data-lopen>Details</button></div>
+    </div>`).join("") : `<div class="empty"><b>📲</b>${all.length ? "No leads in this view." : "No leads yet. Once WhatsApp is connected, new messages will appear here automatically."}</div>`;
+  $$("#ldList .ld").forEach(card => {
+    const l = all.find(x => x.id === card.dataset.id);
+    card.querySelectorAll("[data-lcall]").forEach(a => a.addEventListener("click", () => ldCalled(l)));
+    card.querySelector(".ld-st").onchange = e => ldSave(l, { status: e.target.value }, "✓ Status: " + (LD_HI[e.target.value] || e.target.value));
+    card.querySelector("[data-lopen]").onclick = () => ldOpen(l);
+  });
+}
+/* Categories: har ad / service ke shabd. Ad ki headline ya customer ke message mein ye shabd mile to lead us section mein jaati hai. */
+function ldCats() {
+  let R = JSON.parse(JSON.stringify(LEADS.rules || []));
+  const { close } = tmBox("ldCat", `<div class="row"><h2>Lead categories</h2><span class="sp"></span><button class="btn sm" data-x>✕</button></div>
+    <p class="note" style="margin:0">Each WhatsApp lead is sorted automatically. First the <b>ad headline</b> it came from is checked, then the customer's message. The first category with a matching word wins; no match goes to <b>${esc(LEADS.other || "Other")}</b>.</p>
+    <div id="lcRows" class="ld-cats"></div>
+    <div class="row"><button class="btn sm" id="lcAdd">${ic("i-plus")} Category</button></div>
+    <label class="check"><input type="checkbox" id="lcRe" checked> Re-sort leads now in "${esc(LEADS.other || "Other")}"</label>
+    <div class="err" id="lcE"></div>
+    <div class="row"><button class="btn pri" id="lcGo">Save</button><button class="btn" data-x>Cancel</button></div>`);
+  const draw = () => {
+    $("#lcRows").innerHTML = R.map((r, i) => `<div class="ld-cat"><input data-n="${i}" maxlength="40" value="${esc(r.name)}" placeholder="Name, e.g. CV making" aria-label="Category name">
+      <input data-w="${i}" value="${esc((r.words || []).join(", "))}" placeholder="Words, comma separated: cv, resume, biodata" aria-label="Words"><button class="btn sm danger" data-del="${i}" aria-label="Remove category">${ic("i-trash")}</button></div>`).join("");
+    $$("#lcRows [data-n]").forEach(x => x.oninput = () => R[x.dataset.n].name = x.value);
+    $$("#lcRows [data-w]").forEach(x => x.oninput = () => R[x.dataset.w].words = x.value.split(","));
+    $$("#lcRows [data-del]").forEach(x => x.onclick = () => { R.splice(+x.dataset.del, 1); draw(); });
+  };
+  draw();
+  $("#lcAdd").onclick = () => { R.push({ name: "", words: [] }); draw(); $$("#lcRows [data-n]")[R.length - 1].focus(); };
+  $("#lcGo").onclick = async () => {
+    const b = $("#lcGo"); b.disabled = true; $("#lcE").textContent = "";
+    const r = await call("leadsRules", { rules: R, resort: $("#lcRe").checked });
+    b.disabled = false; if (!r.ok) return $("#lcE").textContent = r.error;
+    LEADS = r; close(); leads(); toast("✓ Categories saved" + (r.moved ? ` · ${r.moved} lead${r.moved > 1 ? "s" : ""} re-sorted` : ""));
+  };
+}
+function ldMerge(n) { const i = LEADS.leads.findIndex(x => x.id === n.id); if (i >= 0) LEADS.leads[i] = n; else LEADS.leads.unshift(n); badge("#nLeads", LEADS.leads.filter(ldHot).length); LD_UNREAD = LEADS.leads.filter(l => l.unread).length; }
+async function ldCalled(l) {   // Call / WhatsApp dabate hi gina jaata hai, "Nayi" → "Call kiya"
+  const r = await call("leadsCall", { id: l.id }); if (r.ok) { ldMerge(r.lead); if (!$("#ldM")) ldDraw(); }
+}
+async function ldSave(l, patch, msg) {
+  const r = await call("leadsSave", { lead: Object.assign({ id: l.id }, patch) });
+  if (!r.ok) { toast(r.error, true); return null; }
+  ldMerge(r.lead); ldDraw(); if (msg) toast(msg); return r.lead;
+}
+function ldOpen(l) {
+  const msgs = (l.msgs || []).slice().reverse();
+  const { close } = tmBox("ldM", `<div class="row"><div><h2 style="margin:0">${esc(ldName(l))}</h2><div class="note">📞 ${esc(ldNum(l.id))} · first message ${fmtTime(l.createdAt)}</div></div><span class="sp"></span><button class="btn sm" data-x>✕</button></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn pri" href="tel:+${esc(l.id)}" data-lcall>${ic("i-phone")} Call</a><a class="btn wa" href="${ldWa(l)}" target="_blank" rel="noopener" data-lcall>${ic("i-msg")} WhatsApp</a><button class="btn" data-copy="${esc(l.id.replace(/^91(?=\d{10}$)/, ""))}">${ic("i-copy")} Copy number</button></div>
+    <div class="grid2"><label class="fl"><span class="phead">Name</span><input id="ldN" maxlength="80" value="${esc(l.name || "")}" placeholder="Customer name"></label>
+      <label class="fl"><span class="phead">Status</span><select id="ldS">${LEADS.statuses.map(s => `<option value="${esc(s)}">${esc(LD_HI[s] || s)}</option>`).join("")}</select></label>
+      <label class="fl"><span class="phead">Service</span><select id="ldV">${ldSvcs().map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
+      <label class="fl"><span class="phead">Follow-up date</span><input id="ldF" type="date" value="${esc(l.followUp || "")}"></label></div>
+    ${l.form && (l.form.email || l.form.city) ? `<div class="note">${l.form.email ? "✉️ " + esc(l.form.email) : ""}${l.form.email && l.form.city ? " · " : ""}${l.form.city ? "📍 " + esc(l.form.city) : ""}</div>` : ""}
+    <label class="fl"><span class="phead">Notes</span><textarea id="ldT" rows="3" maxlength="3000" placeholder="e.g. Wants Class 10 Science bundle, call back tomorrow evening">${esc(l.notes || "")}</textarea></label>
+    <div class="err" id="ldE"></div>
+    <div class="row"><button class="btn pri" id="ldGo">Save</button><button class="btn" data-x>Cancel</button><span class="sp"></span><button class="btn sm danger" id="ldDel">${ic("i-trash")} Delete</button></div>
+    ${l.ad && (l.ad.headline || l.ad.url) ? `<div class="note ld-ad">📣 Came from ad: <b>${esc(l.ad.headline || "")}</b>${l.ad.body ? " · " + esc(l.ad.body) : ""}${/^https:\/\//.test(l.ad.url || "") ? ` · <a href="${esc(l.ad.url)}" target="_blank" rel="noopener">open ad</a>` : ""}</div>` : ""}
+    <h3 style="margin:14px 0 6px">💬 Messages (${msgs.length})</h3>
+    <div class="ld-msgs">${msgs.length ? msgs.map(m => `<div class="ld-m${m.by === "note" ? " me" : ""}"><p>${esc(m.text)}</p><small>${fmtTime(m.t)}${m.by === "note" ? " · your note" : ""}</small></div>`).join("") : `<div class="note">No messages.</div>`}</div>`);
+  $("#ldS").value = l.status; $("#ldV").value = ldSvc(l);
+  $$("#ldM [data-lcall]").forEach(a => a.addEventListener("click", () => ldCalled(l)));
+  if (l.unread) ldSave(l, { seen: true });
+  $("#ldGo").onclick = async () => {
+    const b = $("#ldGo"); b.disabled = true;
+    const n = await ldSave(l, { name: $("#ldN").value, status: $("#ldS").value, service: $("#ldV").value, notes: $("#ldT").value, followUp: $("#ldF").value, seen: true });
+    b.disabled = false; if (n) { close(); toast("✓ Saved"); }
+  };
+  const del = $("#ldDel");
+  del.onclick = async () => { if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Confirm delete?"; return; }
+    del.disabled = true; const r = await call("leadsDelete", { id: l.id }); del.disabled = false; if (!r.ok) return $("#ldE").textContent = r.error;
+    LEADS.leads = LEADS.leads.filter(x => x.id !== l.id); badge("#nLeads", LEADS.leads.filter(ldHot).length); close(); ldDraw(); toast("Lead deleted"); };
+}
+function ldAddForm() {
+  const { close } = tmBox("ldAdd", `<div class="row"><h2>New lead</h2><span class="sp"></span><button class="btn sm" data-x>✕</button></div>
+    <div class="grid2"><label class="fl"><span class="phead">Mobile number</span><input id="laP" inputmode="numeric" maxlength="16" placeholder="98765 43210"></label>
+      <label class="fl"><span class="phead">Name</span><input id="laN" maxlength="80" placeholder="Customer name"></label></div>
+    <label class="fl"><span class="phead">Service</span><select id="laV"><option value="">Auto (from requirement)</option>${ldSvcs().map(s => `<option${s === LD_SV ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+    <label class="fl"><span class="phead">Requirement (optional)</span><textarea id="laM" rows="2" maxlength="1000" placeholder="e.g. Class 12 Physics PPT"></textarea></label>
+    <div class="err" id="laE"></div><div class="row"><button class="btn pri" id="laGo">Save</button><button class="btn" data-x>Cancel</button></div>`);
+  $("#laP").focus();
+  $("#laGo").onclick = async () => {
+    const b = $("#laGo"); b.disabled = true; $("#laE").textContent = "";
+    const r = await call("leadsAdd", { lead: { phone: $("#laP").value, name: $("#laN").value, message: $("#laM").value, service: $("#laV").value } });
+    b.disabled = false; if (!r.ok) return $("#laE").textContent = r.error;
+    ldMerge(r.lead); close(); LD_ST = "open"; if (LD_SV !== "all" && LD_SV !== ldSvc(r.lead)) LD_SV = ldSvc(r.lead); ldDraw(); toast("✓ Lead added · " + ldSvc(r.lead));
+  };
+}
+function ldSetup() {
+  const w = LEADS.wa, hook = `${API}${API.includes("?") ? "&" : "?"}wa=${w.key}`;
+  const st = w.lastHook ? `✅ Connected. Last message ${ago(w.lastHook)}.` : w.verified ? `✅ Webhook verified (${ago(w.verified)}). Send "Hi" from another phone to test.` : "⏳ Not connected yet. Follow the steps below.";
+  const cp = (label, v) => `<label class="fl"><span class="phead">${label}</span><div class="row" style="gap:6px"><input readonly value="${esc(v)}" style="flex:1;font-family:monospace;font-size:12px" onclick="this.select()"><button class="btn sm" data-copy="${esc(v)}">${ic("i-copy")} Copy</button></div></label>`;
+  const { close } = tmBox("ldSet", `<div class="row"><h2>📲 Connect WhatsApp</h2><span class="sp"></span><button class="btn sm" data-x>✕</button></div>
+    <div class="warnbox" style="margin:0 0 10px">${st}</div>
+    ${API ? cp("Callback URL", hook) + cp("Verify token", w.key) : `<div class="err">Google Script URL is missing in config.</div>`}
+    <ol class="ld-steps">
+      <li><a href="https://business.facebook.com" target="_blank" rel="noopener">business.facebook.com</a> — create a Business account (or use your existing one).</li>
+      <li><a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a> → <b>Create app</b> → type <b>Business</b> → add the <b>WhatsApp</b> product.</li>
+      <li>WhatsApp → <b>API Setup</b> → <b>Add phone number</b>: enter your business number and verify it with the OTP.</li>
+      <li>WhatsApp → <b>Configuration</b> → Webhook → <b>Edit</b>: paste the <b>Callback URL</b> and <b>Verify token</b> from above → <b>Verify and save</b>.</li>
+      <li>On the same page, under Webhook fields, click <b>Subscribe</b> next to <b>messages</b>.</li>
+      <li>Switch the app to <b>Live</b> (Privacy policy URL: <code>https://www.pptstore.in/privacy.html</code>). Then send "Hi" to your number from another phone; the lead shows here within a minute.</li>
+    </ol>
+    <div class="note">☎ <b>Calling from the computer:</b> open the <b>Phone Link</b> app on Windows and pair your mobile. Then <b>Call</b> dials through your phone and you talk on the computer. <b>WhatsApp</b> opens the chat in WhatsApp Desktop, where you can also place a WhatsApp call.</div>
+    <div class="row" style="margin-top:12px">${LA.previewDemo ? `<button class="btn sm" id="ldTest">🧪 Send test lead (demo)</button>` : ""}<span class="sp"></span><button class="btn sm danger" id="ldKey" title="The old URL will stop working">New token</button><button class="btn sm" data-x>Done</button></div>`);
+  const t = $("#ldTest");
+  if (t) t.onclick = async () => { await leadsDemoCall("leadsAdmin", {}); window.waIn_(ldDemoMsg("91" + (9000000000 + Math.floor(Math.random() * 99999999)), "Test Customer", "Hello! Can I get more info on this?", 0, LD_DEMO_ADS[Math.floor(Math.random() * 4)])); close(); await loadLeads(); leads(); };
+  const k = $("#ldKey");
+  k.onclick = async () => { if (k.dataset.sure !== "1") { k.dataset.sure = "1"; k.textContent = "Sure? You must re-enter it in Meta"; return; }
+    const r = await call("leadsNewKey"); if (!r.ok) return toast(r.error, true); LEADS = r; close(); ldSetup(); toast("New token created. Re-enter the Callback URL and Verify token in Meta."); };
+}
+/* ---------- Facebook / Instagram Lead form ads: auto (webhook) + file import ---------- */
+function ldFbSetup() {
+  const w = LEADS.wa, f = LEADS.fb || { pages: [] }, hook = `${API}${API.includes("?") ? "&" : "?"}wa=${w.key}`;
+  const st = f.pages.length ? `✅ Connected: ${f.pages.map(p => esc(p.name) + (p.sub ? "" : " (subscribe failed)")).join(", ")}${f.last ? ` · last form lead ${ago(f.last)}` : " · waiting for the first form lead"}` : "⏳ Not connected yet. You can still import the leads file below.";
+  const cp = (label, v) => `<label class="fl"><span class="phead">${label}</span><div class="row" style="gap:6px"><input readonly value="${esc(v)}" style="flex:1;font-family:monospace;font-size:12px" onclick="this.select()"><button class="btn sm" data-copy="${esc(v)}">${ic("i-copy")} Copy</button></div></label>`;
+  const { close } = tmBox("ldFb", `<div class="row"><h2>📋 Facebook / Instagram lead forms</h2><span class="sp"></span><button class="btn sm" data-x>✕</button></div>
+    <p class="note" style="margin:0 0 8px">For ads with an <b>Instant form</b> (customer fills name + number inside Facebook / Instagram). No WhatsApp number needed. Leads go into the same sections (CV / PPT / Hiring / Computer) using the ad and form name.</p>
+    <div class="warnbox" style="margin:0 0 10px">${st}</div>
+    ${f.err ? `<div class="err" style="margin-bottom:8px">Last problem: ${esc(f.err)}</div>` : ""}
+    <h3 style="margin:6px 0">1. Import leads file (works today, no setup)</h3>
+    <p class="note" style="margin:0 0 6px">Meta Business Suite → <b>All tools → Leads Center</b> (or Ads Manager → your ad → <b>Leads: Download</b>) → download CSV → choose it here. Same lead is never added twice.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><label class="btn sm pri" style="cursor:pointer">${ic("i-upload")} Choose CSV file<input type="file" id="fbFile" accept=".csv,.tsv,.txt,text/csv" hidden></label><span class="note" id="fbFileMsg"></span></div>
+    <h3 style="margin:16px 0 6px">2. Automatic (new leads arrive by themselves)</h3>
+    ${API ? cp("Callback URL", hook) + cp("Verify token", w.key) : `<div class="err">Google Script URL is missing in config.</div>`}
+    <ol class="ld-steps">
+      <li>In the same Meta app on <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a> → add product <b>Webhooks</b> → choose <b>Page</b> → <b>Subscribe to this object</b> with the Callback URL and Verify token above → turn on the <b>leadgen</b> field.</li>
+      <li><a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener">Business settings → System users</a> → <b>Add</b> (Admin) → <b>Assign assets</b>: your Page + the app → <b>Generate token</b> with <code>leads_retrieval</code>, <code>pages_manage_metadata</code>, <code>pages_read_engagement</code>, <code>pages_show_list</code>.</li>
+      <li>Paste that token below and press <b>Connect</b>. Your Page is found and subscribed automatically.</li>
+      <li>Test with Meta's <a href="https://developers.facebook.com/tools/lead-ads-testing" target="_blank" rel="noopener">Lead Ads Testing Tool</a>: submit a test lead → it shows here within a minute. If nothing arrives, check Business settings → <b>Integrations → Leads access</b> and allow the app.</li>
+    </ol>
+    <div class="row" style="gap:6px"><input id="fbTok" type="password" autocomplete="off" placeholder="Paste token here" style="flex:1"><button class="btn pri" id="fbGo">Connect</button></div>
+    <div class="err" id="fbE"></div>
+    <div class="row" style="margin-top:12px">${LA.previewDemo ? `<button class="btn sm" id="fbTest">🧪 Send test form lead (demo)</button>` : ""}<span class="sp"></span>${f.pages.length ? `<button class="btn sm danger" id="fbOff">Disconnect</button>` : ""}<button class="btn sm" data-x>Done</button></div>`);
+  $("#fbFile").onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    const m = $("#fbFileMsg"); m.textContent = "Reading…";
+    try {
+      const rows = ldParseLeadsFile(await file.arrayBuffer());
+      if (!rows.length) { m.textContent = "No leads found in this file."; return; }
+      let added = 0, skipped = 0;
+      for (let i = 0; i < rows.length; i += 200) {
+        m.textContent = `Importing ${Math.min(i + 200, rows.length)} / ${rows.length}…`;
+        const r = await call("leadsImport", { rows: rows.slice(i, i + 200) }); if (!r.ok) throw new Error(r.error);
+        added += r.added; skipped += r.skipped; LEADS = r;
+      }
+      close(); leads(); toast(`✓ ${added} new lead${added === 1 ? "" : "s"} imported${skipped ? ` · ${skipped} skipped (already here or no phone)` : ""}`);
+    } catch (err) { m.textContent = "⚠ " + (err.message || err); }
+  };
+  $("#fbGo").onclick = async () => {
+    const b = $("#fbGo"), v = $("#fbTok").value.trim(); if (!v) return $("#fbE").textContent = "Paste the token first";
+    b.disabled = true; $("#fbE").textContent = "";
+    const r = await call("leadsFb", { fbToken: v }); b.disabled = false;
+    if (!r.ok) return $("#fbE").textContent = r.error;
+    LEADS = r; close(); ldFbSetup(); toast(r.fbMsg || "✓ Connected");
+  };
+  const off = $("#fbOff");
+  if (off) off.onclick = async () => { if (off.dataset.sure !== "1") { off.dataset.sure = "1"; off.textContent = "Confirm disconnect?"; return; }
+    const r = await call("leadsFb", { fbToken: "" }); if (!r.ok) return toast(r.error, true); LEADS = r; close(); ldFbSetup(); };
+  const t = $("#fbTest");
+  if (t) t.onclick = async () => {
+    await call("leadsAdmin");
+    const ads = [["CV / Resume ad", "Resume form"], ["Hiring: PPT designer", "Job application"], ["PPT making offer", "PPT enquiry"], ["Typing & Excel course", "Computer course form"]][Math.floor(Math.random() * 4)];
+    window.GAS_DEMO_LOAD();
+    window.fbRow_(window.lById_(), { id: "demo" + Date.now(), created: new Date().toISOString(), fields: { full_name: "Form Customer", phone_number: "+91" + (7000000000 + Math.floor(Math.random() * 99999999)), city: "Patna" }, ad: ads[0], form: ads[1], platform: "ig", src: "Lead form" });
+    close(); await loadLeads(); leads();
+  };
+}
+/* Meta ki CSV: Leads Center (UTF-8, comma) ya Ads Manager (UTF-16, tab) dono */
+function ldParseLeadsFile(buf) {
+  const u = new Uint8Array(buf);
+  let txt = u[0] === 0xFF && u[1] === 0xFE ? new TextDecoder("utf-16le").decode(buf) : u[0] === 0xFE && u[1] === 0xFF ? new TextDecoder("utf-16be").decode(buf) : new TextDecoder("utf-8").decode(buf);
+  txt = txt.replace(/^﻿/, "");
+  const first = txt.split(/\r?\n/)[0] || "", sep = (first.match(/\t/g) || []).length > (first.match(/,/g) || []).length ? "\t" : ",";
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; continue; }
+    if (c === '"' && cell === "") q = true; else if (c === sep) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && txt[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  if (rows.length < 2) return [];
+  const H = rows[0].map(h => h.trim().toLowerCase().replace(/[\s-]+/g, "_"));
+  const META = /^(id|created_time|created|ad_id|ad_name|adset_id|adset_name|campaign_id|campaign_name|form_id|form_name|form|is_organic|platform|lead_status|inbox_url|source|stage|owner|labels|retailer_item_id)$/;
+  return rows.slice(1).filter(r => r.some(x => x.trim())).map((r, n) => {
+    const o = {}; H.forEach((h, i) => o[h] = (r[i] || "").trim());
+    const fields = {}; H.forEach(h => { if (!META.test(h) && o[h]) fields[h] = o[h]; });
+    return { id: o.id || ("row_" + (o.created_time || o.created || "") + "_" + Object.values(fields).join("|")).slice(0, 120), created: o.created_time || o.created || "", fields,
+      ad: o.ad_name || "", campaign: o.campaign_name || o.adset_name || "", form: o.form_name || o.form || "", platform: o.platform || "" };
+  });
+}
+/* ---------- Leads → Spend: ads ka kharcha (har ad / service) + WhatsApp message cost ---------- */
+let LD_RANGE = "30";
+const ldMoney = (n, cur) => (cur && cur !== "INR" ? cur + " " : "₹") + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: n >= 100 ? 0 : 2 });
+const ldDay = d => new Date(d.getTime() + 330 * 6e4).toISOString().slice(0, 10);
+function ldRangeDates(k) {
+  const now = new Date(), t = ldDay(now);
+  if (k === "month") return [t.slice(0, 8) + "01", t];
+  if (k === "lastmonth") { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)); return [ldDay(d).slice(0, 8) + "01", ldDay(d)]; }
+  return [ldDay(new Date(Date.now() - (Number(k) - 1) * 864e5)), t];
+}
+function ldDemoSpend(since, until) {
+  const days = Math.max(1, Math.round((new Date(until) - new Date(since)) / 864e5) + 1), f = days / 30;
+  const ads = [["Professional CV / Resume in 1 hour", "CV ads", 2150, 92, 0], ["PPT banwayein sirf ₹99 mein", "PPT ads", 1640, 71, 0], ["We are hiring: PPT designers (work from home)", "Hiring", 820, 48, 0], ["Computer course: Typing, Excel, Tally", "Computer", 960, 22, 0], ["Typing & Excel course (form)", "Computer", 540, 0, 31]];
+  return { ok: true, since, until, currency: "INR", account: "PPT Store ads (demo)", errors: [], spend: { adAccount: "demo", waba: "demo", hasToken: true },
+    ads: ads.map(([ad, campaign, s, c, fm]) => ({ ad, campaign, spend: Math.round(s * f), impressions: Math.round(s * f * 38), clicks: Math.round(s * f * .7), chats: Math.round(c * f), forms: Math.round(fm * f), service: window.lDetect_ ? window.lDetect_(ad + " " + campaign) : "" })),
+    wa: [{ category: "SERVICE", volume: Math.round(410 * f), cost: 0 }, { category: "MARKETING", volume: Math.round(60 * f), cost: Math.round(60 * f * .86 * 100) / 100 }, { category: "UTILITY", volume: Math.round(25 * f), cost: Math.round(25 * f * .125 * 100) / 100 }] };
+}
+async function ldSpend(fresh) {
+  loading();
+  const [since, until] = LD_RANGE === "custom" ? [($("#spF") || {}).value || ldRangeDates("30")[0], ($("#spT") || {}).value || ldRangeDates("30")[1]] : ldRangeDates(LD_RANGE);
+  if (!LEADS) await loadLeads();
+  const r = LA.previewDemo ? (await call("leadsAdmin"), ldDemoSpend(since, until)) : await call("leadsSpend", { since, until, fresh: !!fresh });
+  if (!r.ok) return fail(/Unknown/.test(r.error || "") ? "Leads.gs update is not deployed in Apps Script yet" : r.error);
+  const cur = r.currency, ads = r.ads || [], wa = r.wa || [];
+  const sum = (a, k) => a.reduce((s, x) => s + (Number(x[k]) || 0), 0);
+  const spend = sum(ads, "spend"), chats = sum(ads, "chats"), forms = sum(ads, "forms"), waCost = sum(wa, "cost"), got = chats + forms;
+  const inRange = l => { const d = ldDay(new Date(l.createdAt || l.lastAt)); return d >= since && d <= until; };
+  const panel = (LEADS && LEADS.leads || []).filter(inRange);
+  const svs = ldSvcs(), bySv = svs.map(sv => { const a = ads.filter(x => (x.service || (LEADS.other || "Other")) === sv), s = sum(a, "spend"), g = sum(a, "chats") + sum(a, "forms"), p = panel.filter(l => ldSvc(l) === sv);
+    return { sv, spend: s, got: g, cpl: g ? s / g : 0, panel: p.length, conv: p.filter(l => l.status === "Converted").length }; }).filter(x => x.spend || x.got || x.panel);
+  const ranges = [["7", "Last 7 days"], ["30", "Last 30 days"], ["month", "This month"], ["lastmonth", "Last month"], ["90", "Last 90 days"], ["custom", "Custom"]];
+  V(head("Leads · Spend", "", `<button class="btn sm" id="spBack">${ic("i-phone")} Back to leads</button><button class="btn sm" id="spSet">${ic("i-gear")} Connect ads account</button><button class="btn sm" id="spRef">${ic("i-refresh")} Refresh</button>`) + `
+    ${r.setup ? `<div class="warnbox">💰 Connect your Meta ads account once to see how much each ad and WhatsApp message cost. Click <b>Connect ads account</b>.</div>` : ""}
+    ${(r.errors || []).map(e => `<div class="err" style="margin-bottom:8px">⚠ ${esc(e)}</div>`).join("")}
+    <div class="chips" id="spR">${ranges.map(([k, l]) => `<button class="chip ${LD_RANGE === k ? "on" : ""}" data-k="${k}">${l}</button>`).join("")}</div>
+    ${LD_RANGE === "custom" ? `<div class="row" style="gap:8px;margin:0 0 12px"><input type="date" id="spF" value="${esc(since)}" aria-label="From"><span class="note">to</span><input type="date" id="spT" value="${esc(until)}" aria-label="To"><button class="btn sm pri" id="spGo">Show</button></div>` : ""}
+    <p class="note" style="margin:0 0 10px">${esc(since)} → ${esc(until)}${r.account ? " · " + esc(r.account) : ""}${LA.previewDemo ? " · sample numbers" : ""}</p>
+    ${r.setup ? "" : `<div class="kpis k4">${kpi({ label: "Ad spend", value: ldMoney(spend, cur), icon: ic("i-rupee"), col: "var(--accent)", go: "leads" })}
+      ${kpi({ label: "Leads from ads", value: got, icon: ic("i-msg"), col: "var(--info)", go: "leads", sub: `${chats} WhatsApp chats · ${forms} forms` })}
+      ${kpi({ label: "Cost per lead", value: got ? ldMoney(spend / got, cur) : "—", icon: ic("i-tag"), col: "var(--warn)", go: "leads" })}
+      ${kpi({ label: "WhatsApp messages", value: ldMoney(waCost, cur), icon: ic("i-phone"), col: "var(--ok)", go: "leads", sub: `${sum(wa, "volume")} sent · ${r.spend && r.spend.waba ? "via API" : "not connected"}` })}</div>
+    <h3 style="margin:18px 0 8px">By service</h3>
+    <div class="card rtbl"><table class="ctbl"><thead><tr><th>Service</th><th>Ad spend</th><th>Leads from ads</th><th>Cost / lead</th><th>Leads in panel</th><th>Converted</th></tr></thead><tbody>
+      ${bySv.map(x => `<tr><td>${ldSvcPill(x.sv)}</td><td>${ldMoney(x.spend, cur)}</td><td>${x.got}</td><td>${x.got ? ldMoney(x.cpl, cur) : "—"}</td><td>${x.panel}</td><td>${x.conv}${x.conv && x.spend ? ` <span class="note">(${ldMoney(x.spend / x.conv, cur)} each)</span>` : ""}</td></tr>`).join("") || `<tr><td colspan="6" class="note">No spend or leads in these dates.</td></tr>`}</tbody></table></div>
+    <h3 style="margin:18px 0 8px">By ad</h3>
+    <div class="card rtbl"><table class="ctbl"><thead><tr><th>Ad</th><th>Service</th><th>Spend</th><th>Clicks</th><th>Chats</th><th>Forms</th><th>Cost / lead</th></tr></thead><tbody>
+      ${ads.slice().sort((a, b) => b.spend - a.spend).map(a => { const g = a.chats + a.forms; return `<tr><td><b>${esc(a.ad)}</b>${a.campaign ? `<div class="note">${esc(a.campaign)}</div>` : ""}</td><td>${ldSvcPill(a.service || (LEADS.other || "Other"))}</td><td>${ldMoney(a.spend, cur)}</td><td>${a.clicks}</td><td>${a.chats}</td><td>${a.forms}</td><td>${g ? ldMoney(a.spend / g, cur) : "—"}</td></tr>`; }).join("") || `<tr><td colspan="7" class="note">No ads ran in these dates.</td></tr>`}</tbody></table></div>
+    <h3 style="margin:18px 0 8px">WhatsApp message cost (Cloud API)</h3>
+    <div class="card rtbl"><table class="ctbl"><thead><tr><th>Type</th><th>Messages</th><th>Cost</th></tr></thead><tbody>
+      ${wa.map(x => `<tr><td>${esc({ SERVICE: "Replies to customers (free)", MARKETING: "Offers / promotions (marketing)", UTILITY: "Order updates (utility)", AUTHENTICATION: "OTP (authentication)" }[x.category] || x.category)}</td><td>${x.volume}</td><td>${ldMoney(x.cost, cur)}</td></tr>`).join("") || `<tr><td colspan="3" class="note">${r.spend && r.spend.waba ? "No paid WhatsApp messages in these dates." : "WhatsApp account not connected here yet."}</td></tr>`}</tbody></table></div>
+    <p class="note" style="margin-top:10px">Spend comes from Meta (updates every few hours). Messages you send from the WhatsApp Business app are free and not shown here. Ad service is guessed from the ad / campaign name using your Categories.</p>`}`);
+  $$("#view .kpi").forEach(b => b.onclick = e => e.preventDefault());
+  $("#spBack").onclick = () => leads(); $("#spSet").onclick = () => ldSpendSetup(r.spend || {}); $("#spRef").onclick = () => ldSpend(true);
+  $$("#spR .chip").forEach(b => b.onclick = () => { LD_RANGE = b.dataset.k; ldSpend(); });
+  const g = $("#spGo"); if (g) g.onclick = () => ldSpend();
+}
+function ldSpendSetup(sp) {
+  const { close } = tmBox("ldSp", `<div class="row"><h2>💰 Connect ads account</h2><span class="sp"></span><button class="btn sm" data-x>✕</button></div>
+    <ol class="ld-steps">
+      <li><b>Ad account ID</b>: <a href="https://adsmanager.facebook.com" target="_blank" rel="noopener">Ads Manager</a> → top left account menu → the number after <code>act=</code> in the address bar.</li>
+      <li><b>WhatsApp account ID</b> (optional): <a href="https://business.facebook.com/settings/whatsapp-business-accounts" target="_blank" rel="noopener">Business settings → WhatsApp accounts</a> → your account → ID.</li>
+      <li><b>Token</b>: <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener">Business settings → System users</a> → your system user → <b>Assign assets</b>: the ad account (and WhatsApp account) → <b>Generate token</b> with <code>ads_read</code> and <code>whatsapp_business_management</code>.</li>
+    </ol>
+    <div class="grid2"><label class="fl"><span class="phead">Ad account ID</span><input id="spA" inputmode="numeric" value="${esc(sp.adAccount || "")}" placeholder="1234567890"></label>
+      <label class="fl"><span class="phead">WhatsApp account ID (optional)</span><input id="spW" inputmode="numeric" value="${esc(sp.waba || "")}" placeholder="1029384756"></label></div>
+    <label class="fl"><span class="phead">Token${sp.hasToken ? " · saved, leave empty to keep" : ""}</span><input id="spK" type="password" autocomplete="off" placeholder="${sp.hasToken ? "••••••••" : "Paste token here"}"></label>
+    <div class="err" id="spE"></div><div class="row"><button class="btn pri" id="spSave">Save</button><button class="btn" data-x>Cancel</button></div>`);
+  $("#spSave").onclick = async () => {
+    const b = $("#spSave"); b.disabled = true; $("#spE").textContent = "";
+    const r = LA.previewDemo ? { ok: true } : await call("leadsSpendSetup", { adAccount: $("#spA").value, waba: $("#spW").value, metaToken: $("#spK").value.trim() });
+    b.disabled = false; if (!r.ok) return $("#spE").textContent = r.error;
+    close(); toast("✓ Ads account connected"); ldSpend(true);
+  };
 }
 /* ---------- TEAM: members, task assign, review, Project Library (salary team — koi paisa nahi) ---------- */
 let TEAM = null, TM_TAB = "tasks", TM_ST = "active", TM_MEM = "", TM_LQ = "";
@@ -1736,16 +2341,34 @@ async function tmAssign(o, t) {
       <label class="fl"><span class="phead">Details</span><textarea id="asDt" rows="3" maxlength="4000">${esc(d.details || "")}</textarea></label>`}
     <label class="fl"><span class="phead">Brief · optional</span><textarea id="asB" rows="2" maxlength="2000" placeholder="e.g. Use the Physics theme, keep formula slides large">${esc(d.brief || "")}</textarea></label>
     ${t && (t.checklist || []).length ? "" : `<label class="fl"><span class="phead">Checklist · ek line = ek point</span><textarea id="asCk" rows="4">${TM_CHECK.PPT.join("\n")}</textarea></label>`}
-    ${o && tmRefs(o).length ? `<p class="note">📎 ${tmRefs(o).length} customer file(s) will be shared with the team.</p>` : ""}
+    <div class="fl"><span class="phead">Files for the team · optional</span>
+      <label class="as-drop" id="asDrop"><input type="file" id="asF" multiple hidden>📎 <b>Upload files</b><span class="note">PPT, PDF, images, ZIP, Word… the team can download these</span></label>
+      <div id="asFl" class="as-fl"></div></div>
     <div class="err" id="asE"></div>
     <div class="row"><button class="btn pri" id="asGo">${ic("i-check")} Assign</button><button class="btn" data-x>Cancel</button></div><div id="asOk"></div>`);
+  /* files: customer ki (order se) + pehle se task mein + abhi chuni hui (Assign par upload) */
+  let REFS = (t ? t.refs || [] : o ? tmRefs(o) : []).slice(), NEWF = [];
+  const drawF = () => { $("#asFl").innerHTML = REFS.map((r, i) => `<div class="as-f">📄 <b>${esc(r.name)}</b><span class="note">uploaded</span><button type="button" class="btn sm" data-rr="${i}" aria-label="Remove file">✕</button></div>`).join("")
+      + NEWF.map((f, i) => `<div class="as-f">🆕 <b>${esc(f.name)}</b><span class="note" data-fs="${i}">${(f.size / 1048576).toFixed(1)} MB</span><button type="button" class="btn sm" data-rf="${i}" aria-label="Remove file">✕</button></div>`).join("");
+    $$("#asFl [data-rr]").forEach(b => b.onclick = () => { REFS.splice(+b.dataset.rr, 1); drawF(); });
+    $$("#asFl [data-rf]").forEach(b => b.onclick = () => { NEWF.splice(+b.dataset.rf, 1); drawF(); }); };
+  const addF = list => { for (const f of list) { if (f.size > 2 * 1024 * 1048576) { toast(f.name + ": max 2 GB", true); continue; } if (!NEWF.some(x => x.name === f.name && x.size === f.size)) NEWF.push(f); } drawF(); };
+  $("#asF").onchange = e => { addF(e.target.files); e.target.value = ""; };
+  const dz = $("#asDrop"); dz.ondragover = e => { e.preventDefault(); dz.classList.add("on"); }; dz.ondragleave = () => dz.classList.toggle("on", false);
+  dz.ondrop = e => { e.preventDefault(); dz.classList.toggle("on", false); addF(e.dataTransfer.files); };
+  drawF();
   $("#asK").value = d.kind || "PPT"; if (t && t.member && act.some(m => m.id === t.member)) $("#asM").value = t.member;
   const ckEl = $("#asCk"); $("#asK").onchange = () => { if (ckEl && !ckEl.dataset.edited) ckEl.value = (TM_CHECK[$("#asK").value] || []).join("\n"); }; if (ckEl) ckEl.oninput = () => ckEl.dataset.edited = "1";
   $("#asGo").onclick = async () => {
     const b = $("#asGo"), dl = $("#asD").value; b.disabled = true; $("#asE").textContent = "";
     const data = Object.assign({}, d, { kind: $("#asK").value, topic: $("#asT").value.trim(), cls: $("#asC").value.trim(), subject: $("#asS").value.trim(), brief: $("#asB").value.trim() });
     if (!o) Object.assign(data, { slides: $("#asSl2").value.trim(), theme: $("#asTh").value.trim(), details: $("#asDt").value.trim() });
-    if (o) data.refs = tmRefs(o);
+    for (let i = 0; i < NEWF.length; i++) {
+      const f = NEWF[i], lab = $(`#asFl [data-fs="${i}"]`);
+      try { const id = await tmUpload(f, p => { if (lab) lab.textContent = "Uploading " + p + "%"; }); REFS.push({ id, name: f.name }); NEWF.splice(i--, 1); }
+      catch (x) { b.disabled = false; drawF(); return $("#asE").textContent = f.name + ": " + x.message; }
+    }
+    drawF(); data.refs = REFS;
     const r = await call("teamAssign", { task: { id: t ? t.id : "", orderId: o ? String(o.id) : t ? t.orderId : "", member: $("#asM").value, deadline: dl ? new Date(dl).toISOString() : "", data,
       checklist: ckEl ? ckEl.value.split("\n").map(x => x.trim()).filter(Boolean) : undefined } });
     b.disabled = false; if (!r.ok) return $("#asE").textContent = r.error;
@@ -1754,6 +2377,23 @@ async function tmAssign(o, t) {
     $("#asOk").innerHTML = `<div class="warnbox" style="margin:0">✓ ${esc(r.task.memberName)} assigned. Returns to the queue if not accepted within ${TEAM.acceptMin} minutes.<div class="row" style="margin-top:8px">${wa ? `<a class="btn sm wa" href="${wa}" target="_blank" rel="noopener">${ic("i-msg")} Notify ${esc(r.task.memberName.split(" ")[0])} on WhatsApp</a>` : `<span class="note">No WhatsApp number on file.</span>`}<button class="btn sm" data-x>Done</button></div></div>`;
     $("#asOk [data-x]").onclick = close; $("#asGo").hidden = true;
   };
+}
+/* Admin → team ke liye file: browser seedha Drive par (tez), na chale to 8 MB tukdon mein Script ke through */
+async function tmUpload(file, prog) {
+  const start = async origin => { const s = await call("teamUpStart", { ref: true, name: file.name, size: file.size, mime: file.type || "application/octet-stream", origin }); if (!s.ok) throw new Error(s.error); return s; };
+  let s = await start(location.origin), id = "";
+  if (s.url) { try { id = await new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open("PUT", s.url);
+      x.upload.onprogress = e => e.lengthComputable && prog(Math.min(99, Math.round(e.loaded / file.size * 100)));
+      x.onload = () => { if (x.status === 200 || x.status === 201) { try { ok(JSON.parse(x.responseText).id); } catch (e) { no(e); } } else no(new Error("HTTP " + x.status)); };
+      x.onerror = () => no(new Error("network")); x.send(file); }); } catch (e) { s = await start(""); } }
+  for (let at = 0; !id;) {
+    const part = file.slice(at, Math.min(file.size, at + 8 * 1048576)); let r, tries = 0; const data = await b64(part);
+    do { r = await call("teamUpChunk", { sid: s.sid, start: at, total: file.size, data }); } while (!r.ok && !r.stop && ++tries < 4);
+    if (!r.ok) throw new Error(r.error);
+    if (r.done) id = r.id; else { at = r.next || at + part.size; prog(Math.min(99, Math.round(at / file.size * 100))); }
+  }
+  const d = await call("teamUpDone", { sid: s.sid, file: id }); if (!d.ok) throw new Error(d.error);
+  prog(100); return d.file;
 }
 function tmRefresh() {
   if (tab === "team") return tmPane();
@@ -1875,10 +2515,24 @@ function tmLib(p) {
 /* ---------- Custom order: final PPT upload → customer Track page par demo + pay + download ---------- */
 const FIN_DEMO = 10, FIN_LOCK = 300;
 /* Customer ko "PPT ready" message: Track page ka link ke saath (ek click, WhatsApp khulta hai) */
+/* Status Done / Cancelled hote hi customer ko WhatsApp message (WhatsApp khulta hai, bas Send dabana hai) */
+let WA_AUTO = false;
+function waAutoLoad() { call("adminWaCfg").then(r => { WA_AUTO = !!(r.ok && r.wa && r.wa.ready); }).catch(() => { }); }
+function statusWa(o, st) {
+  const m = String(o.mobile || "").replace(/\D/g, "").slice(-10); if (!/^[6-9]\d{9}$/.test(m)) return "";
+  const n = String(o.name || "").split(" ")[0];
+  if (st === "Done") {
+    const c = CUST[String(o.id)];
+    if (c && c.file && !c.payment) return finWa(o);
+    return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}! ✅ Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\nDekhein aur download karein:\n${trackUrl(o.id, o.mobile)}\n\n— PPT Store`)}`;
+  }
+  if (st === "Cancelled") return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}, aapka PPT order #${o.id} ("${o.topic}") cancel kar diya gaya hai.\n\nKoi sawal ho ya dobara order karna ho to isi number par message karein.\n— PPT Store`)}`;
+  return "";
+}
 function finWa(o) {
   const m = String(o.mobile || "").replace(/\D/g, "").slice(-10); if (!/^[6-9]\d{9}$/.test(m)) return "";
   const c = CUST[String(o.id)] || {}, site = /localhost|127\.|vercel\.app|^$/.test(location.hostname) ? "https://www.pptstore.in" : location.origin;
-  const t = `Namaste ${String(o.name || "").split(" ")[0]}! 🎉 Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\n👀 ${c.demo && c.demo.length ? c.demo.length + " slides ka demo dekhein" : "Dekhein"}, ₹${c.price || ""} pay karein aur turant download karein:\n${site}/track.html#id=${o.id}\n\n(Wahi mobile number daalein jo order mein diya tha.)\n— PPT Store`;
+  const t = `Namaste ${String(o.name || "").split(" ")[0]}! 🎉 Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\n👀 ${c.demo && c.demo.length ? c.demo.length + " slides ka demo dekhein" : "Dekhein"}, ₹${c.price || ""} pay karein aur turant download karein:\n${site}/track.html#id=${o.id}&m=${m}\n\n— PPT Store`;
   return `https://wa.me/91${m}?text=${encodeURIComponent(t)}`;
 }
 function finHtml(o) {
@@ -1886,11 +2540,11 @@ function finHtml(o) {
   if (c && c.file) {
     const noLock = c.demo.length && c.slides > FIN_DEMO && !(c.locked || []).length;
     const paid = !!c.payment || o.status === "Paid";
-    return `<div class="fin-box ${paid ? "paid" : ""}"><div class="fin-t">${ic("i-book")}<div><b>${esc(c.fileName)}</b><small>${c.slides ? c.slides + " slides · " : ""}${c.demo.length} demo${(c.locked || []).length ? " + " + c.locked.length + " locked" : ""} slides · <b>₹${esc(c.price)}</b>${paid ? ` · ✅ Paid${c.payment ? " (" + esc(c.payment) + ")" : ""}` : " · awaiting customer payment"}</small></div></div>
+    return `<div class="fin-box ${paid ? "paid" : ""}"><div class="fin-t">${ic("i-book")}<b title="${esc(c.fileName)}">${esc(c.fileName)}</b><small>${c.slides ? c.slides + " slides · " : ""}₹${esc(c.price)}</small><span class="pill ${paid ? "ok" : ""}" title="${paid && c.payment ? esc(c.payment) : ""}">${paid ? "✅ Paid" : "Unpaid"}</span></div>
       ${c.demo.length ? "" : `<div class="note" style="color:var(--warn)">⚠ No preview slides yet. Generate them so the customer can preview before paying.</div>`}
       ${noLock && !c.payment ? `<div class="note" style="color:var(--warn)">⚠ Locked slide images are missing. Generate all slides for a complete preview.</div>` : ""}
-      ${c.demo.length ? `<div class="fin-th">${c.demo.slice(0, 5).map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}${c.demo.length > 5 ? `<span>+${c.demo.length - 5}</span>` : ""}</div>` : ""}
-      ${c.payment ? "" : `<div class="row" style="gap:6px;flex-wrap:wrap">${finWa(o) ? `<a class="btn sm wa" href="${finWa(o)}" target="_blank" rel="noopener">${ic("i-msg")} Notify customer</a>` : ""}${!c.demo.length || noLock ? `<button class="btn sm pri" data-fin-demo>${ic("i-image")} ${c.demo.length ? "Generate all slides" : "Generate " + FIN_DEMO + " preview slides"}</button>` : ""}<button class="btn sm" data-fin-up>${ic("i-upload")} Replace file</button><button class="btn sm" data-fin-price>₹ Edit price</button><button class="btn sm danger" data-fin-del>${ic("i-trash")} Remove</button></div>`}
+      <div class="fin-row">${c.demo.length ? `<div class="fin-th">${c.demo.slice(0, 4).map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}${c.demo.length > 4 ? `<span>+${c.demo.length - 4}</span>` : ""}</div>` : ""}
+      ${c.payment ? "" : `<div class="row fin-acts">${finWa(o) ? `<a class="btn sm wa" href="${finWa(o)}" target="_blank" rel="noopener" title="Send preview & payment link on WhatsApp">${ic("i-msg")} Notify</a>` : ""}${!c.demo.length || noLock ? `<button class="btn sm pri" data-fin-demo>${ic("i-image")} ${c.demo.length ? "All slides" : "Preview slides"}</button>` : ""}<button class="btn sm ib" data-fin-up title="Replace file" aria-label="Replace file">${ic("i-upload")}</button><button class="btn sm" data-fin-price title="Edit price">₹ Price</button><button class="btn sm ib danger" data-fin-del title="Remove file" aria-label="Remove file">${ic("i-trash")}</button></div>`}</div>
       <div data-fin-form></div></div>`;
   }
   return `<div class="fin-empty"><button class="btn sm pri" data-fin-up>${ic("i-upload")} Upload final file</button></div><div data-fin-form></div>`;
@@ -1913,17 +2567,11 @@ function bindFin(box) {
 /* Demo slides: Google se PPT ki PDF (badi / mushkil PPT par bhi), phir PDF ke pehle 10 page ki photo */
 async function finDemo(box, o, set) {
   const id = String(o.id), c = CUST[id];
-  if (/\.zip$/i.test(c.fileName || "")) throw new Error('Re-upload the ZIP via "Replace file" to generate a preview');
+  if (/\.zip$/i.test(c.fileName || "")) return finZipDemo(box, o, set);
   set("Converting to PDF (1–2 min for large files)…");
   const p = await call("adminCustomPdf", { id });
   if (!p.ok) throw new Error(/Unknown admin action/.test(p.error || "") ? "Apps Script update required" : p.error);
-  const parts = []; let start = 0, total = 1;
-  while (start < total) {
-    const r = await call("adminCustomFile", { file: p.pdf, start, len: 8 * 1048576 });
-    if (!r.ok) throw new Error(r.error);
-    const b = Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)); total = r.total; if (!b.length) break;
-    parts.push(b); start += b.length; set(`Downloading PDF ${Math.min(100, Math.round(start / total * 100))}%…`);
-  }
+  const parts = [await finRange(p.pdf, 0, 0, n => set(`Downloading PDF ${n}%…`))];
   const pdf = new File(parts, "demo.pdf", { type: "application/pdf" });
   set("Generating preview slides…");
   const x = await pdfShots(pdf, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), set, null);
@@ -1934,6 +2582,88 @@ async function finDemo(box, o, set) {
   if (!r.ok) throw new Error(r.error);
   CUST[id] = r.item; box.innerHTML = finHtml(o); bindFin(box);
   toast(`✅ ${x.refs.length} preview + ${lock.length} locked slides generated`);
+}
+/* Drive file ke bytes [start, start+len) Script ke through, 8 MB ke tukde 4 ek saath. len 0 = poori file */
+async function finRange(file, start, len, prog) {
+  const CH = 8 * 1048576, get = async (at, n) => { let r, t = 0;
+    do { r = await call("adminCustomFile", { file, start: at, len: n }); } while (!r.ok && ++t < 3);
+    if (!r.ok) throw new Error(r.error); return { b: Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)), total: r.total }; };
+  const first = await get(start, Math.min(CH, len || CH)); if (!len) len = Math.max(0, first.total - start);
+  const out = new Uint8Array(len); out.set(first.b.subarray(0, len)); let got = first.b.length;
+  const offs = []; for (let at = start + CH; at < start + len; at += CH) offs.push(at);
+  if (prog) prog(Math.min(100, Math.round(got / Math.max(1, len) * 100)));
+  for (let i = 0; i < offs.length; i += 4) {
+    const rs = await Promise.all(offs.slice(i, i + 4).map(at => get(at, Math.min(CH, start + len - at))));
+    rs.forEach((r, k) => { out.set(r.b, offs[i + k] - start); got += r.b.length; });
+    if (prog) prog(Math.min(100, Math.round(got / len * 100)));
+  }
+  return out;
+}
+async function finSize(file) { const r = await call("adminCustomFile", { file, start: 0, len: 1 }); if (!r.ok) throw new Error(r.error); return r.total; }
+/* Drive par padi ZIP: poori ZIP download nahi karte. Sirf aakhir ki file-list padhte hain, phir pehli 1-2 PPT / PDF ke bytes */
+async function finZipList(fileId, set) {
+  set("Reading ZIP file list…");
+  const total = await finSize(fileId), tl = Math.min(total, 256 * 1024), tail = await finRange(fileId, total - tl, tl);
+  const dv = new DataView(tail.buffer); let e = -1;
+  for (let i = tail.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("ZIP end not found");
+  let cdSize = dv.getUint32(e + 12, true), cdOff = dv.getUint32(e + 16, true);
+  if (cdOff === 0xffffffff || cdSize === 0xffffffff) {   // ZIP64 (badi ZIP)
+    const L = e - 20; if (L < 0 || dv.getUint32(L, true) !== 0x07064b50) throw new Error("ZIP64 locator missing");
+    const z64 = Number(dv.getBigUint64(L + 8, true)), rec = z64 >= total - tl ? new DataView(tail.buffer, z64 - (total - tl)) : new DataView((await finRange(fileId, z64, 56)).buffer);
+    cdSize = Number(rec.getBigUint64(40, true)); cdOff = Number(rec.getBigUint64(48, true));
+  }
+  const cd = cdOff >= total - tl ? tail.subarray(cdOff - (total - tl), cdOff - (total - tl) + cdSize) : await finRange(fileId, cdOff, cdSize);
+  const v = new DataView(cd.buffer, cd.byteOffset, cd.byteLength), td = new TextDecoder(), ents = [];
+  for (let p = 0; p + 46 <= cd.length && v.getUint32(p, true) === 0x02014b50;) {
+    const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true);
+    const ent = { method: v.getUint16(p + 10, true), comp: v.getUint32(p + 20, true), size: v.getUint32(p + 24, true), off: v.getUint32(p + 42, true), name: td.decode(cd.subarray(p + 46, p + 46 + nl)) };
+    for (let x = p + 46 + nl; x + 4 <= p + 46 + nl + xl;) {   // ZIP64 extra: 0xffffffff wale size / offset
+      const id = v.getUint16(x, true), sz = v.getUint16(x + 2, true);
+      if (id === 1) { let q = x + 4; for (const k of ["size", "comp", "off"]) if (ent[k] === 0xffffffff) { ent[k] = Number(v.getBigUint64(q, true)); q += 8; } }
+      x += 4 + sz;
+    }
+    ents.push(ent); p += 46 + nl + xl + cl;
+  }
+  return ents.filter(x => !x.name.endsWith("/") && !/(^|\/)(__MACOSX|\.)/.test(x.name) && /\.(pptx|pdf)$/i.test(x.name))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+    .map(x => ({ name: x.name, file: async prog => {
+      const h = new DataView((await finRange(fileId, x.off, 30)).buffer);
+      if (h.getUint32(0, true) !== 0x04034b50) throw new Error("Bad ZIP entry");
+      const raw = await finRange(fileId, x.off + 30 + h.getUint16(26, true) + h.getUint16(28, true), x.comp, prog);
+      let b = raw;
+      if (x.method === 8) b = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+      else if (x.method !== 0) throw new Error("ZIP compression not supported");
+      const nm = x.name.split("/").pop(), pdf = /\.pdf$/i.test(nm);
+      return new File([b], nm, { type: pdf ? "application/pdf" : "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
+    } }));
+}
+/* Pehle se upload hui ZIP ka preview: pehli file(s) se 10 demo + kuch locked photo */
+async function finZipDemo(box, o, set) {
+  const id = String(o.id), c = CUST[id];
+  let x;
+  try {
+    const ents = await finZipList(c.file, set);
+    if (!ents.length) throw new Error("No PPTX or PDF found in the ZIP");
+    x = { refs: [], lock: [], slides: 0 };
+    for (const e of ents) {
+      if (x.refs.length >= FIN_DEMO && x.lock.length >= FIN_ZIP_LOCK) break;
+      const nm = e.name.split("/").pop();
+      const f = await e.file(n => set(`${nm}: downloading ${n}%…`));
+      await finZipDoc(f, x, set);
+    }
+  } catch (err) {   // file-list wala tareeka na chale to poori ZIP mangao
+    if (/No PPTX/.test(err.message)) throw err;
+    console.warn("zip range read failed, full download", err);
+    const zip = new File([await finRange(c.file, 0, 0, n => set(`Downloading ZIP ${n}%…`))], c.fileName, { type: "application/zip" });
+    x = await finZipShots(zip, set);
+  }
+  if (!x.refs.length) throw new Error("Could not make preview slides from the ZIP");
+  set("Saving…");
+  const r = await call("adminCustomSave", { id, price: c.price, slides: c.slides || x.slides, refs: x.refs, lock: x.lock });
+  if (!r.ok) throw new Error(r.error);
+  CUST[id] = r.item; box.innerHTML = finHtml(o); bindFin(box);
+  toast(`✅ ${x.refs.length} preview + ${x.lock.length} locked slides generated`);
 }
 /* Baaki (locked) slides: chhoti dhundhli photo, Track page par lock ke saath poori PPT dikhe */
 async function finLockShots(pdf, count, set) {
@@ -1961,24 +2691,60 @@ async function finZipShots(zip, set) {
     out.slides += n; docs.push({ f, pdf, n });
   }
   for (const d of docs) {
-    const needD = FIN_DEMO - out.refs.length, needL = FIN_ZIP_LOCK - out.lock.length;
-    if (needD <= 0 && needL <= 0) break;
-    const take = Math.min(d.n || PV_AUTO, Math.max(needD, 0) + Math.max(needL, 0)); if (take < 1) continue;
-    let pdf = d.f;
-    if (!d.pdf) {   // PPTX → zaroori slides ki chhoti copy → Google Slides se PDF
-      try {
-        set(`${d.f.name}: converting to PDF…`);
-        const b = await trimPptx(d.f, take), tmp = new File([b], "preview-src-zip-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
-        const src = await sendFile(tmp, pc => set(`${d.f.name}: uploading ${pc}%`), { key }); dropJob({ key });
-        const r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
-        pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], d.f.name.replace(/\.\w+$/, "") + ".pdf", { type: "application/pdf" });
-      } catch (x) { console.error(x); continue; }
-    }
-    const dN = Math.min(Math.max(needD, 0), take), all = Array.from({ length: take }, (_, i) => i + 1);
-    if (dN) out.refs.push(...(await pdfShots(pdf, all.slice(0, dN), t => set(`${d.f.name}: demo ${t}`), null)).refs);
-    if (take > dN && needL > 0) out.lock.push(...(await pdfShots(pdf, all.slice(dN, dN + needL), t => set(`${d.f.name}: locked ${t}`), null, 150)).refs);
+    if (out.refs.length >= FIN_DEMO && out.lock.length >= FIN_ZIP_LOCK) break;
+    await finZipDoc(d.f, out, set, d.n);
   }
   return out;
+}
+/* ZIP ki ek file (PPTX / PDF) se jitni demo / locked photo chahiye utni bana kar out mein jodo */
+async function finZipDoc(f, out, set, n) {
+  const isPdf = /\.pdf$/i.test(f.name);
+  if (n == null) { n = 0; try { if (isPdf) { const lib = await loadPdfJs(); n = (await lib.getDocument({ data: await f.arrayBuffer() }).promise).numPages; } else { const m = await pptxMeta(f); n = m ? m.slides : 0; } } catch (x) {} }
+  const needD = FIN_DEMO - out.refs.length, needL = FIN_ZIP_LOCK - out.lock.length;
+  if (needD <= 0 && needL <= 0) return;
+  const take = Math.min(n || PV_AUTO, Math.max(needD, 0) + Math.max(needL, 0)); if (take < 1) return;
+  let pdf = f;
+  if (!isPdf) {   // PPTX → zaroori slides ki chhoti copy → Google Slides se PDF
+    try {
+      set(`${f.name}: converting to PDF…`);
+      const b = await trimPptx(f, take), tmp = new File([b], "preview-src-zip-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
+      const src = await sendFile(tmp, pc => set(`${f.name}: uploading ${pc}%`), { key }); dropJob({ key });
+      const r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
+      pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], f.name.replace(/\.\w+$/, "") + ".pdf", { type: "application/pdf" });
+    } catch (x) { console.error(x); return; }
+  }
+  const dN = Math.min(Math.max(needD, 0), take), all = Array.from({ length: take }, (_, i) => i + 1);
+  if (dN) out.refs.push(...(await pdfShots(pdf, all.slice(0, dN), t => set(`${f.name}: demo ${t}`), null)).refs);
+  if (take > dN && needL > 0) out.lock.push(...(await pdfShots(pdf, all.slice(dN, dN + needL), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
+}
+/* Final file upload: browser seedha Google Drive par (Script beech mein nahi, base64 nahi = kai guna tez).
+   Na chale (purana Apps Script / network) to pehle jaisa 8 MB tukdon mein Script ke through */
+async function finUpload(id, file, set) {
+  const t0 = Date.now(), mbs = n => (n / 1048576).toFixed(1);
+  const prog = n => { const sp = n / Math.max(0.5, (Date.now() - t0) / 1000); set(`Upload ${Math.min(99, Math.round(n / file.size * 100))}% · ${mbs(n)} / ${mbs(file.size)} MB · ${mbs(sp)} MB/s`); };
+  const begin = async origin => { const s = await call("adminCustomStart", { id, name: file.name, size: file.size, mime: file.type || "application/octet-stream", origin }); if (!s.ok) throw new Error(s.error); return s; };
+  let s = await begin(location.origin), fileId = "";
+  if (s.direct && s.session && s.session !== "demo") {
+    try { fileId = await putDirect(s.session, file, prog); }
+    catch (e) { console.warn("direct upload failed, fallback", e); s = await begin(""); }
+  }
+  let start = 0;
+  while (!fileId) {
+    const part = file.slice(start, Math.min(file.size, start + 8 * 1048576)); let r, tries = 0; const data = await b64(part);
+    do { r = await call("chunk", { session: s.session, start, total: file.size, data }); } while (!r.ok && !r.stop && ++tries < 4);
+    if (!r.ok) throw new Error(r.error);
+    if (r.done) fileId = r.id; else { start = r.next || start + part.size; prog(start); }
+  }
+  return fileId;
+}
+function putDirect(url, file, prog) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open("PUT", url);
+    x.upload.onprogress = e => e.lengthComputable && prog(e.loaded);
+    x.onload = () => { if (x.status === 200 || x.status === 201) { try { ok(JSON.parse(x.responseText).id); } catch (e) { no(e); } } else no(new Error("HTTP " + x.status)); };
+    x.onerror = () => no(new Error("network")); x.ontimeout = () => no(new Error("timeout"));
+    x.send(file);
+  });
 }
 function finForm(box, o, el, priceOnly) {
   if (!CUST_ON) return toast("CustomPay.gs is not deployed in Apps Script yet", true);
@@ -2000,22 +2766,19 @@ function finForm(box, o, el, priceOnly) {
     try {
       const body = { id: String(o.id), price };
       if (file) {
-        const s0 = await call("adminCustomStart", { id: String(o.id), name: file.name, size: file.size, mime: file.type || "application/octet-stream" });
-        if (!s0.ok) throw new Error(s0.error);
-        let start = 0, fileId = "";
-        while (!fileId) {
-          const part = file.slice(start, Math.min(file.size, start + 8 * 1048576)); let r, tries = 0;
-          do { r = await call("chunk", { session: s0.session, start, total: file.size, data: await b64(part) }); } while (!r.ok && !r.stop && ++tries < 4);
-          if (!r.ok) throw new Error(r.error);
-          if (r.done) fileId = r.id; else { start = r.next || start + part.size; set(`Upload ${Math.min(99, Math.round(start / file.size * 100))}%…`); }
-        }
-        set("Generating preview slides…");
+        // upload aur preview slides ek saath chalte hain (pehle ek ke baad ek hote the)
+        let upT = "Upload 0%…", pvT = ""; const show = () => set(upT + (pvT ? " · " + pvT : ""));
         let refs = [], slides = 0;
-        try {
-          if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), set, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, set); }
-          else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
-          else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, set); refs = x.refs; slides = x.slides; body.lock = x.lock; }
-        } catch (x) { console.error(x); }
+        const pv = (async () => { const ps = t => { pvT = t; show(); };
+          try {
+            if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), ps, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, ps); }
+            else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
+            else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, ps); refs = x.refs; slides = x.slides; body.lock = x.lock; }
+          } catch (x) { console.error(x); }
+          pvT = refs.length ? `Preview ✓` : ""; show(); })();
+        const fileId = await finUpload(String(o.id), file, t => { upT = t; show(); });
+        upT = "Upload ✓"; show(); if (!pvT) pvT = "Generating preview slides…"; show();
+        await pv;
         Object.assign(body, { file: fileId, fileName: file.name, slides, refs });
         if (!refs.length && /\.pptx?$/i.test(file.name)) body.later = true;   // PPT → Google se PDF → demo + locked slides ki photo
       } else Object.assign(body, { slides: c.slides });
@@ -2456,6 +3219,7 @@ async function settings() {
       <p class="note">Forgot your password? Run <b>resetAdminPassword</b> in Apps Script to restore the default login.</p>
     </form>
     <div class="card" id="payCard"><h3>Online payment (Razorpay)</h3><p class="note">Loading…</p></div>
+    <div class="card" id="waCard"><h3>WhatsApp auto message</h3><p class="note">Loading…</p></div>
     <div class="card">
       <h3>Admin panel theme</h3>
       <div class="themepick"><button type="button" data-th="dark"><span class="sw d"></span>🌙 Dark</button><button type="button" data-th="light"><span class="sw l"></span>☀️ Light</button></div>
@@ -2464,7 +3228,7 @@ async function settings() {
   </div>`);
   $$(".themepick button").forEach(b => b.onclick = () => setTheme(b.dataset.th));
   setTheme(document.documentElement.getAttribute("data-theme"));
-  payCard();
+  payCard(); waCard();
   $("#pwUser").value = SUM.user || "";
   $("#stWa").value = s.whatsapp || ""; $("#stPh").value = s.phoneDisplay || ""; $("#stEm").value = s.email || "";
   $("#setForm").onsubmit = async e => {
@@ -2716,7 +3480,7 @@ function drawStats(D) {
       <div class="vtnav"><button class="btn sm" data-vt="-1" aria-label="Previous day">‹</button><input type="date" id="vtDay" aria-label="Day" value="${vtDay(R)}" max="${ymd(day0(0))}"><button class="btn sm" data-vt="1" aria-label="Next day">›</button></div></div>
       <div id="vtBody"><p class="note">Loading…</p></div></section>
   </div>
-  <section class="card rvis" aria-labelledby="rvH"><div class="ch"><h3 id="rvH">${ic("i-book", "color:var(--accent)")} Recent Visits</h3></div><div id="rvBody"><p class="note">Loading…</p></div></section>
+  <section class="card rvis" aria-labelledby="rvH"><div class="ch"><h3 id="rvH">${ic("i-book", "color:var(--accent)")} Recent Visits</h3><span class="sp"></span><span class="rvlive" id="rvLive" hidden></span></div><div id="rvBody"><p class="note">Loading…</p></div></section>
   <div class="agrid6">
     <section class="card"><h3>Top Pages</h3>${top5((r.pages || []).map(([k, n]) => [PAGE_NAMES[k] || k, n]), "var(--accent)")}</section>
     <section class="card"><h3>Traffic Sources</h3>${top5(r.sources, "var(--info)")}</section>
@@ -2747,6 +3511,8 @@ function bindVT() {
   $$("[data-vt]").forEach(b => b.onclick = () => { const d = pday(VT_DAY); d.setDate(d.getDate() + +b.dataset.vt); go(ymd(d)); });
   loadVT();
 }
+/* Aaj ka din khula ho to Recent Visits har 15 sec apne aap naye visit dikhaye */
+setInterval(() => { if (tab === "stats" && !document.hidden && $("#rvBody") && VT_DAY === ymd(day0(0))) { if (VT[VT_DAY]) VT[VT_DAY].at = 0; loadVT(); } }, 15000);
 async function loadVT() {
   const day = VT_DAY, el = $("#vtBody"); if (!el) return;
   const nx = $('[data-vt="1"]'); if (nx) nx.disabled = day >= ymd(day0(0));
@@ -2760,13 +3526,17 @@ async function loadVT() {
   const hs = r.hours || [], tot = sum(hs.map(h => +h.visits || 0)), full = hs.map((_, h) => `${hLab(h)} – ${hLab((h + 1) % 24)}`);
   const peak = tot ? hs.reduce((b, h, i) => (+h.visits || 0) > (+hs[b].visits || 0) ? i : b, 0) : -1;
   const list = r.list || [];
-  const tm = s => { const [hh, mm] = String(s || "").split(":").map(Number); return isNaN(hh) ? esc(s) : `${(hh % 12) || 12}:${String(mm).padStart(2, "0")} ${hh < 12 ? "am" : "pm"}`; };
+  const tm = s => { const [hh, mm, ss] = String(s || "").split(":").map(Number); return isNaN(hh) ? esc(s) : `${(hh % 12) || 12}:${String(mm).padStart(2, "0")}${isNaN(ss) ? "" : ":" + String(ss).padStart(2, "0")} ${hh < 12 ? "am" : "pm"}`; };
   el2.innerHTML = tot ? comboChart("vtChart", hs.map((_, h) => hLab(h)), { name: "Page views", vals: hs.map(h => +h.visits || 0), col: "var(--accent)" }, null, { bars: 1, full, h: 270, w: 440, bare: 1 })
       + `<p class="note vtsum"><b>${nf(tot)}</b> views · <b>${nf(r.visitors)}</b> visitors${peak >= 0 ? ` · peak <b>${esc(full[peak])}</b>` : ""}</p>`
     : `<p class="note">No visits on this day.</p>`;
   const rv = $("#rvBody");
-  if (rv) { const N = 8, row = x => `<tr><td>${tm(x.t)}</td><td>${esc(PAGE_NAMES[x.page] || x.page)}</td><td>${esc(x.src || "Direct")}</td><td>${esc(x.place || "—")}</td></tr>`;
-    rv.innerHTML = list.length ? `<div class="rtbl"><table><thead><tr><th>Time</th><th>Page</th><th>Source</th><th>Location</th></tr></thead><tbody>${list.slice(0, N).map(row).join("")}</tbody>
+  const rl = $("#rvLive"); if (rl) { const live = day === ymd(day0(0)); rl.hidden = !live; rl.textContent = live ? `Live · updated ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : ""; }
+  if (rv) { const N = 8, dIc = d => /Mobile/.test(d) ? "📱" : /Tablet/.test(d) ? "📲" : d ? "💻" : "",
+      row = x => `<tr><td>${tm(x.t)}</td><td>${esc(PAGE_NAMES[x.page] || x.page)}</td><td>${esc(x.src || "Direct")}</td><td>${esc(x.place || "—")}</td>
+        <td class="rvdev">${x.model || x.device ? `${dIc(x.device)} <b>${esc(pcName(x.model) || x.device)}</b><small>${esc([x.model ? x.device : "", x.os, x.browser].filter(Boolean).join(" · "))}</small>` : "—"}</td>
+        <td class="rvip">${x.ip ? `<code>${esc(x.ip)}</code>` : "—"}</td></tr>`;
+    rv.innerHTML = list.length ? `<div class="rtbl"><table><thead><tr><th>Time</th><th>Page</th><th>Source</th><th>Location</th><th>Device / model</th><th>IP address</th></tr></thead><tbody>${list.slice(0, N).map(row).join("")}</tbody>
       ${list.length > N ? `<tbody class="rvmore" hidden>${list.slice(N).map(row).join("")}</tbody>` : ""}</table></div>
       ${list.length > N ? `<button type="button" class="btn sm rvall">Show all ${nf(list.length)}</button>` : ""}` : `<p class="note">No visits on this day.</p>`;
     const bt = rv.querySelector(".rvall"); if (bt) bt.onclick = () => { const m = rv.querySelector(".rvmore"); m.hidden = !m.hidden; bt.textContent = m.hidden ? `Show all ${nf(list.length)}` : "Show less"; }; }
@@ -2908,37 +3678,7 @@ async function report() {
 
 /* ---------- Sales (Razorpay se biki Ready PPTs) ---------- */
 let SALES = [], SQ = "";
-async function sales() {
-  loading();
-  const r = await call("adminSales");
-  if (!r.ok) return /Unknown admin action/i.test(r.error || "") ? V(head("Online sales", "") + NEW_SCRIPT) : fail(r.error);
-  SALES = r.sales;
-  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
-  const m0 = new Date(d0.getFullYear(), d0.getMonth(), 1);
-  const sum = l => l.reduce((s, x) => s + x.amount, 0);
-  const today = SALES.filter(x => new Date(x.time) >= d0), month = SALES.filter(x => new Date(x.time) >= m0);
-  const per = {}; SALES.forEach(x => x.items.split(", ").forEach(t => { if (t) per[t] = (per[t] || 0) + 1; }));
-  V(head("Online sales", "Ready PPTs sold through Razorpay. You also get an email for every sale.", `<button class="btn sm" id="sCsv">${ic("i-down")} Export CSV</button>`) + `
-  <div class="stats">
-    <div class="stat" style="--c:var(--ok)"><span class="ic">₹</span><b>${rs(sum(today))}</b><small>Today · ${today.length} sales</small></div>
-    <div class="stat" style="--c:var(--accent)"><span class="ic">₹</span><b>${rs(sum(month))}</b><small>This month · ${month.length} sales</small></div>
-    <div class="stat" style="--c:var(--cyan)"><span class="ic">₹</span><b>${rs(sum(SALES))}</b><small>All time · ${SALES.length} sales</small></div>
-  </div>
-  <div class="dgrid">
-    <div class="card"><div class="ch"><h3>Best sellers</h3></div>${toplist(Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 8), 0, "var(--ok)")}</div>
-    <div class="card"><div class="ch"><h3>${ic("i-clock", "color:var(--warn)")} Recent customers</h3></div>
-      <div class="recent">${SALES.slice(0, 6).map(x => `<a href="mailto:${esc(x.email)}"><span class="av">${esc(initials(x.name))}</span><span class="tx"><b>${esc(x.name)} · ${rs(x.amount)}</b><small>${esc(x.items)} · ${ago(x.time)}</small></span></a>`).join("") || `<p class="note">No sales yet.</p>`}</div></div>
-  </div>
-  <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="sq" placeholder="Search name, email, mobile, PPT, payment ID…" aria-label="Search sales"></label></div>
-  <div class="olist" id="slist"></div>`);
-  $("#sq").value = SQ; $("#sq").oninput = () => { SQ = $("#sq").value; drawSales(); };
-  $("#sCsv").onclick = () => {
-    const rows = [["Time", "Name", "Email", "Mobile", "PPTs", "Amount", "Payment ID", "Order ID"], ...SALES.map(x => [fmtTime(x.time), x.name, x.email, x.mobile, x.items, x.amount, x.payment, x.order])];
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }));
-    a.download = "lakshay-sales.csv"; a.click();
-  };
-  drawSales();
-}
+async function sales() { CTAB = "sales"; return customers(); }
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-rs]"); if (!b) return;
   b.disabled = true; const r = await call("adminSaleResend", { payment: b.dataset.rs }); b.disabled = false;
@@ -3026,28 +3766,37 @@ function drawCoupons() {
 
 /* ---------- Customers (My PPTs login) ---------- */
 let CUS = [], CQ = "";
+let CTAB = "cust";
 async function customers() {
   loading();
-  const r = await call("adminCustomers");
-  if (!r.ok) return /Unknown admin action/i.test(r.error || "") ? V(head("Customers", "") + NEW_SCRIPT) : fail(r.error);
-  CUS = r.customers;
+  const [r, sl] = await Promise.all([call("adminCustomers"), call("adminSales")]);
+  if (!r.ok) return /Unknown admin action/i.test(r.error || "") ? V(head("Customers & sales", "") + NEW_SCRIPT) : fail(r.error);
+  CUS = r.customers; SALES = sl.ok ? sl.sales : [];
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const m0 = new Date(d0.getFullYear(), d0.getMonth(), 1), sum = l => l.reduce((s, x) => s + (+x.amount || 0), 0);
+  const today = SALES.filter(x => new Date(x.time) >= d0), month = SALES.filter(x => new Date(x.time) >= m0);
   const d30 = Date.now() - 30 * 864e5, active = CUS.filter(c => c.lastLogin && new Date(c.lastLogin) >= d30).length;
-  V(head("Customers", "People who bought on the website. They sign in to My PPTs with mobile / email + OTP to download again.", `<button class="btn sm" id="cCsv">${ic("i-down")} Export CSV</button>`) + `
+  V(head("Customers & sales", "", `<button class="btn sm" id="cCsv">${ic("i-down")} Export CSV</button>`) + `
   <div class="stats">
-    <div class="stat" style="--c:var(--accent)"><span class="ic">${ic("i-phone")}</span><b>${nf(CUS.length)}</b><small>Total customers</small></div>
-    <div class="stat" style="--c:var(--ok)"><span class="ic">${ic("i-eye")}</span><b>${nf(CUS.filter(c => c.logins).length)}</b><small>Signed in · ${active} in last 30 days</small></div>
-    <div class="stat" style="--c:var(--cyan)"><span class="ic">${ic("i-cart")}</span><b>${nf(CUS.filter(c => c.orders > 1).length)}</b><small>Repeat buyers</small></div>
+    <div class="stat" style="--c:var(--ok)"><span class="ic">₹</span><b>${rs(sum(today))}</b><small>Today · ${today.length} sales</small></div>
+    <div class="stat" style="--c:var(--accent)"><span class="ic">₹</span><b>${rs(sum(month))}</b><small>This month · ${month.length} sales</small></div>
+    <div class="stat" style="--c:var(--cyan)"><span class="ic">₹</span><b>${rs(sum(SALES))}</b><small>All time · ${SALES.length} sales</small></div>
+    <div class="stat" style="--c:var(--pink)"><span class="ic">${ic("i-users")}</span><b>${nf(CUS.length)}</b><small>Customers · ${nf(CUS.filter(c => c.orders > 1).length)} repeat · ${active} signed in (30 days)</small></div>
   </div>
-  <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="cq" placeholder="Search name, mobile, email, PPT…" aria-label="Search customers"></label></div>
-  <div class="olist" id="clist"></div>
-  `);
-  $("#cq").value = CQ; $("#cq").oninput = () => { CQ = $("#cq").value; drawCus(); };
+  <div class="fbar"><div class="seg" id="cTab" role="tablist"><button type="button" data-ct="cust">Customers <em>${CUS.length}</em></button><button type="button" data-ct="sales">Sales <em>${SALES.length}</em></button></div>
+    <label class="search">${ic("i-search")}<input type="search" id="cq" placeholder="Search name, mobile, email, PPT, payment ID…" aria-label="Search"></label></div>
+  <div class="olist" id="clist"></div><div class="olist" id="slist"></div>`);
+  const tab = () => { $$("#cTab [data-ct]").forEach(b => { b.classList.toggle("on", b.dataset.ct === CTAB); b.setAttribute("aria-selected", b.dataset.ct === CTAB); });
+    $("#clist").hidden = CTAB !== "cust"; $("#slist").hidden = CTAB !== "sales"; $("#cq").value = CTAB === "cust" ? CQ : SQ; CTAB === "cust" ? drawCus() : drawSales(); };
+  $$("#cTab [data-ct]").forEach(b => b.onclick = () => { CTAB = b.dataset.ct; tab(); });
+  $("#cq").oninput = () => { if (CTAB === "cust") { CQ = $("#cq").value; drawCus(); } else { SQ = $("#cq").value; drawSales(); } };
   $("#cCsv").onclick = () => {
-    const rows = [["Name", "Mobile", "Email", "Orders", "Spent", "PPTs", "Logins", "Last login", "First buy"], ...CUS.map(c => [c.name, c.mobile, c.email, c.orders, c.spent, c.ppts.join(" | "), c.logins, c.lastLogin ? fmtTime(c.lastLogin) : "", fmtTime(c.first)])];
+    const rows = CTAB === "cust" ? [["Name", "Mobile", "Email", "Orders", "Spent", "PPTs", "Logins", "Last login", "First buy"], ...CUS.map(c => [c.name, c.mobile, c.email, c.orders, c.spent, c.ppts.join(" | "), c.logins, c.lastLogin ? fmtTime(c.lastLogin) : "", fmtTime(c.first)])]
+      : [["Time", "Name", "Email", "Mobile", "PPTs", "Amount", "Payment ID", "Order ID"], ...SALES.map(x => [fmtTime(x.time), x.name, x.email, x.mobile, x.items, x.amount, x.payment, x.order])];
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }));
-    a.download = "lakshay-customers.csv"; a.click();
+    a.download = CTAB === "cust" ? "pptstore-customers.csv" : "pptstore-sales.csv"; a.click();
   };
-  drawCus();
+  tab(); CTAB = "cust";
 }
 function drawCus() {
   const q = CQ.toLowerCase().trim();
@@ -3056,7 +3805,8 @@ function drawCus() {
       <div class="meta">${c.logins ? `🔐 ${c.logins} sign-ins · last ${ago(c.lastLogin)}${c.device ? " · " + esc(c.device) : ""}` : "Never signed in"} · ${c.orders} order(s)</div></div>
     <div class="side2"><div class="row">${c.mobile ? `<a class="btn sm wa" href="https://wa.me/91${esc(c.mobile)}" target="_blank" rel="noopener">${ic("i-msg")} WhatsApp</a>` : ""}
       <button class="btn sm" data-cr="${i}">🔄 Reset login</button><button class="btn sm ${c.blocked ? "" : "danger"}" data-cb="${i}">${c.blocked ? "✅ Unblock" : "🚫 Block"}</button></div></div>
-    <div class="det">📞 ${esc(c.mobile || "—")} · ✉️ ${esc(c.email || "—")}<br>📦 ${c.ppts.map(esc).join(", ")}<br><small>First purchase: ${fmtTime(c.first)}</small></div></article>`).join("")
+    <div class="det">📞 ${esc(c.mobile || "—")} · ✉️ ${esc(c.email || "—")}<br><small>First purchase: ${fmtTime(c.first)}</small></div>
+    <div class="buys">${SALES.filter(x => (c.mobile && x.mobile === c.mobile) || (c.email && String(x.email).toLowerCase() === String(c.email).toLowerCase())).slice(0, 12).map(x => `<div><span>📦 ${esc(x.items)}</span><span class="note">${fmtTime(x.time)} · <b style="color:var(--ok)">${rs(x.amount)}</b></span><button class="btn sm" data-rs="${esc(x.payment)}" title="Email the download link again">${ic("i-mail")} Resend</button></div>`).join("") || `<div><span>📦 ${c.ppts.map(esc).join(", ")}</span></div>`}</div></article>`).join("")
     : `<div class="empty"><b>👥</b>${CUS.length ? "No matching customers." : "No customers yet."}</div>`;
   $$("[data-cr]").forEach(b => b.onclick = async () => {
     b.disabled = true; const c = CUS[+b.dataset.cr], r = await call("adminCustomerSet", { key: c.key, reset: true }); b.disabled = false;
@@ -3074,12 +3824,15 @@ let PST = "", PSORT = "new";
 let NVIEW = "grid"; try { NVIEW = localStorage.getItem("la_admin_nview") === "list" ? "list" : "grid"; } catch (e) {}
 let PP = [], PQ = "", PE = null, PPAY = false, KIND = "ppt", PFOLDER = "#";
 const NOTE_TAG = "Study Notes";   // purana Google Script "notes" category nahi rakhta, isliye class list mein ye tag bhi jata hai
-const isNote = p => p.cat === "notes" || (p.level || []).includes(NOTE_TAG);
-const KW = () => KIND === "notes" ? { one: "Notes", add: "Add Notes (PDF)", icon: "📝" } : KIND === "bundle" ? { one: "Bundle", add: "New bundle", icon: "🎁" } : { one: "PPT", add: "Add PPT / PDF", icon: "📊" };
+const isBook = p => isBookP(p);   // Books (sell): js/book-cats.js — category "Class" list mein chhupe tags se
+const isNote = p => !isBook(p) && (p.cat === "notes" || (p.level || []).includes(NOTE_TAG));
+const lvShow = p => (p.level || []).filter(x => x !== NOTE_TAG && !isBookTag(x));
+const bkName = p => { const b = bookOf(p); return b.cat ? b.cat.e + " " + b.cat.name + (b.sub ? " › " + b.sub[1] : "") : "📚 Book (no category)"; };
+const KW = () => KIND === "notes" ? { one: "Notes", add: "Add Notes (PDF)", icon: "📝" } : KIND === "book" ? { one: "Book", add: "Add Book (PDF)", icon: "📚" } : KIND === "bundle" ? { one: "Bundle", add: "New bundle", icon: "🎁" } : { one: "PPT", add: "Add PPT / PDF", icon: "📊" };
 /* Subject bundle = ZIP wali PPT (saare chapter ek file mein, apna alag daam). Ready PPTs list mein nahi, "Subject bundles" mein dikhte hain */
 const isZipP = p => /\.zip$/i.test(p.fileName || "") || p.type === "zip";
-const inKind = p => KIND === "notes" ? isNote(p) : !isNote(p) && (KIND === "bundle") === isZipP(p);
-const KTAB = () => KIND === "notes" ? "notes" : KIND === "bundle" ? "bundles" : "ppts";
+const inKind = p => KIND === "book" ? isBook(p) : KIND === "notes" ? isNote(p) : !isNote(p) && !isBook(p) && (KIND === "bundle") === isZipP(p);
+const KTAB = () => KIND === "notes" ? "notes" : KIND === "book" ? "sellbooks" : KIND === "bundle" ? "bundles" : "ppts";
 const BOARDS = ["CBSE", "ICSE", "State Board", "NCERT", "Bihar Board", "UP Board", "Competitive", "SSC", "Railway", "Banking", "UPSC / State PSC", "CTET / TET", "JEE", "NEET", "Police / Defence", "Navodaya / Sainik"];
 const PCATS = [["edu", "📚 Educational"], ["biz", "💼 Business"], ["mkt", "📣 Marketing"]];
 const PBADGE = [["", "None"], ["best", "🔥 Best Seller"], ["feat", "⭐ Featured"], ["new", "🆕 New"]];
@@ -3268,6 +4021,7 @@ const SBZ_SUBJ = [["social science", "Social Science"], ["sst", "Social Science"
   ["telugu", "Telugu"], ["kannada", "Kannada"], ["malayalam", "Malayalam"], ["assamese", "Assamese"], ["nepali", "Nepali"], ["french", "French"], ["german", "German"]];
 const SBZ_SUBJ_L = SBZ_SUBJ.slice().sort((a, b) => b[0].length - a[0].length);   // lamba pehle: "home science" se pehle "science" na pakde
 /* naam me se state / class / board jaise shabd hata kar jo bacha, wahi subject (jaise "Home Science") */
+const pcName = m => ({ "Windows PC": "Windows Laptop / PC", "Linux PC": "Linux Laptop / PC", "Mac": "Mac / MacBook" })[m] || m;
 const SBZ_NOISE = new Set("board bseb cbse ncert exam exams examination question questions paper papers model modal sample set sets pdf doc docx ppt pptx inter intermediate matric matriculation secondary senior higher annual final new latest important imp with without solution solutions answer answers ans key and of for the in on medium class std kaksha part vol volume objective subjective full complete copy version v hd normal print printable free download by www com pariksha prashn patra varshik sabhi all subject subjects wise level state govt government school".split(" "));
 function sbzGuessSubj(t) {
   const w = t.trim().split(/\s+/).filter(x => x && !SBZ_NOISE.has(x) && !/^\d+$/.test(x) && !/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/.test(x) && !/^\d+(st|nd|rd|th)$/.test(x));
@@ -3544,6 +4298,7 @@ function sbList() {
     : `<div class="empty" style="padding:18px">${keys.length ? "No results" : "No files yet."}</div>`;
 }
 function notes() { KIND = "notes"; return pptView(); }
+function sellbooks() { KIND = "book"; return pptView(); }
 function ppts() { KIND = "ppt"; return pptView(); }
 function bundles() { KIND = "bundle"; return pptView(); }
 async function pptView() {
@@ -3552,25 +4307,29 @@ async function pptView() {
   if (!r.ok) return /Unknown admin action/i.test(r.error || "") ? V(head(TITLES[KTAB()], "") + NEW_SCRIPT) : fail(r.error);
   PP = r.ppts; PPAY = r.payments; PFOLDER = r.folderUrl;
   const mine = PP.filter(p => inKind(p)), live = mine.filter(p => p.show).length, sold = mine.reduce((s, p) => s + p.sold, 0), w = KW();
-  V(head(TITLES[KTAB()], KIND === "notes"
+  V(head(TITLES[KTAB()], KIND === "book"
+      ? `Sell books as PDF (eBook). Pick a category and type for each book; it appears under the Books tab on the store, and customers pay and download automatically.`
+      : KIND === "notes"
       ? `Upload A4 PDF notes. They appear on the Study Notes page instantly; customers pay and download automatically.`
       : `Upload PPT or PDF files. They appear on the Ready PPTs page instantly; customers pay and download automatically.`,
-      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" ? `<a class="btn sm" href="ready-ppts.html?type=notes" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
-  ${KIND === "bundle" ? "" : ""}
+      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
+  ${KIND === "ppt" ? psBox() : ""}
   ${PPAY ? "" : `<div class="warnbox slim">⚠️ <b>Online payments are off.</b> Orders will need manual UPI verification. <button class="btn sm" data-go="settings">Set up Razorpay →</button></div>`}
   <div class="stats">
-    <div class="stat" style="--c:var(--accent)"><span class="ic">${ic(KIND === "notes" ? "i-book" : "i-upload")}</span><b id="pTot">${mine.length}</b><small id="pTotL">Total ${w.one}s · ${live} live</small></div>
+    <div class="stat" style="--c:var(--accent)"><span class="ic">${ic(KIND === "notes" || KIND === "book" ? "i-book" : "i-upload")}</span><b id="pTot">${mine.length}</b><small id="pTotL">Total ${w.one}s · ${live} live</small></div>
     <div class="stat" style="--c:var(--ok)"><span class="ic">${ic("i-cart")}</span><b>${nf(sold)}</b><small>Units sold</small></div>
     <div class="stat" style="--c:${PPAY ? "var(--ok)" : "var(--bad)"}"><span class="ic">₹</span><b>${PPAY ? "ON" : "OFF"}</b><small>Online payment (Razorpay)</small></div>
   </div>
-  <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="pq" placeholder="Search ${w.one} name, class, subject…" aria-label="Search"></label><div class="vtog" role="group" aria-label="Status">${[["", "All"], ["live", "Live"], ["hid", "Hidden"]].map(([k, l]) => `<button type="button" data-pst="${k}">${l}</button>`).join("")}</div><select id="psort" aria-label="Sort"><option value="new">Newest</option><option value="sold">Best selling</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="az">Title A–Z</option></select><div class="vtog" role="group" aria-label="View"><button type="button" data-nv="grid" title="Grid view" aria-label="Grid view">${ic("i-grid")}</button><button type="button" data-nv="list" title="List view" aria-label="List view">${ic("i-list")}</button></div><button class="btn sm" id="pCsv" title="Export CSV">${ic("i-down")} CSV</button></div>
+  <div class="fbar"><label class="search">${ic("i-search")}<input type="search" id="pq" placeholder="Search ${w.one} name, class, subject…" aria-label="Search"></label><div class="vtog" role="group" aria-label="Status">${[["", "All"], ["live", "Live"], ["hid", "Hidden"]].map(([k, l]) => `<button type="button" data-pst="${k}">${l}</button>`).join("")}</div><select id="psort" aria-label="Sort"><option value="new">Newest</option><option value="sold">Best selling</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="az">Title A–Z</option></select><div class="vtog" role="group" aria-label="View"><button type="button" data-nv="grid" title="Grid view" aria-label="Grid view">${ic("i-grid")}</button><button type="button" data-nv="list" title="List view" aria-label="List view">${ic("i-list")}</button></div><button class="btn sm" id="pCsv" title="Export CSV">${ic("i-down")} CSV</button><label class="btn sm pselall" title="Select all shown"><input type="checkbox" id="pSelAll" aria-label="Select all shown"> Select all</label></div>
+  <div class="bulkbar" id="pbulk" hidden></div>
   <div class="tgrid" id="pgrid"></div>`);
   $$("[data-nv]").forEach(b => b.onclick = () => { NVIEW = b.dataset.nv; try { localStorage.setItem("la_admin_nview", NVIEW); } catch (e) {} drawPpts(); });
   $("#pq").value = PQ; $("#pq").oninput = () => { PQ = $("#pq").value; drawPpts(); };
   $$("[data-pst]").forEach(b => b.onclick = () => { PST = b.dataset.pst; drawPpts(); });
   $("#psort").value = PSORT; $("#psort").onchange = () => { PSORT = $("#psort").value; drawPpts(); };
-  $("#pCsv").onclick = () => csv((KIND || "ppt") + "-catalog.csv", [["ID", "Title", "Status", "Price", "MRP", "Slides/Pages", "Class", "Subject", "Language", "Sold", "File"], ...PP.filter(p => inKind(p)).map(p => [p.id, p.title, p.show ? "Live" : "Hidden", p.price, p.mrp || "", p.slides || "", p.level.filter(x => x !== NOTE_TAG).join(" / "), p.subject, p.lang, p.sold, p.fileName])]);
+  $("#pCsv").onclick = () => csv((KIND || "ppt") + "-catalog.csv", [["ID", "Title", "Status", "Price", "MRP", "Slides/Pages", "Class", "Subject", "Language", "Sold", "File"], ...PP.filter(p => inKind(p)).map(p => [p.id, p.title, p.show ? "Live" : "Hidden", p.price, p.mrp || "", p.slides || "", lvShow(p).join(" / "), isBook(p) ? bkName(p) : p.subject, p.lang, p.sold, p.fileName])]);
   if ($("#addPpt")) $("#addPpt").onclick = () => editPpt(null);
+  if (KIND === "ppt") psWire();
   if ($("#addZip")) $("#addZip").onclick = () => { editPpt(null); $("#peZipIn").click(); };
   if ($("#addPack")) $("#addPack").onclick = packOpen;
   if ($("#fullPv")) $("#fullPv").onclick = pvsAll;
@@ -3578,26 +4337,124 @@ async function pptView() {
   $$("#view [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   drawPpts();
 }
+/* ===== Per-slide price: ek daam (jaise ₹2 / slide) sabhi chapter PPTs par ek saath. Bundles (ZIP) aur Notes ko kabhi nahi chhoota ===== */
+const psList = () => PP.filter(p => !isNote(p) && !isBook(p) && !isZipP(p));
+const psMoney = v => Math.round(v * 100) / 100;
+function psBox() {
+  return `<div class="card psbox" id="psBox">
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div style="flex:1 1 260px;min-width:220px"><h3 style="margin:0 0 4px">₹ Per-slide price</h3><p class="note" style="margin:0">Set one price per slide and apply it to <b>all chapter PPTs</b> at once (price = slides × rate). Subject bundles and notes are never changed.</p></div>
+      <label class="f" style="width:150px">Price per slide (₹)<input type="number" id="psRate" min="0.1" step="0.1" inputmode="decimal"></label>
+      <label class="f" style="width:170px">Cut price per slide (₹) <span>optional</span><input type="number" id="psMrp" min="0" step="0.1" inputmode="decimal" placeholder="Keep as is"></label>
+      <button class="btn pri" id="psGo">Apply to all chapter PPTs</button>
+    </div>
+    <small class="note" id="psInfo" style="display:block;margin-top:8px"></small>
+    <div id="psCf"></div>
+  </div>`;
+}
+function psWire() {
+  $("#psRate").value = PER_SLIDE;
+  const info = () => {
+    const l = psList(), ok = l.filter(p => +p.slides > 0), r = +$("#psRate").value;
+    $("#psInfo").innerHTML = `${ok.length} chapter PPT(s) will be updated${r > 0 ? ` (e.g. 20 slides → ${rs(psMoney(Math.max(1, 20 * r)))})` : ""}.` +
+      (l.length - ok.length ? ` ${l.length - ok.length} PPT(s) have no slide count and will be skipped — add slides in Edit first.` : "") +
+      ` New uploads will also use this rate.`;
+  };
+  $("#psRate").oninput = info; info();
+  $("#psGo").onclick = () => {
+    const rate = +$("#psRate").value, mv = $("#psMrp").value.trim(), mrp = mv === "" ? null : +mv;
+    if (!(rate > 0)) return toast("Enter a price per slide", true);
+    if (mrp !== null && !(mrp >= 0)) return toast("Cut price per slide is not valid", true);
+    const todo = psList().filter(p => +p.slides > 0).map(p => {
+      const price = psMoney(Math.max(1, p.slides * rate)), m = mrp === null ? p.mrp : psMoney(p.slides * mrp);
+      return { p, price, mrp: m };
+    }).filter(x => x.price !== +x.p.price || +x.mrp !== +x.p.mrp);
+    if (!todo.length) { psSaveRate(rate, mrp); return toast("All chapter PPTs already have this price"); }
+    const box = $("#psCf");
+    box.innerHTML = `<div class="confirm" style="margin-top:10px">Change the price of ${todo.length} chapter PPT(s) to ${rs(rate)} / slide${mrp !== null ? ` (cut price ${rs(mrp)} / slide)` : ""}? Bundles stay the same. <button class="btn sm pri" data-yes>Yes, apply</button><button class="btn sm" data-no>Cancel</button></div>`;
+    box.querySelector("[data-no]").onclick = () => box.innerHTML = "";
+    box.querySelector("[data-yes]").onclick = () => psApply(todo, rate, mrp);
+  };
+}
+function psSaveRate(rate, mrp) {
+  PER_SLIDE = rate; if (mrp > 0) PER_SLIDE_MRP = mrp;
+  try { localStorage.setItem("la_admin_perslide", JSON.stringify({ rate: PER_SLIDE, mrp: PER_SLIDE_MRP })); } catch (e) {}
+}
+async function psApply(todo, rate, mrp) {
+  const btn = $("#psGo"), box = $("#psCf"); btn.disabled = true; box.innerHTML = "";
+  psSaveRate(rate, mrp);
+  let done = 0, bad = [];
+  for (const x of todo) {
+    btn.textContent = `Updating ${done + bad.length + 1} / ${todo.length}…`;
+    const r = await call("adminPptSave", Object.assign(pptPayload(x.p), { price: x.price, mrp: x.mrp }));
+    if (r.ok) { const i = PP.indexOf(x.p); if (i >= 0) PP[i] = r.ppt; done++; } else bad.push(x.p.title + ": " + (r.error || "failed"));
+  }
+  btn.disabled = false; btn.textContent = "Apply to all chapter PPTs";
+  drawPpts();
+  if (bad.length) { box.innerHTML = `<div class="confirm" style="margin-top:10px">${bad.length} PPT(s) could not be updated: ${esc(bad.slice(0, 5).join(" · "))}${bad.length > 5 ? " …" : ""}</div>`; toast(`${done} updated, ${bad.length} failed`, true); }
+  else toast(`✅ ${done} chapter PPT(s) now ${rs(rate)} / slide`);
+}
 const csv = (name, rows) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" })); a.download = name; a.click(); };
+/* Ek saath kai PPT chun kar delete / hide / show */
+const PSEL = new Set();
+function drawPBulk(vis) {
+  const bar = $("#pbulk"); if (!bar) return;
+  [...PSEL].forEach(id => { if (!PP.some(p => String(p.id) === id)) PSEL.delete(id); });
+  bar.hidden = !PSEL.size; if (!PSEL.size) return;
+  const n = PSEL.size, w = KW().one + (n > 1 ? "s" : "");
+  bar.innerHTML = `<b>${n} ${w} selected</b><button class="btn sm" id="pAll">Select all shown (${vis.length})</button><button class="btn sm" id="pNone">Clear</button><span class="sp"></span><button class="btn sm" data-pbs="1">${ic("i-eye")} Show</button><button class="btn sm" data-pbs="0"><svg class="i"><use href="#i-eyeoff"/></svg> Hide</button><button class="btn sm danger" id="pDel">${ic("i-trash")} Delete selected</button>`;
+  $("#pAll").onclick = () => { vis.forEach(([p]) => PSEL.add(String(p.id))); drawPpts(); };
+  $("#pNone").onclick = () => { PSEL.clear(); drawPpts(); };
+  $$("#pbulk [data-pbs]").forEach(b => b.onclick = () => pBulkRun(b.dataset.pbs === "1" ? "show" : "hide"));
+  $("#pDel").onclick = () => {
+    bar.innerHTML = `<b>Delete ${n} ${w} permanently?</b> <span class="note">Their files and preview images will be removed too.</span><span class="sp"></span><button class="btn sm danger" id="pYes">Yes, delete ${n}</button><button class="btn sm" id="pNo">No</button>`;
+    $("#pNo").onclick = () => drawPBulk(vis);
+    $("#pYes").onclick = () => pBulkRun("delete");
+  };
+}
+async function pBulkRun(kind) {
+  const bar = $("#pbulk"), ids = [...PSEL], fails = []; let done = 0;
+  for (const id of ids) {
+    bar.innerHTML = `<b>${kind === "delete" ? "Deleting" : "Updating"}… ${done + 1} / ${ids.length}</b>`;
+    const i = PP.findIndex(p => String(p.id) === id); if (i < 0) { PSEL.delete(id); continue; }
+    if (kind === "delete") {
+      const r = await call("adminPptDelete", { id: PP[i].id });
+      if (r.ok) { PP.splice(i, 1); PSEL.delete(id); done++; } else fails.push(r.error);
+    } else {
+      const show = kind === "show";
+      if (!!PP[i].show === show) { PSEL.delete(id); done++; continue; }
+      const r = await call("adminPptSave", Object.assign(pptPayload(PP[i]), { show }));
+      if (r.ok) { PP[i] = r.ppt; PSEL.delete(id); done++; } else fails.push(r.error);
+    }
+  }
+  drawPpts();
+  toast(fails.length ? `${done} done · ${fails.length} failed: ${fails[0]}` : kind === "delete" ? `${done} deleted` : `${done} ${kind === "show" ? "now live" : "hidden"}`, !!fails.length);
+}
 function drawPpts() {
   const q = PQ.toLowerCase().trim();
   const srt = { new: (a, b) => (+b[0].id || 0) - (+a[0].id || 0), sold: (a, b) => (b[0].sold || 0) - (a[0].sold || 0), pa: (a, b) => a[0].price - b[0].price, pd: (a, b) => b[0].price - a[0].price, az: (a, b) => String(a[0].title).localeCompare(String(b[0].title)) }[PSORT] || null;
-  const vis = PP.map((p, i) => [p, i]).filter(([p]) => inKind(p) && (!PST || (PST === "live") === !!p.show) && (!q || [p.title, p.subject, ...p.level, ...p.board].join(" ").toLowerCase().includes(q)));
+  const vis = PP.map((p, i) => [p, i]).filter(([p]) => inKind(p) && (!PST || (PST === "live") === !!p.show) && (!q || [p.title, p.subject, ...p.level, ...p.board, isBook(p) ? bkName(p) : ""].join(" ").toLowerCase().includes(q)));
   if (srt) vis.sort(srt);
   $$("[data-pst]").forEach(b => { const on = b.dataset.pst === PST; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   const mine = PP.filter(p => inKind(p)).length, w = KW();
   const ml = PP.filter(p => inKind(p));
-  $("#pgrid").className = "tgrid" + (NVIEW === "list" ? " nlist" : KIND === "notes" ? " nview" : "");
+  $("#pgrid").className = "tgrid" + (NVIEW === "list" ? " nlist" : KIND === "notes" || KIND === "book" ? " nview" : "");
   $$("[data-nv]").forEach(b => { const on = b.dataset.nv === NVIEW; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   if ($("#pTot")) { $("#pTot").textContent = ml.length; $("#pTotL").textContent = `Total ${w.one}s · ${ml.filter(p => p.show).length} live`; }
-  $("#pgrid").innerHTML = vis.length ? vis.map(([p, i]) => `<div class="tcard ${p.show ? "" : "hid"}">
-    <div class="pic">${p.previews[0] ? `<img src="${esc(p.previews[0])}" alt="" loading="lazy">` : `<div class="nopic">${isNote(p) ? "📝 Notes" : /\.pdf$/i.test(p.fileName) ? "📕 PDF" : "📊 PPT"}</div>`}<span class="cnt">${rs(p.price)}${p.mrp > p.price ? ` <s style="opacity:.7">${rs(p.mrp)}</s>` : ""}</span><span class="cnt" style="left:8px;right:auto">🛒 ${nf(p.sold)} sold</span></div>
-    <div class="body"><b>${esc(p.title)}</b><span class="lmeta">${rs(p.price)}${p.mrp > p.price ? ` <s style="opacity:.6">${rs(p.mrp)}</s>` : ""} · 🛒 ${nf(p.sold)} sold</span>
-      <div class="tags"><span class="pill ${p.show ? "ok" : "off"}">${p.show ? "● Live" : "Hidden"}</span>${p.level.filter(x => x !== NOTE_TAG).slice(0, 2).map(x => `<span class="pill">${esc(x)}</span>`).join("")}${p.subject ? `<span class="pill info">📖 ${esc(p.subject)}</span>` : ""}<span class="pill">📎 ${esc((p.fileName.split(".").pop() || "").toUpperCase())}${p.slides ? ` · ${p.slides} ${isNote(p) ? "pages" : "slides"}` : ""}</span></div>
+  $("#pgrid").innerHTML = vis.length ? vis.map(([p, i]) => `<div class="tcard ${p.show ? "" : "hid"}${PSEL.has(String(p.id)) ? " sel" : ""}">
+    <div class="pic">${p.previews[0] ? `<img src="${esc(p.previews[0])}" alt="" loading="lazy">` : `<div class="nopic">${isBook(p) ? "📚 Book" : isNote(p) ? "📝 Notes" : /\.pdf$/i.test(p.fileName) ? "📕 PDF" : "📊 PPT"}</div>`}<span class="cnt">${rs(p.price)}${p.mrp > p.price ? ` <s style="opacity:.7">${rs(p.mrp)}</s>` : ""}</span><span class="cnt" style="left:8px;right:auto">🛒 ${nf(p.sold)} sold</span></div>
+    <div class="body"><b><label class="ppick" title="Select" onclick="event.stopPropagation()"><input type="checkbox" data-ppick="${esc(p.id)}" ${PSEL.has(String(p.id)) ? "checked" : ""} aria-label="Select"></label>${esc(p.title)}</b><span class="lmeta">${rs(p.price)}${p.mrp > p.price ? ` <s style="opacity:.6">${rs(p.mrp)}</s>` : ""} · 🛒 ${nf(p.sold)} sold</span>
+      <div class="tags"><span class="pill ${p.show ? "ok" : "off"}">${p.show ? "● Live" : "Hidden"}</span>${isBook(p) ? `<span class="pill info">${esc(bkName(p))}</span>` : ""}${lvShow(p).slice(0, 2).map(x => `<span class="pill">${esc(x)}</span>`).join("")}${p.subject ? `<span class="pill info">📖 ${esc(p.subject)}</span>` : ""}<span class="pill">📎 ${esc((p.fileName.split(".").pop() || "").toUpperCase())}${p.slides ? ` · ${p.slides} ${isNote(p) || isBook(p) ? "pages" : "slides"}` : ""}</span></div>
       <div class="acts"><button class="btn sm" data-pe="${i}"><svg class="i"><use href="#i-pen"/></svg>Edit</button><button class="btn sm ib" data-pv="${i}" title="${p.show ? "Hide from website" : "Show on website"}" aria-label="${p.show ? "Hide" : "Show"}">${p.show ? `<svg class="i"><use href="#i-eyeoff"/></svg>` : `<svg class="i"><use href="#i-eye"/></svg>`}</button>${p.file ? `<button class="btn sm ib" data-pdl="${i}" title="Download ${esc(p.fileName)}" aria-label="Download"><svg class="i"><use href="#i-down"/></svg></button>` : ""}${needPv(p) ? `<button class="btn sm ib" data-pa="${i}" title="Generate preview" aria-label="Generate preview"><svg class="i"><use href="#i-image"/></svg></button>` : slideRefs(p).length && /\.(pptx|pdf)$/i.test(p.fileName) && !UQ.some(j => j.pv === p.id && j.st !== "ok" && j.st !== "bad") ? `<button class="btn sm ib" data-pr="${i}" title="Regenerate preview images" aria-label="Regenerate preview"><svg class="i"><use href="#i-refresh"/></svg></button>` : ""}<button class="btn sm ib danger" data-pd="${i}" title="Delete" aria-label="Delete"><svg class="i"><use href="#i-trash"/></svg></button></div>
       <div class="cf" data-pcf="${i}"></div>
     </div></div>`).join("") : `<div class="empty" style="grid-column:1/-1"><b>${w.icon}</b>${mine ? `No matching ${w.one.toLowerCase()}s.` : `No ${w.one.toLowerCase()}s yet.`}</div>`;
   $$("[data-pe]").forEach(b => b.onclick = () => editPpt(PP[+b.dataset.pe]));
+  const sa = $("#pSelAll");
+  if (sa) { const ids = vis.map(([p]) => String(p.id)), n = ids.filter(id => PSEL.has(id)).length;
+    sa.checked = !!ids.length && n === ids.length; sa.indeterminate = n > 0 && n < ids.length;
+    sa.onchange = () => { ids.forEach(id => sa.checked ? PSEL.add(id) : PSEL.delete(id)); drawPpts(); }; }
+  $$("[data-ppick]").forEach(c => c.onchange = () => { c.checked ? PSEL.add(c.dataset.ppick) : PSEL.delete(c.dataset.ppick); c.closest(".tcard").classList.toggle("sel", c.checked); drawPpts(); });
+  drawPBulk(vis);
   $$("[data-pdl]").forEach(b => b.onclick = () => dlPpt(PP[+b.dataset.pdl], b));
   $$("[data-pa]").forEach(b => b.onclick = () => { pvJob(PP[+b.dataset.pa]); drawPpts(); });
   $$("[data-pr]").forEach(b => b.onclick = () => { pvJob(PP[+b.dataset.pr], true); drawPpts(); });
@@ -3616,7 +4473,7 @@ function drawPpts() {
       e.target.disabled = true;
       const r = await call("adminPptDelete", { id: PP[i].id });
       if (!r.ok) return toast(r.error, true);
-      PP.splice(i, 1); drawPpts(); toast("Deleted");
+      PSEL.delete(String(PP[i].id)); PP.splice(i, 1); drawPpts(); toast("Deleted");
     };
   });
 }
@@ -3627,24 +4484,35 @@ const splitRefs = (refs, urls) => { refs = refs || []; urls = urls || refs; cons
 const joinRefs = (card, slides) => card.length ? [...card, CARD_MARK, ...slides.slice(0, 11 - card.length)] : slides.slice(0, 12);   // Script 12 tak rakhta hai
 const slideRefs = p => splitRefs(p.refs).slides.map(x => x.ref), cardRefs = p => splitRefs(p.refs).card.map(x => x.ref);
 const pptPayload = p => ({ id: p.id, title: p.title, desc: p.desc, price: p.price, mrp: p.mrp, cat: p.cat,
-  level: isNote(p) ? [...p.level.filter(x => x !== NOTE_TAG), NOTE_TAG] : p.level.filter(x => x !== NOTE_TAG), subject: p.subject, board: p.board, lang: p.lang,
+  level: isBook(p) ? [...lvShow(p), ...bookTags(p.bkc != null ? p.bkc : bookOf(p).c, p.bks != null ? p.bks : bookOf(p).s)] : isNote(p) ? [...p.level.filter(x => x !== NOTE_TAG), NOTE_TAG] : p.level.filter(x => x !== NOTE_TAG), subject: p.subject, board: p.board, lang: p.lang,
   theme: p.theme, slides: p.slides, anim: p.anim, badge: p.badge, refs: p.refs, file: p.file, fileName: p.fileName, show: p.show });
+/* Books (sell): category + type chunna (js/book-cats.js) */
+function drawPeBook() {
+  const c = BOOK_CATS.find(x => x.id === PE.bkc) || BOOK_CATS[0];
+  $("#peBkCat").innerHTML = BOOK_CATS.map(x => `<button type="button" class="${x.id === c.id ? "on" : ""}" data-bc="${x.id}" title="${esc(x.hi)}">${esc(x.e + " " + x.name)}</button>`).join("");
+  $("#peBkSub").innerHTML = [["", "Any"], ...c.sub].map(([id, l]) => `<button type="button" class="${id === (PE.bks || "") ? "on" : ""}" data-bs="${id}">${esc(l)}</button>`).join("");
+  $$("#peBkCat [data-bc]").forEach(b => b.onclick = () => { PE.bkc = b.dataset.bc; PE.bks = ""; drawPeBook();
+    const e = /^(edu|exam)$/.test(PE.bkc); $("#peClsW").hidden = !e; $("#peBoardW").hidden = !e; });
+  $$("#peBkSub [data-bs]").forEach(b => b.onclick = () => { PE.bks = b.dataset.bs; drawPeBook(); });
+}
 function editPpt(p) {
   const sp = p ? splitRefs(p.refs, p.previews) : null;
   PE = p ? Object.assign(JSON.parse(JSON.stringify(p)), { imgs: sp.slides, card: sp.card })
-         : { card: [], id: 0, title: "", desc: "", price: "", mrp: "", cat: KIND === "notes" ? "notes" : "edu", level: [], subject: "", board: [], lang: "English", theme: "Dark", slides: "", anim: false, badge: "", imgs: [], file: "", fileName: "", show: true };
+         : { card: [], id: 0, title: "", desc: "", price: "", mrp: "", cat: KIND === "notes" ? "notes" : "edu", book: KIND === "book", level: KIND === "book" ? [BOOK_TAG] : [], subject: "", board: [], lang: "English", theme: "Dark", slides: "", anim: false, badge: "", imgs: [], file: "", fileName: "", show: true };
   if (isNote(PE)) PE.cat = "notes";
-  const N = isNote(PE);
-  $("#peTitle").textContent = p ? (N ? "Edit Notes" : "Edit PPT") : (N ? "Add Notes (A4 PDF)" : "Add PPT / PDF");
-  ZQ = null; $("#pptModal").classList.remove("zip"); $("#peFile").hidden = false; $("#peZipList").innerHTML = ""; $("#peZip").hidden = N || !!p;
-  $("#peA4").hidden = !N; $("#peBulk").hidden = !N; $("#peCatW").hidden = N; $("#peThemeW").hidden = N; $("#peAnimW").hidden = N;
+  const N = isNote(PE), B = isBook(PE);
+  if (B) { const b = bookOf(PE); PE.bkc = b.c || BOOK_CATS[0].id; PE.bks = b.s; PE.cat = "edu"; drawPeBook(); }
+  $("#peBookW").hidden = !B; $("#peClsW").hidden = B && !/^(edu|exam)$/.test(PE.bkc); $("#peBoardW").hidden = B && !/^(edu|exam)$/.test(PE.bkc);
+  $("#peTitle").textContent = B ? (p ? "Edit Book" : "Add Book (PDF)") : p ? (N ? "Edit Notes" : "Edit PPT") : (N ? "Add Notes (A4 PDF)" : "Add PPT / PDF");
+  ZQ = null; $("#pptModal").classList.remove("zip"); $("#peFile").hidden = false; $("#peZipList").innerHTML = ""; $("#peZip").hidden = N || B || !!p;
+  $("#peA4").hidden = !N; $("#peBulk").hidden = !N; $("#peCatW").hidden = N || B; $("#peThemeW").hidden = N || B; $("#peAnimW").hidden = N || B;
   $("#peNameL").textContent = N ? "Title" : "Title";
-  $("#peName").placeholder = N ? "e.g. Class 10 Science Ch 1 — Chemical Reactions Notes" : "e.g. Class 10 Science — Light Reflection";
+  $("#peName").placeholder = B ? "e.g. Godan — Premchand (Hindi Novel)" : N ? "e.g. Class 10 Science Ch 1 — Chemical Reactions Notes" : "e.g. Class 10 Science — Light Reflection";
   $("#peDescL").textContent = N ? "· short summary" : "· short summary";
-  $("#peSlidesL").textContent = N ? "Pages" : "Slides"; $("#peSlides").placeholder = N ? "14" : "25";
-  $("#peImgsL").textContent = N ? "3. Preview pages · first 8 generated automatically" : "3. Preview slides · first 8 generated automatically";
-  $("#peFileIn").accept = N ? ".pdf,.zip,application/pdf,application/zip" : ".ppt,.pptx,.pdf,.zip,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint,application/zip";
-  $("#peSave").textContent = N ? "Save Notes" : "Save PPT";
+  $("#peSlidesL").textContent = N || B ? "Pages" : "Slides"; $("#peSlides").placeholder = B ? "180" : N ? "14" : "25";
+  $("#peImgsL").textContent = N || B ? "3. Preview pages · first 8 generated automatically" : "3. Preview slides · first 8 generated automatically";
+  $("#peFileIn").accept = B ? ".pdf,application/pdf" : N ? ".pdf,.zip,application/pdf,application/zip" : ".ppt,.pptx,.pdf,.zip,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint,application/zip";
+  $("#peSave").textContent = B ? "Save Book" : N ? "Save Notes" : "Save PPT";
   $("#peName").value = PE.title; $("#peDesc").value = PE.desc; $("#pePrice").value = PE.price; $("#peMrp").value = PE.mrp || ""; $("#peSlides").value = PE.slides || "";
   $("#peShow").checked = PE.show; $("#peAnim").checked = PE.anim; $("#peErr").textContent = "";
   ["#peName", "#peDesc", "#pePrice", "#peMrp"].forEach(sel => delete $(sel).dataset.auto);
@@ -3679,6 +4547,7 @@ function drawPeFile(prog) {
   if (typeof prog === "string") { box.innerHTML = `<div class="up"><b>${esc(prog)}</b><small>Counting files…</small></div>`; return; }
   if (PE.newFile) box.innerHTML = `<div class="up done"><b>✅ ${esc(PE.newFile.name)}</b><small>${PE.zipInfo && PE.newFile.name === PE.fileName && /\.zip$/i.test(PE.newFile.name) ? `📦 Bundle: ${PE.zipInfo.count} files, ${PE.zipInfo.slides} slides. ` : ""}Uploads in the background on save.</small></div>`;
   else box.innerHTML = f ? `<div class="up done"><b>✅ ${esc(PE.fileName || "File")}</b><small>Uploaded. Choose another file to replace.</small></div>`
+    : isBook(PE) ? `<b>+ Choose book PDF</b><br><small>PDF (eBook) · delivered after payment</small>`
     : isNote(PE) ? `<b>+ Choose PDF</b><br><small>A4 PDF · delivered after payment</small>`
     : `<b>+ Choose file</b><br><small>PPTX, PPT, PDF or ZIP · up to 100 GB · delivered after payment</small>`;
 }
@@ -3716,6 +4585,7 @@ const nice = n => n.replace(/\.\w+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g,
 async function uploadPptFile(file, pages) {
   if (isNote(PE) && /\.zip$/i.test(file.name)) return bulkNotes([file]);
   if (isNote(PE) && !/\.pdf$/i.test(file.name)) return toast("Notes must be a PDF", true);
+  if (isBook(PE) && !/\.pdf$/i.test(file.name)) return toast("Book must be a PDF", true);
   if (!/\.(pptx?|pdf|zip)$/i.test(file.name)) return toast("Only PPT, PPTX, PDF or ZIP files", true);
   const pe = PE; pe.newFile = file; pe.pages = pages; pe.fileName = file.name;
   { const g = fileGuess(file.name), nm = $("#peName");   // file ke naam se turant: naam, class, subject, medium
@@ -3735,7 +4605,7 @@ async function uploadPptFile(file, pages) {
    Browser har chapter ki file Drive se laata hai, ek ZIP banata hai aur wahi ZIP bundle card ki tarah save hota hai.
    Customer ek payment karke poora ZIP (saare chapter) download karta hai. */
 function packOpen() {
-  const all = PP.filter(p => !isNote(p) && p.file && !/\.zip$/i.test(p.fileName || ""));
+  const all = PP.filter(p => !isNote(p) && !isBook(p) && p.file && !/\.zip$/i.test(p.fileName || ""));
   if (!all.length) return toast("Upload some PPTs first", true);
   const used = k => [...new Set(all.flatMap(p => k === "cls" ? p.level : [p.subject]).filter(Boolean))];
   const cl = CLASSES.filter(c => used("cls").includes(c)), sb = SUBJECTS.filter(x => used("subj").includes(x)).concat(used("subj").filter(x => !SUBJECTS.includes(x)));
@@ -4002,7 +4872,7 @@ async function pptxMeta(file) {
 }
 // Daam apne aap: slides × ₹5, kata hua daam slides × ₹8. Aapne khud likha to wahi rahega.
 function autoPrice() {
-  if (!PE || isNote(PE) || ZQ) return;
+  if (!PE || isNote(PE) || isBook(PE) || ZQ) return;
   const n = +$("#peSlides").value; if (!(n > 0)) return;
   const pr = $("#pePrice"), mr = $("#peMrp");
   if (!pr.value || pr.dataset.auto) { pr.value = n * PER_SLIDE; pr.dataset.auto = "1"; }
@@ -4337,7 +5207,8 @@ let ZQ = null;
 $("#peZipIn").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) zipPick(f); };
 // file ke naam / slides ke text se andaza (Hindi + English):
 // "अध्याय-1 | रासायनिक अभिक्रियाएँ एवं समीकरण | विज्ञान | कक्षा 10वीं | हिंदी माध्यम.pptx" ya "CH-1_Chemical Reactions | Science | Class-10 EM.pptx"
-const PER_SLIDE = 5, PER_SLIDE_MRP = 8;   // daam apne aap: ₹5 / slide, kata hua ₹8 / slide (badal sakte hain)
+let PER_SLIDE = 5, PER_SLIDE_MRP = 8;   // daam apne aap: ₹5 / slide, kata hua ₹8 / slide — Chapter PPTs page ke "Per-slide price" box se badalta hai
+try { const v = JSON.parse(localStorage.getItem("la_admin_perslide") || "null"); if (v && +v.rate > 0) { PER_SLIDE = +v.rate; if (+v.mrp > 0) PER_SLIDE_MRP = +v.mrp; } } catch (e) {}
 const HI_SUBJ = [["सामाजिक विज्ञान", "Social Science"], ["राजनीति विज्ञान", "Political Science"], ["राजनीतिक विज्ञान", "Political Science"], ["नागरिक शास्त्र", "Political Science"],
   ["जीव विज्ञान", "Biology"], ["जीवविज्ञान", "Biology"], ["भौतिक विज्ञान", "Physics"], ["भौतिकी", "Physics"], ["रसायन विज्ञान", "Chemistry"], ["रसायन शास्त्र", "Chemistry"],
   ["कंप्यूटर", "Computer Science"], ["कम्प्यूटर", "Computer Science"], ["पर्यावरण", "EVS"], ["सामान्य ज्ञान", "GK & Current Affairs"], ["तर्कशक्ति", "Reasoning / MAT"],
@@ -4479,7 +5350,8 @@ $("#peSave").onclick = async () => {
     slides: +$("#peSlides").value || 0, subject: $("#peSubj").value, show: $("#peShow").checked, anim: $("#peAnim").checked, refs: joinRefs(PE.card.filter(x => x.ref).map(x => x.ref), PE.imgs.filter(x => x.ref && !(autoBusy && x.auto)).map(x => x.ref)) });
   if (PE.title.length < 3) return $("#peErr").textContent = isNote(PE) ? "Enter a title" : "Enter a title";
   if (!(PE.price >= 1)) return $("#peErr").textContent = "Enter a price (min ₹1)";
-  if (!PE.file && !PE.newFile) return $("#peErr").textContent = isNote(PE) ? "Upload a PDF" : "Upload a file";
+  if (isBook(PE) && !PE.bkc) return $("#peErr").textContent = "Choose a book category";
+  if (!PE.file && !PE.newFile) return $("#peErr").textContent = isNote(PE) || isBook(PE) ? "Upload a PDF" : "Upload a file";
   if (PE.newFile) {   // file ke saath → background mein upload, modal turant band
     enqueue({ name: PE.title, file: PE.newFile, pages: PE.pages, pe: JSON.parse(JSON.stringify(pptPayload(PE))) });
     $("#pptModal").hidden = true; toast("✓ Upload started in the background"); return;
@@ -4557,7 +5429,7 @@ function cfDraw() {
   $("#cfUp").onclick = () => up("ppt");
   $("#cfUpN").onclick = () => up("notes");
   $$("#cfGrid [data-cdl]").forEach(b => b.onclick = () => dlPpt(PP[+b.dataset.cdl], b));
-  $$("#cfGrid [data-ce]").forEach(b => b.onclick = () => { KIND = isNote(PP[+b.dataset.ce]) ? "notes" : "ppt"; editPpt(PP[+b.dataset.ce]); });
+  $$("#cfGrid [data-ce]").forEach(b => b.onclick = () => { KIND = isBook(PP[+b.dataset.ce]) ? "book" : isNote(PP[+b.dataset.ce]) ? "notes" : "ppt"; editPpt(PP[+b.dataset.ce]); });
   $$("#cfGrid [data-cr]").forEach(b => b.onclick = () => cfRetag(b, +b.dataset.cr, false));
   cfAddDraw();
 }
@@ -4714,10 +5586,10 @@ async function mnSave(reset) {
 }
 
 /* ---------- Quick search (Ctrl+K / "/"): kisi bhi section par turant jaayein ---------- */
-const GROUP = { dash: "Overview", stats: "Overview", report: "Overview", orders: "Sales", team: "Sales", sales: "Sales", customers: "Sales", coupons: "Sales", messages: "Engagement", reviews: "Engagement",
-  ppts: "Catalog", bundles: "Catalog", notes: "Catalog", books: "Catalog", cfiles: "Catalog", themes: "Catalog", prices: "Catalog", menu: "Website", site: "Website", settings: "Website" };
-const PAL_EXTRA = { dash: "home overview kpi", stats: "visitors traffic analytics", report: "revenue kamai monthly", orders: "custom ppt", team: "team members staff assign task library design", sales: "razorpay payments", customers: "login users", coupons: "discount code",
-  messages: "tickets contact inbox", reviews: "ratings testimonials", ppts: "upload ready ppt pdf", bundles: "bundle package complete subject chapters zip price", notes: "pdf notes study", books: "state board syllabus pyq", cfiles: "category menu files upload ncert cbse jee neet cuet", themes: "designs slides", prices: "smart board pricing",
+const GROUP = { dash: "Overview", stats: "Overview", report: "Overview", orders: "Sales", leads: "Sales", team: "Sales", sales: "Sales", customers: "Sales", wallets: "Sales", coupons: "Sales", messages: "Engagement", reviews: "Engagement",
+  ppts: "Catalog", bundles: "Catalog", notes: "Catalog", sellbooks: "Catalog", books: "Catalog", cfiles: "Catalog", themes: "Catalog", prices: "Catalog", menu: "Website", site: "Website", settings: "Website" };
+const PAL_EXTRA = { dash: "home overview kpi", stats: "visitors traffic analytics", report: "revenue kamai monthly", orders: "custom ppt", leads: "whatsapp leads enquiry call customer number", team: "team members staff assign task library design", sales: "razorpay payments", customers: "login users", wallets: "wallet balance bonus top-up add money", coupons: "discount code",
+  messages: "tickets contact inbox", reviews: "ratings testimonials", ppts: "upload ready ppt pdf", bundles: "bundle package complete subject chapters zip price", notes: "pdf notes study", sellbooks: "books kitab sell fiction novel ncert competitive neet jee children religious ebook", books: "state board syllabus pyq", cfiles: "category menu files upload ncert cbse jee neet cuet", themes: "designs slides", prices: "smart board pricing",
   menu: "category bar ncert cbse jee neet cuet cat nda clat ug ca quiz state books", site: "website controls buttons social logos", settings: "password razorpay contact theme" };
 let PALI = 0, PALL = [], PAL_BACK = null;
 function palOpen() {
@@ -4753,6 +5625,36 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- Settings → Razorpay ---------- */
+/* Order Done / Cancelled → customer ko WhatsApp Cloud API se apne aap message */
+async function waCard() {
+  const box = $("#waCard"); if (!box) return;
+  const r = await call("adminWaCfg");
+  if (!r.ok) { box.innerHTML = `<h3>WhatsApp auto message</h3><p class="note">${/Unknown admin action/i.test(r.error || "") ? "Requires an Apps Script update." : esc(r.error)}</p>`; return; }
+  const w = r.wa;
+  box.innerHTML = `<h3>WhatsApp auto message</h3>
+    <p>${w.ready ? `<span class="pill ok">● ON</span> ${esc(w.number || "Connected")}` : `<span class="pill" style="color:var(--bad)">● OFF</span> ${w.phoneId ? "Saved, but switched off" : "Not connected"}`}</p>
+    <p class="note">Order status <b>Done</b> ya <b>Cancelled</b> karte hi customer ko apne aap WhatsApp jayega. Off ho to WhatsApp khulta hai aur aapko Send dabana padta hai.</p>
+    <label class="f">Phone number ID <span>Meta → WhatsApp → API Setup</span><input type="text" id="waPid" inputmode="numeric" autocomplete="off" value="${esc(w.phoneId)}"></label>
+    <label class="f">Access token <span>${w.hasToken ? "saved · paste only to change" : "permanent (System user) token"}</span><input type="password" id="waTok" autocomplete="new-password" placeholder="${w.hasToken ? "••••••••" : "EAAG…"}"></label>
+    <div class="grid2"><label class="f">"Done" template<input type="text" id="waTd" autocapitalize="off" spellcheck="false" value="${esc(w.tplDone || "order_ready")}"></label>
+      <label class="f">"Cancelled" template<input type="text" id="waTc" autocapitalize="off" spellcheck="false" value="${esc(w.tplCancel || "order_cancelled")}"></label></div>
+    <div class="grid2"><label class="f">Template language <span>en, hi, en_US…</span><input type="text" id="waLg" value="${esc(w.lang || "en")}"></label>
+      <label class="f">Website <span>tracking link</span><input type="text" inputmode="url" id="waSite" placeholder="https://www.pptstore.in" value="${esc(w.site)}"></label></div>
+    <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="waOn" ${w.on ? "checked" : ""} style="width:auto"> Auto message ON</label>
+    <div class="row"><button class="btn pri" type="button" id="waSave">Save &amp; Check</button></div>
+    <div class="row" style="gap:6px;margin-top:8px"><input type="tel" id="waTm" placeholder="Apna 10-digit number" maxlength="10" style="flex:1;min-width:140px"><button class="btn sm" type="button" data-wat="Done">Test "Done"</button><button class="btn sm" type="button" data-wat="Cancelled">Test "Cancelled"</button></div>`;
+  $("#waSave").onclick = async e => {
+    e.target.disabled = true; e.target.textContent = "Checking…";
+    const s = await call("adminWaSave", { phoneId: $("#waPid").value, token: $("#waTok").value, tplDone: $("#waTd").value, tplCancel: $("#waTc").value, lang: $("#waLg").value, site: $("#waSite").value, on: $("#waOn").checked });
+    e.target.disabled = false; e.target.textContent = "Save & Check";
+    if (!s.ok) return toast(s.error, true);
+    WA_AUTO = !!(s.wa && s.wa.ready); toast(WA_AUTO ? "WhatsApp connected ✓ Auto message ON" : "Saved · auto message OFF"); waCard();
+  };
+  $$("#waCard [data-wat]").forEach(b => b.onclick = async () => {
+    b.disabled = true; const t = await call("adminWaTest", { mobile: $("#waTm").value, status: b.dataset.wat }); b.disabled = false;
+    toast(t.ok ? "Test message bheja ✓ WhatsApp check karein" : t.error, !t.ok);
+  });
+}
 async function payCard() {
   const box = $("#payCard"); if (!box) return;
   const r = await call("adminPayStatus");
