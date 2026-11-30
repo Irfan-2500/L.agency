@@ -358,7 +358,7 @@ function readyHtml(o){
         <button type="button" class="nav-b l" id="sPrev" aria-label="Pichhli slide">${icon("i-left")}</button><button type="button" class="nav-b r" id="sNext" aria-label="Agli slide">${icon("i-right")}</button>
         <span class="cnt" id="sCnt"></span></div>
       <div class="thumbs" id="thumbs">${slots(p).map((x, i) => `<button type="button" data-i="${i}" class="${x.lock ? "lk" : ""}${x.real ? " lr" : ""}" aria-label="${x.lock ? `Slide ${i + 1} locked` : `Slide ${i + 1}`}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${x.lock ? "🔒" : i + 1}</span></button>`).join("")}</div>
-      <p class="lock-n">🔒 ${d.length} slides free demo${slots(p).length > d.length ? ` · baaki ${slots(p).length - d.length} slides lock hain (kul ${slots(p).length})` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
+      <p class="lock-n">🔒 ${d.length} slides free demo${totSlides(p) > d.length ? ` · baaki ${totSlides(p) - d.length} slides lock hain (kul ${totSlides(p)})` : ""}${totSlides(p) > slots(p).length ? ` · yahan pehli ${slots(p).length} dikh rahi hain` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
     <div class="paybox" id="paybox">
       <h3>Pay <b>${inr(p.price)}</b> aur PPT turant download karein</h3>
       <div class="pseg" role="tablist"><button type="button" data-pm="qr" class="on" role="tab">📱 UPI / QR</button><button type="button" data-pm="wal" role="tab">👛 Wallet</button></div>
@@ -423,10 +423,12 @@ let SI = 0;
 function slots(p){ const d = p.demo || [], N = Math.max(d.length, Math.min(Number(p.slides) || 0, 300));
   const L = p.locked || [];   // baaki slides ki asli (pehle se dhundhli) photo; na ho to free wali dobara
   return Array.from({ length:N }, (_, k) => k < d.length ? { src:d[k], lock:false } : L[k - d.length] ? { src:L[k - d.length], lock:true, real:true } : { src:d[k % d.length], lock:true }); }
+/* asli kul slides (ZIP / badi PPT mein 300 se zyada ho sakti hain; dikhti 300 tak hi hain) */
+const totSlides = p => Math.max(slots(p).length, Number(p.slides) || 0);
 function drawSlide(i){
   const p = CUR && CUR.ppt, d = (p && p.demo) || []; if (!d.length || !$("#sImg")) return;
   const S = slots(p); SI = Math.max(0, Math.min(S.length - 1, i)); const x = S[SI];
-  $("#sImg").src = x.src; $("#sCnt").textContent = `Slide ${SI + 1} / ${S.length}`;
+  $("#sImg").src = x.src; $("#sCnt").textContent = `Slide ${SI + 1} / ${totSlides(p)}`;
   $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("lr", !!x.real); $("#lkCta").hidden = !x.lock; if (x.lock) $("#lkT").textContent = `Slide ${SI + 1} locked`;
   $("#sPrev").disabled = SI === 0; $("#sNext").disabled = SI === S.length - 1;
   document.querySelectorAll("#thumbs button").forEach((b, j) => b.classList.toggle("on", j === SI));
