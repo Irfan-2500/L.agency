@@ -2571,12 +2571,17 @@ async function finDemo(box, o, set) {
   set("Converting to PDF (1–2 min for large files)…");
   const p = await call("adminCustomPdf", { id });
   if (!p.ok) throw new Error(/Unknown admin action/.test(p.error || "") ? "Apps Script update required" : p.error);
-  const parts = []; let start = 0, total = 1;
-  while (start < total) {
-    const r = await call("adminCustomFile", { file: p.pdf, start, len: 8 * 1048576 });
-    if (!r.ok) throw new Error(r.error);
-    const b = Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)); total = r.total; if (!b.length) break;
-    parts.push(b); start += b.length; set(`Downloading PDF ${Math.min(100, Math.round(start / total * 100))}%…`);
+  // PDF ke tukde ek saath (4 parallel) mangao, pehle ek-ek karke aate the
+  const CH = 8 * 1048576, get = async start => { let r, tries = 0;
+    do { r = await call("adminCustomFile", { file: p.pdf, start, len: CH }); } while (!r.ok && ++tries < 3);
+    if (!r.ok) throw new Error(r.error); return r; };
+  const first = await get(0), total = first.total, parts = [Uint8Array.from(atob(first.data), ch => ch.charCodeAt(0))];
+  let got = parts[0].length; set(`Downloading PDF ${Math.min(100, Math.round(got / Math.max(1, total) * 100))}%…`);
+  const rest = []; for (let at = CH; at < total; at += CH) rest.push(at);
+  for (let i = 0; i < rest.length; i += 4) {
+    const rs = await Promise.all(rest.slice(i, i + 4).map(get));
+    rs.forEach(r => { const b = Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)); parts.push(b); got += b.length; });
+    set(`Downloading PDF ${Math.min(100, Math.round(got / total * 100))}%…`);
   }
   const pdf = new File(parts, "demo.pdf", { type: "application/pdf" });
   set("Generating preview slides…");
@@ -2634,6 +2639,35 @@ async function finZipShots(zip, set) {
   }
   return out;
 }
+/* Final file upload: browser seedha Google Drive par (Script beech mein nahi, base64 nahi = kai guna tez).
+   Na chale (purana Apps Script / network) to pehle jaisa 8 MB tukdon mein Script ke through */
+async function finUpload(id, file, set) {
+  const t0 = Date.now(), mbs = n => (n / 1048576).toFixed(1);
+  const prog = n => { const sp = n / Math.max(0.5, (Date.now() - t0) / 1000); set(`Upload ${Math.min(99, Math.round(n / file.size * 100))}% · ${mbs(n)} / ${mbs(file.size)} MB · ${mbs(sp)} MB/s`); };
+  const begin = async origin => { const s = await call("adminCustomStart", { id, name: file.name, size: file.size, mime: file.type || "application/octet-stream", origin }); if (!s.ok) throw new Error(s.error); return s; };
+  let s = await begin(location.origin), fileId = "";
+  if (s.direct && s.session && s.session !== "demo") {
+    try { fileId = await putDirect(s.session, file, prog); }
+    catch (e) { console.warn("direct upload failed, fallback", e); s = await begin(""); }
+  }
+  let start = 0;
+  while (!fileId) {
+    const part = file.slice(start, Math.min(file.size, start + 8 * 1048576)); let r, tries = 0; const data = await b64(part);
+    do { r = await call("chunk", { session: s.session, start, total: file.size, data }); } while (!r.ok && !r.stop && ++tries < 4);
+    if (!r.ok) throw new Error(r.error);
+    if (r.done) fileId = r.id; else { start = r.next || start + part.size; prog(start); }
+  }
+  return fileId;
+}
+function putDirect(url, file, prog) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open("PUT", url);
+    x.upload.onprogress = e => e.lengthComputable && prog(e.loaded);
+    x.onload = () => { if (x.status === 200 || x.status === 201) { try { ok(JSON.parse(x.responseText).id); } catch (e) { no(e); } } else no(new Error("HTTP " + x.status)); };
+    x.onerror = () => no(new Error("network")); x.ontimeout = () => no(new Error("timeout"));
+    x.send(file);
+  });
+}
 function finForm(box, o, el, priceOnly) {
   if (!CUST_ON) return toast("CustomPay.gs is not deployed in Apps Script yet", true);
   const c = CUST[String(o.id)];
@@ -2654,22 +2688,19 @@ function finForm(box, o, el, priceOnly) {
     try {
       const body = { id: String(o.id), price };
       if (file) {
-        const s0 = await call("adminCustomStart", { id: String(o.id), name: file.name, size: file.size, mime: file.type || "application/octet-stream" });
-        if (!s0.ok) throw new Error(s0.error);
-        let start = 0, fileId = "";
-        while (!fileId) {
-          const part = file.slice(start, Math.min(file.size, start + 8 * 1048576)); let r, tries = 0;
-          do { r = await call("chunk", { session: s0.session, start, total: file.size, data: await b64(part) }); } while (!r.ok && !r.stop && ++tries < 4);
-          if (!r.ok) throw new Error(r.error);
-          if (r.done) fileId = r.id; else { start = r.next || start + part.size; set(`Upload ${Math.min(99, Math.round(start / file.size * 100))}%…`); }
-        }
-        set("Generating preview slides…");
+        // upload aur preview slides ek saath chalte hain (pehle ek ke baad ek hote the)
+        let upT = "Upload 0%…", pvT = ""; const show = () => set(upT + (pvT ? " · " + pvT : ""));
         let refs = [], slides = 0;
-        try {
-          if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), set, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, set); }
-          else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
-          else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, set); refs = x.refs; slides = x.slides; body.lock = x.lock; }
-        } catch (x) { console.error(x); }
+        const pv = (async () => { const ps = t => { pvT = t; show(); };
+          try {
+            if (/\.pdf$/i.test(file.name)) { const x = await pdfShots(file, Array.from({ length: FIN_DEMO }, (_, i) => i + 1), ps, null); refs = x.refs; slides = x.count; body.lock = await finLockShots(file, x.count, ps); }
+            else if (/\.pptx$/i.test(file.name)) { const m = await pptxMeta(file); slides = m ? m.slides : 0; }
+            else if (/\.zip$/i.test(file.name)) { const x = await finZipShots(file, ps); refs = x.refs; slides = x.slides; body.lock = x.lock; }
+          } catch (x) { console.error(x); }
+          pvT = refs.length ? `Preview ✓` : ""; show(); })();
+        const fileId = await finUpload(String(o.id), file, t => { upT = t; show(); });
+        upT = "Upload ✓"; show(); if (!pvT) pvT = "Generating preview slides…"; show();
+        await pv;
         Object.assign(body, { file: fileId, fileName: file.name, slides, refs });
         if (!refs.length && /\.pptx?$/i.test(file.name)) body.later = true;   // PPT → Google se PDF → demo + locked slides ki photo
       } else Object.assign(body, { slides: c.slides });
