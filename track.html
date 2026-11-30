@@ -211,14 +211,8 @@ html.light .rd-h .pill{color:#a16207}
 .apps i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800;overflow:hidden}
 .apps i img{width:28px;height:28px}
 .pay-note{font-size:.78rem;color:var(--muted);text-align:center}
-.upi-id{font-size:.78rem;color:var(--muted);text-align:center}.upi-id b{color:var(--text)}
-.utrb{display:grid;gap:8px}.utrb[hidden]{display:none}
-.utrb label{display:grid;gap:6px;font-size:.85rem;font-weight:700}
-.utrb .utr{display:flex;gap:8px}.utrb .utr input{flex:1 1 auto;width:auto;min-width:0;padding:10px 12px}.utrb .utr .btn{flex:none;width:auto}
-.utrb .err{color:#ef4444;font-size:.76rem;font-weight:600}
-.utrb .pend{padding:12px 14px;border-radius:12px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.45);font-size:.85rem;text-align:center}
-@media(max-width:420px){.utrb .utr{flex-direction:column}}
-@media(pointer:coarse){.paybox .qr-wrap{order:3}.paybox .or{order:2}.paybox .utrb{order:1}}
+.apps .pay-all{grid-column:1/-1;display:flex;justify-content:center;width:100%;margin-top:2px;padding:10px 12px;font-size:.86rem;font-weight:800;color:#1a1200;background:linear-gradient(135deg,#fde047,#f59e0b);border:0}
+@media(pointer:coarse){.paybox .qr-wrap{order:3}.paybox .or{order:2}}
 .okbox{display:grid;gap:10px;justify-items:center;text-align:center;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.45);border-radius:16px;padding:20px 16px}
 .okbox .tick{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(34,197,94,.18);color:#22c55e}
 .okbox .tick svg{width:32px;height:32px}
@@ -314,13 +308,11 @@ const APPS = [
   { id:"phonepe", name:"PhonePe", ic:`<i><img src="uploads/brand/apps/phonepe.webp" alt="" width="28" height="28"></i>`, rzp:"phonepe" },
   { id:"gpay", name:"Google Pay", ic:`<i><img src="uploads/brand/apps/gpay.webp" alt="" width="28" height="28"></i>`, rzp:"google_pay" },
   { id:"paytm", name:"Paytm", ic:`<i><img src="uploads/brand/apps/paytm.webp" alt="" width="28" height="28"></i>`, rzp:"paytm" },
-  { id:"other", name:"UPI / Card", ic:`<i style="background:linear-gradient(135deg,#8b2cff,#06b6d4)">₹</i>`, rzp:"" }
+  { id:"other", name:"Other UPI", ic:`<i style="background:#22c55e">₹</i>`, rzp:"" },
+  { id:"card", name:"Card / Netbanking", ic:"", rzp:"", hide:true }
 ];
-let CUR = null, WHO = null, QR = { id:"", timer:0, until:0, upi:"" };
-const stopQr = () => { clearTimeout(QR.timer); QR.id = ""; QR.upi = ""; };
-/* Apni UPI ID wala QR ho to app buttons seedha app kholte hain (amount bhara hua). Scheme ke baad wahi upi://pay wale params */
-const APP_DEEP = { phonepe:"phonepe://pay", gpay:"tez://upi/pay", paytm:"paytmmp://pay", other:"upi://pay" };
-const isMobile = () => matchMedia("(pointer:coarse)").matches;
+let CUR = null, WHO = null, QR = { id:"", timer:0, until:0 };
+const stopQr = () => { clearTimeout(QR.timer); QR.id = ""; };
 
 function show(o){
   CUR = o; stopQr();
@@ -373,8 +365,8 @@ function readyHtml(o){
       <div class="pmq" id="pmQr">${p.payments ? `<div class="qr-wrap" id="qrWrap"><div class="qr" id="qrImg"><div class="wait">QR ban raha hai…</div></div>
           <span class="live" id="qrLive" hidden>PhonePe / GPay / Paytm se scan karein · payment ka intezaar</span></div>
         <div class="or" id="qrOr">ya app se pay karein</div>
-        <div class="apps" id="apps">${APPS.map(a => `<button type="button" data-app="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}</div>
-        <div class="utrb" id="utrBox" hidden></div>
+        <div class="apps" id="apps">${APPS.filter(a => !a.hide).map(a => `<button type="button" data-app="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}
+          <button type="button" class="btn btn-gold pay-all" data-app="card">💳 Pay ${inr(p.price)} · Card / Netbanking</button></div>
         <p class="pay-note" id="payNote">🔒 Razorpay se safe payment. Amount fixed hai, payment hote hi yahin download ka button aa jayega.</p>`
       : `<p class="pay-note">Online payment abhi band hai. WhatsApp par order #${esc(o.id)} bhejein, ya Wallet se pay karein.</p>`}</div>
       <div class="twal" id="twal" hidden><div class="tw-b">👛 Wallet check ho raha hai…</div></div>
@@ -451,52 +443,20 @@ document.addEventListener("keydown", e => { if (!$("#sImg") || /INPUT|TEXTAREA/.
 (() => { let x0 = null; document.addEventListener("touchstart", e => { x0 = e.target.closest("#stage") ? e.touches[0].clientX : null; }, { passive:true });
   document.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) drawSlide(SI + (dx < 0 ? 1 : -1)); x0 = null; }); })();
 
-/* QR hamesha asli UPI QR: scan karte hi PhonePe / GPay / Paytm mein amount bhara hua khulta hai (koi rzp.io link nahi).
-   Razorpay QR (image) → payment hote hi yahin download. Apni UPI ID (upi) → pay karke UTR, check hote hi yahin download. */
+/* Razorpay QR Codes chalu ho to Razorpay ka UPI QR (scan → app, payment hote hi download). Warna QR nahi, sirf Razorpay buttons.
+   (rzp.io Payment Link wala QR nahi: wo PhonePe mein "You are leaving PhonePe" dikhata tha) */
 async function makeQr(){
   if (isDemo()) { $("#qrImg").innerHTML = `<img src="uploads/payment/upi-qr.png" alt="Demo QR" onerror="this.remove()">`; $("#qrLive").hidden = false; return; }
   const r = await api("customPayQr", WHO);
   if (!CUR || !$("#qrImg")) return;
   if (r.ok && r.paid) return paidNow(r);
-  if (!r.ok || !(r.image || r.upi)) { $("#qrWrap").hidden = true; $("#qrOr").hidden = true; return; }   /* QR na bane to sirf app buttons */
-  if (r.image) {
-    QR.id = r.qrId; QR.until = Date.now() + 25 * 6e4;
-    $("#qrImg").innerHTML = `<img src="${esc(r.image)}" alt="UPI QR code, ${inr(r.amount / 100)}">`;
-    $("#qrLive").hidden = false;
-    return pollQr();
-  }
-  /* Apni UPI ID ka QR (upi://pay?pa=…&am=…) */
-  QR.upi = r.upi;
-  try { await loadQrLib(); const q = qrcode(0, "M"); q.addData(r.upi); q.make(); $("#qrImg").innerHTML = q.createSvgTag({ cellSize:4, margin:0, alt:`UPI QR code, ${inr(r.amount / 100)}` }); }
-  catch(e) { $("#qrWrap").hidden = true; $("#qrOr").hidden = true; }
-  $("#qrLive").textContent = `PhonePe / GPay / Paytm se scan karein · ${inr(r.amount / 100)} apne aap bhara hoga`; $("#qrLive").hidden = false;
-  if (isMobile()) $("#qrOr").textContent = "ya doosre phone se QR scan karein";
-  if (r.upiId) $("#qrWrap").insertAdjacentHTML("beforeend", `<div class="upi-id">UPI ID: <b>${esc(r.upiId)}</b>${r.upiName ? ` · ${esc(r.upiName)}` : ""}</div>`);
-  $("#payNote").textContent = "🔒 Amount fixed hai. Pay karke 12 digit UTR daalein, payment check hote hi yahin download ka button aa jayega.";
-  utrUi(r.utr || (CUR.ppt && CUR.ppt.utr) || "");
+  /* Razorpay QR band ho: Ready PPTs jaisa, sirf Razorpay buttons (PhonePe / GPay / Paytm seedha khulte hain, payment hote hi download) */
+  if (!r.ok || !r.image) { $("#qrWrap").hidden = true; $("#qrOr").hidden = true; return; }
+  QR.id = r.qrId; QR.until = Date.now() + 25 * 6e4;
+  $("#qrImg").innerHTML = `<img src="${esc(r.image)}" alt="UPI QR code, ${inr(r.amount / 100)}">`;
+  $("#qrLive").hidden = false;
+  pollQr();
 }
-/* UTR box: pay karne ke baad UTR daalo. Bhej di ho to "check ho raha hai" (Live polling admin ke Paid karte hi download dikha deta hai) */
-function utrUi(sent){
-  const b = $("#utrBox"); if (!b) return; b.hidden = false;
-  b.innerHTML = sent ? `<div class="pend">⏳ UTR <b>${esc(sent)}</b> mil gayi. Payment check hote hi yahin download khul jayega, page khula rakhein.<br><button type="button" class="btn btn-ghost" id="utrEdit" style="margin-top:8px">UTR badlein</button></div>`
-    : `<label for="tUtr">Payment ho gaya? 12 digit UTR daalein<span class="utr"><input id="tUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12 digit UTR number"><button type="button" class="btn btn-gold" id="tUtrBtn">Confirm</button></span></label>
-      <span class="err" id="utrErr" hidden></span>
-      <p class="pay-note" style="margin:0">UTR kahan milega: Payment app → History → apni payment kholein → <b>UTR / UPI Ref No.</b> (12 digit)</p>`;
-}
-document.addEventListener("click", async e => {
-  if (e.target.closest("#utrEdit")) return utrUi("");
-  const b = e.target.closest("#tUtrBtn"); if (!b || !CUR || !WHO) return;
-  const utr = $("#tUtr").value.replace(/\s+/g, ""), er = $("#utrErr");
-  if (!/^\d{12}$/.test(utr)) { er.hidden = false; er.textContent = "Sahi 12 digit UTR daalein."; return $("#tUtr").focus(); }
-  er.hidden = true; b.disabled = true; b.textContent = "Bhej rahe hain…";
-  let r = await api("customPayUtr", { ...WHO, utr });
-  if (!r.ok && r.net) r = await api("customPayUtr", { ...WHO, utr });
-  b.disabled = false; b.textContent = "Confirm";
-  if (r.ok && r.paid) return paidNow(r);
-  if (!r.ok) { er.hidden = false; er.textContent = "⚠ " + (/Unknown action/i.test(r.error || "") ? `UTR abhi online nahi ja rahi. WhatsApp par order #${CUR.id} aur UTR bhejein.` : r.error); return; }
-  if (CUR.ppt) CUR.ppt.utr = r.utr || utr;
-  utrUi(r.utr || utr); toast("✓ UTR mil gayi. Payment check hote hi download khulega.");
-});
 function loadQrLib(){ return new Promise((ok, no) => { if (window.qrcode) return ok(); const sc = document.createElement("script"); sc.src = "js/qrcode.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
 function pollQr(){
   clearTimeout(QR.timer);
@@ -517,13 +477,6 @@ const appsBusy = on => document.querySelectorAll("#apps button").forEach(b => b.
 document.addEventListener("click", async e => {
   const btn = e.target.closest("#apps [data-app]"); if (!btn || !CUR) return;
   const app = APPS.find(a => a.id === btn.dataset.app);
-  /* Apni UPI ID wala QR: PhonePe / GPay / Paytm seedha khule, amount bhara hua. "UPI / Card" aur computer par Razorpay */
-  if (QR.upi && app.id !== "other") {
-    if (!isMobile()) return toast("📱 App mobile par khulega. Computer par upar wala QR phone se scan karein.");
-    location.href = APP_DEEP[app.id] + QR.upi.slice(QR.upi.indexOf("?"));
-    setTimeout(() => { const b = $("#utrBox"); if (b) { b.hidden = false; b.scrollIntoView({ behavior:"smooth", block:"center" }); const i = $("#tUtr"); if (i) i.focus({ preventScroll:true }); } }, 1200);
-    return;
-  }
   appsBusy(true);
   if (isDemo()) { $("#payNote").textContent = "Demo payment…"; await new Promise(r => setTimeout(r, 1000)); return paidNow({ ok:true, paid:true, download:"demo/ppt/photosynthesis.pptx", paymentId:"pay_DEMO123" }); }
   const o = await api("customPayOrder", WHO);
