@@ -868,7 +868,10 @@ function card(p){
       (daam = saare chapters ka jod, server bhi wahi leta hai). */
 let BUNDLES = [];
 const isZipP = p => p.type === "zip" || /\.zip$/i.test(p.fileName || p.file_name || "");
-const clsOf = p => lv(p).find(l => /^class\s*\d+/i.test(l)) || "";
+/* Class: title mein likhi class (jaise "Class12 Maths…") sabse pehle — galat level tag se bundle doosri class mein na chala jaye */
+const clsOf = p => { const ls = lv(p).filter(l => /^class\s*\d+/i.test(l)), t = String(p.title || "").match(/class\s*-?\s*(\d{1,2})\b/i);
+  if (t) return ls.find(l => (l.match(/\d+/) || [])[0] === t[1]) || "Class " + t[1];
+  return ls[0] || ""; };
 const normT = t => String(t || "").toLowerCase().replace(/[_\s]+/g, " ").replace(/[^\p{L}\p{N} ]/gu, "").trim();
 function adminBundles(){
   const all = VIEW();
@@ -877,7 +880,7 @@ function adminBundles(){
     const m = String(p.desc || "").match(/(?:Includes|शामिल)\s*:\s*(.+)$/);
     const names = m ? m[1].split(/;\s*/).map(x => x.replace(/^\d+\.\s*/, "").trim()).filter(Boolean) : [];
     const pics = arr(p.previews).length ? arr(p.previews) : cardPics(p);
-    const peers = all.filter(q => !isZipP(q) && q.subject === p.subject && (!cls || lv(q).includes(cls)));
+    const peers = all.filter(q => !isZipP(q) && q.subject === p.subject && (!cls || clsOf(q) === cls || lv(q).includes(cls)));
     const items = (names.length ? names : [p.title]).map((t, j) => {
       const n = normT(t), q = peers.find(q => { const qt = normT(String(q.title).split(" — ")[0]); return qt && (qt === n || qt.startsWith(n) || n.startsWith(qt)); });
       return { id: q ? q.id : 0, title: t, thumb: pics[j] || (q && q.thumb) || (pics.length ? pics[j % pics.length] : p.thumb), slides: q ? q.slides : 0, colors: ["#4c1d95", "#a855f7"] };
@@ -892,7 +895,7 @@ function makeBundles(){
   const g = {};
   VIEW().forEach(p => {
     if (isZipP(p) || p.type === "pdf" || !p.subject) return;
-    const cls = lv(p).find(l => /^class\s*\d+/i.test(l)); if (!cls) return;
+    const cls = clsOf(p); if (!cls) return;
     const k = [cls, p.subject, p.lang].join("|"); if (taken.has(k)) return;
     (g[k] = g[k] || { cls, subject:p.subject, lang:p.lang, items:[] }).items.push(p);
   });
@@ -934,7 +937,8 @@ function bundleCard(b, k){
 }
 function renderBundles(list){
   const box = $("#bundles"), seen = new Set(list.map(p => p.id));
-  BUNDLES = makeBundles().filter(b => b.ids.some(id => seen.has(id)));
+  const lvN = String(st.f.level || "").match(/^class\s*(\d+)/i);   // Class filter laga ho to sirf usi class ke bundle
+  BUNDLES = makeBundles().filter(b => b.ids.some(id => seen.has(id)) && (!lvN || (String(b.cls).match(/\d+/) || [])[0] === lvN[1]));
   box.hidden = !BUNDLES.length;
   const SUBJ = { "गणित":"maths", "math":"maths", "mathematics":"maths", "विज्ञान":"science", "हिंदी":"hindi", "hindi":"hindi", "अंग्रेजी":"english", "सामाजिक विज्ञान":"sst", "social science":"sst",
     "भौतिकी":"physics", "रसायन":"chemistry", "जीव विज्ञान":"biology", "मानसिक योग्यता":"mental ability" };
