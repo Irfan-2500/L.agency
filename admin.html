@@ -1119,6 +1119,7 @@ body.noscroll{overflow:hidden}
     <div style="display:flex;flex-direction:column;gap:8px">
       <span class="phead" id="peImgsL">2. Preview images · optional</span>
       <div class="slides" id="peImgs"></div>
+      <button type="button" class="btn sm" id="peRedoPv" hidden title="Saari slides ki photo dobara banegi. Jis slide ka text box se bahar nikle, wo customer ko nahi dikhegi">🔁 Redo full preview</button>
       <label class="drop" id="peDrop" for="peFiles"><b>+ Add preview images</b><br><small>JPG, PNG or WEBP · up to 12</small></label>
       <input type="file" id="peFiles" accept="image/jpeg,image/png,image/webp" multiple hidden>
     </div>
@@ -2717,17 +2718,19 @@ async function finZipDoc(f, out, set, n) {
     const b = await trimPptx(f, n, from), tmp = new File([b], "preview-src-" + Date.now() + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
     const src = await sendFile(tmp, pc => set(`${f.name}: ${label} uploading ${pc}%`), { key }); dropJob({ key });
     let r = await call("adminPptThumbs", { src }); if (!r.ok) throw new Error(r.error);
-    return new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], "part.pdf", { type: "application/pdf" });
+    const pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], "part.pdf", { type: "application/pdf" });
+    pdf.skip = await overflowPages(b, pdf);   // text box se bahar wali slide customer ko na dikhe
+    return pdf;
   };
   if (dN) {
     try { const pdf = await conv(0, dN, "preview");
-      out.refs.push(...(await pdfShots(pdf, Array.from({ length: dN }, (_, i) => i + 1), t => set(`${f.name}: demo ${t}`), null)).refs);
+      out.refs.push(...(await pdfShots(pdf, Array.from({ length: dN }, (_, i) => i + 1).filter(k => !pdf.skip.has(k)), t => set(`${f.name}: demo ${t}`), null)).refs);
     } catch (x) { console.error(x); out.err = `${f.name}: ${x.message}`; return; }
   }
   for (let from = dN, left = Math.min(take - dN, Math.max(needL, 0)); left > 0;) {   // locked (dhundhli) photo, 20-20 ke batch
     const n = Math.min(20, left);
     try { const pdf = await conv(from, n, "locked");
-      out.lock.push(...(await pdfShots(pdf, Array.from({ length: n }, (_, i) => i + 1), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
+      out.lock.push(...(await pdfShots(pdf, Array.from({ length: n }, (_, i) => i + 1).filter(k => !pdf.skip.has(k)), t => set(`${f.name}: locked ${t}`), null, 150)).refs);
     } catch (x) { console.error(x); break; }
     from += n; left -= n;
   }
@@ -4546,6 +4549,8 @@ function editPpt(p) {
   S($("#peCat"), PCATS, "cat"); S($("#peLang"), LANGS, "lang"); S($("#peTheme"), [["Dark", "🌙 Dark"], ["Light", "☀️ Light"]], "theme"); S($("#peBadge"), PBADGE, "badge");
   ED = PE; mseg($("#peCls"), CLASSES, "level"); mseg($("#peBoard"), BOARDS, "board");
   PMC = ""; $("#peMenuQ").value = ""; drawPeMenu(); menuList().then(drawPeMenu);
+  const rp = $("#peRedoPv"); rp.hidden = !(p && p.file && !isZipP(p) && !isBook(p)); rp.disabled = false;
+  rp.onclick = () => { pvsQueue(p); rp.disabled = true; toast("📖 Full preview dobara ban raha hai — tab khula rakhein"); };
   drawPeImgs(); drawPeFile(); $("#pptModal").hidden = false; $("#peName").focus();
 }
 /* Category menu: file ko home page ki category line ke item (jaise NCERT › NCERT Solutions) me dikhana.
@@ -4947,6 +4952,61 @@ async function cleanPptx(file) {
   z.file("[Content_Types].xml", y); return z.generateAsync({ type: "arraybuffer", compression: "STORE" });
 }
 // PPTX ki sirf shuru ki n slides wali chhoti copy (Google Slides mein badalne ke liye — badi file ki PDF nahi banti)
+/* PowerPoint "Shrink text on overflow": text chhota karke box mein fit hota hai (fontScale), par Google Slides PDF banate waqt
+   ye scale aksar chhod deta hai → text box se bahar. Isliye convert se pehle wahi chhota size XML mein likh dete hain. */
+const bakeFit = x => x.replace(/<p:txBody>[\s\S]*?<\/p:txBody>/g, tb => {
+  const m = /<a:normAutofit\b[^>]*\/>/.exec(tb); if (!m) return tb;
+  const f = +((/fontScale="(\d+)"/.exec(m[0]) || [])[1] || 100000) / 100000, red = +((/lnSpcReduction="(\d+)"/.exec(m[0]) || [])[1] || 0) / 100000;
+  let t = tb.replace(m[0], "");
+  if (f < 1) t = t.replace(/(<a:(?:rPr|defRPr|endParaRPr)\b[^>]*?\s)sz="(\d+)"/g, (s, a, n) => `${a}sz="${Math.max(100, Math.round(n * f))}"`);
+  if (red > 0) { const L = v => `<a:lnSpc><a:spcPct val="${Math.max(50000, Math.round(v * (1 - red)))}"/></a:lnSpc>`;
+    t = t.replace(/(<a:pPr\b(?:[^>\/]|\/(?!>))*>)([\s\S]*?)(<\/a:pPr>)/g, (s, o, body, c) => /<a:lnSpc>/.test(body)
+        ? o + body.replace(/<a:lnSpc><a:spcPct val="(\d+)"\s*\/><\/a:lnSpc>/, (q, v) => L(+v)) + c : o + L(100000) + body + c)
+      .replace(/<a:pPr\b([^>]*?)\/>/g, (s, a) => `<a:pPr${a}>${L(100000)}</a:pPr>`)
+      .replace(/<a:p>(?!\s*<a:pPr)/g, `<a:p><a:pPr>${L(100000)}</a:pPr>`); }
+  return t; });
+/* Convert hone ke baad bhi jis slide ka text apne box se bahar nikal gaya (font badalne se), uski photo customer ko na dikhe.
+   PPTX ke saare box (slide + layout + master) vs PDF mein text ki jagah. Returns: Set of page numbers (1 se). */
+async function overflowPages(pptx, pdf) {
+  const bad = new Set();
+  try {
+    const JSZip = await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "JSZip"), z = await JSZip.loadAsync(pptx);
+    const txt = p => z.file(p) ? z.file(p).async("string") : Promise.resolve("");
+    const rel = (from, target) => { const parts = from.split("/").slice(0, -1); for (const t of target.split("/")) { if (t === "..") parts.pop(); else if (t !== ".") parts.push(t); } return parts.join("/"); };
+    const relsOf = async p => [...(await txt(p.replace(/([^/]+)$/, "_rels/$1.rels"))).matchAll(/<Relationship\b[^>]*>/g)].map(m => m[0]);
+    const pres = await txt("ppt/presentation.xml"), sz = /<p:sldSz\b[^>]*cx="(\d+)"[^>]*cy="(\d+)"/.exec(pres); if (!sz) return bad;
+    const SW = +sz[1], SH = +sz[2], prel = await relsOf("ppt/presentation.xml");
+    const slides = [...pres.matchAll(/<p:sldId\b[^>]*r:id="([^"]+)"/g)].map(m => { const r = prel.find(x => x.includes(`Id="${m[1]}"`)) || ""; return rel("ppt/presentation.xml", (/Target="([^"]+)"/.exec(r) || [])[1] || ""); });
+    const sps = x => x.match(/<p:sp\b[\s\S]*?<\/p:sp>/g) || [];
+    const boxes = x => [...x.matchAll(/<a:off x="(-?\d+)" y="(-?\d+)"\s*\/>\s*<a:ext cx="(\d+)" cy="(\d+)"\s*\/>/g)].map(m => [m[1] / SW, m[2] / SH, (+m[1] + +m[3]) / SW, (+m[2] + +m[4]) / SH]);
+    const lib = await loadPdfJs(), doc = await lib.getDocument({ data: await pdf.arrayBuffer() }).promise;
+    if (doc.numPages !== slides.length) return bad;
+    for (let i = 0; i < slides.length; i++) {
+      const sx = await txt(slides[i]), lay = rel(slides[i], (/Target="([^"]*slideLayout[^"]*)"/.exec((await relsOf(slides[i])).join("")) || [])[1] || "x");
+      const mas = rel(lay, (/Target="([^"]*slideMaster[^"]*)"/.exec((await relsOf(lay)).join("")) || [])[1] || "x");
+      const lx = await txt(lay), mx = await txt(mas);
+      // slide ke apne box + jo placeholder box layout/master se aata hai + layout/master ka apna (non-placeholder) text
+      const B = boxes(sx).concat(...[lx, mx].map(x => sps(x).filter(sp => !/<p:ph\b/.test(sp) && /<a:t>/.test(sp)).flatMap(boxes)));
+      for (const sp of sps(sx)) {
+        const ph = /<p:ph\b[^>]*>/.exec(sp); if (!ph || /<a:off\b/.test(sp)) continue;
+        const nt = t => ({ ctrTitle: "title", subTitle: "body", obj: "body" })[t || "body"] || t || "body", ty = (/type="(\w+)"/.exec(ph[0]) || [])[1], ix = (/idx="(\d+)"/.exec(ph[0]) || [])[1];
+        const find = x => sps(x).find(q => { const p = /<p:ph\b[^>]*>/.exec(q); return p && /<a:off\b/.test(q) && (ix != null && (/idx="(\d+)"/.exec(p[0]) || [])[1] === ix || nt((/type="(\w+)"/.exec(p[0]) || [])[1]) === nt(ty)); });
+        const hit = find(lx) || find(mx); if (hit) B.push(...boxes(hit));
+      }
+      const page = await doc.getPage(i + 1), vp = page.getViewport({ scale: 1 }), tc = await page.getTextContent();
+      const tol = 0.012; let out = 0;
+      for (const it of tc.items) {
+        if (!it.str || it.str.trim().length < 2) continue;
+        const h = Math.abs(it.transform[3]) || it.height || 0, cx = (it.transform[4] + (it.width || 0) / 2) / vp.width, cy = 1 - (it.transform[5] + h * 0.35) / vp.height;
+        if (cx < 0 || cx > 1 || cy < 0 || cy > 1) continue;
+        if (!B.some(b => cx >= b[0] - tol && cx <= b[2] + tol && cy >= b[1] - tol && cy <= b[3] + tol)) out++;
+      }
+      if (out) bad.add(i + 1);
+    }
+    if (bad.size > Math.max(2, slides.length / 2)) bad.clear();   // itni saari slides? to jaanch hi galat hai, kuch mat hatao
+  } catch (e) { console.warn("overflow check", e); bad.clear(); }
+  return bad;
+}
 async function trimPptx(file, n, from = 0) {
   const JSZip = await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "JSZip"), z = await JSZip.loadAsync(file);
   const txt = p => z.file(p) ? z.file(p).async("string") : "";
@@ -4970,6 +5030,7 @@ async function trimPptx(file, n, from = 0) {
     Object.keys(z.files).filter(k => /^ppt\/(media|notesSlides|charts|embeddings)\/[^/]+$/.test(k) && !used.has(k))
       .forEach(k => { z.remove(k); z.remove(k.replace(/([^/]+)$/, "_rels/$1.rels")); });
   }
+  for (const k of Object.keys(z.files).filter(k => /^ppt\/slides\/slide\d+\.xml$/.test(k))) { const x = await txt(k), y = bakeFit(x); if (y !== x) z.file(k, y); }
   const ct = await txt("[Content_Types].xml");
   z.file("[Content_Types].xml", ct.replace(/<Override[^>]*PartName="\/([^"]+)"[^>]*\/>/g, (m, p) => z.files[p] ? m : ""));
   return z.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
@@ -4984,9 +5045,10 @@ async function pvsCount(file) {
   const pres = z.file("ppt/presentation.xml") ? await z.file("ppt/presentation.xml").async("string") : "";
   return (pres.match(/<p:sldId\b/g) || []).length;
 }
-async function pageShots(pdf, put, tick, name) {
+async function pageShots(pdf, put, tick, name, skip) {
   const lib = await loadPdfJs(), doc = await lib.getDocument({ data: await pdf.arrayBuffer() }).promise, ups = [];
   for (let n = 1; n <= doc.numPages; n++) {
+    if (skip && skip.has(n)) { put(n - 1, "-"); continue; }   // text box se bahar: ye slide preview se hata di jayegi
     tick(`image ${n} / ${doc.numPages}`);
     try {
       const page = await doc.getPage(n), vp = page.getViewport({ scale: 1000 / page.getViewport({ scale: 1 }).width }), c = document.createElement("canvas");
@@ -5015,10 +5077,10 @@ async function pvsMake(p, set) {
       let r = await call("adminPptThumbs", { src }); if (!r.ok) r = await call("adminPptThumbs", { src });
       if (!r.ok) throw new Error(r.error);
       const pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], "part.pdf", { type: "application/pdf" });
-      await pageShots(pdf, put(a), t => set(lb + ": " + t), name);
+      await pageShots(pdf, put(a), t => set(lb + ": " + t), name, await overflowPages(b, pdf));
     }
   }
-  const imgs = Array.from({ length: urls.length }, (_, i) => urls[i] || "");
+  const imgs = Array.from({ length: urls.length }, (_, i) => urls[i] || "").filter(u => u !== "-");   // text-bahar wali slides hata do
   if (!imgs.some(Boolean)) throw new Error("no images were generated");
   const r = await call("pvsSave", { id: p.id, imgs, n: Math.max(+p.slides || 0, imgs.length) });
   if (!r.ok) throw new Error(r.error);
@@ -5055,7 +5117,8 @@ async function slidesShots(file, set) {
   const r = await call("adminPptThumbs", { src });
   if (!r.ok) throw new Error(r.error);
   const pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], file.name.replace(/\.\w+$/, "") + ".pdf", { type: "application/pdf" });
-  return (await pdfShots(pdf, null, t => set(t, null))).refs;
+  const skip = await overflowPages(b, pdf);   // text box se bahar wali slide chhod do
+  return (await pdfShots(pdf, Array.from({ length: PV_AUTO }, (_, i) => i + 1).filter(n => !skip.has(n)), t => set(t, null))).refs;
 }
 // PPTX ki saari slides ki photo (background job mein)
 async function pptxShots(file, count, tick, each) {
