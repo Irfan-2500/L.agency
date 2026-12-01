@@ -4340,7 +4340,7 @@ async function pptView() {
       : KIND === "notes"
       ? `Upload A4 PDF notes. They appear on the Study Notes page instantly; customers pay and download automatically.`
       : `Upload PPT or PDF files. They appear on the Ready PPTs page instantly; customers pay and download automatically.`,
-      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
+      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>${KIND === "ppt" ? `<button class="btn" id="fixPv" title="Saari PPTX ki preview dobara banao: jis slide ka text box se bahar nikle, wo customer ko nahi dikhegi">🔁 Fix previews</button>` : ""}`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
   ${KIND === "ppt" ? psBox() : ""}
   ${PPAY ? "" : `<div class="warnbox slim">⚠️ <b>Online payments are off.</b> Orders will need manual UPI verification. <button class="btn sm" data-go="settings">Set up Razorpay →</button></div>`}
   <div class="stats">
@@ -4361,6 +4361,14 @@ async function pptView() {
   if ($("#addZip")) $("#addZip").onclick = () => { editPpt(null); $("#peZipIn").click(); };
   if ($("#addPack")) $("#addPack").onclick = packOpen;
   if ($("#fullPv")) $("#fullPv").onclick = pvsAll;
+  if ($("#fixPv")) $("#fixPv").onclick = e => {   // purani preview mein text-bahar (overlap) wali slides: sab dobara, card photo wahi rahe
+    const l = PP.filter(p => inKind(p) && !isZipP(p) && p.file && /\.pptx$/i.test(p.fileName || ""));
+    if (!l.length) return toast("Koi PPTX nahi mili");
+    if (e.currentTarget.dataset.ok !== "1") { e.currentTarget.dataset.ok = "1"; e.currentTarget.textContent = `🔁 Pakka? ${l.length} PPT — phir dabao`; return; }
+    e.currentTarget.disabled = true; e.currentTarget.textContent = "🔁 Fixing…";
+    l.forEach(p => { pvJob(p, true); pvsQueue(p); }); drawPpts();
+    toast(`🔁 ${l.length} PPT ki preview dobara ban rahi hai — tab khula rakhein`);
+  };
   $("#autoPv").onclick = () => { const l = PP.filter(p => inKind(p) && needPv(p)); l.forEach(pvJob); toast(`🖼 Generating previews for ${l.length} item(s)`); drawPpts(); };
   $$("#view [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   drawPpts();
