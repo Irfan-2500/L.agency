@@ -4631,13 +4631,14 @@ async function uploadPptFile(file, pages) {
    Customer ek payment karke poora ZIP (saare chapter) download karta hai. */
 function packOpen() {
   const all = PP.filter(p => !isNote(p) && !isBook(p) && p.file && !/\.zip$/i.test(p.fileName || ""));
-  if (!all.length) return toast("Upload some PPTs first", true);
+  // pehle se upload hui PPT na ho tab bhi khule: computer se ZIP upload ho sakti hai
   const used = k => [...new Set(all.flatMap(p => k === "cls" ? p.level : [p.subject]).filter(Boolean))];
   const cl = CLASSES.filter(c => used("cls").includes(c)), sb = SUBJECTS.filter(x => used("subj").includes(x)).concat(used("subj").filter(x => !SUBJECTS.includes(x)));
   let box = $("#packModal"); if (box) box.remove();
   box = document.createElement("div"); box.className = "modal"; box.id = "packModal"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
   box.innerHTML = `<div class="mbox"><div class="row"><h2>🎁 Create bundle</h2><span class="sp"></span><button class="btn sm" data-x>✕ Close</button></div>
-    
+    <label class="btn" style="justify-content:center;gap:8px;cursor:pointer;border-style:dashed">📁 Upload from computer: one ZIP or many PPT / PDF files (full book / subject)<input type="file" id="pkFile" accept=".zip,.pptx,.ppt,.pdf" multiple hidden></label>
+    <p class="note" style="text-align:center;margin:-2px 0 0">or pick already uploaded chapters below</p>
     <div class="row" style="gap:10px;flex-wrap:wrap"><label class="fl" style="flex:1;min-width:160px"><span class="phead">Class</span><select id="pkCls">${cl.map(c => `<option>${esc(c)}</option>`).join("")}</select></label>
       <label class="fl" style="flex:1;min-width:160px"><span class="phead">Subject</span><select id="pkSub">${sb.map(c => `<option>${esc(c)}</option>`).join("")}</select></label></div>
     <div id="pkList" style="display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto"></div>
@@ -4647,10 +4648,32 @@ function packOpen() {
     <div class="row"><button class="btn pri" id="pkGo">🎁 Create bundle</button><button class="btn" data-x>Cancel</button></div></div>`;
   document.body.appendChild(box);
   const close = () => box.remove(); box.querySelectorAll("[data-x]").forEach(b => b.onclick = close);
+  // computer se: ek ZIP seedha, ya kai PPT / PDF → ek ZIP (bina compress). Phir wahi ZIP bundle ki tarah upload (naam, slides, list apne aap)
+  $("#pkFile").onchange = async e => {
+    const fs = [...(e.target.files || [])]; if (!fs.length) return;
+    if (fs.length > 1 && fs.some(f => /\.zip$/i.test(f.name))) return toast("Choose either one ZIP or multiple PPT / PDF files", true);
+    const cls = $("#pkCls") ? $("#pkCls").value : "", sub = $("#pkSub") ? $("#pkSub").value : "", myP = +$("#pkPrice").value || 0, myM = +$("#pkMrp").value || 0;
+    let zip = fs[0];
+    try {
+      if (fs.length > 1 || !/\.zip$/i.test(zip.name)) {
+        toast(`Packing ${fs.length} files into one ZIP…`);
+        const JSZip = await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "JSZip"), z = new JSZip();
+        fs.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })).forEach((f, i) => z.file(z.file(f.name) ? (i + 1) + " - " + f.name : f.name, f));
+        const base = [cls, sub].filter(Boolean).join(" ") || "Bundle";
+        zip = new File([await z.generateAsync({ type: "blob", compression: "STORE" })], `${base} - Full Package.zip`, { type: "application/zip" });
+      }
+      close(); editPpt(null);
+      const pe = PE; if (cls && !pe.level.length) { pe.level = [cls]; ED = pe; mseg($("#peCls"), CLASSES, "level"); } if (sub && !$("#peSubj").value) $("#peSubj").value = sub;
+      await uploadPptFile(zip);
+      if (PE === pe) { if (myP) { const pr = $("#pePrice"); pr.value = myP; delete pr.dataset.auto; } if (myM) { const mr = $("#peMrp"); mr.value = myM; delete mr.dataset.auto; } }
+      toast("🎁 Bundle ready — review and save");
+    } catch (x) { toast("Bundle failed: " + x.message, true); }
+  };
   const pick = () => all.filter(p => p.level.includes($("#pkCls").value) && p.subject === $("#pkSub").value)
     .sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "base" }));
   const sum = () => { const on = [...$$("#pkList input:checked")].map(i => all.find(p => p.id == i.value)), sl = on.reduce((t, p) => t + (+p.slides || 0), 0);
-    const chP = on.reduce((t, p) => t + (+p.price || 0), 0), chM = on.reduce((t, p) => t + Math.max(+p.mrp || 0, +p.price || 0), 0);
+    const r2 = n => Math.round(n * 100) / 100;   // 4358.400000000001 jaisa na dikhe
+    const chP = r2(on.reduce((t, p) => t + (+p.price || 0), 0)), chM = r2(on.reduce((t, p) => t + Math.max(+p.mrp || 0, +p.price || 0), 0));
     $("#pkSum").textContent = on.length ? `${on.length} chapters · ${sl} slides · ₹${chP} if bought separately` : "No chapters selected";
     $("#pkPrice").placeholder = chP || 999; $("#pkMrp").placeholder = chM || 1999; $("#pkGo").disabled = on.length < 2; };
   const draw = () => { const l = pick();
