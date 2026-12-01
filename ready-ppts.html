@@ -993,7 +993,10 @@ function render(){
   const show = list;   // saare cards ek saath, "Load more" button nahi
   $("#grid").classList.toggle("notes", KIND !== "ppt"); $("#grid").classList.toggle("books", BOOKS);
   $("#resultTxt").textContent = V.length && !BOOKS ? "K-12" : "";
-  const grid = KIND !== "ppt" ? show : show.filter(p => !isZipP(p));
+  // Ready PPTs: jo chapter kisi bundle mein hai uska alag card nahi, sirf bundle card (chapters bundle ke "Chapters" mein dikhte hain)
+  const inB = new Set(KIND === "ppt" ? makeBundles().flatMap(b => b.ids.concat(b.items.map(x => x.id))).filter(Boolean) : []);
+  const grid = KIND !== "ppt" ? show : show.filter(p => !isZipP(p) && !inB.has(p.id));
+  if (!grid.length && show.length) $("#resultTxt").textContent = "";   // sab chapters bundle mein: khaali "K-12" heading na dikhe
   $("#grid").innerHTML = grid.length ? grid.map(card).join("") : show.length ? ""
     : BOOKS ? `<div class="empty"><b>${V.length ? "Is category mein abhi koi Book nahi hai" : "Books jald aa rahi hain"}</b>Doosri category dekhiye, ya WhatsApp par apni pasand ki kitab maangiye. <a class="clear" href="${waURL("Hi PPT Store! Mujhe ye Book chahiye: ")}" target="_blank" rel="noopener">WhatsApp par poochhein →</a></div>`
     : NOTES ? `<div class="empty"><b>${V.length ? "Is filter mein koi Notes nahi mile" : "Notes jald aa rahe hain"}</b>Tab tak Ready PPTs dekhiye, ya WhatsApp par apne chapter ke notes maangiye. <button class="clear" type="button" onclick="setKind(false,true);render()">Ready PPTs dekhein →</button></div>`
