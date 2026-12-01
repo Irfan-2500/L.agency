@@ -366,8 +366,8 @@ function readyHtml(o){
         <div class="lk-cta" id="lkCta" hidden><span class="lk-ic">🔒</span><b id="lkT"></b><small>${inr(p.price)} pay karke poori PPT paayein</small><button type="button" class="btn btn-gold" id="lkPay">Pay karke unlock karein</button></div>
         <button type="button" class="nav-b l" id="sPrev" aria-label="Pichhli slide">${icon("i-left")}</button><button type="button" class="nav-b r" id="sNext" aria-label="Agli slide">${icon("i-right")}</button>
         <span class="cnt" id="sCnt"></span></div>
-      <div class="thumbs" id="thumbs">${slots(p).map((x, i) => `<button type="button" data-i="${i}" class="${x.lock ? "lk" : ""}${x.real ? " lr" : ""}" aria-label="${x.lock ? `Slide ${i + 1} locked` : `Slide ${i + 1}`}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${x.lock ? "🔒" : i + 1}</span></button>`).join("")}</div>
-      <p class="lock-n">🔒 ${d.length} slides free demo${totSlides(p) > d.length ? ` · baaki ${totSlides(p) - d.length} slides lock hain (kul ${totSlides(p)})` : ""}${totSlides(p) > slots(p).length ? ` · yahan pehli ${slots(p).length} dikh rahi hain` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
+      <div class="thumbs" id="thumbs">${slots(p).map((x, i) => `<button type="button" data-i="${i}" class="${x.lock ? "lk" : ""}${x.real ? " lr" : ""}" aria-label="${x.lock ? `Slide ${i + 1} locked` : `Slide ${i + 1}`}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${x.more ? "+" + x.more : x.lock ? "🔒" : i + 1}</span></button>`).join("")}</div>
+      <p class="lock-n">🔒 ${d.length} slides free demo${totSlides(p) > d.length ? ` · baaki ${totSlides(p) - d.length} slides lock hain (kul ${totSlides(p)})` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
     <div class="paybox" id="paybox">
       <h3>Pay <b>${inr(p.price)}</b> aur PPT turant download karein</h3>
       <div class="pseg" role="tablist"><button type="button" data-pm="qr" class="on" role="tab">📱 UPI / QR</button><button type="button" data-pm="wal" role="tab">👛 Wallet</button></div>
@@ -429,16 +429,23 @@ document.addEventListener("click", e => { const b = e.target.closest("#allOrd");
 /* Demo slides viewer */
 let SI = 0;
 /* Pehli slides khuli, baaki sab dikhti hain par lock (dhundhli). Locked par asli photo kabhi nahi, sirf free wali dhundhli */
-function slots(p){ const d = p.demo || [], N = Math.max(d.length, Math.min(Number(p.slides) || 0, 300));
-  const L = p.locked || [];   // baaki slides ki asli (pehle se dhundhli) photo; na ho to free wali dobara
-  return Array.from({ length:N }, (_, k) => k < d.length ? { src:d[k], lock:false } : L[k - d.length] ? { src:L[k - d.length], lock:true, real:true } : { src:d[k % d.length], lock:true }); }
+function slots(p){ const d = p.demo || [], L = p.locked || [], tot = Math.max(d.length, Number(p.slides) || 0);
+  // asli locked (dhundhli) photo ho to sirf wahi dikhao, demo slides dobara nahi (warna lagta hai wahi slides repeat ho rahi hain)
+  if (L.length) {
+    const out = d.map(src => ({ src, lock:false })).concat(L.map(src => ({ src, lock:true, real:true })));
+    const more = tot - out.length;
+    if (more > 0) out.push({ src:L[L.length - 1], lock:true, real:true, more });   // aakhri tile: "+N aur slides"
+    return out;
+  }
+  const N = Math.max(d.length, Math.min(tot, 300));   // purana tareeka (locked photo nahi bani): demo dhundhli karke
+  return Array.from({ length:N }, (_, k) => k < d.length ? { src:d[k], lock:false } : { src:d[k % d.length], lock:true }); }
 /* asli kul slides (ZIP / badi PPT mein 300 se zyada ho sakti hain; dikhti 300 tak hi hain) */
-const totSlides = p => Math.max(slots(p).length, Number(p.slides) || 0);
+const totSlides = p => Math.max((p.demo || []).length, Number(p.slides) || 0);
 function drawSlide(i){
   const p = CUR && CUR.ppt, d = (p && p.demo) || []; if (!d.length || !$("#sImg")) return;
   const S = slots(p); SI = Math.max(0, Math.min(S.length - 1, i)); const x = S[SI];
-  $("#sImg").src = x.src; $("#sCnt").textContent = `Slide ${SI + 1} / ${totSlides(p)}`;
-  $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("lr", !!x.real); $("#lkCta").hidden = !x.lock; if (x.lock) $("#lkT").textContent = `Slide ${SI + 1} locked`;
+  $("#sImg").src = x.src; $("#sCnt").textContent = x.more ? `+${x.more} slides` : `Slide ${SI + 1} / ${totSlides(p)}`;
+  $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("lr", !!x.real); $("#lkCta").hidden = !x.lock; if (x.lock) $("#lkT").textContent = x.more ? `${x.more} aur slides locked hain` : `Slide ${SI + 1} locked`;
   $("#sPrev").disabled = SI === 0; $("#sNext").disabled = SI === S.length - 1;
   document.querySelectorAll("#thumbs button").forEach((b, j) => b.classList.toggle("on", j === SI));
   const t = document.querySelector(`#thumbs button[data-i="${SI}"]`); if (t) t.scrollIntoView({ block:"nearest", inline:"nearest" });
