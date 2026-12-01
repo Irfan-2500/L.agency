@@ -375,7 +375,7 @@ function readyHtml(o){
           <span class="live" id="qrLive" hidden>PhonePe / GPay / Paytm se scan karein · payment ka intezaar</span></div>
         <div class="or" id="qrOr">ya app se pay karein</div>
         <div class="apps" id="apps">${APPS.filter(a => !a.hide).map(a => `<button type="button" data-app="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}
-          <button type="button" class="btn btn-gold pay-all" data-app="card">💳 Pay ${inr(p.price)} · Card / Netbanking</button></div>
+          <button type="button" class="btn btn-gold pay-all" data-app="card">💳 Pay ${inr(p.price)}</button></div>
         <p class="pay-note" id="payNote">🔒 Razorpay se safe payment. Amount fixed hai, payment hote hi yahin download ka button aa jayega.</p>`
       : `<p class="pay-note">Online payment abhi band hai. WhatsApp par order #${esc(o.id)} bhejein, ya Wallet se pay karein.</p>`}</div>
       <div class="twal" id="twal" hidden><div class="tw-b">👛 Wallet check ho raha hai…</div></div>
