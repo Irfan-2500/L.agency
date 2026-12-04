@@ -1406,7 +1406,7 @@ html.light .more-menu{background:#fff;box-shadow:0 24px 50px -18px rgba(60,30,14
 /* =========================================================
    28. PAYMENT & BILLING
    ========================================================= */
-.pay-grid{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:18px;align-items:stretch}
+.pay-grid{display:grid;grid-template-columns:minmax(0,440px);justify-content:center;gap:18px;align-items:stretch}
 .pcard{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);transition:.3s}
 .pcard:hover{border-color:var(--line2);transform:translateY(-3px)}
 .pcard .pn{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pc)}
@@ -1439,7 +1439,6 @@ html.light .more-menu{background:#fff;box-shadow:0 24px 50px -18px rgba(60,30,14
 .pay-confirm h3{font-size:1.02rem;margin-bottom:3px}
 .pay-confirm p{color:var(--muted);font-size:.86rem}
 .pay-confirm p b{color:var(--text)}
-@media(max-width:1024px){.pay-grid{grid-template-columns:1fr 1fr}.pay-grid .pcard.qr{grid-row:span 2}}
 @media(max-width:700px){.pay-grid{grid-template-columns:1fr}.pay-grid .pcard.qr{grid-row:auto}.pay-confirm{grid-template-columns:auto 1fr}.pay-confirm .btn{grid-column:1/-1}}
 html.light .qr-wrap{box-shadow:0 0 0 1px var(--line2),0 18px 40px -20px rgba(110,40,220,.45)}
 
@@ -1744,31 +1743,13 @@ html.light .section-head .eyebrow{background:#ecfeff;border-color:#a5f3fc}
 <section class="section" id="payment">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">Payment &amp; Billing</span><h2>Simple &amp; Secure Payments</h2>
-      <p>Welcome to our Payment &amp; Billing section. Choose any of the payment methods below.</p></div>
+      <p>Welcome to our Payment &amp; Billing section. Scan the QR code below with any UPI app (GPay, PhonePe, Paytm, BHIM).</p></div>
     <div class="pay-grid reveal">
-      <div class="pcard" style="--pc:#a855f7">
-        <span class="pn"><i>1</i> UPI Payment</span>
-        <h3>Pay with any UPI app</h3>
-        <p>Copy our UPI ID and pay from GPay, PhonePe, Paytm, BHIM or your bank app.</p>
-        <div class="upi-box"><b id="upiId">7290933116@axl</b><button type="button" class="copy-btn" data-copy="7290933116@axl"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg> Copy</button></div>
-        <div class="upi-apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Any UPI</span></div>
-        <a class="btn btn-ghost pay-app" href="upi://pay?pa=7290933116@axl&amp;pn=MOHAMMAD%20IRFAN&amp;cu=INR"><svg class="i" style="color:#c084fc"><use href="#i-zap"/></svg> Open UPI App</a>
-      </div>
       <div class="pcard qr" style="--pc:#06b6d4">
-        <span class="pn"><i>2</i> Scan &amp; Pay</span>
+        <span class="pn">Scan &amp; Pay</span>
         <h3>Scan our official UPI QR code</h3>
         <div class="qr-wrap"><img src="uploads/payment/upi-qr.png" alt="PPT Store official UPI QR code" width="220" height="220" loading="lazy"></div>
         <p class="qr-name">Payee name: <b>MOHAMMAD IRFAN</b><br>Check this name before you pay.</p>
-      </div>
-      <div class="pcard" style="--pc:#f59e0b">
-        <span class="pn"><i>3</i> Bank Transfer</span>
-        <div class="bank-list">
-          <div><span>Account Holder</span><b>Mohammad Irfan</b></div>
-          <div><span>Bank Name</span><b>Bank of Baroda</b></div>
-          <div><span>Account No.</span><b>52990100007940</b><button type="button" data-copy="52990100007940" aria-label="Copy account number"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg></button></div>
-          <div><span>IFSC Code</span><b>BARB0BHANGE</b><button type="button" data-copy="BARB0BHANGE" aria-label="Copy IFSC code"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg></button></div>
-          <div><span>Branch</span><b>Bhangel, Noida</b></div>
-        </div>
       </div>
     </div>
   </div>
