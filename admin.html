@@ -455,7 +455,7 @@ label.f span{font-weight:500;color:var(--dim)}
 @media(max-width:900px){
   .shell{grid-template-columns:1fr}
   .side{position:fixed;left:0;top:0;bottom:0;width:270px;height:auto;z-index:60;transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 50px rgba(0,0,0,.4)}
-  .side.open{transform:none}
+  .side{box-shadow:none}.side.open{transform:none;box-shadow:20px 0 50px rgba(0,0,0,.4)}
   .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
   .topbar{padding:12px 16px}
   .topbar .menu{display:grid}
@@ -895,6 +895,11 @@ body.noscroll{overflow:hidden}
 }
 @media(max-width:900px){.sbtog{display:none}}
 @media(max-width:560px){.stat{padding:12px}.stat .ic{width:36px;height:36px}.stat b{font-size:1.3rem}.fbar select{flex:1}}
+/* Chhote phone (320–400px): koi grid / card screen se bahar na jaye */
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}.sgrid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.main>*,.card,.sgrid>*,.stats>*{min-width:0}
+html,body{max-width:100%;overflow-x:clip}
+@media(max-width:420px){.topbar{gap:6px;padding:10px 12px}.topbar .crumb{display:none}.topbar h2{font-size:1rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar>div:not(.tgl){min-width:0}.tgl{padding:2px}.tgl button.on{display:none}.topbar .btn.icon{width:38px;height:38px}}
 </style>
 </head>
 <body>
@@ -3541,6 +3546,7 @@ function bindVT() {
 }
 /* Aaj ka din khula ho to Recent Visits har 15 sec apne aap naye visit dikhaye */
 setInterval(() => { if (tab === "stats" && !document.hidden && $("#rvBody") && VT_DAY === ymd(day0(0))) { if (VT[VT_DAY]) VT[VT_DAY].at = 0; loadVT(); } }, 15000);
+let RV_ALL = false;   // "Show all" khula rahe, 15 sec wale auto refresh ke baad bhi
 async function loadVT() {
   const day = VT_DAY, el = $("#vtBody"); if (!el) return;
   const nx = $('[data-vt="1"]'); if (nx) nx.disabled = day >= ymd(day0(0));
@@ -3565,9 +3571,9 @@ async function loadVT() {
         <td class="rvdev">${x.model || x.device ? `${dIc(x.device)} <b>${esc(pcName(x.model) || x.device)}</b><small>${esc([x.model ? x.device : "", x.os, x.browser].filter(Boolean).join(" · "))}</small>` : "—"}</td>
         <td class="rvip">${x.ip ? `<code>${esc(x.ip)}</code>` : "—"}</td></tr>`;
     rv.innerHTML = list.length ? `<div class="rtbl"><table><thead><tr><th>Time</th><th>Page</th><th>Source</th><th>Location</th><th>Device / model</th><th>IP address</th></tr></thead><tbody>${list.slice(0, N).map(row).join("")}</tbody>
-      ${list.length > N ? `<tbody class="rvmore" hidden>${list.slice(N).map(row).join("")}</tbody>` : ""}</table></div>
-      ${list.length > N ? `<button type="button" class="btn sm rvall">Show all ${nf(list.length)}</button>` : ""}` : `<p class="note">No visits on this day.</p>`;
-    const bt = rv.querySelector(".rvall"); if (bt) bt.onclick = () => { const m = rv.querySelector(".rvmore"); m.hidden = !m.hidden; bt.textContent = m.hidden ? `Show all ${nf(list.length)}` : "Show less"; }; }
+      ${list.length > N ? `<tbody class="rvmore"${RV_ALL ? "" : " hidden"}>${list.slice(N).map(row).join("")}</tbody>` : ""}</table></div>
+      ${list.length > N ? `<button type="button" class="btn sm rvall">${RV_ALL ? "Show less" : "Show all " + nf(list.length)}</button>` : ""}` : `<p class="note">No visits on this day.</p>`;
+    const bt = rv.querySelector(".rvall"); if (bt) bt.onclick = () => { const m = rv.querySelector(".rvmore"); m.hidden = !m.hidden; RV_ALL = !m.hidden; bt.textContent = m.hidden ? `Show all ${nf(list.length)}` : "Show less"; }; }
 
 }
 

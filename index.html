@@ -98,6 +98,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,8,12,.75);backdrop-fil
 .nav .logo small{white-space:nowrap}
 @media(max-width:480px){.nav .logo small{letter-spacing:.06em}}
 @media(min-width:481px) and (max-width:1100px){.nav .logo small{display:none}}
+html,body{max-width:100%;overflow-x:clip}
+@media(max-width:380px){.nav .logo small{display:none}.nav{gap:8px}.nav .logo{min-width:0}.nav .ss-btn,.nav .menu-btn,.nav .cart-btn{width:40px;height:40px;flex:none}}
 .logo b{font-family:'Space Grotesk';font-size:1.05rem;display:block;line-height:1}
 .logo small{font-size:.6rem;letter-spacing:.14em;color:var(--muted);font-weight:700}
 .search{flex:1;max-width:420px;position:relative}
