@@ -68,10 +68,23 @@ Return only the JSON the schema asks for. Rules:
 - Language: "English" means English; "Hindi" means Hindi in Devanagari script; "Hinglish" means Hindi written in Roman script mixed with English terms.
 - Facts must be correct for Indian school boards (CBSE / State boards) when the topic is a school subject.`;
 
+/* Sirf apni website se: doosri site ya script hamari AI key ka kharcha na kar sake (browser hamesha Origin bhejta hai).
+   Naya domain ho to Vercel env AI_ORIGINS = "https://naya.com,https://doosra.com" */
+const EXTRA_ORIGINS = String(process.env.AI_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+function ownSite(req){
+  const o = String(req.headers.origin || "");
+  if (EXTRA_ORIGINS.includes(o)) return true;
+  try {
+    const h = new URL(o).hostname;
+    return /(^|\.)pptstore\.in$/.test(h) || h === "localhost" || h === "127.0.0.1" || h === String(req.headers.host || "").split(":")[0];
+  } catch (e) { return false; }
+}
+
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return send(res, 405, { ok: false, error: "POST only" });
+  if (!ownSite(req)) return send(res, 403, { ok: false, error: "Forbidden" });
   if (!process.env.ANTHROPIC_API_KEY && !GEMINI_KEY) return send(res, 503, { ok: false, error: "AI PPT abhi band hai. Thodi der baad try karein." });
   const b = req.body || {};
   if (b.website) return send(res, 400, { ok: false, error: "Spam" });

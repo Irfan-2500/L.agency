@@ -1,1 +1,12 @@
 google-script/
+
+# Purana PHP backend (Hostinger ke liye tha). Vercel PHP nahi chalata, isliye ye files
+# website par plain text ban kar khul sakti thin. Deploy se bahar rakho.
+*.php
+admin/
+includes/
+storage/
+.htaccess
+.user.ini
+README.md
+.github/
