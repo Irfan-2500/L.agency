@@ -39,7 +39,11 @@
     '.g-solo{display:none!important}' +
     /* Patla header (phone ya chhota page): Home button + menu button, baaki menu khulne par */
     '.g-compact .g-solo{display:inline-flex!important;margin-left:auto}.g-compact .g-burger{display:grid;margin-left:6px}.g-compact .gnav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:14px;border-radius:0 0 14px 14px;background:var(--bg2,var(--bg,#0f0a1e));border:1px solid var(--line,rgba(255,255,255,.1));box-shadow:0 20px 40px -20px rgba(0,0,0,.5);display:none;z-index:70}.g-compact .gnav.open{display:flex}.g-compact .gnav .g-more>button{width:100%}.g-compact .gnav .g-menu{position:static;width:auto;margin-top:6px;box-shadow:none}' +
-    '.g-solo{padding:8px 13px;border-radius:10px;font-family:inherit;font-size:.84rem;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#8b2cff,#a855f7);box-shadow:0 6px 20px -4px rgba(139,44,255,.7)}';
+    '.g-solo{padding:8px 13px;border-radius:10px;font-family:inherit;font-size:.84rem;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(135deg,#8b2cff,#a855f7);box-shadow:0 6px 20px -4px rgba(139,44,255,.7)}' +
+    /* Phone par header screen se bahar na jaye (warna page chhota dikhta hai aur side mein khali jagah) */
+    'html,body{max-width:100%;overflow-x:clip}' +
+    '@media(max-width:560px){.g-compact .g-solo{display:none!important}.g-compact .g-burger{margin-left:auto}}' +
+    '@media(max-width:380px){header .logo small{display:none}header .logo{min-width:0}}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var on = function (p) { return page === p ? " g-on" : ""; };
   var nav = document.createElement("nav"); nav.className = "gnav"; nav.setAttribute("aria-label", "Main menu");
