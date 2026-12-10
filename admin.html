@@ -5089,7 +5089,7 @@ async function pvsMake(p, set) {
     for (let a = 0; a < total; a += PVS_CHUNK) {
       const lb = `Slide ${a + 1}–${Math.min(total, a + PVS_CHUNK)} / ${total}`;
       set(lb + ": converting to PDF…");
-      const b = await trimPptx(file, PVS_CHUNK, a), tmp = new File([b], "pv-" + p.id + "-" + a + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
+      const b = await trimPptx(file, PVS_CHUNK, a), tmp = new File([b], "preview-src-" + Date.now() + "-" + p.id + "-" + a + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
       const src = await sendFile(tmp, () => {}, { key }); dropJob({ key });
       let r = await call("adminPptThumbs", { src }); if (!r.ok) r = await call("adminPptThumbs", { src });
       if (!r.ok) throw new Error(r.error);
@@ -5137,7 +5137,7 @@ async function chpMake(p, set, only) {
         for (let a = 0; a < total && urls.filter(u => u && u !== "-").length < CHP_N && a < CHP_N + 24; a += PVS_CHUNK) {
           const sl = `${lb} · slide ${a + 1}–${Math.min(total, a + PVS_CHUNK)}`;
           set(sl + ": converting to PDF…");
-          const b = await trimPptx(f, PVS_CHUNK, a), tmp = new File([b], "pv-" + p.id + "-" + j + "-" + a + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
+          const b = await trimPptx(f, PVS_CHUNK, a), tmp = new File([b], "preview-src-" + Date.now() + "-" + p.id + "-" + j + "-" + a + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
           const src = await sendFile(tmp, () => {}, { key }); dropJob({ key });
           let r = await call("adminPptThumbs", { src }); if (!r.ok) r = await call("adminPptThumbs", { src });
           if (!r.ok) throw new Error(r.error);
@@ -5177,8 +5177,8 @@ async function pvsRun() {
   const box = () => { let b = $("#pvsBox"); if (!b) { b = document.createElement("div"); b.id = "pvsBox"; b.className = "pvs-box"; document.body.appendChild(b); } return b; };
   try {
     while (PVS_Q.length) {
-      const p = PVS_Q[0], left = PVS_Q.length;
-      const set = t => { box().innerHTML = `<b>📖 Full preview</b> · ${done} done · ${left} left${bad ? ` · ❌ ${bad}` : ""}<small>${esc(p.title)} — ${esc(t)}</small><button type="button" class="btn sm" onclick="PVS_Q.length = Math.min(PVS_Q.length, 1)">Stop</button>`; };
+      const p = PVS_Q[0];
+      const set = t => { box().innerHTML = `<b>📖 Full preview</b> · ${done} done · ${PVS_Q.length} left${bad ? ` · ❌ ${bad}` : ""}<small>${esc(p.title)} — ${esc(t)}</small><button type="button" class="btn sm" onclick="PVS_Q.length = Math.min(PVS_Q.length, 1)">Stop</button>`; };
       set("shuru…");
       try { await pvsMake(p, set); done++; } catch (e) { bad++; console.error("poora preview", p.id, e); }
       PVS_Q.shift();
