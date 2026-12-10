@@ -962,19 +962,61 @@ function buyBundle(k){
   hideModal("previewModal"); openPay(b.ids);
 }
 function openBundle(k){
-  const b = BUNDLES[k]; if (!b) return; PV_FROM = null;
+  const b = BUNDLES[k]; if (!b) return; PV_FROM = null; CHP_ON = null;
   const off = b.mrp > b.price ? Math.round((1 - b.price / b.mrp) * 100) : 0;
   $("#previewBody").innerHTML = `<div class="m-info">
     <span class="bbadges" style="position:static"><span>COMPLETE SUBJECT</span>${off ? `<span class="bv">BEST VALUE</span>` : ""}</span>
     <h3>${esc(b.title)}</h3>
     <p>${b.items.length} chapters · ${b.slides ? b.slides + " slides · " : ""}${esc(langTxt(b.lang))} Medium${b.boards.length ? " · " + esc(b.boards.join(" / ")) : ""}. Kisi bhi chapter par click karke uski slides dekhein.</p>
-    <div class="chs">${b.items.map((p, j) => `<button type="button" class="ch" onclick="PV_FROM=${k};openPreview(${p.id || b.pid})"><i>${j + 1}</i><span class="mini" style="${thumbStyle(p)}"></span>
-      <span><b>${esc(String(p.title).replace(/_/g, " "))}</b><small>${p.slides ? p.slides + " slides · " : ""}👁 Preview</small></span><span>${b.manual ? "" : `<small>${inr(p.price)}</small>`}</span></button>`).join("")}</div>
+    <div class="chs">${b.items.map((p, j) => `<button type="button" class="ch" onclick="openChapter(${k},${j})"><i>${j + 1}</i><span class="mini" style="${thumbStyle(p)}"></span>
+      <span><b>${esc(String(p.title).replace(/_/g, " "))}</b><small data-chn="${j}">${p.slides ? p.slides + " slides · " : ""}👁 Preview</small></span><span>${b.manual ? "" : `<small>${inr(p.price)}</small>`}</span></button>`).join("")}</div>
     <div class="m-buy">
       <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="grow"><button class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Complete Bundle</button></div>
     </div></div>`;
   showModal("previewModal");
+  if (b.manual) b.items.forEach((it, j) => { if (!it.id) chpFetch(chpId(b, j)).then(c => {   // chapter ki slides ginti (admin "Chapter previews" se)
+    const el = document.querySelector(`#previewBody [data-chn="${j}"]`); if (el && c && c.imgs.length) el.textContent = `${c.n ? c.n + " slides · " : ""}👁 ${c.imgs.length} slides preview`; }); });
+}
+/* Bundle ka ek chapter: SIRF usi chapter ki slides (saaf photo). Admin panel → Subject bundles → "📖 Chapter previews" se banti hain,
+   id = bundle id × 1000 + chapter no. Chapter apni alag PPT ho to uska apna poora preview khulta hai. */
+const CHP = {}, chpId = (b, j) => b.pid * 1000 + j + 1;
+const chpFetch = id => CHP[id] || (CHP[id] = !SCRIPT ? Promise.resolve(null) : laFeed("pvsGet", id)
+  .then(j => j && j.ok ? { imgs:arr(j.imgs).filter(Boolean), n:+j.n || 0 } : null).catch(() => null));
+let CHP_ON = null;
+function openChapter(k, j){
+  const b = BUNDLES[k], it = b && b.items[j]; if (!it) return;
+  PV_FROM = k;
+  if (it.id && it.id !== b.pid) return openPreview(it.id);
+  const tok = CHP_ON = {}, N = b.items.length, t = String(it.title).replace(/_/g, " "), base = PRODUCTS.find(x => x.id === b.pid) || {};
+  const nav = `${j > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openChapter(${k},${j - 1})">${icon("i-left","width:15px")}Ch ${j}</button>` : ""}${j < N - 1 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openChapter(${k},${j + 1})">Ch ${j + 2}${icon("i-right","width:15px")}</button>` : ""}`;
+  const draw = c => {
+    const imgs = c && c.imgs.length ? c.imgs : (it.thumb ? [it.thumb] : []), n = Math.max(c && c.n || 0, it.slides || 0, imgs.length), ready = !!(c && c.imgs.length);
+    const slots = imgs.map(src => ({ src, lock:false })); if (ready && n > imgs.length) slots.push({ src:"", lock:true });
+    pv = { p:Object.assign({}, base, { title:t }), k:0, slots, bl:true, total:n };
+    const S = slots.length, off = b.mrp > b.price ? Math.round((1 - b.price / b.mrp) * 100) : 0;
+    $("#previewBody").innerHTML = `<button type="button" class="pv-back" onclick="openBundle(${k})">${icon("i-left","width:15px")}Back to chapters</button>
+      <div class="stage" id="stage">
+        ${imgs.length ? `<img id="stageImg" src="${esc(imgs[0])}" alt="${esc(t)} slide 1">` : `<span class="gt" style="position:absolute;inset:auto 20px 20px;color:#fff;font:700 1.5rem 'Space Grotesk','Hind'">${esc(t)}</span>`}
+        <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>Baaki ${Math.max(0, n - imgs.length)} slides poore bundle ke saath</span><button type="button" class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy ${inr(Math.round(b.price))}</button></div>
+        ${S > 1 ? `<button class="s-nav s-prev" onclick="slide(-1)" aria-label="Previous slide">${icon("i-left")}</button><button class="s-nav s-next" onclick="slide(1)" aria-label="Next slide">${icon("i-right")}</button><span class="s-pos" id="spos">1 / ${n}</span>` : ""}
+      </div>
+      ${S > 1 ? `<div class="strip bl">${slots.map((x, q) => `<button class="${q ? "" : "on"}${x.lock ? " lk" : ""}" onclick="slide(${q},true)" aria-label="Slide ${q + 1}${x.lock ? " (locked)" : ""}">${x.src ? `<img src="${esc(x.src)}" alt="" loading="lazy">` : ""}<span>${x.lock ? `+${n - imgs.length}` : q + 1}</span></button>`).join("")}</div>` : ""}
+      <div class="m-info">
+        <span class="bbadges" style="position:static"><span>CHAPTER ${j + 1} / ${N}</span></span>
+        <h3>${esc(t)}</h3>
+        <div class="tags">${[n ? `${n} Slides` : "", langTxt(b.lang), b.cls, b.subject, "Editable .pptx"].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+        <p style="font-size:.78rem;color:var(--dim)">${!c ? "⏳ Slides load ho rahi hain…" : ready ? `👀 Is chapter ki ${imgs.length} slides free preview${n > imgs.length ? ` · kul ${n} slides` : ""} · poora chapter <b>${esc(b.title)}</b> mein milega.` : "🛠 Is chapter ki slides ki preview jald aa rahi hai. Abhi cover dikh raha hai."}</p>
+        <div class="m-buy">
+          <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
+          <div class="grow">${nav}<button class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Complete Bundle</button></div>
+        </div>
+      </div>`;
+  };
+  draw(CHP[chpId(b, j)] && CHP[chpId(b, j)].v);
+  showModal("previewModal");
+  const pr = chpFetch(chpId(b, j));
+  pr.then(c => { pr.v = c || { imgs:[], n:0 }; if (CHP_ON === tok && $("#previewModal").classList.contains("on")) draw(pr.v); });
 }
 /* Bundle preview: chapters ke cover 3D stack mein, har 2.6 sec aage wala cover udkar peeche chala jaata hai */
 const BSTK = { k:{} };
@@ -1141,6 +1183,7 @@ function toggleFav(id){
 function seen(id){ try { const L = JSON.parse(localStorage.getItem("la_recent") || "[]").filter(x => x.id !== id); L.unshift({ id, t:Date.now() }); localStorage.setItem("la_recent", JSON.stringify(L.slice(0, 30))); } catch(e) {} }
 function openPreview(id, full){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  CHP_ON = null;
   if (!full) seen(id);
   const imgs = p.previews && p.previews.length ? p.previews : (p.thumb ? [p.thumb] : []);
   if (!full && PVS_V[id]) full = PVS_V[id];
@@ -1180,7 +1223,7 @@ function slide(d, abs){
   $("#stage").classList.toggle("nos", !x.src && !!src);
   $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("bl", pv.bl && x.lock); $("#lkCta").hidden = !x.lock;
   if (x.lock) $("#lkT").textContent = `🔒 ${tall(pv.p) ? "Page" : "Slide"} ${pv.k+1} locked`;
-  $("#spos").textContent = `${pv.k+1} / ${N}`;
+  $("#spos").textContent = x.lock && pv.total ? `${pv.k+1}–${pv.total} / ${pv.total}` : `${pv.k+1} / ${pv.total || N}`;
   document.querySelectorAll(".strip button").forEach((b,k) => b.classList.toggle("on", k === pv.k));
   const on = document.querySelector(".strip button.on"); if (on) on.scrollIntoView({ block:"nearest", inline:"nearest" });
 }
@@ -1520,7 +1563,8 @@ function seoList(){
   /* homepage se "Buy / Checkout": seedha payment kholo */
   const pay = (qs.get("pay") || "").split(",").map(Number).filter(id => PRODUCTS.some(p => p.id === id));
   if (pay.length) { pay.forEach(id => { if (!cart.includes(id)) cart.push(id); }); saveCart(); history.replaceState(null, "", location.pathname + (KIND !== "ppt" ? "?type=" + KIND : "")); openPay(pay); }
-  else if (qs.get("id") && PRODUCTS.some(p => p.id === +qs.get("id"))) { PV_FROM = null; openPreview(+qs.get("id")); }
+  else if (qs.get("id") && PRODUCTS.some(p => p.id === +qs.get("id"))) { const bk = BUNDLES.findIndex(b => b.manual && b.pid === +qs.get("id"));   /* bundle: seedha chapter list */
+    if (bk >= 0) openBundle(bk); else { PV_FROM = null; openPreview(+qs.get("id")); } }
   else if (qs.has("cart")) { history.replaceState(null, "", location.pathname + (KIND !== "ppt" ? "?type=" + KIND : "")); openCart(true); }   /* homepage ka cart button */
 })();
 </script>
