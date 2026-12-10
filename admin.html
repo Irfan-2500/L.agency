@@ -2590,9 +2590,9 @@ async function finDemo(box, o, set) {
   toast(`✅ ${x.refs.length} preview + ${lock.length} locked slides generated`);
 }
 /* Drive file ke bytes [start, start+len) Script ke through, 8 MB ke tukde 4 ek saath. len 0 = poori file */
-async function finRange(file, start, len, prog) {
+async function finRange(file, start, len, prog, act = "adminCustomFile") {   /* act "adminPptFile" = Ready PPT / bundle ki file */
   const CH = 8 * 1048576, get = async (at, n) => { let r, t = 0;
-    do { r = await call("adminCustomFile", { file, start: at, len: n }); } while (!r.ok && ++t < 3);
+    do { r = await call(act, { file, start: at, len: n }); } while (!r.ok && ++t < 3);
     if (!r.ok) throw new Error(r.error); return { b: Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0)), total: r.total }; };
   const first = await get(start, Math.min(CH, len || CH)); if (!len) len = Math.max(0, first.total - start);
   const out = new Uint8Array(len); out.set(first.b.subarray(0, len)); let got = first.b.length;
@@ -2605,21 +2605,22 @@ async function finRange(file, start, len, prog) {
   }
   return out;
 }
-async function finSize(file) { const r = await call("adminCustomFile", { file, start: 0, len: 1 }); if (!r.ok) throw new Error(r.error); return r.total; }
+async function finSize(file, act = "adminCustomFile") { const r = await call(act, { file, start: 0, len: 1 }); if (!r.ok) throw new Error(r.error); return r.total; }
 /* Drive par padi ZIP: poori ZIP download nahi karte. Sirf aakhir ki file-list padhte hain, phir pehli 1-2 PPT / PDF ke bytes */
-async function finZipList(fileId, set) {
+async function finZipList(fileId, set, o = {}) {   /* o.act: Drive file padhne ka action · o.ppt: .ppt bhi list mein (bundle ke chapter number website wale kram se milein) */
   set("Reading ZIP file list…");
-  const total = await finSize(fileId), tl = Math.min(total, 256 * 1024), tail = await finRange(fileId, total - tl, tl);
+  const act = o.act || "adminCustomFile", rng = (a, n, pr) => finRange(fileId, a, n, pr, act);
+  const total = await finSize(fileId, act), tl = Math.min(total, 256 * 1024), tail = await rng(total - tl, tl);
   const dv = new DataView(tail.buffer); let e = -1;
   for (let i = tail.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
   if (e < 0) throw new Error("ZIP end not found");
   let cdSize = dv.getUint32(e + 12, true), cdOff = dv.getUint32(e + 16, true);
   if (cdOff === 0xffffffff || cdSize === 0xffffffff) {   // ZIP64 (badi ZIP)
     const L = e - 20; if (L < 0 || dv.getUint32(L, true) !== 0x07064b50) throw new Error("ZIP64 locator missing");
-    const z64 = Number(dv.getBigUint64(L + 8, true)), rec = z64 >= total - tl ? new DataView(tail.buffer, z64 - (total - tl)) : new DataView((await finRange(fileId, z64, 56)).buffer);
+    const z64 = Number(dv.getBigUint64(L + 8, true)), rec = z64 >= total - tl ? new DataView(tail.buffer, z64 - (total - tl)) : new DataView((await rng(z64, 56)).buffer);
     cdSize = Number(rec.getBigUint64(40, true)); cdOff = Number(rec.getBigUint64(48, true));
   }
-  const cd = cdOff >= total - tl ? tail.subarray(cdOff - (total - tl), cdOff - (total - tl) + cdSize) : await finRange(fileId, cdOff, cdSize);
+  const cd = cdOff >= total - tl ? tail.subarray(cdOff - (total - tl), cdOff - (total - tl) + cdSize) : await rng(cdOff, cdSize);
   const v = new DataView(cd.buffer, cd.byteOffset, cd.byteLength), td = new TextDecoder(), ents = [];
   for (let p = 0; p + 46 <= cd.length && v.getUint32(p, true) === 0x02014b50;) {
     const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true);
@@ -2631,12 +2632,12 @@ async function finZipList(fileId, set) {
     }
     ents.push(ent); p += 46 + nl + xl + cl;
   }
-  return ents.filter(x => !x.name.endsWith("/") && !/(^|\/)(__MACOSX|\.)/.test(x.name) && /\.(pptx|pdf)$/i.test(x.name))
+  return ents.filter(x => !x.name.endsWith("/") && !/(^|\/)(__MACOSX|\.)/.test(x.name) && (o.ppt ? /\.(pptx?|pdf)$/i : /\.(pptx|pdf)$/i).test(x.name))
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
     .map(x => ({ name: x.name, file: async prog => {
-      const h = new DataView((await finRange(fileId, x.off, 30)).buffer);
+      const h = new DataView((await rng(x.off, 30)).buffer);
       if (h.getUint32(0, true) !== 0x04034b50) throw new Error("Bad ZIP entry");
-      const raw = await finRange(fileId, x.off + 30 + h.getUint16(26, true) + h.getUint16(28, true), x.comp, prog);
+      const raw = await rng(x.off + 30 + h.getUint16(26, true) + h.getUint16(28, true), x.comp, prog);
       let b = raw;
       if (x.method === 8) b = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
       else if (x.method !== 0) throw new Error("ZIP compression not supported");
@@ -4346,7 +4347,7 @@ async function pptView() {
       : KIND === "notes"
       ? `Upload A4 PDF notes. They appear on the Study Notes page instantly; customers pay and download automatically.`
       : `Upload PPT or PDF files. They appear on the Ready PPTs page instantly; customers pay and download automatically.`,
-      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>${KIND === "ppt" ? `<button class="btn" id="fixPv" title="Saari PPTX ki preview dobara banao: jis slide ka text box se bahar nikle, wo customer ko nahi dikhegi">🔁 Fix previews</button>` : ""}`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
+      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>${KIND === "ppt" ? `<button class="btn" id="fixPv" title="Saari PPTX ki preview dobara banao: jis slide ka text box se bahar nikle, wo customer ko nahi dikhegi">🔁 Fix previews</button>` : ""}`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="chpPv" title="Har bundle ke har chapter ki ~30 slides ki photo, taaki website par chapter dabane par usi ki slides dikhein">📖 Chapter previews</button><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
   ${KIND === "ppt" ? psBox() : ""}
   ${PPAY ? "" : `<div class="warnbox slim">⚠️ <b>Online payments are off.</b> Orders will need manual UPI verification. <button class="btn sm" data-go="settings">Set up Razorpay →</button></div>`}
   <div class="stats">
@@ -4367,6 +4368,7 @@ async function pptView() {
   if ($("#addZip")) $("#addZip").onclick = () => { editPpt(null); $("#peZipIn").click(); };
   if ($("#addPack")) $("#addPack").onclick = packOpen;
   if ($("#fullPv")) $("#fullPv").onclick = pvsAll;
+  if ($("#chpPv")) $("#chpPv").onclick = chpAll;
   if ($("#fixPv")) $("#fixPv").onclick = e => {   // purani preview mein text-bahar (overlap) wali slides: sab dobara, card photo wahi rahe
     const l = PP.filter(p => inKind(p) && !isZipP(p) && p.file && /\.pptx$/i.test(p.fileName || ""));
     if (!l.length) return toast("Koi PPTX nahi mili");
@@ -4563,8 +4565,9 @@ function editPpt(p) {
   S($("#peCat"), PCATS, "cat"); S($("#peLang"), LANGS, "lang"); S($("#peTheme"), [["Dark", "🌙 Dark"], ["Light", "☀️ Light"]], "theme"); S($("#peBadge"), PBADGE, "badge");
   ED = PE; mseg($("#peCls"), CLASSES, "level"); mseg($("#peBoard"), BOARDS, "board");
   PMC = ""; $("#peMenuQ").value = ""; drawPeMenu(); menuList().then(drawPeMenu);
-  const rp = $("#peRedoPv"); rp.hidden = !(p && p.file && !isZipP(p) && !isBook(p)); rp.disabled = false;
-  rp.onclick = () => { pvsQueue(p); rp.disabled = true; toast("📖 Full preview dobara ban raha hai — tab khula rakhein"); };
+  const rp = $("#peRedoPv"); rp.hidden = !(p && p.file && !isBook(p)); rp.disabled = false;
+  rp.textContent = p && isZipP(p) ? "📖 Redo chapter previews" : "🔁 Redo full preview";
+  rp.onclick = () => { pvsQueue(p); rp.disabled = true; toast(isZipP(p) ? "📖 Har chapter ki preview ban rahi hai — tab khula rakhein" : "📖 Full preview dobara ban raha hai — tab khula rakhein"); };
   drawPeImgs(); drawPeFile(); $("#pptModal").hidden = false; $("#peName").focus();
 }
 /* Category menu: file ko home page ki category line ke item (jaise NCERT › NCERT Solutions) me dikhana.
@@ -5077,7 +5080,7 @@ async function pageShots(pdf, put, tick, name, skip) {
   return doc.numPages;
 }
 async function pvsMake(p, set) {
-  if (isZipP(p)) throw new Error("Full preview is not available for ZIP bundles");
+  if (isZipP(p)) return chpMake(p, set);   // bundle: har chapter ki alag preview
   const file = await fetchFile(p, t => set(t)), urls = [], name = String(p.title || "ppt").replace(/[^\w\- ]+/g, "").trim().slice(0, 40) + "-s";
   const put = off => (k, u) => { urls[off + k] = u; };
   if (/\.pdf$/i.test(p.fileName)) await pageShots(file, put(0), t => set(t), name);
@@ -5100,7 +5103,68 @@ async function pvsMake(p, set) {
   if (!r.ok) throw new Error(r.error);
   return imgs.filter(Boolean).length;
 }
-function pvsQueue(p) { if (!p || !p.file || isZipP(p) || PVS_Q.some(x => x.id === p.id)) return; PVS_Q.push(p); pvsRun(); }
+/* ===== Subject bundle (ZIP): har chapter ki alag preview =====
+   Website par bundle → chapter list → chapter dabao to SIRF usi chapter ki slides (pehli ~30, saaf photo).
+   Poori ZIP download nahi hoti: aakhir ki file-list padh kar ek-ek chapter ki file aati hai.
+   Store: pvsSave, id = bundle id × 1000 + chapter no. (1, 2, 3…) — ready-ppts.html isi id se mangta hai.
+   Chapter no. = ZIP mein naam ke kram se (wahi kram jo bundle ke "Includes:" list mein hai). */
+const CHP_N = 30, CHP_ID = (p, j) => +p.id * 1000 + j + 1;
+async function chpMake(p, set, only) {
+  let ents;
+  try { ents = await finZipList(p.file, t => set(t), { act: "adminPptFile", ppt: true }); }
+  catch (e) {   // file-list wala tareeka na chale to poori ZIP laao (zipEntries = wahi kram)
+    console.warn("bundle zip range read failed, full download", e);
+    const JSZip = await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", "JSZip");
+    const z = await JSZip.loadAsync(await fetchFile(Object.assign({}, p, { fileName: p.fileName || "bundle.zip" }), t => set("ZIP: " + t)));
+    ents = zipEntries(z).map(e => ({ name: e.name, file: async () => { const n = e.name.split("/").pop(); return new File([await e.async("blob")], n, { type: zipMime(n) }); } }));
+  }
+  if (!ents.length) throw new Error("No PPTX or PDF found in the ZIP");
+  let done = 0;
+  for (let j = 0; j < ents.length; j++) {
+    if (only && !only.has(j)) continue;
+    const nm = ents[j].name.split("/").pop(), lb = `Chapter ${j + 1} / ${ents.length}`;
+    if (!/\.(pptx|pdf)$/i.test(nm)) continue;   // purani .ppt ki photo nahi ban sakti
+    try {
+      const f = await ents[j].file(n => set(`${lb}: file ${n}%`)), imgs = [], name = nm.replace(/\.\w+$/, "").replace(/[^\w\- ]+/g, "").trim().slice(0, 40) + "-c";
+      let total = 0;
+      if (/\.pdf$/i.test(nm)) {
+        const r = await pdfShots(f, Array.from({ length: CHP_N }, (_, i) => i + 1), t => set(`${lb}: ${t}`), x => imgs.push(x.url || ""));
+        total = r.count;
+      } else {
+        total = await pvsCount(f); if (!total) throw new Error("No slides found in PPTX");
+        const urls = [];
+        // 12-12 slide ke tukde; text box se bahar wali slide hat jaati hai, isliye CHP_N achhi photo milne tak aage badhte hain
+        for (let a = 0; a < total && urls.filter(u => u && u !== "-").length < CHP_N && a < CHP_N + 24; a += PVS_CHUNK) {
+          const sl = `${lb} · slide ${a + 1}–${Math.min(total, a + PVS_CHUNK)}`;
+          set(sl + ": converting to PDF…");
+          const b = await trimPptx(f, PVS_CHUNK, a), tmp = new File([b], "pv-" + p.id + "-" + j + "-" + a + ".pptx", { type: b.type }), key = "tmp-" + Date.now();
+          const src = await sendFile(tmp, () => {}, { key }); dropJob({ key });
+          let r = await call("adminPptThumbs", { src }); if (!r.ok) r = await call("adminPptThumbs", { src });
+          if (!r.ok) throw new Error(r.error);
+          const pdf = new File([Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0))], "part.pdf", { type: "application/pdf" });
+          await pageShots(pdf, (k, u) => { urls[a + k] = u; }, t => set(sl + ": " + t), name, await overflowPages(b, pdf));
+        }
+        imgs.push(...Array.from({ length: urls.length }, (_, i) => urls[i] || "").filter(u => u && u !== "-"));
+      }
+      const good = imgs.filter(Boolean).slice(0, CHP_N);
+      if (!good.length) throw new Error("no images");
+      const r = await call("pvsSave", { id: CHP_ID(p, j), imgs: good, n: Math.max(total, good.length) });
+      if (!r.ok) throw new Error(r.error);
+      done++;
+    } catch (e) { console.error("chapter preview", p.id, j + 1, e); }
+  }
+  if (!done) throw new Error("no chapter previews were generated");
+  return done;
+}
+/* Bundles tab: jin bundles ki chapter preview nahi bani, unki ban jaaye */
+async function chpAll() {
+  const r = await call("pvsList");
+  if (!r.ok) return toast(/unknown/i.test(r.error || "") ? "Add Slides.gs to Apps Script and deploy a new version" : r.error, true);
+  const l = PP.filter(p => isZipP(p) && p.file && !r.ids[CHP_ID(p, 0)]);
+  if (!l.length) return toast("✅ Sab bundles ki chapter preview bani hui hai");
+  l.forEach(pvsQueue); toast(`📖 ${l.length} bundle ke chapters ki preview ban rahi hai — tab khula rakhein`);
+}
+function pvsQueue(p) { if (!p || !p.file || PVS_Q.some(x => x.id === p.id)) return; PVS_Q.push(p); pvsRun(); }
 async function pvsAll() {
   const r = await call("pvsList");
   if (!r.ok) return toast(/unknown/i.test(r.error || "") ? "Add Slides.gs to Apps Script and deploy a new version" : r.error, true);

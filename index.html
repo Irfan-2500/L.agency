@@ -3153,7 +3153,7 @@ function rdBuy(id){ location.href = "ready-ppts.html?pay=" + id; }
 function rdShow(list){
   const isNt = p => p.cat === "notes" || (p.level || []).includes("Study Notes");
   const toLb = p => { const pics = (p.previews || []).filter(Boolean); if (!pics.length && p.thumb) pics.push(p.thumb);
-    return { rd:true, note:isNt(p), id:+p.id, name:p.title, type:isNt(p) ? "Study Notes" : "Ready PPT", img:p.thumb, slides:pics, slots:pvSlots(pics, +p.slides || 0), price:p.price, mrp:p.mrp, lang:p.lang, subject:p.subject, level:p.level || [], n:+p.slides || 0 }; };
+    return { rd:true, zip:p.type === "zip" || /\.zip$/i.test(p.fileName || ""), note:isNt(p), id:+p.id, name:p.title, type:isNt(p) ? "Study Notes" : "Ready PPT", img:p.thumb, slides:pics, slots:pvSlots(pics, +p.slides || 0), price:p.price, mrp:p.mrp, lang:p.lang, subject:p.subject, level:p.level || [], n:+p.slides || 0 }; };
   const isBk = p => (p.level || []).includes("Books");   /* Books (sell) ka apna tab hai ready-ppts.html?type=books par; yahan PPT / Notes row mein nahi */
   list = list.filter(p => !isBk(p));
   const ppts = list.filter(p => !isNt(p)), notes = list.filter(isNt);
@@ -3280,6 +3280,7 @@ const lbFree = t => { if (!t.rd) return lbN(t); const i = t.slots.findIndex(x =>
 function openTheme(i, keep){
   if (!keep) lbList = null;
   const L = LBL(); thIdx = (i + L.length) % L.length; const t = L[thIdx], sl = t.slides || [t.img];
+  if (t.rd && t.zip) { location.href = "ready-ppts.html?id=" + t.id; return; }   /* Bundle: Ready PPTs page par chapter list khulti hai, chapter dabao to usi ki slides */
   if (!t.rd) countView(t);
   $("#thStrip").innerHTML = t.rd ? (t.slots.length > 1 ? t.slots.map((x,j) => `<button class="${x.lock ? "lk" : ""}" onclick="showSlide(${j})" aria-label="${t.note ? "Page" : "Slide"} ${j+1}${x.lock ? " (locked)" : ""}">${x.src ? `<img src="${esc(x.src)}" alt="" loading="lazy">` : ""}<span>${j+1}</span></button>`).join("") : "")
     : sl.length > 1 ? sl.map((u,j) => `<button onclick="showSlide(${j})" aria-label="Slide ${j+1}"><img src="${esc(u)}" alt="" loading="lazy"><span>${j+1}</span></button>`).join("") : "";
