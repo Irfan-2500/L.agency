@@ -4567,7 +4567,7 @@ function editPpt(p) {
   PMC = ""; $("#peMenuQ").value = ""; drawPeMenu(); menuList().then(drawPeMenu);
   const rp = $("#peRedoPv"); rp.hidden = !(p && p.file && !isBook(p)); rp.disabled = false;
   rp.textContent = p && isZipP(p) ? "📖 Redo chapter previews" : "🔁 Redo full preview";
-  rp.onclick = () => { pvsQueue(p); rp.disabled = true; toast(isZipP(p) ? "📖 Har chapter ki preview ban rahi hai — tab khula rakhein" : "📖 Full preview dobara ban raha hai — tab khula rakhein"); };
+  rp.onclick = () => { delete p._chpSkip; pvsQueue(p); rp.disabled = true; toast(isZipP(p) ? "📖 Har chapter ki preview ban rahi hai — tab khula rakhein" : "📖 Full preview dobara ban raha hai — tab khula rakhein"); };
   drawPeImgs(); drawPeFile(); $("#pptModal").hidden = false; $("#peName").focus();
 }
 /* Category menu: file ko home page ki category line ke item (jaise NCERT › NCERT Solutions) me dikhana.
@@ -5122,6 +5122,7 @@ async function chpMake(p, set, only) {
   let done = 0;
   for (let j = 0; j < ents.length; j++) {
     if (only && !only.has(j)) continue;
+    if (!only && p._chpSkip && p._chpSkip[CHP_ID(p, j)]) { done++; continue; }   // pehle se bana chapter dobara nahi
     const nm = ents[j].name.split("/").pop(), lb = `Chapter ${j + 1} / ${ents.length}`;
     if (!/\.(pptx|pdf)$/i.test(nm)) continue;   // purani .ppt ki photo nahi ban sakti
     try {
@@ -5160,9 +5161,11 @@ async function chpMake(p, set, only) {
 async function chpAll() {
   const r = await call("pvsList");
   if (!r.ok) return toast(/unknown/i.test(r.error || "") ? "Add Slides.gs to Apps Script and deploy a new version" : r.error, true);
-  const l = PP.filter(p => isZipP(p) && p.file && !r.ids[CHP_ID(p, 0)]);
-  if (!l.length) return toast("✅ Sab bundles ki chapter preview bani hui hai");
-  l.forEach(pvsQueue); toast(`📖 ${l.length} bundle ke chapters ki preview ban rahi hai — tab khula rakhein`);
+  /* Adhoora bundle bhi queue mein: jo chapter ban chuke hain wo skip, baaki wahin se aage.
+     Jis bundle ke saare chapters ban chuke hon, uski sirf file-list padhi jaati hai (thoda time) */
+  const l = PP.filter(p => isZipP(p) && p.file);
+  if (!l.length) return toast("Koi bundle nahi mila", true);
+  l.forEach(p => { p._chpSkip = r.ids; pvsQueue(p); }); toast(`📖 ${l.length} bundle check ho rahe hain — jo chapter baaki hain unki preview banegi, tab khula rakhein`);
 }
 function pvsQueue(p) { if (!p || !p.file || PVS_Q.some(x => x.id === p.id)) return; PVS_Q.push(p); pvsRun(); }
 async function pvsAll() {
