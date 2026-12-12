@@ -24,8 +24,36 @@ window.LA_CONFIG = {
 window.laFeed = function (action, id) {
   var U = String((window.LA_CONFIG || {}).orderUrl || "").trim(), qs = "action=" + action + (id != null ? "&id=" + encodeURIComponent(id) : "");
   var direct = function () { return U ? fetch(U + (U.indexOf("?") < 0 ? "?" : "&") + qs, { cache: "no-store" }).then(function (r) { return r.json(); }) : Promise.reject(new Error("no script")); };
-  if (window.claude || location.protocol === "file:" || /^(localhost|127\.|\[)/.test(location.hostname)) return direct();
+  var done = function (j) { return laNoCover(action, id, j); };
+  if (window.claude || location.protocol === "file:" || /^(localhost|127\.|\[)/.test(location.hostname)) return direct().then(done);
   var ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(function () { ctl.abort(); }, 9000);
   return fetch("/api/feed?" + qs, ctl ? { signal: ctl.signal } : {}).then(function (r) { clearTimeout(t); return r.ok ? r.json() : null; })
-    .catch(function () { return null; }).then(function (j) { return j && j.ok ? j : direct(); });
+    .catch(function () { return null; }).then(function (j) { return j && j.ok ? j : direct(); }).then(done);
 };
+
+/* Study Notes: PDF ka pehla page (chapter ka cover page) website par nahi dikhana — preview seedha asli notes se shuru ho.
+   Har Notes PDF ka page 1 cover hai, isliye "ppts" list mein Notes ki pehli preview photo hata dete hain (pages bhi 1 kam),
+   aur "pvsGet" (poore preview) mein bhi us Notes ka pehla page. Admin panel laFeed use nahi karta, wahan sab waise hi dikhega. */
+function laNoCover(action, id, j) {
+  try {
+    if (!j || !j.ok) return j;
+    var KEY = "la_nocover", ids = {};
+    try { ids = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+    if (action === "ppts" && Array.isArray(j.products)) {
+      var MARK = "https://pptstore.in/#card-end", now = {};
+      j.products.forEach(function (p) {
+        var lv = Array.isArray(p.level) ? p.level : [];
+        if (lv.indexOf("Books") >= 0 || !(p.cat === "notes" || lv.indexOf("Study Notes") >= 0)) return;
+        now[p.id] = 1;
+        var a = (p.previews || []).filter(Boolean), m = a.indexOf(MARK), s = m + 1;   // card photos (MARK se pehle) waise hi rahein
+        if (a.length - s < 2) return;                                                  // sirf ek hi page ho to rehne do
+        a.splice(s, 1); p.previews = a;
+        if (+p.slides > 1) p.slides = +p.slides - 1;
+      });
+      ids = now; try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+    } else if (action === "pvsGet" && ids[id] && Array.isArray(j.imgs) && j.imgs.length > 1) {
+      j.imgs = j.imgs.slice(1);
+    }
+  } catch (e) {}
+  return j;
+}
