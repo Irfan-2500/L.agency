@@ -111,7 +111,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 const qs=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const _d=new Date(),LAST=_d.getMonth()>=2?_d.getFullYear():_d.getFullYear()-1,YEARS=Array.from({length:10},(_,i)=>LAST-i);
-const P={s:qs.get("s")||"Bihar",c:qs.get("c")||"10",m:qs.get("m")==="English"?"English":"Hindi",sub:qs.get("sub")||"English"};
+const P={s:qs.get("s")||"Bihar",c:qs.get("c")||"10",m:sbMed(qs.get("m")),sub:qs.get("sub")||"English"};
 let y=YEARS.includes(+qs.get("y"))?+qs.get("y"):LAST,sets=[];
 const T="Previous Year Questions",NEWTAB=window.self===window.top?' target="_blank" rel="noopener"':"";
 const board="state-board.html?"+new URLSearchParams({s:P.s,t:T,c:P.c,m:P.m});

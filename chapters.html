@@ -66,6 +66,8 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .vw{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#f97316,#c2410c);box-shadow:0 8px 16px -10px #c2410c;transition:transform .15s,filter .15s}
 .chp:hover .vw{transform:scale(1.06);filter:brightness(1.08)}
 .vw svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chp.bk{border-width:2px;border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.chp.bk small{display:block;color:var(--muted);font-size:.78rem;font-weight:600;margin-top:2px}
 .none{padding:34px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:16px}
 .none .big{font-size:2rem}.none b{display:block;color:var(--text);font-size:1rem;margin:4px 0}
 .none a{display:inline-block;margin-top:12px;padding:9px 14px;border-radius:11px;background:linear-gradient(135deg,#f97316,#c2410c);color:#fff;font-weight:800;font-size:.82rem}
@@ -94,6 +96,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
     </div>
   </section>
   <label class="cq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chapter dhoondhein…" aria-label="Chapter search"></label>
+  <div class="chs" id="bk1" hidden style="margin-bottom:14px"></div>
   <div class="lh"><span id="cnt"></span></div>
   <div class="chs" id="chs"></div>
   <div class="help"><span class="hi">💬</span><p>Kisi chapter ke notes chahiye jo yahan nahi hai?<small>Hume batayein, hum aapke liye bana denge.</small></p><a href="index.html#custom">Request karein →</a></div>
@@ -105,7 +108,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 (function(){
 const qs=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const P={s:qs.get("s")||"Bihar",t:qs.get("t")||"Notes",c:qs.get("c")||"10",m:qs.get("m")==="English"?"English":"Hindi",sub:qs.get("sub")||"English"};
+const P={s:qs.get("s")||"Bihar",t:qs.get("t")||"Notes",c:qs.get("c")||"10",m:sbMed(qs.get("m")),sub:qs.get("sub")||"English"};
 const NEWTAB=window.self===window.top?' target="_blank" rel="noopener"':"";
 const board="state-board.html?"+new URLSearchParams(P.t==="Chapter-wise PYQ"?{s:P.s,t:"Previous Year Questions",c:P.c,m:P.m,pm:"ch"}:{s:P.s,t:P.t,c:P.c,m:P.m});
 $("bk").href=board;$("crSt").href=board;$("crSt").textContent=P.s.includes(" › ")?sbLabel(P.s):P.s;
@@ -113,13 +116,17 @@ if(P.s.includes(" › ")){const g=document.querySelector('.crumb a[href="state-b
 $("ttl").textContent=`${P.sub} — ${P.t}`;
 $("hsub").textContent=`${sbLabel(P.s)} · Class ${P.c} · ${P.m} Medium`;
 document.title=`${sbLabel(P.s)} Class ${P.c} ${P.sub} ${P.t} — Chapter Wise — PPT Store`;
-let chs=[];const load=()=>{chs=(((window.STATE_FILES||{})[[P.s,P.t,P.c,P.m,P.sub].join("|")]||{}).chapters||[]);};load();
+let chs=[],REC={};const load=()=>{REC=(window.STATE_FILES||{})[[P.s,P.t,P.c,P.m,P.sub].join("|")]||{};chs=REC.chapters||[];};load();
 const FC={pdf:["PDF","#e5484d"],word:["Word","#2b6cde"],ppt:["PPT","#e8590c"]};
 const eye=`<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>`;
 function render(){
+ /* Book & Answers: poori book ki merged file upar, chapters neeche */
+ const bf=["pdf","word","ppt"].find(f=>REC[f]);
+ $("bk1").hidden=!bf;
+ $("bk1").innerHTML=bf?`<a class="chp bk"${NEWTAB} href="view.html?${new URLSearchParams({...P,f:FC[bf][0]})}" data-ui="state_book_full"><span class="no">📕</span><div class="tx"><b>${esc(REC.name||P.sub+" — Poori Book")}</b><small>Poori book · ${chs.length?"sab chapters ek file me":"ek file"}</small></div><span class="vw" aria-label="Dekhein">${eye}</span></a>`:"";
  const k=$("q").value.trim().toLowerCase(),list=chs.map((x,i)=>({...x,n:i+1})).filter(x=>!k||(x.name||"").toLowerCase().includes(k)||String(x.n)===k);
  $("cnt").innerHTML=chs.length?`<b>${list.length}</b> chapter${list.length===1?"":"s"}`:"";
- $("chs").innerHTML=!chs.length?`<div class="none" style="grid-column:1/-1"><div class="big">📂</div><b>Chapters jaldi aa rahe hain</b>${esc(P.sub)} ke ${esc(P.t)} abhi upload nahi hue hain.<br><a href="index.html#custom">Request karein →</a></div>`
+ $("chs").innerHTML=!chs.length?`<div class="none" style="grid-column:1/-1"><div class="big">📂</div>${bf?`<b>Chapter-wise files jaldi aa rahi hain</b>Abhi upar poori book dekhein.`:`<b>Chapters jaldi aa rahe hain</b>${esc(P.sub)} ke ${esc(P.t)} abhi upload nahi hue hain.`}<br><a href="index.html#custom">Request karein →</a></div>`
   :list.length?list.map(x=>{const f=Object.keys(FC).find(f=>x[f])||"pdf";
    return `<a class="chp"${NEWTAB} href="view.html?${new URLSearchParams({...P,f:FC[f][0],ch:x.n})}"><span class="no">${x.n}</span><div class="tx"><b>${esc(x.name||"Chapter "+x.n)}</b></div><span class="vw" aria-label="Dekhein">${eye}</span></a>`}).join("")
   :`<div class="none" style="grid-column:1/-1"><b>"${esc($("q").value)}" naam ka chapter nahi mila</b></div>`;

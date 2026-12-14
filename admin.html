@@ -3895,24 +3895,30 @@ const sbAddSubj = (c, x) => { (SB_CUST[c] = SB_CUST[c] || new Set()).add(x); };
 const SB_ALL = "Poori Class";   // poori class ki ek file (sab subjects) — jaise Bihar Class 10 Syllabus
 const SB_DIRECT = "Seedha file";   // menu item ki ek seedhi file (Date Sheet, Syllabus…) — class / subject nahi
 const SB_PYQ = "Previous Year Questions", SB_CPYQ = "Chapter-wise PYQ", SB_CHT = ["Notes", SB_CPYQ];
+const SB_BOOK = "Book & Answers";   // poori book ki merged file + neeche chapter-wise list: { pdf, name, chapters:[{name,pdf}] }
+/* Medium: Hindi / English + regional. Data key ka format wahi: State|Category|Class|Medium|Subject */
+const SB_MED = ["Hindi", "English", "Telugu", "Assamese", "Gujarati", "Kannada", "Bengali", "Marathi", "Tamil", "Malayalam", "Odia", "Punjabi", "Urdu"];
 const SB_F = [["pdf", "PDF", ".pdf", "#e5484d"], ["word", "Word", ".doc,.docx", "#2b6cde"], ["ppt", "PPT", ".ppt,.pptx", "#e8590c"]];
 let SB = {}, SBP = [], SBR = null, SBDIRTY = false, SBQ = "", SBFOLDER = "#";
 const SBUP = {};   // upload chal raha: "path|k" → %
 const SBS = { s: "Bihar", t: "Syllabus", c: 10, m: "Hindi", sub: "", y: 0 };
 const sbYears = () => { const d = new Date(), L = d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1; return Array.from({ length: 10 }, (_, i) => L - i); };
-const sbKind = t => t === SB_PYQ ? "sets" : SB_CHT.includes(t) ? "chapters" : "one";
+const sbKind = t => t === SB_PYQ ? "sets" : SB_CHT.includes(t) ? "chapters" : t === SB_BOOK ? "book" : "one";
+const sbOneish = k => k === "one" || k === "book";   // ek poori file wale (book me chapters bhi)
 const sbKey = (o = SBS) => o.t === SB_DIRECT ? [o.s, SB_DIRECT, 0, "-", "-"].join("|") : [o.s, o.t, o.c, o.m, o.sub].join("|") + (o.t === SB_PYQ ? "|" + o.y : "");
 const sbBusy = () => Object.keys(SBUP).length > 0;
 function sbNorm(rec, kind) {
   rec = JSON.parse(JSON.stringify(rec || {}));
   if (kind === "sets") return { sets: (rec.sets || []).map(x => typeof x === "string" ? { pdf: x } : x || {}) };
   if (kind === "chapters") return { chapters: (rec.chapters || []).map(x => x || {}) };
+  if (kind === "book") { rec.chapters = (rec.chapters || []).map(x => x || {}); return rec; }   // purana { pdf } bhi chalega
   return rec;
 }
 const sbHas = o => SB_F.some(([k]) => o && o[k]);
 function sbSummary(k, rec) {
   if (rec.sets) return rec.sets.length + " set";
-  if (rec.chapters) return rec.chapters.length + " chapter";
+  if (rec.chapters && rec.chapters.length && sbHas(rec)) return SB_F.filter(([f]) => rec[f]).map(f => f[1]).join(" · ") + " + " + rec.chapters.length + " chapter";
+  if (rec.chapters && (rec.chapters.length || !sbHas(rec))) return rec.chapters.length + " chapter";
   return SB_F.filter(([f]) => rec[f]).map(f => f[1]).join(" · ") || "khaali";
 }
 async function stateBooks() {
@@ -3935,7 +3941,7 @@ async function stateBooks() {
       <label class="f">Category<select id="sbT">${sbGrp() ? `<option value="${SB_DIRECT}"${SBS.t === SB_DIRECT ? " selected" : ""}>📄 Seedha file (bina class / subject)</option>` : ""}${opt(SB_T.filter(x => x !== SB_CPYQ), SBS.t === SB_CPYQ ? SB_PYQ : SBS.t)}</select></label>
       <label class="f" id="sbPmW">PYQ layout<select id="sbPm"><option value="year">📅 Year-wise</option><option value="ch">📑 Chapter-wise</option></select></label>
       <label class="f">Class<select id="sbC">${opt([1,2,3,4,5,6,7,8,9,10,11,12], SBS.c)}</select></label>
-      <label class="f">Medium<select id="sbM">${opt(["Hindi", "English"], SBS.m)}</select></label>
+      <label class="f">Medium<select id="sbM">${opt(SB_MED, SBS.m)}</select></label>
       <label class="f">Subject<select id="sbSub"></select></label>
       <label class="f" id="sbYw">Saal (Year)<select id="sbY">${opt(sbYears(), SBS.y)}</select></label>
     </div>
@@ -3973,7 +3979,7 @@ async function stateBooks() {
 }
 function sbFillSel() {
   $("#sbS").value = SBS.s; $("#sbT").value = SBS.t === SB_CPYQ ? SB_PYQ : SBS.t; $("#sbPm").value = SBS.t === SB_CPYQ ? "ch" : "year"; $("#sbPmW").hidden = SBS.t !== SB_PYQ && SBS.t !== SB_CPYQ; $("#sbC").value = SBS.c; $("#sbM").value = SBS.m; $("#sbY").value = SBS.y;
-  $("#sbSub").innerHTML = (sbKind(SBS.t) === "one" ? [SB_ALL] : []).concat(SB_SUBJ(SBS.c)).map(x => `<option value="${esc(x)}"${x === SBS.sub ? " selected" : ""}>${x === SB_ALL ? "📄 Whole class – single file" : esc(x)}</option>`).join("");
+  $("#sbSub").innerHTML = (sbOneish(sbKind(SBS.t)) ? [SB_ALL] : []).concat(SB_SUBJ(SBS.c)).map(x => `<option value="${esc(x)}"${x === SBS.sub ? " selected" : ""}>${x === SB_ALL ? "📄 Whole class – single file" : esc(x)}</option>`).join("");
   $("#sbYw").hidden = SBS.t !== SB_PYQ;
   ["#sbC", "#sbM", "#sbSub"].forEach(id => $(id).closest("label").hidden = SBS.t === SB_DIRECT);
 }
@@ -3987,7 +3993,7 @@ function sbSiteUrl() {
   if (k === "chapters") return "chapters.html?" + new URLSearchParams(b);
   return "state-board.html?" + new URLSearchParams({ s: SBS.s, t: SBS.t, c: SBS.c, m: SBS.m });
 }
-function sbObj(path) { return path === "" ? SBR : path[0] === "s" ? SBR.sets[+path.slice(1)] : SBR.chapters[+path.slice(1)]; }
+function sbObj(path) { return path === "" || path === "b" ? SBR : path[0] === "s" ? SBR.sets[+path.slice(1)] : SBR.chapters[+path.slice(1)]; }
 function sbSlots(o, path) {
   return `<div class="sbfs">${SB_F.map(([k, l, , c]) => { const up = SBUP[sbKey() + "#" + path + "|" + k];
     return `<div class="sbf${o[k] ? " on" : ""}" style="--fc:${c}"><i>${l === "Word" ? "W" : l === "PPT" ? "P" : "PDF"}</i>${up != null
@@ -4006,11 +4012,17 @@ function sbDraw() {
   else if (k === "sets") h = `<p class="note" style="margin-bottom:10px">${SBS.y} question papers, one per set.</p>` +
     (SBR.sets.length ? SBR.sets.map((o, i) => `<div class="sbrow"><div class="sbh"><b class="no">Set ${i + 1}</b><span class="sp"></span><button type="button" class="btn sm danger" data-x="s${i}">🗑 Remove set</button></div>${sbSlots(o, "s" + i)}</div>`).join("") : `<div class="empty" style="padding:18px">No sets yet.</div>`) +
     `<button type="button" class="btn" data-add="set" style="margin-top:10px">${ic("i-plus")} Add set</button>`;
-  else h = `<p class="note" style="margin-bottom:10px">Chapters appear on the website in this order.</p>` +
+  else if (k === "book") h = `<div class="sbrow sbbook"><div class="sbh"><b class="no">📕</b><input type="text" data-nm="b" value="${esc(SBR.name || "")}" placeholder="Book name (e.g. Science Class 10)" maxlength="160" aria-label="Book name"></div>
+      <p class="note" style="margin:0 0 8px">Poori book — merged PDF (sab chapters ek file me).</p>${sbSlots(SBR, "")}</div>
+    <h4 style="margin:16px 0 6px">📑 Chapter-wise</h4>` + sbChHtml();
+  else h = sbChHtml();
+  $("#sbEd").innerHTML = h;
+}
+function sbChHtml() {
+  return `<p class="note" style="margin-bottom:10px">Chapters appear on the website in this order.</p>` +
     (SBR.chapters.length ? SBR.chapters.map((o, i) => `<div class="sbrow"><div class="sbh"><b class="no">${i + 1}</b><input type="text" data-nm="c${i}" value="${esc(o.name || "")}" placeholder="Chapter ${i + 1} name" maxlength="120"><button type="button" class="btn sm" data-mv="c${i}|-1" aria-label="Upar"${i ? "" : " disabled"}>↑</button><button type="button" class="btn sm" data-mv="c${i}|1" aria-label="Neeche"${i < SBR.chapters.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="btn sm danger" data-x="c${i}" aria-label="Remove chapter">🗑</button></div>${sbSlots(o, "c" + i)}</div>`).join("") : `<div class="empty" style="padding:18px">No chapters yet.</div>`) +
     `<div class="row" style="margin-top:10px"><button type="button" class="btn" data-add="ch">${ic("i-plus")} Add chapter</button><button type="button" class="btn" data-add="bulk">📋 Bulk add</button></div>
      <div id="sbBulk" hidden style="margin-top:10px"><label class="f">One chapter per line<textarea id="sbBulkT" rows="6" placeholder="Matter in Our Surroundings&#10;Is Matter Around Us Pure&#10;Atoms and Molecules"></textarea></label><div class="row" style="margin-top:8px"><button type="button" class="btn pri sm" data-add="bulkok">Jodein</button></div></div>`;
-  $("#sbEd").innerHTML = h;
 }
 /* koi bhi badlav (naam, set, chapter, file hatana) thodi der me apne aap save — Save button ki zaroorat nahi */
 let SBT = null, SBSAVING = 0, SBQUEUE = Promise.resolve();
@@ -4043,6 +4055,10 @@ function sbInput(e) {
 let SBZ = null;   // { rows:[...], busy }
 const SBZ_EXT = { pdf: "pdf", doc: "word", docx: "word", ppt: "ppt", pptx: "ppt" };
 const SBZ_MIME = { pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
+/* "Tamil Medium", "bangla med", "oriya mdm"… → medium (sirf "medium" shabd ke saath, warna subject samjha jaye) */
+const SBZ_MED = { hindi: "Hindi", english: "English", telugu: "Telugu", assamese: "Assamese", asomiya: "Assamese", gujarati: "Gujarati", gujrati: "Gujarati", kannada: "Kannada", kanada: "Kannada",
+  bengali: "Bengali", bangla: "Bengali", marathi: "Marathi", tamil: "Tamil", malayalam: "Malayalam", odia: "Odia", oriya: "Odia", punjabi: "Punjabi", panjabi: "Punjabi", urdu: "Urdu" };
+const SBZ_MED_RE = new RegExp("\\s(" + Object.keys(SBZ_MED).join("|") + ")\\s(medium|med|mdm)\\s");
 const SBZ_ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12 };
 const SBZ_SUBJ = [["social science", "Social Science"], ["sst", "Social Science"], ["s st", "Social Science"], ["samajik vigyan", "Social Science"], ["political science", "Political Science"], ["pol sci", "Political Science"], ["polity", "Political Science"],
   ["computer science", "Computer Science"], ["business studies", "Business Studies"], ["business study", "Business Studies"], ["general knowledge", "General Knowledge"], ["gk", "General Knowledge"],
@@ -4073,8 +4089,8 @@ function sbzParse(path) {
   const sts = sbStates(), cand = [...sts.map(x => [sbLbl(x).toLowerCase().replace(/&/g, "and").replace(/[_\-.+()\[\]{},/\\|]+/g, " ").replace(/\s+/g, " ").trim(), x]), ...Object.entries(al).filter(([, v]) => sts.includes(v))].sort((a, b) => b[0].length - a[0].length);
   for (const [k, v] of cand) { const re = new RegExp("\\s" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s"); if (re.test(t)) { r.s = v; cut(re); break; } }
   // medium
-  const md = t.match(/\s(hindi|english)\s(medium|med|mdm)\s/) || t.match(/\s(hm|em)\s/);
-  if (md) { r.m = /^(hindi|hm)$/.test(md[1]) ? "Hindi" : "English"; cut(new RegExp("\\s" + md[0].trim() + "\\s")); }
+  const md = t.match(SBZ_MED_RE) || t.match(/\s(hm|em)\s/);
+  if (md) { r.m = md[1] === "hm" ? "Hindi" : md[1] === "em" ? "English" : SBZ_MED[md[1]]; cut(new RegExp("\\s" + md[0].trim() + "\\s")); }
   // category
   const TY = [[/\s(model|sample|modal)\s(question\s)?(paper|set)s?\s|\smodel\s/, "Model Paper"], [/\s(pyq|pyqs|previous\syears?|prev\syears?|question\spapers?|board\spapers?|old\spapers?|purane\sprashn)\s/, SB_PYQ],
     [/\s(practice|mcqs?|worksheets?|abhyas)\s/, "Practice Questions"], [/\s(books?|answers?|solutions?|hal)\s/, "Book & Answers"], [/\s(notes?)\s/, "Notes"], [/\s(syllabus|pathyakram)\s/, "Syllabus"]];
@@ -4173,10 +4189,10 @@ function sbzDraw() {
         <td${w("State")}><select data-z="${i}|s"${dis}>${sbOpt(r.s)}</select></td>
         <td${w("Category")}><select data-z="${i}|t"${dis}>${opt(SB_T, r.t)}</select></td>
         <td${w("Class")}><select data-z="${i}|c"${dis}>${opt([1,2,3,4,5,6,7,8,9,10,11,12], r.c)}</select></td>
-        <td${w("Medium")}><select data-z="${i}|m"${dis}>${opt(["Hindi", "English"], r.m)}</select></td>
+        <td${w("Medium")}><select data-z="${i}|m"${dis}>${opt(SB_MED, r.m)}</select></td>
         <td${w("Subject") || w("Subject?")}>${r.typing ? `<input type="text" data-zt="${i}" value="${esc(r.sub)}" placeholder="Subject" maxlength="40" style="padding:5px 6px;font-size:.78rem;width:130px">` : `<select data-z="${i}|sub"${dis}>${opt(SB_SUBJ(r.c), r.sub)}<option value="__new">✏️ New subject…</option></select>`}${r.newSub ? `<div class="zn">+ new subject</div>` : ""}</td>
         <td${w("Year")}>${r.t === SB_PYQ ? `<select data-z="${i}|y"${dis}>${opt(sbYears(), r.y)}</select>` : "—"}</td>
-        <td${w("Set")}>${r.t === SB_PYQ ? `<input type="number" min="1" max="20" data-z="${i}|set" value="${r.set}"${dis} aria-label="Set">` : sbKind(r.t) === "chapters" ? `<input type="number" min="1" max="80" data-z="${i}|ch" value="${r.ch}"${dis} aria-label="Chapter number" title="${esc(r.chn)}">` : "—"}</td>
+        <td${w("Set")}>${r.t === SB_PYQ ? `<input type="number" min="1" max="20" data-z="${i}|set" value="${r.set}"${dis} aria-label="Set">` : sbKind(r.t) === "chapters" ? `<input type="number" min="1" max="80" data-z="${i}|ch" value="${r.ch}"${dis} aria-label="Chapter number" title="${esc(r.chn)}">` : sbKind(r.t) === "book" ? `<input type="number" min="0" max="80" data-z="${i}|ch" value="${r.ch || 0}"${dis} aria-label="Chapter number (0 = whole book)" title="0 = poori book (merged) · 1, 2, 3… = chapter${r.chn ? " · " + esc(r.chn) : ""}">` : "—"}</td>
         <td class="zs">${r.st === "ok" ? "✅" : r.st === "bad" ? `❌ ${esc(r.err || "")}` : r.st === "up" ? `⏳ ${r.pc || 0}%` : sbzBad(r).length ? `<span class="pill bad" title="Missing: ${esc(sbzBad(r).join(", "))} — will be skipped">❌ Unmatched · ${esc(sbzBad(r).join(", "))}</span>` : r.miss.length ? `<span class="pill warn" title="Not in file name: ${esc(r.miss.join(", "))}">check</span>` : `<span class="pill ok">✓</span>`}</td></tr>`; }).join("")}</tbody></table>`
       : `<div class="empty" style="padding:18px">Choose a ZIP or files to begin.</div>`}</div>
     ${rows.length ? `<div class="row" style="margin-top:14px"><button class="btn pri" id="sbzGo" ${SBZ.busy || !on.length ? "disabled" : ""}>⬆ ${SBZ.busy ? "Uploading…" : `Upload ${on.length} file(s)`}</button><span class="note">Existing files in the same slot are replaced.</span></div>` : ""}`;
@@ -4194,7 +4210,8 @@ function sbzDraw() {
   $$("#sbZ [data-z]").forEach(el => el.onchange = () => {
     if (el.value === "__new") { rows[+el.dataset.z.split("|")[0]].typing = true; return sbzDraw(); }
     const [i, f] = el.dataset.z.split("|"), r = rows[+i], v = el.value, badBefore = sbzBad(r).length > 0;
-    r[f] = ["c", "y", "set", "ch"].includes(f) ? Math.max(1, +v || 1) : v;
+    r[f] = f === "ch" && sbKind(r.t) === "book" ? Math.max(0, +v || 0) : ["c", "y", "set", "ch"].includes(f) ? Math.max(1, +v || 1) : v;
+    if (f === "ch" && r.ch && !r.chn) r.chn = r.file;
     r.miss = r.miss.filter(x => x !== ({ s: "State", t: "Category", c: "Class", m: "Medium", sub: "Subject", y: "Year", set: "Set" })[f] && !(f === "sub" && x === "Subject?"));
     if (f === "sub") r.newSub = false;
     if (f === "c" && !SB_SUBJ(r.c).includes(r.sub)) { if (r.newSub) sbAddSubj(r.c, r.sub); else { r.sub = SB_SUBJ(r.c)[0]; r.miss.push("Subject"); } }
@@ -4216,11 +4233,13 @@ async function sbzFlush(key) {
   while (q.rows.length) {
     const batch = q.rows.splice(0), kind = sbKind(batch[0].r.t), rec = sbNorm(SB[key], kind);
     batch.forEach(({ r }) => {
-      if (kind === "one") { rec[r.fmt] = r.id; if (r.fmt === "pdf" || !rec.name) rec.name = r.file.slice(0, 160); }
+      if (kind === "book" && !r.ch) { rec[r.fmt] = r.id; if (r.fmt === "pdf" || !rec.name) rec.name = r.file.slice(0, 160); }
+      else if (kind === "one") { rec[r.fmt] = r.id; if (r.fmt === "pdf" || !rec.name) rec.name = r.file.slice(0, 160); }
       else if (kind === "sets") { while (rec.sets.length < r.set) rec.sets.push({}); rec.sets[r.set - 1][r.fmt] = r.id; }
       else { while (rec.chapters.length < r.ch) rec.chapters.push({ name: "" }); const c = rec.chapters[r.ch - 1]; c[r.fmt] = r.id; if (!String(c.name || "").trim()) c.name = (r.chn || "Chapter " + r.ch).slice(0, 120); }
     });
-    if (kind === "chapters") rec.chapters.forEach((c, i) => { if (!String(c.name || "").trim()) c.name = "Chapter " + (i + 1); });
+    if (kind === "chapters" || kind === "book") rec.chapters.forEach((c, i) => { if (!String(c.name || "").trim()) c.name = "Chapter " + (i + 1); });
+    if (kind === "book" && !rec.chapters.length) delete rec.chapters;
     let res = await call("adminSbSave", { key, rec });
     if (!res.ok) res = await call("adminSbSave", { key, rec });
     if (res.ok) { SB[key] = res.rec || rec; batch.forEach(({ r }) => r.st = "ok"); }
@@ -4301,7 +4320,8 @@ function sbNoteDraw() { const n = $("#sbNote"), saved = !!SB[sbKey()]; if (n) n.
 async function sbPut(key, k, rec, quiet) {
   const here = () => $("#sbEd") && sbKey() === key;
   const typing = () => { const a = document.activeElement; return a && a.closest && a.closest("#sbEd") && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
-  const empty = k === "one" ? !sbHas(rec) : !(rec.sets || rec.chapters).length;
+  if (k === "book" && rec.chapters && !rec.chapters.length) delete rec.chapters;   // sirf poori book → purana "one" jaisa record
+  const empty = k === "one" ? !sbHas(rec) : k === "book" ? !sbHas(rec) && !(rec.chapters || []).length : !(rec.sets || rec.chapters).length;
   if (empty) {
     if (SB[key]) { const r = await call("adminSbDelete", { key }); if (!r.ok) return toast(r.error, true); delete SB[key]; if ($("#sbList")) sbList(); }
     return;
