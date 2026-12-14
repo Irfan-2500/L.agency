@@ -209,7 +209,7 @@ const STATES=(()=>{try{const st=(JSON.parse(localStorage.getItem("la_data")||"nu
  const c=GRP?GCAT:L.find(x=>x.k==="states"),l=c?(c.it.length?c.it.map(x=>catnavSplit(x)[0]).filter(Boolean).map(x=>GRP?GRP+" › "+x:x):GRP?[GRP+" › "+GRP]:[]):[];
  const q=QS0;if(q&&!l.includes(q))l.push(q);return l.length?l:STATES0;}catch(e){return QS0?[QS0]:STATES0;}})();
 const IC={"Bihar":"🛕","UP":"🕌","Andhra Pradesh":"🌶️","Chhattisgarh":"🌳","West Bengal":"🐅","Gujarat":"🦁","Karnataka":"🐘","Kerala":"🌴","Madhya Pradesh":"🐆","Haryana":"🌾","Maharashtra":"🏛️","Punjab":"🌻","Rajasthan":"🐪","Tamilnadu":"🐚","Jharkhand":"⛏️","Telangana":"🏰","CISCE":"🎓","NIOS":"📚","Odisha":"☸️","Assam":"🍵","Jammu & Kashmir":"🏔️"};
-const TYPES=[["Syllabus","📋"],["Previous Year Questions","🗂️"],["Model Paper","📝"],["Notes","🗒️"],["Practice Questions","✍️"],["Book & Answers","📖"]];
+const TYPES=[["Syllabus","📋"],["Previous Year Questions","🗂️"],["Model Paper","📝"],["Notes","🗒️"],["Solutions","✅"],["Important Questions","⭐"],["Practice Questions","✍️"],["Book & Answers","📖"]];
 const SI={"English":["🔤","#2563eb"],"Hindi":["🅷","#dc2626"],"Sanskrit":["🕉️","#b45309"],"Maths":["➗","#7c3aed"],"EVS":["🌱","#16a34a"],"Computer":["💻","#0891b2"],"General Knowledge":["🌍","#0d9488"],
  "Science":["🔬","#0ea5e9"],"Social Science":["🏛️","#a16207"],"Physics":["⚛️","#4f46e5"],"Chemistry":["⚗️","#db2777"],"Biology":["🧬","#16a34a"],"Accountancy":["🧾","#475569"],
  "Business Studies":["💼","#9333ea"],"Economics":["📈","#059669"],"History":["🏺","#b45309"],"Political Science":["⚖️","#be123c"],"Geography":["🗺️","#0d9488"],"Computer Science":["💻","#0891b2"]};
@@ -220,7 +220,7 @@ const SUBJ=c=>c<=5?["English","Hindi","Maths","EVS","Computer","General Knowledg
 /* Pichhle 10 saal (board exam March me hota hai) */
 const _d=new Date(),LAST=_d.getMonth()>=2?_d.getFullYear():_d.getFullYear()-1,YEARS=Array.from({length:10},(_,i)=>LAST-i);
 const MP="Model Paper",MPY=_d.getMonth()>=2?_d.getFullYear()+1:_d.getFullYear();   /* agla board exam ka saal */
-const BOOK="Book & Answers",PYQ="Previous Year Questions",CPYQ="Chapter-wise PYQ",CHT=["Notes"];   /* in tabs me subject dabane par chapters ki list */
+const BOOK="Book & Answers",PYQ="Previous Year Questions",CPYQ="Chapter-wise PYQ",CHT=["Notes","Solutions","Important Questions"];   /* in tabs me subject dabane par chapters ki list */
 const NEWTAB=window.self===window.top?' target="_blank" rel="noopener"':"";
 const FMT=[["PDF","gP","PDF"],["Word","gW","W"],["PPT","gT","P"]];
 const qs=new URLSearchParams(location.search);
@@ -310,7 +310,7 @@ function render(){
  $("list").classList.toggle("mp",s.t===MP);
  $("list").innerHTML=subs.length?subs.map((x,i)=>{const [e,c]=SI[x]||["📘","#f97316"];
   if(chT){const n=(((window.STATE_FILES||{})[[s.st,chT,s.c,s.m,x].join("|")]||{}).chapters||[]).length;
-   return `<a class="it ch" style="--sc:${c};animation-delay:${i*35}ms" href="chapters.html?${new URLSearchParams({s:s.st,t:chT,c:s.c,m:s.m,sub:x})}" data-ui="state_chapters"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b><small>${n?n+" chapters":chT===CPYQ?"Chapter wise PYQ":"Chapter wise notes"}</small></div><span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></a>`;}
+   return `<a class="it ch" style="--sc:${c};animation-delay:${i*35}ms" href="chapters.html?${new URLSearchParams({s:s.st,t:chT,c:s.c,m:s.m,sub:x})}" data-ui="state_chapters"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b><small>${n?n+" chapters":({[CPYQ]:"Chapter wise PYQ","Solutions":"Chapter wise solutions","Important Questions":"Chapter wise important questions"})[chT]||"Chapter wise notes"}</small></div><span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></a>`;}
   if(s.t===MP)return `<div class="it mp" style="--sc:${c};animation-delay:${i*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b>${esc(x)}</b><small><span class="yb">${MPY}</span>Model Paper<span class="md">· ${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} ${MPY} Model Paper — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;
   if(s.t===PYQ)return `<div class="it py" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b></div><div class="yrs">${YEARS.map(y=>`<a class="yr" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x,y})}" data-ui="state_pyq_year">${y}</a>`).join("")}</div></div>`;
   const nb=s.t===BOOK?((((window.STATE_FILES||{})[[s.st,s.t,s.c,s.m,x].join("|")]||{}).chapters)||[]).length:0;   /* Book & Answers: poori book + chapter-wise list */
