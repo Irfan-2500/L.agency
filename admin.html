@@ -3881,7 +3881,7 @@ const sbStates = () => {
   const st = (MENU_L || []).find(c => c.k === "states"), l = st ? st.it.map(x => catnavSplit(x)[0]) : []; return l.length ? l : SB_ST; };
 const sbOpt = v => sbStates().map(x => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(sbLbl(x))}</option>`).join("");
 const sbInGrp = k => { const s0 = k.split("|")[0], g = sbGrp(); return g ? s0.startsWith(g.n + " › ") : !s0.includes(" › "); };
-const SB_T = ["Syllabus", "Previous Year Questions", "Chapter-wise PYQ", "Model Paper", "Notes", "Practice Questions", "Book & Answers"];
+const SB_T = ["Syllabus", "Previous Year Questions", "Chapter-wise PYQ", "Model Paper", "Notes", "Solutions", "Important Questions", "Practice Questions", "Book & Answers"];
 const SB_SUBJ0 = c => c <= 5 ? ["English","Hindi","Maths","EVS","Computer","General Knowledge"]
   : c <= 8 ? ["English","Hindi","Sanskrit","Maths","Science","Social Science","Computer"]
   : c <= 10 ? ["English","Hindi","Sanskrit","Maths","Science","Social Science"]
@@ -3894,7 +3894,7 @@ const SB_SUBJ = c => { const base = SB_SUBJ0(c), ex = new Set(SB_CUST[c] || []);
 const sbAddSubj = (c, x) => { (SB_CUST[c] = SB_CUST[c] || new Set()).add(x); };
 const SB_ALL = "Poori Class";   // poori class ki ek file (sab subjects) — jaise Bihar Class 10 Syllabus
 const SB_DIRECT = "Seedha file";   // menu item ki ek seedhi file (Date Sheet, Syllabus…) — class / subject nahi
-const SB_PYQ = "Previous Year Questions", SB_CPYQ = "Chapter-wise PYQ", SB_CHT = ["Notes", SB_CPYQ];
+const SB_PYQ = "Previous Year Questions", SB_CPYQ = "Chapter-wise PYQ", SB_CHT = ["Notes", "Solutions", "Important Questions", SB_CPYQ];   // chapter-wise: { name, chapters:[{name,pdf}] }
 const SB_BOOK = "Book & Answers";   // poori book ki merged file + neeche chapter-wise list: { pdf, name, chapters:[{name,pdf}] }
 /* Medium: Hindi / English + regional. Data key ka format wahi: State|Category|Class|Medium|Subject */
 const SB_MED = ["Hindi", "English", "Telugu", "Assamese", "Gujarati", "Kannada", "Bengali", "Marathi", "Tamil", "Malayalam", "Odia", "Punjabi", "Urdu"];
@@ -4093,7 +4093,7 @@ function sbzParse(path) {
   if (md) { r.m = md[1] === "hm" ? "Hindi" : md[1] === "em" ? "English" : SBZ_MED[md[1]]; cut(new RegExp("\\s" + md[0].trim() + "\\s")); }
   // category
   const TY = [[/\s(model|sample|modal)\s(question\s)?(paper|set)s?\s|\smodel\s/, "Model Paper"], [/\s(pyq|pyqs|previous\syears?|prev\syears?|question\spapers?|board\spapers?|old\spapers?|purane\sprashn)\s/, SB_PYQ],
-    [/\s(practice|mcqs?|worksheets?|abhyas)\s/, "Practice Questions"], [/\s(books?|answers?|solutions?|hal)\s/, "Book & Answers"], [/\s(notes?)\s/, "Notes"], [/\s(syllabus|pathyakram)\s/, "Syllabus"]];
+    [/\s(important|imp|objective|vvi|mahatvapurn)\s(questions?|ques|qns?|prashn)\s|\s(objectives?|vvi)\s/, "Important Questions"], [/\s(practice|mcqs?|worksheets?|abhyas)\s/, "Practice Questions"], [/\s(textbook\s)?(solutions?|hal)\s/, "Solutions"], [/\s(books?|answers?)\s/, "Book & Answers"], [/\s(notes?)\s/, "Notes"], [/\s(syllabus|pathyakram)\s/, "Syllabus"]];
   const cw = /\s(chapter\s?wise|chapterwise|ch\s?wise|adhyay\s?wise)\s/;
   for (const [re, v] of TY) if (has(re) && SB_T.includes(v)) { r.t = v; cut(re); break; }
   if (has(cw)) { cut(cw); if (!r.t || r.t === SB_PYQ) r.t = "Chapter-wise PYQ"; }
