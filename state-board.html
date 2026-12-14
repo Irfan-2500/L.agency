@@ -71,6 +71,8 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
 .seg button{flex:none;white-space:nowrap}
 .chl{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:800;color:#2563eb;background:color-mix(in srgb,#2563eb 11%,transparent);border:1px solid color-mix(in srgb,#2563eb 28%,transparent)}
+.it.off{opacity:.48;filter:grayscale(.7)}.it.off:hover{opacity:.8}
+.msw{color:#c2410c;font-weight:700}
 .chl:hover{background:color-mix(in srgb,#2563eb 18%,transparent)}
 @media (max-width:640px){.it .nm .chl{display:inline-flex}}
 .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
@@ -273,7 +275,15 @@ function renderClassFile(){
  return true;
 }
 const SEO_PG={"Bihar|Syllabus|10":"/bihar-board-class-10-syllabus.html","Bihar|Syllabus|12":"/bihar-board-class-12-syllabus.html"};
+/* file sach me upload hui hai? (PDF / Word / PPT, ya sets / chapters) */
+const hasF=r=>!!r&&(["pdf","word","ppt"].some(f=>r[f])||(r.sets||[]).length>0||(r.chapters||[]).length>0);
+const tabTs=()=>s.t===PYQ?[PYQ,CPYQ]:[s.t];
+const medHas=m=>{const F=window.STATE_FILES||{},T=tabTs();return Object.keys(F).some(q=>{const p=q.split("|");return p[0]===s.st&&T.includes(p[1])&&+p[2]===s.c&&p[3]===m&&hasF(F[q]);});};
 function render(){
+ /* chune hue medium me is state + class + category ki koi file nahi → us medium par jao jisme files hain (pehle English, phir baaki).
+    User ne khud medium dabaya ho to wahi rehne do, jab tak state / class / category na badle */
+ let autoFrom="";
+ if(!GRP&&!s.mLock&&!medHas(s.m)){const alt=["English"].concat(SB_MEDIUMS.filter(m=>m!=="English")).find(m=>m!==s.m&&medHas(m));if(alt){autoFrom=s.m;s.m=alt;}}
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===s.t));
  document.querySelectorAll(".cl").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===s.c));
  /* Medium: Hindi / English hamesha; regional (Tamil, Bengali…) tabhi jab is state me uski file ho */
@@ -284,7 +294,11 @@ function render(){
  $("ttl").textContent=sbLabel(s.st);
  document.querySelector(".hic").textContent=GRP?(GCAT&&GCAT.e)||"📁":IC[s.st]||"🗺️";
  const base=SUBJ(s.c),ext=[...new Set(Object.keys(window.STATE_FILES||{}).map(q=>q.split("|")).filter(p=>p[0]===s.st&&(p[1]===s.t||(s.t===PYQ&&p[1]===CPYQ))&&+p[2]===s.c&&p[3]===s.m&&p[4]&&p[4]!=="-"&&p[4]!=="Poori Class"&&!base.includes(p[4])).map(p=>p[4]))].sort();   /* admin ne joda naya subject (Home Science…) */
- const all=base.concat(ext),k=s.q.trim().toLowerCase(),subs=all.filter(x=>!k||x.toLowerCase().includes(k));
+ const all=base.concat(ext),k=s.q.trim().toLowerCase(),subs0=all.filter(x=>!k||x.toLowerCase().includes(k));
+ /* jin subjects ki file upload ho chuki hai woh upar, khaali (bina file) neeche halke */
+ const chT0=s.t===PYQ&&s.pm==="ch"?CPYQ:CHT.includes(s.t)?s.t:"",subT=chT0||s.t,SF=window.STATE_FILES||{};
+ const subHas=x=>Object.keys(SF).some(q=>{const p=q.split("|");return p[0]===s.st&&p[1]===subT&&+p[2]===s.c&&p[3]===s.m&&p[4]===x&&hasF(SF[q]);});
+ const HAS=new Set(subs0.filter(subHas)),subs=subs0.filter(x=>HAS.has(x)).concat(subs0.filter(x=>!HAS.has(x)));
  /* PYQ tab: Year-wise / Chapter-wise switch */
  let pmEl=$("pm");if(!pmEl){pmEl=document.createElement("div");pmEl.id="pm";pmEl.className="pm";pmEl.setAttribute("role","group");pmEl.setAttribute("aria-label","PYQ dekhne ka tareeka");$("list").before(pmEl);
   pmEl.onclick=e=>{const b=e.target.closest("button");if(b){s.pm=b.dataset.v;render();}};}
@@ -292,7 +306,7 @@ function render(){
  pmEl.innerHTML=[["year","📅 Year-wise"],["ch","📑 Chapter-wise"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${s.pm===v}">${l}</button>`).join("");
  const chT=s.t===PYQ&&s.pm==="ch"?CPYQ:CHT.includes(s.t)?s.t:"";
  document.querySelector(".legend").style.visibility=(s.t===PYQ||chT)?"hidden":"";
- $("cnt").innerHTML=`<b>${subs.length}</b> ${s.t===MP?"model papers":"subjects"} · Class ${s.c}`;
+ $("cnt").innerHTML=`<b>${subs.length}</b> ${s.t===MP?"model papers":"subjects"} · Class ${s.c}${HAS.size&&HAS.size<subs.length?` · <b>${HAS.size}</b> me files`:""}${autoFrom?` · <span class="msw">${esc(sbMedLabel(autoFrom))} me abhi file nahi, ${esc(sbMedLabel(s.m))} Medium dikha rahe hain</span>`:""}`;
  $("list").classList.toggle("mp",s.t===MP);
  $("list").innerHTML=subs.length?subs.map((x,i)=>{const [e,c]=SI[x]||["📘","#f97316"];
   if(chT){const n=(((window.STATE_FILES||{})[[s.st,chT,s.c,s.m,x].join("|")]||{}).chapters||[]).length;
@@ -302,6 +316,7 @@ function render(){
   const nb=s.t===BOOK?((((window.STATE_FILES||{})[[s.st,s.t,s.c,s.m,x].join("|")]||{}).chapters)||[]).length:0;   /* Book & Answers: poori book + chapter-wise list */
   return `<div class="it" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b>${nb?`<a class="chl" href="chapters.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x})}" data-ui="state_book_chapters">📑 ${nb} chapters →</a>`:""}</div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`}).join("")
   :`<div class="none">"${esc(s.q)}" naam ka subject nahi mila.</div>`;
+ if(subs.length)[...$("list").children].forEach((el,i)=>el.classList.toggle("off",HAS.size>0&&!HAS.has(subs[i])));
  /* Model Paper: jo files upload hain, unke title (file ka naam) se ek list — ek line = ek paper */
  if(s.t===MP){const F=window.STATE_FILES||{},FK={PDF:"pdf",Word:"word",PPT:"ppt"},nat=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
   const up=Object.keys(F).map(q=>[q,q.split("|")]).filter(([q,p])=>p[0]===s.st&&p[1]===MP&&+p[2]===s.c&&p[3]===s.m&&p[4]&&p[4]!=="Poori Class"&&FMT.some(f=>(F[q]||{})[FK[f[0]]]))
@@ -317,10 +332,10 @@ function render(){
  else if(renderClassFile())document.title=`${sbLabel(s.st)} Class ${s.c} ${s.t} — PPT Store`;
  history.replaceState(null,"","?"+new URLSearchParams(Object.assign({s:s.st,t:s.t,c:s.c,m:s.m},s.t===PYQ&&s.pm==="ch"?{pm:"ch"}:{})));
 }
-$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){s.t=b.dataset.v;render();}};
-$("cls").onclick=e=>{const b=e.target.closest(".cl");if(b){s.c=+b.dataset.v;render();}};
-$("med").onclick=e=>{const b=e.target.closest("button");if(b){s.m=b.dataset.v;render();}};
-$("stSel").onchange=e=>{s.st=e.target.value;render();};
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){s.t=b.dataset.v;s.mLock=false;render();}};
+$("cls").onclick=e=>{const b=e.target.closest(".cl");if(b){s.c=+b.dataset.v;s.mLock=false;render();}};
+$("med").onclick=e=>{const b=e.target.closest("button");if(b){s.m=b.dataset.v;s.mLock=true;render();}};
+$("stSel").onchange=e=>{s.st=e.target.value;s.mLock=false;render();};
 $("q").oninput=e=>{s.q=e.target.value;render();};
 $("list").addEventListener("click",e=>{if(e.target.closest("a"))return;const r=e.target.closest(".it.mp"),f=r&&r.querySelector("a.f");if(f)f.click();});   /* Model Paper: poori line par click = PDF */
 document.addEventListener("sbdata",render);
