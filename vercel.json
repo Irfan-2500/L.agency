@@ -74,6 +74,15 @@
       ]
     },
     {
+      "source": "/(papers|chapters).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/track.html",
       "headers": [
         {
