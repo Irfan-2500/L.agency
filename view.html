@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <script>
 (function(){var m="system";var w=/(?:^|;)la_theme=(\w+)/.exec(window.name);if(w)m=w[1];else try{m=localStorage.getItem("la_theme")||"system"}catch(e){}
-var l=m==="light"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);
+var l=true;m="light";/* website hamesha light */
 document.documentElement.classList.toggle("light",l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,6 +107,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  .btn{padding:0 10px}.btn span{display:none}.dlb{width:44px;padding:0;justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="/css/clean.css">
 </head>
 <body>
 <header class="bar">

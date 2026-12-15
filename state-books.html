@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/uploads/brand/icon-96.png">
 <script>
 (function(){var m="system";var w=/(?:^|;)la_theme=(\w+)/.exec(window.name);if(w)m=w[1];else try{m=localStorage.getItem("la_theme")||"system"}catch(e){}
-var l=m==="light"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);
+var l=true;m="light";/* website hamesha light */
 document.documentElement.classList.toggle("light",l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,6 +76,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 }
 @media (prefers-reduced-motion:reduce){.st{animation:none}}
 </style>
+<link rel="stylesheet" href="/css/clean.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

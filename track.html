@@ -9,7 +9,7 @@
 <script>
 /* Theme: homepage wali setting yahan bhi lagti hai */
 (function(){var m="system";var w=/(?:^|;)la_theme=(\w+)/.exec(window.name);if(w)m=w[1];else try{m=localStorage.getItem("la_theme")||"system"}catch(e){}
-var l=m==="light"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);
+var l=true;m="light";/* website hamesha light */
 var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("data-mode",m);})();
 </script>
 <meta name="description" content="Apne custom PPT order ka status dekhein: order number aur mobile number daalein." />
@@ -231,6 +231,7 @@ html.light .rd-h .pill{color:#a16207}
 .theme-sw{display:none!important}
 </style>
 <script src="js/protect.js"></script>
+<link rel="stylesheet" href="/css/clean.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -645,7 +646,7 @@ function bellUi(){ const b = $("#bell"); if (!b) return; const on = canNotify() 
 <script>/* Theme switch: homepage wali choice (la_theme) har page par same */
 (function(){
   const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: light)");
-  const apply = m => { root.classList.toggle("light", m === "light" || (m === "system" && mq.matches)); root.setAttribute("data-mode", m);
+  const apply = m => { root.classList.add("light"); m = "light"; root.setAttribute("data-mode", m);
     document.querySelectorAll(".theme-sw button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === m))); };
   apply(root.getAttribute("data-mode") || "system");
   document.querySelectorAll(".theme-sw button").forEach(b => b.onclick = () => { try { localStorage.setItem("la_theme", b.dataset.mode); } catch(e) {} window.name = "la_theme=" + b.dataset.mode; apply(b.dataset.mode); });

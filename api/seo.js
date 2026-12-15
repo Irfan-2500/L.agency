@@ -105,13 +105,14 @@ function page({ url, title, desc, h1, sub, body, ld = [], image, noindex }) {
 <meta name="description" content="${E(desc)}">
 <link rel="canonical" href="${E(canon)}">
 <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PPT Store"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="${E(title)}"><meta property="og:description" content="${E(desc)}"><meta property="og:url" content="${E(canon)}">
 <meta property="og:image" content="${E(image || SITE + "/uploads/brand/og-image.jpg")}"><meta name="twitter:card" content="summary_large_image">
 ${lds}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/uploads/brand/icon-192.png"><link rel="apple-touch-icon" href="/uploads/brand/apple-touch-icon.png">
-<script>(function(){var m="system";try{m=localStorage.getItem("la_theme")||"system"}catch(e){}var l=m==="light"||(m==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.classList.toggle("light",l);})();</script>
+<script>(function(){var m="system";try{m=localStorage.getItem("la_theme")||"system"}catch(e){}var l=true;document.documentElement.classList.toggle("light",l);})();</script>
+<link rel="stylesheet" href="/css/clean.css">
 <style>
 :root{--bg:#07080c;--card:#0f121b;--line:rgba(255,255,255,.12);--text:#f4f5fb;--muted:#9aa1b8;--accent:#c084fc;--grad:linear-gradient(90deg,#8b2cff,#06b6d4)}
 html.light{--bg:#f7f7fb;--card:#fff;--line:rgba(0,0,0,.1);--text:#14151c;--muted:#5b6070;--accent:#7c3aed}

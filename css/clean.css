@@ -1,0 +1,124 @@
+/* =====================================================================
+   CLEAN LIGHT THEME — poori website ke liye ek saaf, halka look
+   Har public page ke <head> ke end mein load hota hai, isliye yeh
+   page ke apne styles ke upar chalta hai. Colors yahin se badlein.
+   ===================================================================== */
+html.light:root{
+  color-scheme:light;
+  --bg:#f7f8fb; --bg2:#f1f3f8; --card:#ffffff; --card2:#f6f7fb;
+  --line:#e6e8ef; --line2:#d8dce6;
+  --text:#111827; --muted:#4b5563; --dim:#9ca3af;
+  --violet:#4f46e5; --cyan:#4f46e5; --pink:#4f46e5;
+  --brand:#4f46e5; --brand-soft:#eef2ff; --brand-dark:#4338ca;
+  --grad:linear-gradient(90deg,#4f46e5,#4f46e5);
+  --shadow:0 1px 2px rgba(17,24,39,.05),0 8px 24px -14px rgba(17,24,39,.18);
+  --rgb:linear-gradient(90deg,#d8dce6,#d8dce6);
+  --rgb-conic:conic-gradient(#d8dce6,#d8dce6);
+}
+html.light body{background:var(--bg)!important;color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ---------- Shor kam: chamak, glow, rainbow, mouse-glow band ---------- */
+html.light #glowCursor,html.light .glare{display:none!important}
+html.light #home.hero{background-image:none!important;background-color:transparent!important}
+html.light #home.hero::before,html.light #home.hero::after{display:none!important}
+html.light h1,html.light h2,html.light h3{text-shadow:none!important;animation:none!important}
+html.light .grad-text{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--brand)!important;-webkit-text-fill-color:currentColor!important;filter:none!important;animation:none!important}
+html.light .btn::after,html.light .btn-primary::after,html.light .btn-ready::after,
+html.light .nav-links a::after,html.light .nav-shop::after,html.light .nav-price::after{display:none!important;animation:none!important}
+html.light .btn,html.light .btn-ready,html.light .nav-links a,html.light .more-btn,html.light .pill-hot{animation:none!important}
+html.light .eyebrow{color:var(--brand)!important;background:var(--brand-soft);border-color:transparent!important}
+html.light .section-head h2::after{background:var(--brand)!important;width:40px!important;height:3px!important;opacity:.85}
+html.light ::selection{background:#c7d2fe;color:#111827}
+
+/* ---------- Header / Nav: saaf safed patti, simple links ---------- */
+html.light header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px)}
+html.light .nav-links a,html.light .more-btn{background:transparent!important;color:var(--muted)!important;border:1px solid transparent!important;box-shadow:none!important;filter:none!important;transform:none!important;font-weight:600}
+html.light .nav-links a svg,html.light .more-btn svg{color:currentColor!important}
+html.light .nav-links a:hover,html.light .more-btn:hover,html.light .nav-more.open .more-btn{color:var(--text)!important;background:var(--card2)!important}
+html.light .nav-links a.active{color:var(--brand)!important;background:var(--brand-soft)!important}
+html.light .nav-links a.nav-shop{color:#fff!important;background:var(--brand)!important}
+html.light .nav-links a.nav-shop:hover{background:var(--brand-dark)!important}
+html.light .nav-price .rs{background:var(--card2)!important;color:var(--text)}
+html.light .more-menu{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 12px 32px -12px rgba(17,24,39,.22)!important}
+
+/* ---------- Buttons: ek primary rang, baaki saaf outline ---------- */
+html.light .btn-primary{background:var(--brand)!important;color:#fff!important;border-color:var(--brand)!important;box-shadow:none!important;filter:none!important}
+html.light .btn-primary:hover{background:var(--brand-dark)!important;transform:none}
+html.light .btn-ghost{background:#fff!important;color:var(--text)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+html.light .btn-ghost:hover{border-color:var(--brand)!important;color:var(--brand)!important}
+html.light .btn-ready{background:#f59e0b!important;color:#1f1300!important;border:1px solid #f59e0b!important;box-shadow:none!important;filter:none!important}
+html.light .btn-ready:hover{background:#ea9407!important;transform:none}
+html.light .btn-wa{background:#fff!important;color:#15803d!important;border:1px solid #bbe5c8!important;box-shadow:none!important}
+html.light .hero-cta .hcta{box-shadow:none!important;filter:none!important}
+html.light .hero-cta .hcta .cta-ic{box-shadow:none!important}
+html.light .add-cart{box-shadow:none!important}
+
+/* ---------- Cards / boxes: safed, patla border, halka shadow ---------- */
+html.light .card,html.light .pcard,html.light .feat,html.light .sg-card,html.light .th-card,
+html.light .cf-box,html.light .m-box,html.light .ticket,html.light .faq-item,html.light details{
+  background:#fff!important;border-color:var(--line)!important;box-shadow:var(--shadow)!important}
+html.light .feat{background-image:none!important}
+html.light .feat::before,html.light .feat::after{display:none!important}
+html.light .card:hover,html.light .sg-card:hover,html.light .th-card:hover{border-color:var(--line2)!important;transform:translateY(-2px)}
+html.light .promo{background:#fff!important;box-shadow:var(--shadow)!important}
+html.light .pill,html.light .pill-hot{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--text)!important}
+html.light input,html.light select,html.light textarea{background:#fff!important;border-color:var(--line2)!important;color:var(--text)!important;box-shadow:none}
+html.light input:focus,html.light select:focus,html.light textarea:focus{border-color:var(--brand)!important;outline:3px solid rgba(79,70,229,.15)!important;outline-offset:0}
+
+/* Sections ka alag rang band — har jagah ek saaf background */
+html.light footer{background:#fff!important;border-top:1px solid var(--line)}
+html.light footer::before{display:none!important}
+
+/* ---------- Har device ke liye responsive basics ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+table{max-width:100%}
+.table-wrap,.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){
+  html.light .section{padding-top:56px;padding-bottom:56px}
+  input,select,textarea{font-size:16px!important} /* iPhone par zoom na ho */
+  .container{width:min(1180px,100% - 24px)!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Theme switch ki ab zaroorat nahi: website hamesha light rahegi */
+.theme-sw{display:none!important}
+
+/* ---------- Home page ke sections ---------- */
+html.light .th-sh .th-k12{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important}
+html.light .th-k12 small{background:var(--brand-soft)!important;color:var(--brand)!important;box-shadow:none!important}
+html.light .th-all{background:transparent!important;color:var(--brand)!important;border:1px solid #c7d2fe!important;box-shadow:none!important}
+html.light .th-all:hover{background:var(--brand-soft)!important}
+html.light .rd-buy{background:#f59e0b!important;color:#1f1300!important;box-shadow:none!important}
+html.light .rd-ed{background:#fff!important;color:var(--text)!important;border:1px solid var(--line2)!important}
+html.light .rd-dl{background:var(--brand)!important;color:#fff!important}
+html.light .cx{background:#fff!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important}
+html.light .cx::before,html.light .cx::after{display:none!important}
+
+/* ---------- Baaki pages: gradient buttons ko saaf solid rang ---------- */
+html.light .btn-gold{background:#f59e0b!important;color:#1f1300!important;box-shadow:none!important}
+html.light .btn-gold:hover{background:#ea9407!important}
+html.light button.submit,html.light #submitBtn{background:var(--brand)!important;color:#fff!important;box-shadow:none!important;filter:none!important}
+html.light .cats button.on{background:var(--brand)!important;color:#fff!important}
+html.light .acts .ed,html.light .bacts .ed{background:#fff!important;color:var(--text)!important;border:1px solid var(--line2)!important}
+html.light .wcard{background:var(--brand)!important}
+html.light .help a,html.light .none a,html.light .vw,html.light .btn.pri,html.light .bb .bn,html.light .cl[aria-pressed="true"]{background:#ea580c!important;box-shadow:none!important;transform:none!important}
+html.light .dlb{background:#16a34a!important;box-shadow:none!important}
+html.light .sold.fresh{box-shadow:none!important}
+
+/* ---------- Doosre pages ka top menu (js/nav.js) — Home jaisa saaf ---------- */
+html.light .gnav a,html.light .gnav .g-more>button{background:transparent!important;color:var(--muted)!important;border:1px solid transparent!important;box-shadow:none!important;filter:none!important;transform:none!important;outline:0!important}
+html.light .gnav a svg,html.light .gnav .g-more>button svg{color:currentColor!important}
+html.light .gnav a:hover,html.light .gnav .g-more>button:hover,html.light .gnav .g-more.open>button{color:var(--text)!important;background:var(--card2)!important}
+html.light .gnav a.g-on{color:var(--brand)!important;background:var(--brand-soft)!important}
+html.light .gnav a.g-shop{color:#fff!important;background:var(--brand)!important}
+html.light .gnav .g-rs{background:var(--card2)!important;color:var(--text)!important}
+html.light .gnav .g-menu{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 12px 32px -12px rgba(17,24,39,.22)!important}
+html.light .gnav .g-menu a{color:var(--text)!important}
+html.light .g-solo{background:#fff!important;color:var(--text)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+html.light .g-burger{background:#fff!important;border-color:var(--line2)!important}
+@media (max-width:900px){html.light .gnav{background:#fff!important;border-bottom:1px solid var(--line)!important;box-shadow:0 12px 24px -16px rgba(17,24,39,.25)!important}}
+
+/* Rainbow text ki jagah ek saaf brand rang */
+html.light .logo b span,html.light .rgb,html.light h1 .rd,html.light .ty h1 span,html.light .thanks h2 span,html.light .tk-id b,html.light .pay-items .tot b{
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--brand)!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
