@@ -8,12 +8,12 @@
   var ic = function (d, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
   var I_S = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', I_X = '<path d="M18 6 6 18M6 6l12 12"/>';
   var PAGES = [
-    ["Ready PPTs — kharidein aur download karein", "ready-ppts.html", "ppt shop buy download ready made store"],
+    ["Ready PPTs: buy and download", "ready-ppts.html", "ppt shop buy download ready made store"],
     ["PDF Study Notes", "ready-ppts.html?type=notes", "notes pdf study material hindi english"],
     ["Books (PDF)", "ready-ppts.html?type=books", "books kitab pdf ebook competitive exam"],
-    ["Custom PPT order — 1 ghante mein", "order.html", "custom order banwaye design 1 hour new ppt"],
+    ["Custom PPT order: ready in 1 hour", "order.html", "custom order banwaye design 1 hour new ppt"],
     ["AI PPT Maker", "ai-ppt.html", "ai ppt maker gemini auto generate topic"],
-    ["Theme Sample — saari PPT designs", "index.html#themes-all", "theme design sample dark light template"],
+    ["Theme Samples: all PPT designs", "index.html#themes-all", "theme design sample dark light template"],
     ["Pricing", "index.html#pricing", "price rate cost kitna paisa bulk offer"],
     ["My PPTs / My Account", "account.html", "login my ppts download dobara account profile otp"],
     ["Track Order", "track.html", "track order status custom order kahan hai"],
@@ -100,9 +100,9 @@
   var item = function (u, t, sub, thumb, em, qq) { return '<a class="ss-it" href="' + esc(u) + '"><i' + (thumb ? ' style="background-image:url(\'' + esc(String(thumb).replace(/['"\\()]/g, "")) + '\')"' : "") + ">" + (thumb ? "" : esc(em || "🔗")) + "</i><span><b>" + hl(t, qq) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span></a>"; };
   function draw() {
     var v = q.value.trim(), t = toks(v); sel = -1;
-    if (!t.length) { res.innerHTML = '<h6>Jaldi dhundhein</h6><div class="ss-hint">' + ["Class 10 Science", "Maths", "Hindi", "Notes", "Bihar Board", "Theme", "Track order"].map(function (x) { return '<button type="button">' + esc(x) + "</button>"; }).join("") + "</div>"; return; }
+    if (!t.length) { res.innerHTML = '<h6>Quick search</h6><div class="ss-hint">' + ["Class 10 Science", "Maths", "Hindi", "Notes", "Bihar Board", "Theme", "Track order"].map(function (x) { return '<button type="button">' + esc(x) + "</button>"; }).join("") + "</div>"; return; }
     var out = [], P = PPTS || [];
-    var group = function (name, list, all, more) { if (!list.length) return; out.push("<h6>" + esc(name) + " · " + all + "</h6>" + list.join("") + (more && all > list.length ? '<a class="ss-more" href="' + esc(more) + '">Saare ' + all + " dekhein →</a>" : "")); };
+    var group = function (name, list, all, more) { if (!list.length) return; out.push("<h6>" + esc(name) + " · " + all + "</h6>" + list.join("") + (more && all > list.length ? '<a class="ss-more" href="' + esc(more) + '">View all ' + all + " →</a>" : "")); };
     var mk = function (kindFn, u) { var m = P.filter(kindFn).filter(function (p) { return hit(hayOf([p.title, p.desc, p.subject, p.lang, p.cat, p.badge].concat(arr(p.level), arr(p.board), arr(p.tags))), t); });
       return [m.slice(0, 5).map(function (p) { return '<a class="ss-it" href="ready-ppts.html?' + (u ? "type=" + u + "&" : "") + "id=" + encodeURIComponent(p.id) + '"><i' + (p.thumb ? " style=\"background-image:url('" + esc(String(p.thumb).replace(/['"\\()]/g, "")) + "')\"" : "") + "></i><span><b>" + hl(p.title, v) + "</b><small>" + esc([p.subject, p.lang, p.slides ? p.slides + (u ? " pages" : " slides") : ""].filter(Boolean).join(" · ")) + "</small></span><em>" + inr(p.price) + "</em></a>"; }), m.length]; };
     var a = mk(function (p) { return !isNote(p) && !isBook(p); }, ""); group("Ready PPTs", a[0], a[1], "ready-ppts.html?q=" + encodeURIComponent(v));
@@ -114,7 +114,7 @@
     group("Books, Syllabus & Exams", cn.slice(0, 5).map(function (x) { return item(x.u, x.t, x.sub, "", x.e, v); }), cn.length);
     var pg = PAGES.filter(function (x) { return hit(hayOf([x[0], x[2]]), t); });
     group("Pages", pg.slice(0, 5).map(function (x) { return item(x[1], x[0], "", "", "📄", v); }), pg.length);
-    res.innerHTML = out.length ? out.join("") : '<div class="ss-none">"' + esc(v) + '" ke liye kuch nahi mila. Doosra shabd try karein — ya <a href="order.html" style="color:#a855f7">custom PPT order</a> karein.</div>' + (PPTS ? "" : '<div class="ss-none">PPT list aa rahi hai…</div>');
+    res.innerHTML = out.length ? out.join("") : '<div class="ss-none">No results for "' + esc(v) + '". Try another word, or <a href="order.html" style="color:#a855f7">order a custom PPT</a>.</div>' + (PPTS ? "" : '<div class="ss-none">Loading PPT list…</div>');
   }
   function open(v) {
     if (!box.parentNode) D.body.appendChild(box);

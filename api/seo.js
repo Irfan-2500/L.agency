@@ -68,6 +68,18 @@ const sbLink = (k, v) => {   // website ka asli page jahan file khulti hai
   const f = v && (v.pdf ? "PDF" : v.word ? "Word" : v.ppt ? "PPT" : "PDF");
   return "/view.html?" + qs({ ...base, f });
 };
+/* Saal-wise PYQ hub pages (Selfstudy jaisi "Class 10 Previous Year Question Papers" list):
+     /board/bihar/class-10-previous-year-question-papers            saare subject, saare saal
+     /board/bihar/class-10-science-previous-year-question-papers    ek subject, saare saal */
+const PYQ = "Previous Year Questions";
+const pyqHubUrl = (st, c, sub) => "/board/" + slug(st) + "/" + slug(["class", c, sub, "previous year question papers"].filter(Boolean).join(" "));
+const pyqKeys = (D, st, c, sub) => Object.keys(D.files).filter(k => { const x = sbParts(k); return x.st === st && x.t === PYQ && String(x.c) === String(c) && (!sub || slug(x.sub) === slug(sub)); });
+const byYear = (a, b) => (Number(sbParts(b).y) || 0) - (Number(sbParts(a).y) || 0);
+const yrRange = keys => { const y = keys.map(k => Number(sbParts(k).y)).filter(Boolean); return y.length ? (Math.min(...y) === Math.max(...y) ? String(y[0]) : Math.min(...y) + "–" + Math.max(...y)) : ""; };
+const faqLD = qa => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+const faqHTML = qa => `<h2>FAQs</h2>${qa.map(([q, a]) => `<details><summary>${E(q)}</summary><p class="txt">${E(a)}</p></details>`).join("")}`;
+const nSets = v => arr(v && v.sets).length;
+
 /* Menu item ki apni bani hui page ho to wahi khulti hai */
 const LEVEL_ALIAS = { Bihar: { 10: "Matric", 12: "Inter" }, UP: { 10: "High School", 12: "Intermediate" }, Jharkhand: { 10: "Matric", 12: "Inter" } };
 const BOARD_PAGES = { Bihar: [["/bihar-board-class-10-syllabus.html", "Class 10 Syllabus 2026-27"], ["/bihar-board-class-12-syllabus.html", "Class 12 Syllabus 2026-27"]] };
@@ -126,6 +138,8 @@ h2{font-size:1.15rem;margin:28px 0 10px}
 .price{font-size:1.6rem;font-weight:800}.price s{font-size:1rem;color:var(--muted);font-weight:400;margin-left:8px}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.facts span{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 p.txt{color:var(--muted);max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}summary{cursor:pointer;font-weight:600}
+table.yr{width:100%;border-collapse:collapse;font-size:.92rem}table.yr td,table.yr th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}table.yr th{background:var(--card)}table.yr .chips a{padding:4px 10px;font-size:.82rem}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 16px}
 @media(min-width:780px){.hero.two{grid-template-columns:1.1fr 1fr;align-items:start}}
 @media(max-width:600px){.btn{flex:1 1 100%}}
@@ -213,13 +227,15 @@ function boardPage(D, ss) {
   const keys = Object.keys(D.files).filter(k => sbParts(k).st === st).sort();
   const nm = ALIAS[st] || st + " Board", url = `/board/${ss}`;
   const types = [...new Set(keys.map(k => sbParts(k).t))];
-  const title = fit(`${nm} Books, Syllabus, PYQ & Notes`, " – Class 1 to 12");
+  const pyqCls = [...new Set(keys.filter(k => sbParts(k).t === PYQ).map(k => String(sbParts(k).c)))].sort((a, b) => b - a);
+  const title = fit(`${nm} Books, Syllabus, PYQ & Notes`, " – Free PDF");
   const desc = clip(`${nm} study material: syllabus, books & answers, previous year question papers (PYQ), model papers, practice questions and chapter-wise notes for Class 1 to 12, Hindi & English medium. PDF, Word & PPT.`, 158);
   const crumb = [["Home", "/"], ["State Boards", "/state-books.html"], [nm]];
   const groups = types.map(t => `<h2>${E(st)} Board ${E(t)}</h2><ul class="list">${keys.filter(k => sbParts(k).t === t).map(k => { const x = sbParts(k); return `<li><a href="${E(sbUrl(k))}"><b>${E(["Class " + x.c, x.sub, x.y].filter(Boolean).join(" · "))}</b><small>${E([x.m && x.m + " Medium", t].filter(Boolean).join(" · "))}</small></a></li>`; }).join("")}</ul>`).join("");
   const body = `${crumbs(crumb)}<h1>${E(nm)} — Books, Syllabus, PYQ &amp; Notes</h1>
 <p class="sub">Class 1 to 12 · Hindi &amp; English medium · PDF, Word &amp; PPT</p>
 <div class="btns"><a class="btn p" href="/state-board.html?${E(qs({ s: st }))}">Open ${E(st)} Board section</a>${BOARD_PAGES[st] ? BOARD_PAGES[st].map(([u, n]) => `<a class="btn" href="${E(u)}">${E(n)}</a>`).join("") : ""}</div>
+${pyqCls.length ? `<h2>Previous Year Question Papers (year-wise)</h2><div class="chips">${pyqCls.map(c => `<a href="${E(pyqHubUrl(st, c))}">${E((ALIAS[st] ? st + " Board" : st) + " Class " + c + " Previous Year Papers")}</a>`).join("")}</div>` : ""}
 ${groups || `<p class="txt">${E(nm)} files are being added. <a href="/order.html">Request a PPT</a> for any chapter.</p>`}
 <h2>Other boards</h2><div class="chips">${STATES.filter(x => x !== st).map(x => `<a href="/board/${slug(x)}">${E(ALIAS[x] || x)}</a>`).join("")}</div>`;
   return page({ url, title, desc, body, ld: [crumbLD(crumb.map(([n, u]) => [n, u || url]))], noindex: !keys.length });
@@ -227,27 +243,88 @@ ${groups || `<p class="txt">${E(nm)} files are being added. <a href="/order.html
 
 function boardFilePage(D, ss, fs) {
   const st = stateOf(ss); if (!st) return null;
+  const mh = /^class-(\d+)(?:-(.+))?-previous-year-question-papers$/.exec(fs);
+  if (mh) return pyqHubPage(D, st, ss, mh[1], mh[2]);
   const k = Object.keys(D.files).find(x => sbParts(x).st === st && sbUrl(x) === `/board/${ss}/${fs}`); if (!k) return null;
   const x = sbParts(k), v = D.files[k] || {}, nm = ALIAS[st] || st + " Board", url = sbUrl(k), t = sbTitle(k);
   const fmts = ["pdf", "word", "ppt"].filter(f => v[f]).map(f => f === "pdf" ? "PDF" : f === "word" ? "Word" : "PPT");
   const chapters = arr(v.chapters).map(c => c && c.name).filter(Boolean);
-  const isPYQ = x.t === "Previous Year Questions", lvl = LEVEL_ALIAS[st] && LEVEL_ALIAS[st][x.c];   // Bihar: Matric / Inter
-  const stN = ALIAS[st] ? st + " Board" : st, enM = /english/i.test(x.m || "") ? " English Medium" : "";
+  const isPYQ = x.t === PYQ, lvl = LEVEL_ALIAS[st] && LEVEL_ALIAS[st][x.c];   // Bihar: Matric / Inter
+  const stN = ALIAS[st] ? st + " Board" : st, enM = /english/i.test(x.m || "") ? " English Medium" : "", med = x.m ? x.m + " Medium" : "Hindi & English Medium";
+  const sets = nSets(v), cls = lvl ? `Class ${x.c} (${lvl})` : `Class ${x.c}`;
+  /* log aise hi search karte hain: "bihar board class 10 science question paper 2024 pdf" */
+  const h1 = isPYQ ? `${stN} Class ${x.c} ${x.sub} Question Paper ${x.y || ""} PDF`.replace(/\s+/g, " ").trim() + (x.m ? ` (${x.m} Medium)` : "") : t + " PDF";
   const title = isPYQ ? fit(`${stN} Class ${x.c} ${x.sub} Question Paper ${x.y || ""}`.trim() + enM, ` PDF${lvl ? " (" + lvl + " PYQ)" : " (PYQ)"}`)
-    : fit(t, ` – ${fmts.length ? fmts.join(", ") : "PDF"} Download`);
+    : fit(t, ` – ${fmts.length ? fmts.join(", ") : "PDF"} Free Download`);
   const desc = isPYQ
-    ? clip(`${nm} Class ${x.c}${lvl ? " (" + lvl + ")" : ""} ${x.sub} previous year question paper ${x.y || ""} PDF, ${x.m || "Hindi & English"} medium. ${v.sets ? arr(v.sets).length + " sets. " : ""}Real board exam paper (PYQ) for practice – view and download free on PPT Store.`, 158)
-    : clip(`${nm} Class ${x.c} ${x.sub} ${x.t}${x.y ? " " + x.y : ""} (${x.m || "Hindi & English"} medium). ${chapters.length ? chapters.length + " chapters: " + chapters.slice(0, 4).join(", ") + ". " : ""}${v.sets ? arr(v.sets).length + " sets. " : ""}View and download online.`, 158);
-  const crumb = [["Home", "/"], [nm, `/board/${ss}`], [t]];
-  const sibs = Object.keys(D.files).filter(o => o !== k && sbParts(o).st === st && sbParts(o).c === x.c).slice(0, 12);
-  const body = `${crumbs(crumb)}<h1>${E(t)}</h1>
-<div class="facts">${[nm, "Class " + x.c, x.sub, x.t, x.y, x.m && x.m + " Medium", ...fmts].filter(Boolean).map(s => `<span>${E(s)}</span>`).join("")}</div>
-<p class="txt">${E(nm)} Class ${E(x.c)} ${E(x.sub)} ${E(x.t)}${x.y ? " " + E(x.y) : ""}${x.m ? " in " + E(x.m) + " medium" : ""}. Open it online on PPT Store${fmts.length ? " in " + E(fmts.join(", ")) : ""}.</p>
-${isPYQ ? `<p class="txt">Ye ${E(st)} Board ${lvl ? E(lvl) + " (Class " + E(x.c) + ")" : "Class " + E(x.c)} ${E(x.sub)} ka ${x.y ? E(x.y) + " ka " : ""}asli board exam question paper hai. Pichhle saal ke paper solve karne se exam pattern, important questions aur marks distribution samajh aata hai.</p>` : ""}
+    ? clip(`Free download ${nm} ${cls} ${x.sub} question paper ${x.y || ""} PDF, ${x.m || "Hindi & English"} medium${sets ? ", " + sets + " sets" : ""}. Real board exam paper (PYQ) to practise exam pattern and important questions.`, 158)
+    : clip(`${nm} Class ${x.c} ${x.sub} ${x.t}${x.y ? " " + x.y : ""} PDF (${x.m || "Hindi & English"} medium). ${chapters.length ? chapters.length + " chapters: " + chapters.slice(0, 4).join(", ") + ". " : ""}${sets ? sets + " sets. " : ""}View and download free.`, 158);
+  const hub = isPYQ ? pyqHubUrl(st, x.c) : "", subHub = isPYQ ? pyqHubUrl(st, x.c, x.sub) : "";
+  const crumb = isPYQ ? [["Home", "/"], [nm, `/board/${ss}`], [`Class ${x.c} Previous Year Papers`, hub], [`${x.sub} ${x.y || ""}`.trim()]] : [["Home", "/"], [nm, `/board/${ss}`], [t]];
+  /* andar ke links: pehle isi subject ke baaki saal, phir isi saal ke baaki subject */
+  const sameSub = isPYQ ? pyqKeys(D, st, x.c, x.sub).filter(o => o !== k && sbParts(o).m === x.m).sort(byYear) : [];
+  const sameYr = isPYQ ? pyqKeys(D, st, x.c).filter(o => o !== k && sbParts(o).y === x.y && sbParts(o).m === x.m && slug(sbParts(o).sub) !== slug(x.sub)) : [];
+  const sibs = isPYQ ? [] : Object.keys(D.files).filter(o => o !== k && sbParts(o).st === st && sbParts(o).c === x.c).slice(0, 12);
+  const qa = isPYQ ? [
+    [`How can I download ${stN} Class ${x.c} ${x.sub} question paper ${x.y || ""} PDF?`, `Click "Open & Download" on this page. The ${x.sub} paper opens on PPT Store and you can view or download the PDF free, without signing up.`],
+    [`Is this the real ${stN} ${lvl || "Class " + x.c} ${x.sub} paper of ${x.y || "the board exam"}?`, `Yes, it is the original ${nm} ${cls} ${x.sub} board exam question paper${x.y ? " of " + x.y : ""}${sets ? ", with " + sets + " sets" : ""}, in ${med.toLowerCase()}.`],
+    [`Why should I solve ${stN} Class ${x.c} previous year papers?`, `Previous year papers show the exam pattern, the type of objective and subjective questions, marks per section and the topics that are asked again and again. Solve at least the last 5 years before the exam.`],
+    [`Where can I find other years and subjects?`, `See all ${nm} Class ${x.c} previous year question papers, subject-wise and year-wise, on the PPT Store Class ${x.c} papers page.`]
+  ] : [
+    [`How can I download ${t} PDF?`, `Click "Open & Download" on this page. It opens on PPT Store, where you can view and download it free.`],
+    [`Is it available in Hindi medium?`, x.m ? `This file is in ${x.m} medium. Other mediums, if available, are listed on the ${nm} page.` : `Files are available in Hindi and English medium where the board provides them.`]
+  ];
+  const yrChips = ks => `<div class="chips">${ks.map(o => { const y = sbParts(o); return `<a href="${E(sbUrl(o))}">${E(stN + " Class " + y.c + " " + y.sub + " " + (y.y || ""))}</a>`; }).join("")}</div>`;
+  const body = `${crumbs(crumb)}<h1>${E(h1)}</h1>
+<div class="facts">${[nm, cls, x.sub, isPYQ ? "Previous Year Paper (PYQ)" : x.t, x.y, med, sets ? sets + " sets" : "", ...fmts, "Free"].filter(Boolean).map(s => `<span>${E(s)}</span>`).join("")}</div>
+<div class="btns"><a class="btn p" href="${E(sbLink(k, v))}">Open &amp; Download PDF</a>${isPYQ ? `<a class="btn" href="${E(subHub)}">All ${E(x.sub)} papers (year-wise)</a>` : `<a class="btn" href="/board/${ss}">All ${E(nm)} files</a>`}</div>
+${isPYQ ? `<p class="txt">Download the ${E(nm)} ${E(cls)} ${E(x.sub)} question paper ${E(x.y || "")} in PDF, ${E(med.toLowerCase())}. This is the real board exam paper${sets ? " with " + sets + " sets" : ""}, free to view and download on PPT Store. Practise it like a mock test: set a timer for the full exam time, attempt the objective (MCQ) section first, then the short and long answer questions, and check which chapters carry the most marks.</p>
+<p class="txt">Solving previous year papers helps you understand the exam pattern, important questions and marks distribution. Try to solve papers from at least the last 5 years.</p>`
+  : `<p class="txt">${E(nm)} Class ${E(x.c)} ${E(x.sub)} ${E(x.t)}${x.y ? " " + E(x.y) : ""}${x.m ? " in " + E(x.m) + " medium" : ""}. View and download it free on PPT Store${fmts.length ? " in " + E(fmts.join(", ")) : ""}.</p>`}
 ${chapters.length ? `<h2>Chapters</h2><ol style="padding-left:20px;color:var(--muted)">${chapters.map(c => `<li>${E(c)}</li>`).join("")}</ol>` : ""}
-<div class="btns"><a class="btn p" href="${E(sbLink(k, v))}">Open &amp; Download</a><a class="btn" href="/board/${ss}">All ${E(nm)} files</a></div>
-${sibs.length ? `<h2>More ${E(st)} Board Class ${E(x.c)}</h2><ul class="list">${sibs.map(o => { const y = sbParts(o); return `<li><a href="${E(sbUrl(o))}"><b>${E([y.sub, y.t, y.y].filter(Boolean).join(" · "))}</b><small>${E(y.m ? y.m + " Medium" : "")}</small></a></li>`; }).join("")}</ul>` : ""}`;
-  return page({ url, title, desc, body, ld: [crumbLD(crumb.map(([n, u]) => [n, u || url])), { "@context": "https://schema.org", "@type": "LearningResource", name: t, url: SITE + url, educationalLevel: "Class " + x.c, inLanguage: /hindi/i.test(x.m) ? "hi" : "en", learningResourceType: x.t, about: x.sub, provider: { "@type": "Organization", name: "PPT Store", url: SITE } }] });
+${sameSub.length ? `<h2>${E(stN)} Class ${E(x.c)} ${E(x.sub)} question papers – other years</h2>${yrChips(sameSub)}` : ""}
+${sameYr.length ? `<h2>${E(stN)} Class ${E(x.c)} question papers ${E(x.y || "")} – other subjects</h2>${yrChips(sameYr)}` : ""}
+${isPYQ ? `<div class="btns"><a class="btn" href="${E(hub)}">All ${E(stN)} Class ${E(x.c)} previous year papers</a></div>` : ""}
+${sibs.length ? `<h2>More ${E(st)} Board Class ${E(x.c)}</h2><ul class="list">${sibs.map(o => { const y = sbParts(o); return `<li><a href="${E(sbUrl(o))}"><b>${E([y.sub, y.t, y.y].filter(Boolean).join(" · "))}</b><small>${E(y.m ? y.m + " Medium" : "")}</small></a></li>`; }).join("")}</ul>` : ""}
+${faqHTML(qa)}`;
+  return page({ url, title, desc, body, ld: [crumbLD(crumb.map(([n, u]) => [n, u || url])), { "@context": "https://schema.org", "@type": "LearningResource", name: h1, url: SITE + url, description: desc, educationalLevel: "Class " + x.c, inLanguage: /hindi/i.test(x.m) ? "hi" : "en", learningResourceType: isPYQ ? "Previous year question paper" : x.t, about: x.sub, isAccessibleForFree: true, ...(x.y ? { dateCreated: String(x.y) } : {}), educationalAlignment: { "@type": "AlignmentObject", alignmentType: "educationalLevel", educationalFramework: nm, targetName: "Class " + x.c }, provider: { "@type": "Organization", name: "PPT Store", url: SITE } }, faqLD(qa)] });
+}
+
+/* /board/<state>/class-10[-<subject>]-previous-year-question-papers : saal-wise sab papers ek jagah */
+function pyqHubPage(D, st, ss, c, subSlug) {
+  const all = pyqKeys(D, st, c);
+  const keys = subSlug ? all.filter(k => slug(sbParts(k).sub) === subSlug) : all;
+  if (!keys.length) return null;
+  const sub = subSlug ? sbParts(keys[0]).sub : "", nm = ALIAS[st] || st + " Board", stN = ALIAS[st] ? st + " Board" : st;
+  const lvl = LEVEL_ALIAS[st] && LEVEL_ALIAS[st][c], url = pyqHubUrl(st, c, sub), range = yrRange(keys);
+  const name = `${stN} Class ${c}${sub ? " " + sub : ""} Previous Year Question Papers`;
+  const title = (name + " PDF " + range).length <= 66 ? fit(name, ` PDF${range ? " " + range : ""}`) : fit(name, " PDF");
+  const subs = [...new Set(keys.map(k => sbParts(k).sub))].sort();
+  const desc = clip(`Free download ${nm} Class ${c}${lvl ? " (" + lvl + ")" : ""}${sub ? " " + sub : ""} previous year question papers PDF${range ? " " + range : ""}, year-wise${sub ? "" : " for " + subs.slice(0, 6).join(", ")}. Real board papers in Hindi & English medium.`, 158);
+  const crumb = [["Home", "/"], [nm, `/board/${ss}`], [`Class ${c} Previous Year Papers`, sub ? pyqHubUrl(st, c) : ""], ...(sub ? [[sub]] : [])];
+  const meds = [...new Set(keys.map(k => sbParts(k).m || ""))];
+  const rows = subs.map(s => { const ks = keys.filter(k => sbParts(k).sub === s).sort(byYear);
+    return `<tr><th>${sub ? E(s) : `<a href="${E(pyqHubUrl(st, c, s))}">${E(s)}</a>`}</th><td><div class="chips">${ks.map(k => { const y = sbParts(k); return `<a href="${E(sbUrl(k))}">${E((y.y || "Paper") + (meds.length > 1 && y.m ? " · " + y.m : ""))}</a>`; }).join("")}</div></td></tr>`; }).join("");
+  const otherSubs = sub ? [...new Set(all.map(k => sbParts(k).sub))].filter(s => slug(s) !== subSlug).sort() : [];
+  const otherCls = [...new Set(Object.keys(D.files).filter(k => sbParts(k).st === st && sbParts(k).t === PYQ).map(k => String(sbParts(k).c)))].filter(x => x !== String(c));
+  const qa = [
+    [`How do I download ${name} PDF?`, `Pick the subject and year in the table on this page and open the paper. Every paper can be viewed and downloaded free on PPT Store.`],
+    [`Which years of ${stN} Class ${c}${sub ? " " + sub : ""} papers are available?`, `Papers${range ? " from " + range : ""} are available${sub ? "" : " for " + subs.join(", ")}. New papers are added after every board exam.`],
+    [`Are these real ${nm} board exam papers?`, `Yes, these are the original question papers of the ${nm} ${lvl || "Class " + c} annual exams.`],
+    [`How many previous year papers should I solve?`, `Solve at least the last 5 years. It shows the exam pattern, the important chapters and questions that repeat, and improves your speed.`]
+  ];
+  const body = `${crumbs(crumb)}<h1>${E(name)} PDF${range ? " (" + E(range) + ")" : ""}</h1>
+<p class="sub">${E(nm)} ${lvl ? E(lvl) + " · " : ""}Class ${E(c)} · Year-wise${sub ? "" : " &amp; subject-wise"} · Free PDF</p>
+<p class="txt">Download ${E(nm)} Class ${E(c)}${lvl ? " (" + E(lvl) + ")" : ""}${sub ? " " + E(sub) : ""} previous year question papers in PDF${range ? " from " + E(range) : ""}. These are the real board exam papers, free to view and download. ${sub ? "" : "Choose a subject to see all its years, or open any year directly."}</p>
+<p class="txt">All ${E(st)} Board ${lvl ? E(lvl) : "Class " + E(c)}${sub ? " " + E(sub) : ""} previous year question papers are listed here year-wise. Solve at least 5 years of papers before your exam.</p>
+<h2>${E(name)} – year-wise</h2>
+<table class="yr"><thead><tr><th>Subject</th><th>Years</th></tr></thead><tbody>${rows}</tbody></table>
+${otherSubs.length ? `<h2>Other subjects – ${E(stN)} Class ${E(c)}</h2><div class="chips">${otherSubs.map(s => `<a href="${E(pyqHubUrl(st, c, s))}">${E(s)} question papers</a>`).join("")}</div>` : ""}
+${otherCls.length ? `<h2>Other classes</h2><div class="chips">${otherCls.map(x => `<a href="${E(pyqHubUrl(st, x))}">${E(stN)} Class ${E(x)} previous year papers</a>`).join("")}</div>` : ""}
+${BOARD_PAGES[st] ? `<h2>Syllabus</h2><div class="chips">${BOARD_PAGES[st].map(([u, n]) => `<a href="${E(u)}">${E(stN + " " + n)}</a>`).join("")}</div>` : ""}
+${faqHTML(qa)}`;
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name, itemListElement: keys.slice().sort(byYear).slice(0, 100).map((k, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + sbUrl(k), name: sbTitle(k) })) };
+  return page({ url, title, desc, body, ld: [crumbLD(crumb.map(([n, u]) => [n, u || url])), list, faqLD(qa)] });
 }
 
 /* /open/<category>/<item>: menu item me upload hui file seedhe viewer me kholo (state-board.html jaisa link) */
@@ -276,10 +353,12 @@ function hubPage(D) {
   const url = "/study-material";
   const title = "Study Material – State Boards, CBSE, NCERT, JEE, NEET Notes, PYQ & PPT | PPT Store";
   const desc = "Free and paid study material: State Board books, syllabus and previous year papers, CBSE sample papers, NCERT solutions, JEE, NEET, CUET notes, PYQ, practice questions and PPTs in Hindi & English.";
+  const pyqH = [...new Set(Object.keys(D.files).map(k => sbParts(k)).filter(x => x.t === PYQ && stateOf(slug(x.st))).map(x => x.st + "|" + x.c))].sort().map(v => v.split("|"));
   const recent = D.products.slice().sort((a, b) => (b.added || 0) - (a.added || 0)).slice(0, 24);
   const body = `${crumbs([["Home", "/"], ["Study Material"]])}<h1>Study Material — Notes, PYQ, Papers &amp; PPT</h1>
 <p class="sub">Every board and exam in one place · Hindi &amp; English</p>
 <div class="btns"><a class="btn p" href="/cbse-date-sheet-2027.html">CBSE Date Sheet 2027 – Class 10 &amp; 12</a></div>
+${pyqH.length ? `<h2>Previous Year Question Papers (PDF)</h2><div class="chips">${pyqH.map(([st, c]) => `<a href="${E(pyqHubUrl(st, c))}">${E((ALIAS[st] ? st + " Board" : st) + " Class " + c + " Previous Year Papers")}</a>`).join("")}</div>` : ""}
 <h2 id="boards">State Boards</h2><div class="chips">${STATES.map(x => `<a href="/board/${slug(x)}">${E(ALIAS[x] || x)}</a>`).join("")}</div>
 ${D.cats.filter(c => c.k !== "states" && c.it.length).map(c => `<h2>${E(c.n)}</h2><div class="chips">${c.it.map(it => { const u = `/topic/${slug(c.n)}/${slug(it)}`; return `<a href="${E(ITEM_PAGE[u] || u)}">${E(it)}</a>`; }).join("")}</div>`).join("")}
 ${recent.length ? `<h2>Latest files</h2>${pptList(recent)}` : ""}`;
@@ -292,6 +371,8 @@ function sitemap(D) {
   STATIC.forEach(([l, p]) => add(l, p));
   STATES.forEach(st => { if (Object.keys(D.files).some(k => sbParts(k).st === st)) add("/board/" + slug(st), "0.8"); });
   Object.keys(D.files).filter(k => !sbParts(k).st.includes(" › ")).forEach(k => add(sbUrl(k), "0.6"));
+  const hubs = new Set(); Object.keys(D.files).forEach(k => { const x = sbParts(k); if (x.t !== PYQ || !stateOf(slug(x.st))) return; hubs.add(pyqHubUrl(x.st, x.c)); hubs.add(pyqHubUrl(x.st, x.c, x.sub)); });
+  hubs.forEach(h => add(h, "0.8"));
   D.cats.forEach(c => { if (c.k === "states") return; let any = 0; c.it.forEach(it => { if (itemCount(D, c.n, it)) { any = 1; const u = `/topic/${slug(c.n)}/${slug(it)}`; if (!ITEM_PAGE[u]) add(u, "0.7"); } }); if (any) add(`/topic/${slug(c.n)}`, "0.7"); });
   D.products.forEach(p => add(pptUrl(p), "0.7", p.added ? new Date(p.added).toISOString().slice(0, 10) : ""));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.join("\n")}\n</urlset>\n`;
@@ -314,4 +395,4 @@ module.exports = async (req, res) => {
   if (!out) { res.setHeader("Cache-Control", "public, s-maxage=300"); return res.status(404).send(page({ url: "/study-material", title: "Not found | PPT Store", desc: "This page was not found.", body: `<h1>Page not found</h1><p class="txt">It may have moved. See <a href="/study-material">all study material</a>.</p>`, noindex: true })); }
   return res.status(200).send(out);
 };
-module.exports._test = { slug, catKey, sbUrl, sbTitle, pptPage, topicPage, catPage, boardPage, boardFilePage, hubPage, sitemap, openItem, openFile, setData: d => { memo = { t: Date.now(), ...d }; } };
+module.exports._test = { pyqHubPage, pyqHubUrl, slug, catKey, sbUrl, sbTitle, pptPage, topicPage, catPage, boardPage, boardFilePage, hubPage, sitemap, openItem, openFile, setData: d => { memo = { t: Date.now(), ...d }; } };

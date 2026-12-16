@@ -26,7 +26,7 @@ function wBalance_(email, rows) {
 }
 function wAdd_(email, mobile, type, amount, ref, note) {          // lock ke andar hi bulayein
   const bal = wMoney_(wBalance_(email) + amount);
-  if (bal < 0) throw new Error('Balance kam hai');
+  if (bal < 0) throw new Error('Insufficient balance');
   walletSheet_().appendRow([new Date(), safe_(email), "'" + mobile, type, wMoney_(amount), bal, safe_(clip_(ref, 120)), safe_(clip_(note, 200))]);
   return bal;
 }
@@ -195,16 +195,16 @@ function walletPayOrder_(d) {
   if (typeof customFind_ !== 'function') return { ok: false, error: 'Wallet payment for orders is not set up yet. Please WhatsApp us.' };
   const x = customFind_({ id: d.id, phone: d.phone });
   if (!x.t.ok) return x.t;
-  if (!x.c || !x.c.file) return { ok: false, error: 'PPT abhi ready nahi hai.' };
+  if (!x.c || !x.c.file) return { ok: false, error: 'The PPT is not ready yet.' };
   if (x.t.status === 'Paid') return { ok: true, paid: true, download: customDl_(x.c), paymentId: x.c.payment, fileName: x.c.fileName, balance: wBalance_(w.email) };
-  if (x.t.status !== 'Done') return { ok: false, error: 'Is order ka payment abhi nahi ho sakta.' };
-  const price = wMoney_(x.c.price); if (!(price > 0)) return { ok: false, error: 'Is order ka price abhi set nahi hai. WhatsApp karein.' };
+  if (x.t.status !== 'Done') return { ok: false, error: 'Payment for this order is not available yet.' };
+  const price = wMoney_(x.c.price); if (!(price > 0)) return { ok: false, error: 'The price for this order is not set yet. Please message us on WhatsApp.' };
   const ref = 'WALLET-ORD-' + x.t.id;
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const all = wRows_(), bal = wBalance_(w.email, all);
     if (!all.some(function (r) { return str_(r[6]) === ref; })) {                   // ek order ka paisa ek hi baar
-      if (bal < price) return { ok: false, low: true, balance: bal, need: wMoney_(price - bal), error: 'Wallet mein ₹' + wMoney_(price - bal) + ' kam hain. Pehle paisa add karein.' };
+      if (bal < price) return { ok: false, low: true, balance: bal, need: wMoney_(price - bal), error: 'Your wallet is short by ₹' + wMoney_(price - bal) + '. Please add money first.' };
       wAdd_(w.email, w.mobile, 'Purchase', -price, ref, 'Custom PPT · Order #' + x.t.id);
     }
   } finally { lock.releaseLock(); }

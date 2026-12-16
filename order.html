@@ -272,12 +272,11 @@ form{gap:10px;margin-top:12px}
   </header>
 
   <main class="card">
-    <button type="button" class="pk-x" id="pickedX" aria-label="Band karein, pichhle page par jaayein" title="Band karein">✕</button>
+    <button type="button" class="pk-x" id="pickedX" aria-label="Close and go back to the previous page" title="Close">✕</button>
     <section id="orderView">
       <span class="badge"><svg class="i"><use href="#i-zap"/></svg>India's Fastest PPT Services</span>
       <h1><span class="hl">1 Hour.</span> Your PPT. <span class="rd">Ready!</span></h1>
-      <p class="hi" lang="hi">सिर्फ <b>1 घंटे</b> में आपकी PPT तैयार!</p>
-      <div style="margin:8px 0 2px"><button type="button" class="hv-btn"><i>▶</i>Order kaise karein? <small>Video dekhein</small></button></div>
+      <div style="margin:8px 0 2px"><button type="button" class="hv-btn"><i>▶</i>How to order? <small>Watch video</small></button></div>
 
       <form id="orderForm" novalidate>
         <div class="picked" id="picked" hidden><img id="pickedImg" alt="" hidden><span>🎨 Selected theme: <b id="pickedName"></b> <a href="./#themes-all">Change</a></span></div>
@@ -298,7 +297,7 @@ form{gap:10px;margin-top:12px}
         <div class="q" id="q-desc">
           <span class="lbl">Which PPT do you need? <b>*</b></span>
           <select id="ptype" class="ptype" aria-label="PPT type">
-            <option value="">Chuniye: kis tarah ki PPT?</option>
+            <option value="">Choose: what type of PPT?</option>
             <option value="School / Class Education" selected>🎓 School / Class</option>
             <option value="College / University">🏫 College</option>
             <option value="Business">💼 Business</option>
@@ -308,7 +307,7 @@ form{gap:10px;margin-top:12px}
           <label for="desc" class="sr-label" style="font-weight:600;color:var(--muted);font-size:.8rem">Short description <span class="hint-in">(topic, class, slides, language)</span></label>
           <textarea id="desc" name="desc" maxlength="1500" placeholder="e.g. Class 10 Science — Chapter 'Life Processes', 15 slides, Hindi + English"></textarea>
           <div class="err">Please write a few words about your PPT</div>
-          <p class="hint">Topic, class/exam, number of slides, language — jo bhi pata ho likh dijiye.</p>
+          <p class="hint">Topic, class/exam, number of slides, language: share whatever you know.</p>
         </div>
 
         <div class="q" id="q-files">
@@ -341,7 +340,6 @@ form{gap:10px;margin-top:12px}
       <div class="twarn" id="tWarn" hidden><p id="tWarnText"></p>
         <a class="wabtn" id="tWarnBtn" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> Send Files on WhatsApp</a></div>
       <p class="big">Our team will contact you within <b>10 minutes</b>.</p>
-      <p class="hi" lang="hi">हमारी टीम <b>10 मिनट</b> में आपसे संपर्क करेगी।</p>
       <div class="timer" aria-live="off"><svg class="i"><use href="#i-clock"/></svg>Expect our call in <b id="countdown">10:00</b></div>
       <div class="actions"><a href="./" class="btn"><svg class="i"><use href="#i-left"/></svg>Back to Home</a></div>
     </section>
@@ -611,7 +609,7 @@ $("#orderForm").onsubmit = async e => {
     $("#formErr").textContent = GOOGLE ? "Couldn't reach our server right now. Tap the green button below to send your order on WhatsApp."
       : (j && j.error) || `Could not send your order — ${why(s)}. Please try again.`;
     const msg = `*PPT Order*\nName: ${name}\nMobile: +91 ${phone}\nType: ${type || "-"}${theme ? "\nTheme: " + theme : ""}\n\n${desc}`
-      + (upFiles.length ? `\n\nFiles: ${upFiles.map(x => x.file.name).join(", ")} (bhej raha/rahi hoon)` : "");
+      + (upFiles.length ? `\n\nFiles: ${upFiles.map(x => x.file.name).join(", ")} (sending them now)` : "");
     $("#waBtn").href = waLink(msg); $("#waBox").hidden = false;
     return;
   }
@@ -674,7 +672,7 @@ document.addEventListener("click", e => {
 .hv-box video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .hv-x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
 </style>
-<div class="hv-pop" id="hvPop" hidden role="dialog" aria-modal="true" aria-label="PPT order kaise karein — video">
+<div class="hv-pop" id="hvPop" hidden role="dialog" aria-modal="true" aria-label="How to order a PPT: video">
   <div class="hv-box"><button type="button" class="hv-x" id="hvX" aria-label="Close">×</button>
     <video id="hvVid" src="videos/how-to-order.mp4" poster="videos/how-to-order.jpg" controls playsinline preload="none"></video></div>
 </div>

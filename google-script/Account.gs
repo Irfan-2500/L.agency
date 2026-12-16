@@ -11,9 +11,9 @@
    ===================================================================== */
 function acctOrders_(d) {
   const t = String(d.token || '').split('.');
-  if (t.length !== 2 || Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(t[0], acctSecret_())) !== t[1]) return { ok: false, error: 'Login expire ho gaya.' };
+  if (t.length !== 2 || Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(t[0], acctSecret_())) !== t[1]) return { ok: false, error: 'Your login has expired. Please sign in again.' };
   const o = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(t[0])).getDataAsString());
-  if (Date.now() - o.t > 60 * 864e5) return { ok: false, error: 'Login expire ho gaya.' };
+  if (Date.now() - o.t > 60 * 864e5) return { ok: false, error: 'Your login has expired. Please sign in again.' };
   let mobile = o.k.indexOf('@') > 0 ? '' : o.k;
   if (!mobile) { const s = salesOf_(o.k); mobile = s.length ? mob_(s[s.length - 1][5]) : ''; }   // email se login: kharidte waqt bhara mobile
   if (!/^[6-9]\d{9}$/.test(mobile)) return { ok: true, orders: [] };

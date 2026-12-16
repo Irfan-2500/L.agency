@@ -3,6 +3,12 @@
    Pichhli baar ka data browser me yaad rehta hai, isliye page turant khulta hai; naya data aate hi "sbdata" event. */
 (function(){
  var W = window;
+ /* Medium: Hindi / English + regional. Key ka format wahi: State|Category|Class|Medium|Subject */
+ W.SB_MEDIUMS = ["Hindi","English","Telugu","Assamese","Gujarati","Kannada","Bengali","Marathi","Tamil","Malayalam","Odia","Punjabi","Urdu"];
+ var ML = { Hindi:"हिंदी", English:"English", Telugu:"తెలుగు", Assamese:"অসমীয়া", Gujarati:"ગુજરાતી", Kannada:"ಕನ್ನಡ", Bengali:"বাংলা", Marathi:"मराठी", Tamil:"தமிழ்", Malayalam:"മലയാളം", Odia:"ଓଡ଼ିଆ", Punjabi:"ਪੰਜਾਬੀ", Urdu:"اردو" };
+ W.sbMedLabel = function(m){ return ML[m] || m; };
+ /* URL ka ?m= — list me ho to wahi, warna Hindi (pehle jaisa) */
+ W.sbMed = function(m){ m = String(m || ""); for (var i = 0; i < W.SB_MEDIUMS.length; i++) if (W.SB_MEDIUMS[i].toLowerCase() === m.toLowerCase()) return W.SB_MEDIUMS[i]; return "Hindi"; };
  /* jagah ka naam: State Books me "Bihar" → "Bihar Board"; baaki menu (NCERT, CBSE…) me "NCERT › NCERT Solutions" → "NCERT Solutions" */
  W.sbLabel = function(s){ s = String(s || ""); var i = s.indexOf(" › "); return i < 0 ? s + " Board" : s.slice(i + 3); };
  W.sbGroup = function(s){ s = String(s || ""); var i = s.indexOf(" › "); return i < 0 ? "State Books" : s.slice(0, i); };

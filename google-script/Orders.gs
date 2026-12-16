@@ -29,10 +29,10 @@ function customMine_(d) {
 /* Track page: PPT dekh kar badlav maangna. Order wapas "In Progress" ho jata hai */
 function customChange_(d) {
   const t = trackOrder_(d); if (!t.ok) return t;
-  if (t.status === 'Cancelled') return { ok: false, error: 'Ye order cancel ho chuka hai.' };
+  if (t.status === 'Cancelled') return { ok: false, error: 'This order has been cancelled.' };
   const text = clip_(d.text, 2000);
-  if (text.length < 3) return { ok: false, error: 'Kya badlav chahiye, thoda detail mein likhein.' };
-  if (chgOf_(t.id).filter(function (c) { return c.status === 'Open'; }).length >= 10) return { ok: false, error: 'Pehle ke badlav abhi chal rahe hain. Thodi der baad try karein.' };
+  if (text.length < 3) return { ok: false, error: 'Please describe the changes you need in a little detail.' };
+  if (chgOf_(t.id).filter(function (c) { return c.status === 'Open'; }).length >= 10) return { ok: false, error: 'Your earlier changes are still in progress. Please try again later.' };
   const o = orderRow_(t.id);                                     // lock: customPublic_ mein withLock_
   chgSheet_().appendRow([new Date(), safe_(t.id), safe_(str_(o[2])), "'+91 " + mob_(o[3]), safe_(text), 'Open', '']);
   if (t.status === 'Done') sheet_('Orders', ORDER_HEAD).getRange(o.row, 14).setValue('In Progress');

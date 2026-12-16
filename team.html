@@ -121,13 +121,13 @@ async function api(action, data) {
     let j;
     if (LA.previewDemo) { await demo(); await new Promise(r => setTimeout(r, 120)); j = (window.GAS_DEMO_LOAD(), window.team_)(JSON.parse(JSON.stringify(body))); }
     else {
-      if (!SCRIPT) return { ok: false, error: "Server set nahi hai" };
+      if (!SCRIPT) return { ok: false, error: "Server is not set up" };
       const r = await fetch(SCRIPT, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "text/plain;charset=utf-8" } });
       j = await r.json();
     }
     if (j && j.auth && action !== "teamLogin") { logout(true); }
     return j || { ok: false, error: "Empty reply" };
-  } catch (e) { return { ok: false, error: "Internet / server problem. Dobara try karein." }; }
+  } catch (e) { return { ok: false, error: "Internet / server problem. Please try again." }; }
 }
 function toast(m, bad) { $$(".toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "toast" + (bad ? " bad" : ""); t.textContent = m; t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 5000 : 2600); }
 const fmt = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "numeric", minute: "2-digit" }); };
@@ -135,27 +135,27 @@ const mb = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + " MB";
 const now = () => Date.now() + NOW_OFF;
 function left(t) {
   const d = new Date(t) - now(); if (isNaN(d)) return "";
-  const a = Math.abs(d), h = Math.floor(a / 36e5), m = Math.round((a % 36e5) / 6e4), s = h >= 48 ? Math.round(h / 24) + " din" : h ? h + " ghante " + m + " min" : m + " min";
-  return d < 0 ? s + " late" : s + " baaki";
+  const a = Math.abs(d), h = Math.floor(a / 36e5), m = Math.round((a % 36e5) / 6e4), s = h >= 48 ? Math.round(h / 24) + " days" : h ? h + " hours " + m + " min" : m + " min";
+  return d < 0 ? s + " late" : s + " left";
 }
 /* deadline se 2 ghante pehle tak kaam shuru nahi hua → laal */
 const isRed = t => t.deadline && !/^(Approved|Cancelled|Review)$/.test(t.status) && (new Date(t.deadline) - now() < 0 || (!t.startedAt && new Date(t.deadline) - now() < 2 * 36e5));
-const ST = { Assigned: "Naya · Accept karein", Accepted: "Accepted", Working: "Kaam chal raha", Changes: "Changes chahiye", Review: "Admin check kar rahe", Approved: "Ho gaya ✓", Unassigned: "Wapas gaya", Cancelled: "Cancel" };
+const ST = { Assigned: "New · Please accept", Accepted: "Accepted", Working: "In progress", Changes: "Changes needed", Review: "Admin is reviewing", Approved: "Done ✓", Unassigned: "Returned", Cancelled: "Cancel" };
 
 /* ---------- login ---------- */
-const pwBox = (id, ac, extra) => `<span class="pw"><input type="password" id="${id}" autocomplete="${ac}" ${extra || ""} required><button type="button" class="eye" data-eye="${id}" aria-label="Password dikhayein" aria-pressed="false">Show</button></span>`;
+const pwBox = (id, ac, extra) => `<span class="pw"><input type="password" id="${id}" autocomplete="${ac}" ${extra || ""} required><button type="button" class="eye" data-eye="${id}" aria-label="Show password" aria-pressed="false">Show</button></span>`;
 document.addEventListener("click", e => { const b = e.target.closest("[data-eye]"); if (!b) return;
   const i = document.getElementById(b.dataset.eye), on = i.type === "password"; i.type = on ? "text" : "password";
-  b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Password chhupayein" : "Password dikhayein"); i.focus(); });
+  b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Hide password" : "Show password"); i.focus(); });
 function loginView(msg) {
   $("#who").textContent = ""; $("#topActs").innerHTML = ""; { const p = $("#npop"); if (p) p.remove(); }
   $("#app").innerHTML = `<form class="card login" id="lf" autocomplete="on">
-    <h1>👋 Team Login</h1><p>Apna Login ID aur password daalein. Ye admin ne diya hai.</p>
+    <h1>👋 Team Login</h1><p>Enter the Login ID and password given to you by the admin.</p>
     <label class="f">Login ID<input type="text" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="f">Password${pwBox("lp", "current-password")}</label>
     <div class="err" id="le" role="alert">${esc(msg || "")}</div>
     <button class="btn pri" id="lb">Login</button>
-    <p style="font-size:.85rem;margin:0"><button type="button" class="lnk" id="lfg">Password bhool gaye?</button></p></form>`;
+    <p style="font-size:.85rem;margin:0"><button type="button" class="lnk" id="lfg">Forgot password?</button></p></form>`;
   $("#lu").focus();
   $("#lfg").onclick = () => forgotView($("#lu").value.trim());
   $("#lf").onsubmit = async e => {
@@ -165,44 +165,44 @@ function loginView(msg) {
     if (!r.ok) return $("#le").textContent = r.error;
     TT = r.tt; try { localStorage.setItem("la_team", TT); } catch (x) { }
     ME = r.me; await load();
-    if (r.changePw) { passView(); const h = $("#pf h2"); if (h) h.insertAdjacentHTML("afterend", `<p class="okm" style="margin:0">Aap temporary password se aaye hain. Ab apna naya password bana lein.</p>`); $("#p0").value = pw; $("#p1").focus(); }
+    if (r.changePw) { passView(); const h = $("#pf h2"); if (h) h.insertAdjacentHTML("afterend", `<p class="okm" style="margin:0">You signed in with a temporary password. Please set a new password now.</p>`); $("#p0").value = pw; $("#p1").focus(); }
   };
 }
 /* Password bhool gaye: Login ID + WhatsApp number → admin ko temporary password jaata hai, wo WhatsApp par bhejte hain */
 function forgotView(login) {
   const wa = String(LA.whatsapp || "").replace(/\D/g, "");
   $("#app").innerHTML = `<form class="card login" id="ff">
-    <h1>🔑 Password bhool gaye?</h1><p>Apna Login ID aur WhatsApp number daalein. Admin aapko WhatsApp par naya temporary password bhejenge.</p>
+    <h1>🔑 Forgot password?</h1><p>Enter your Login ID and WhatsApp number. The admin will send you a new temporary password on WhatsApp.</p>
     <label class="f">Login ID<input type="text" id="fu" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(login || "")}"></label>
     <label class="f">WhatsApp number<input type="tel" id="fw" inputmode="numeric" maxlength="14" placeholder="10 digit mobile" required></label>
     <div class="err" id="fe" role="alert"></div>
-    <button class="btn pri" id="fb">Request bhejein</button>
-    <p style="font-size:.85rem;margin:0"><button type="button" class="lnk" id="fbk">← Login par wapas</button></p></form>`;
+    <button class="btn pri" id="fb">Send request</button>
+    <p style="font-size:.85rem;margin:0"><button type="button" class="lnk" id="fbk">← Back to login</button></p></form>`;
   (login ? $("#fw") : $("#fu")).focus();
   $("#fbk").onclick = () => loginView();
   $("#ff").onsubmit = async e => {
-    e.preventDefault(); const b = $("#fb"); b.disabled = true; b.textContent = "Bhej rahe hain…"; $("#fe").textContent = "";
+    e.preventDefault(); const b = $("#fb"); b.disabled = true; b.textContent = "Sending…"; $("#fe").textContent = "";
     const u = $("#fu").value.trim(), r = await api("teamForgot", { login: u, wa: $("#fw").value });
-    b.disabled = false; b.textContent = "Request bhejein";
+    b.disabled = false; b.textContent = "Send request";
     if (!r.ok) return $("#fe").textContent = r.error;
-    $("#ff").innerHTML = `<h1>✅ Request chali gayi</h1>
-      <p class="okm">Admin aapko WhatsApp par temporary password bhejenge${r.demoTmp ? ` (Demo: <b>${esc(r.demoTmp)}</b>)` : ""}. Usse login karke apna naya password bana lein. Purana password yaad aa jaye to wo bhi chalega.</p>
-      ${wa ? `<a class="btn" href="https://wa.me/${wa}?text=${encodeURIComponent("Hi, main " + u + " (team). Maine password reset request bheji hai, temporary password bhej dijiye.")}" target="_blank" rel="noopener">💬 Admin ko WhatsApp karein</a>` : ""}
-      <button type="button" class="btn pri" id="fbk2">Login par wapas</button>`;
+    $("#ff").innerHTML = `<h1>✅ Request sent</h1>
+      <p class="okm">The admin will send you a temporary password on WhatsApp${r.demoTmp ? ` (Demo: <b>${esc(r.demoTmp)}</b>)` : ""}. Use it to sign in and then set a new password. If you remember your old password, it will still work.</p>
+      ${wa ? `<a class="btn" href="https://wa.me/${wa}?text=${encodeURIComponent("Hi, this is " + u + " (team). I have sent a password reset request. Please send me a temporary password.")}" target="_blank" rel="noopener">💬 WhatsApp the admin</a>` : ""}
+      <button type="button" class="btn pri" id="fbk2">Back to login</button>`;
     $("#fbk2").onclick = () => loginView();
   };
 }
-function logout(expired) { TT = ""; ME = null; try { localStorage.removeItem("la_team"); } catch (e) { } closeModal(); loginView(expired ? "Login expire ho gaya, dobara login karein." : ""); }
+function logout(expired) { TT = ""; ME = null; try { localStorage.removeItem("la_team"); } catch (e) { } closeModal(); loginView(expired ? "Your login has expired. Please sign in again." : ""); }
 
 /* ---------- main ---------- */
 async function load(quiet) {
   if (!TT) return loginView();
   if (!quiet && !ME) $("#app").innerHTML = `<div class="empty"><b>⏳</b>Loading…</div>`;
   const r = await api("teamMe");
-  if (!r.ok) { if (!TT) return; if (!quiet) $("#app").innerHTML = `<div class="empty"><b>⚠️</b>${esc(r.error)}<br><br><button class="btn" onclick="load()">Dobara try karein</button></div>`; return; }
+  if (!r.ok) { if (!TT) return; if (!quiet) $("#app").innerHTML = `<div class="empty"><b>⚠️</b>${esc(r.error)}<br><br><button class="btn" onclick="load()">Try again</button></div>`; return; }
   const before = new Set(TASKS.map(t => t.id + t.status));
   ME = r.me; TASKS = r.tasks; NOW_OFF = new Date(r.now) - Date.now(); ACCEPT_MIN = r.acceptMin || 60;
-  if (quiet && TASKS.some(t => t.status === "Assigned" && !before.has(t.id + t.status))) { toast("🔔 Naya task aaya hai"); try { navigator.vibrate && navigator.vibrate(200); } catch (e) { } }
+  if (quiet && TASKS.some(t => t.status === "Assigned" && !before.has(t.id + t.status))) { toast("🔔 You have a new task"); try { navigator.vibrate && navigator.vibrate(200); } catch (e) { } }
   $("#who").innerHTML = `${esc(ME.name)} · ${esc(ME.role)}&nbsp;`;
   $("#topActs").innerHTML = `<button class="btn sm ghost bell" id="nB" aria-label="Notifications" aria-haspopup="true">🔔</button> <button class="btn sm ghost" id="pwB">🔑</button> <button class="btn sm" id="loB">Logout</button>`;
   $("#pwB").title = "Password badlein"; $("#pwB").onclick = passView; $("#loB").onclick = () => logout(); $("#nB").onclick = notiView;
@@ -218,21 +218,21 @@ function notis() {
   TASKS.forEach(t => { const topic = (t.data || {}).topic || "Task";
     (t.hist || []).forEach(h => { if (h.by !== "Admin" && h.by !== "System") return; const x = String(h.x || "");
       let ic = "📝", b = "Task update";
-      if (/ko assign kiya|ko diya$/.test(x)) { ic = "🆕"; b = "Naya task aaya"; }
-      else if (/^Changes maange/.test(x)) { ic = "✏️"; b = "Changes chahiye"; }
-      else if (/^Approve/.test(x)) { ic = "✅"; b = "Approve ho gaya"; }
-      else if (/^Task cancel/.test(x)) { ic = "❌"; b = "Task cancel"; }
-      else if (/^Task dobara khola/.test(x)) { ic = "🔁"; b = "Task dobara khula"; }
-      else if (/^Task details update/.test(x)) { ic = "📝"; b = "Details / files update"; }
+      if (/ko assign kiya|ko diya$/.test(x)) { ic = "🆕"; b = "New task received"; }
+      else if (/^Changes maange/.test(x)) { ic = "✏️"; b = "Changes requested"; }
+      else if (/^Approve/.test(x)) { ic = "✅"; b = "Approved"; }
+      else if (/^Task cancel/.test(x)) { ic = "❌"; b = "Task cancelled"; }
+      else if (/^Task dobara khola/.test(x)) { ic = "🔁"; b = "Task reopened"; }
+      else if (/^Task details update/.test(x)) { ic = "📝"; b = "Details / files updated"; }
       else if (/^Task banaya|Library/.test(x)) return;
-      L.push({ t: h.t, ic, b, s: topic + (b === "Changes chahiye" ? " · " + x.replace(/^Changes maange:\s*/, "") : ""), id: t.id }); });
-    (t.notes || []).forEach(n => { if (!n.admin || /^✏️ Changes:/.test(n.x)) return; L.push({ t: n.t, ic: "💬", b: "Admin ka message", s: topic + " · " + n.x, id: t.id }); });
+      L.push({ t: h.t, ic, b, s: topic + (b === "Changes requested" ? " · " + x.replace(/^Changes maange:\s*/, "") : ""), id: t.id }); });
+    (t.notes || []).forEach(n => { if (!n.admin || /^✏️ Changes:/.test(n.x)) return; L.push({ t: n.t, ic: "💬", b: "Message from admin", s: topic + " · " + n.x, id: t.id }); });
   });
   return L.filter(n => n.t).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 40);
 }
 function bellUi(quiet) {
   const b = $("#nB"); if (!b) return; const seen = nSeen(), L = notis(), n = L.filter(x => x.t > seen).length;
-  b.innerHTML = `🔔${n ? `<em>${n > 9 ? "9+" : n}</em>` : ""}`; b.setAttribute("aria-label", n ? `${n} nayi notifications` : "Notifications");
+  b.innerHTML = `🔔${n ? `<em>${n > 9 ? "9+" : n}</em>` : ""}`; b.setAttribute("aria-label", n ? `${n} new notifications` : "Notifications");
   if (!seen && L.length) { try { localStorage.setItem(NKEY(), L[0].t); } catch (e) { } b.innerHTML = "🔔"; }     // pehli baar: purani sab padhi hui
   if (quiet && bellUi.top && L[0] && L[0].t > bellUi.top && L[0].ic !== "🆕") toast(`${L[0].ic} ${L[0].b}: ${L[0].s}`.slice(0, 140));
   bellUi.top = L[0] ? L[0].t : bellUi.top || "";
@@ -242,7 +242,7 @@ function notiView(keep) {
   const old = $("#npop"); if (old && keep !== true) { old.remove(); return; }
   const seen = nSeen(), L = notis();
   const box = old || document.createElement("div"); box.className = "npop"; box.id = "npop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Notifications");
-  box.innerHTML = `<h4>🔔 Notifications<button type="button" class="btn sm ghost" data-nx aria-label="Band karein">✕</button></h4>${L.length ? L.map(n => `<button type="button" class="ni${n.t > seen ? " new" : ""}" data-nt="${esc(n.id)}"><i>${n.ic}</i><span><b>${esc(n.b)}</b><small>${esc(n.s.slice(0, 160))}</small><small>${fmt(n.t)}</small></span></button>`).join("") : `<div class="none">Abhi koi notification nahi hai.</div>`}`;
+  box.innerHTML = `<h4>🔔 Notifications<button type="button" class="btn sm ghost" data-nx aria-label="Close">✕</button></h4>${L.length ? L.map(n => `<button type="button" class="ni${n.t > seen ? " new" : ""}" data-nt="${esc(n.id)}"><i>${n.ic}</i><span><b>${esc(n.b)}</b><small>${esc(n.s.slice(0, 160))}</small><small>${fmt(n.t)}</small></span></button>`).join("") : `<div class="none">No notifications yet.</div>`}`;
   if (!old) document.body.appendChild(box);
   box.querySelector("[data-nx]").onclick = () => box.remove();
   box.querySelectorAll("[data-nt]").forEach(x => x.onclick = () => { box.remove(); openTask(x.dataset.nt); });
@@ -258,14 +258,14 @@ function draw() {
   const late = done.filter(t => t.deadline && t.submittedAt > t.deadline).length;
   document.title = (act.filter(t => t.status === "Assigned").length ? `(${act.filter(t => t.status === "Assigned").length}) ` : "") + "Team · PPT Store";
   $("#app").innerHTML = `<div class="hello"><span class="av">${esc((ME.name || "?")[0].toUpperCase())}</span><div><h1>Namaste, ${esc(String(ME.name).split(" ")[0])}</h1><small>${esc(ME.role)} team</small></div><span class="sp"></span><button class="btn sm" id="rf">↻ Refresh</button></div>
-    <div class="stats"><div><b>${act.length}</b><span>Abhi ka kaam</span></div><div><b>${act.filter(isRed).length}</b><span>Late hone wale</span></div><div><b>${done.length}</b><span>Ho gaye</span></div><div><b>${done.length - late}</b><span>Time par</span></div></div>
-    <nav class="tabs" role="tablist"><button data-tab="now" class="${TAB === "now" ? "on" : ""}">Mera kaam<em>${act.length}</em></button><button data-tab="done" class="${TAB === "done" ? "on" : ""}">Ho gaya<em>${done.length}</em></button><button data-tab="lib" class="${TAB === "lib" ? "on" : ""}">📚 Project Library</button></nav>
+    <div class="stats"><div><b>${act.length}</b><span>Current tasks</span></div><div><b>${act.filter(isRed).length}</b><span>At risk of delay</span></div><div><b>${done.length}</b><span>Completed</span></div><div><b>${done.length - late}</b><span>On time</span></div></div>
+    <nav class="tabs" role="tablist"><button data-tab="now" class="${TAB === "now" ? "on" : ""}">My tasks<em>${act.length}</em></button><button data-tab="done" class="${TAB === "done" ? "on" : ""}">Completed<em>${done.length}</em></button><button data-tab="lib" class="${TAB === "lib" ? "on" : ""}">📚 Project Library</button></nav>
     <section id="pane"></section>`;
   $("#rf").onclick = () => load();
   $$(".tabs button").forEach(b => b.onclick = () => { TAB = b.dataset.tab; draw(); });
   if (TAB === "lib") return libView();
   const list = TAB === "done" ? done : act;
-  $("#pane").innerHTML = list.length ? `<div class="list">${list.map(card).join("")}</div>` : `<div class="empty"><b>${TAB === "done" ? "🗂️" : "☕"}</b>${TAB === "done" ? "Abhi koi kaam poora nahi hua." : "Abhi koi kaam nahi hai. Naya task aate hi yahan dikhega."}</div>`;
+  $("#pane").innerHTML = list.length ? `<div class="list">${list.map(card).join("")}</div>` : `<div class="empty"><b>${TAB === "done" ? "🗂️" : "☕"}</b>${TAB === "done" ? "No completed tasks yet." : "No tasks right now. New tasks will appear here."}</div>`;
   $$("#pane [data-t]").forEach(c => { c.onclick = e => { if (!e.target.closest("button")) openTask(c.dataset.t); }; c.onkeydown = e => { if (e.key === "Enter") openTask(c.dataset.t); }; });
   $$("#pane [data-qa]").forEach(b => b.onclick = () => act1(b.dataset.id, b.dataset.qa, b));
 }
@@ -276,7 +276,7 @@ function card(t) {
     <h3>${esc(d.topic)}</h3>
     <div class="meta">${d.slides ? `<span>📄 ${esc(d.slides)}</span>` : ""}${d.lang ? `<span>🗣 ${esc(d.lang)}</span>` : ""}${d.theme ? `<span>🎨 ${esc(d.theme)}</span>` : ""}
       ${t.deadline ? `<span class="${red ? "late" : ""}">⏰ ${fmt(t.deadline)}${t.status !== "Approved" ? " · " + left(t.deadline) : ""}</span>` : ""}${(t.notes || []).length ? `<span>💬 ${t.notes.length}</span>` : ""}</div>
-    ${acc != null ? `<div class="row"><button class="btn sm ok" data-qa="accept" data-id="${esc(t.id)}">✓ Accept</button><button class="btn sm bad" data-qa="decline" data-id="${esc(t.id)}">Mana karein</button><span class="meta soon">${acc} min mein accept karein, warna task wapas chala jayega</span></div>` : ""}
+    ${acc != null ? `<div class="row"><button class="btn sm ok" data-qa="accept" data-id="${esc(t.id)}">✓ Accept</button><button class="btn sm bad" data-qa="decline" data-id="${esc(t.id)}">Decline</button><span class="meta soon">Accept within ${acc} min, or the task will be reassigned</span></div>` : ""}
   </article>`;
 }
 async function act1(id, act, btn, note) {
@@ -285,7 +285,7 @@ async function act1(id, act, btn, note) {
   if (btn) btn.disabled = false;
   if (!r.ok) { toast(r.error, true); return load(true); }
   upd(r.task);
-  toast({ accept: "✓ Task accept ho gaya", decline: "Task wapas bhej diya", start: "Kaam shuru 💪", submit: "✓ Review ke liye bhej diya" }[act] || "Done");
+  toast({ accept: "✓ Task accepted", decline: "Task declined", start: "Work started 💪", submit: "✓ Sent for review" }[act] || "Done");
   return r.task;
 }
 function upd(t) { const i = TASKS.findIndex(x => x.id === t.id); if (t.status === "Unassigned") { if (i >= 0) TASKS.splice(i, 1); closeModal(); } else if (i >= 0) TASKS[i] = t; else TASKS.push(t); draw(); if (OPEN === t.id) openTask(t.id, true); }
@@ -305,26 +305,26 @@ function openTask(id, keep) {
   m.innerHTML = `<div class="mbox">
     <div class="row"><span class="pill s-${esc(t.status)}">${esc(ST[t.status] || t.status)}</span><span class="pill">${esc(d.kind || "PPT")}</span><span class="sp"></span><button class="btn sm" data-x>✕ Close</button></div>
     <h2>${esc(d.topic)}</h2>
-    ${t.deadline ? `<div class="${red ? "late" : "meta"}">⏰ Deadline: ${fmt(t.deadline)} · ${left(t.deadline)}${red && !t.startedAt && t.status !== "Assigned" ? " · Jaldi shuru karein!" : ""}</div>` : ""}
-    ${t.status === "Changes" ? `<div class="det" style="border:1px solid var(--bad)">✏️ Admin ne changes maange hain. Neeche notes dekhein, file theek karke dobara upload karein.</div>` : ""}
-    <div class="row">${t.status === "Assigned" ? `<button class="btn ok" data-a="accept">✓ Accept</button><button class="btn bad" data-a="decline">Mana karein</button>` : ""}
-      ${/^(Accepted|Changes)$/.test(t.status) ? `<button class="btn pri" data-a="start">▶ Kaam shuru karein</button>` : ""}
-      ${mine && t.file ? `<button class="btn ok" data-a="submit">📤 Review ke liye bhejein</button>` : ""}</div>
+    ${t.deadline ? `<div class="${red ? "late" : "meta"}">⏰ Deadline: ${fmt(t.deadline)} · ${left(t.deadline)}${red && !t.startedAt && t.status !== "Assigned" ? " · Please start soon!" : ""}</div>` : ""}
+    ${t.status === "Changes" ? `<div class="det" style="border:1px solid var(--bad)">✏️ The admin has asked for changes. Read the notes below, fix the file and upload it again.</div>` : ""}
+    <div class="row">${t.status === "Assigned" ? `<button class="btn ok" data-a="accept">✓ Accept</button><button class="btn bad" data-a="decline">Decline</button>` : ""}
+      ${/^(Accepted|Changes)$/.test(t.status) ? `<button class="btn pri" data-a="start">▶ Start work</button>` : ""}
+      ${mine && t.file ? `<button class="btn ok" data-a="submit">📤 Send for review</button>` : ""}</div>
     <div class="kv">${[["Slides", d.slides], ["Language", d.lang], ["Theme", d.theme], ["Class", d.cls], ["Subject", d.subject], ["Order", t.orderId ? "#" + t.orderId : ""]].filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join("")}</div>
     ${d.brief ? `<div class="sec"><b>Admin ka message</b><div class="det">${esc(d.brief)}</div></div>` : ""}
     ${d.details ? `<div class="sec"><b>Customer ki details</b><div class="det">${esc(d.details)}</div></div>` : ""}
-    ${(t.refs || []).length ? `<div class="sec"><b>Files · inse PPT banani hai</b>${t.refs.map(r => `<div class="file">📎 <b>${esc(r.name)}</b><button class="btn sm" data-dl="${esc(r.id)}" data-n="${esc(r.name)}">⬇ Download</button></div>`).join("")}</div>` : ""}
+    ${(t.refs || []).length ? `<div class="sec"><b>Files · use these to make the PPT</b>${t.refs.map(r => `<div class="file">📎 <b>${esc(r.name)}</b><button class="btn sm" data-dl="${esc(r.id)}" data-n="${esc(r.name)}">⬇ Download</button></div>`).join("")}</div>` : ""}
     <div class="sec" id="simSec"></div>
     ${ck.length ? `<div class="sec chk"><b>Checklist · ${ck.filter(c => c.on).length}/${ck.length}</b>${ck.map((c, i) => `<label class="${c.on ? "on" : ""}"><input type="checkbox" data-ck="${i}" ${c.on ? "checked" : ""} ${locked ? "disabled" : ""}><span>${esc(c.x)}</span></label>`).join("")}</div>` : ""}
     <div class="sec"><b>Final file</b>
       ${t.file ? `<div class="file">✅ <b>${esc(t.fileName)}</b><span class="meta">${t.fileSize ? mb(t.fileSize) : ""}${t.slides ? " · " + t.slides + " slides" : ""}</span><button class="btn sm" data-dl="${esc(t.file)}" data-n="${esc(t.fileName)}">⬇</button></div>` : ""}
-      ${mine ? `<div class="drop" id="drop" tabindex="0" role="button">📤 <b>${t.file ? "Nayi file se badlein" : "Final file upload karein"}</b><br><small>PPTX / PDF / ZIP / design file · yahan khinch kar chhodein ya click karein</small></div><input type="file" id="fi" hidden>
+      ${mine ? `<div class="drop" id="drop" tabindex="0" role="button">📤 <b>${t.file ? "Replace with a new file" : "Upload the final file"}</b><br><small>PPTX / PDF / ZIP / design file · drag and drop here or click</small></div><input type="file" id="fi" hidden>
         <div class="prog" id="pg" hidden><div class="bar"><i id="pgb"></i></div><span id="pgt"></span></div>` : ""}
-      ${!mine && !t.file ? `<div class="meta">${t.status === "Assigned" ? "Pehle task accept karein." : "File abhi nahi hai."}</div>` : ""}
+      ${!mine && !t.file ? `<div class="meta">${t.status === "Assigned" ? "Please accept the task first." : "No file yet."}</div>` : ""}
     </div>
-    <div class="sec"><b>Notes · Admin se baat</b><div class="notes" id="nts">${(t.notes || []).map(n => `<div class="nt ${n.admin ? "ad" : n.by === ME.name ? "me" : ""}"><small>${esc(n.by)} · ${fmt(n.t)}</small>${esc(n.x)}</div>`).join("") || `<div class="meta">Koi sawal ho to yahan likhein. Admin ko dikhega.</div>`}</div>
-      ${t.status !== "Approved" ? `<div class="row"><input type="text" id="nx" placeholder="Note / sawal likhein…" maxlength="1000" style="flex:1;min-width:0"><button class="btn" id="nb">Bhejein</button></div>` : ""}</div>
-    ${t.status === "Approved" && !t.lib ? `<div class="row"><button class="btn" id="toLib">📚 Library mein save karein</button></div>` : ""}
+    <div class="sec"><b>Notes · Chat with admin</b><div class="notes" id="nts">${(t.notes || []).map(n => `<div class="nt ${n.admin ? "ad" : n.by === ME.name ? "me" : ""}"><small>${esc(n.by)} · ${fmt(n.t)}</small>${esc(n.x)}</div>`).join("") || `<div class="meta">Write any questions here. The admin will see them.</div>`}</div>
+      ${t.status !== "Approved" ? `<div class="row"><input type="text" id="nx" placeholder="Write a note or question…" maxlength="1000" style="flex:1;min-width:0"><button class="btn" id="nb">Send</button></div>` : ""}</div>
+    ${t.status === "Approved" && !t.lib ? `<div class="row"><button class="btn" id="toLib">📚 Save to Library</button></div>` : ""}
     <details class="sec"><summary class="meta" style="cursor:pointer">🕘 History (${(t.hist || []).length})</summary><div class="hist">${(t.hist || []).slice().reverse().map(h => `<div>${fmt(h.t)} · <b>${esc(h.by)}</b>: ${esc(h.x)}</div>`).join("")}</div></details>
   </div>`;
   m.scrollTop = keep ? scroll : 0; const nx = m.querySelector("#nx"); if (nx && draft) nx.value = draft;
@@ -361,10 +361,10 @@ async function similar(t) {
     if (d.subject && l.subject === d.subject) s += 3; if (d.cls && l.cls === d.cls) s += 2; if (d.kind && l.kind === d.kind) s += 1; return s; };
   const list = LIB.filter(l => l.task !== t.id).map(l => [score(l), l]).filter(x => x[0] >= 3).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
   if (!list.length || !$("#simSec")) return;
-  $("#simSec").innerHTML = `<b>💡 Pehle bane milte-julte project</b><div class="sim">${list.map(l => `<div class="file">📚 <b title="${esc(l.note)}">${esc(l.title)}</b><span class="meta">${l.slides ? l.slides + " slides" : ""}${l.minutes ? " · " + hrs(l.minutes) : ""}</span><button class="btn sm" data-dl="${esc(l.file)}" data-n="${esc(l.fileName)}">⬇</button></div>${l.note ? `<div class="meta" style="padding:0 4px">📝 ${esc(l.note)}</div>` : ""}`).join("")}</div>`;
+  $("#simSec").innerHTML = `<b>💡 Similar past projects</b><div class="sim">${list.map(l => `<div class="file">📚 <b title="${esc(l.note)}">${esc(l.title)}</b><span class="meta">${l.slides ? l.slides + " slides" : ""}${l.minutes ? " · " + hrs(l.minutes) : ""}</span><button class="btn sm" data-dl="${esc(l.file)}" data-n="${esc(l.fileName)}">⬇</button></div>${l.note ? `<div class="meta" style="padding:0 4px">📝 ${esc(l.note)}</div>` : ""}`).join("")}</div>`;
   $$("#simSec [data-dl]").forEach(b => b.onclick = () => download(b.dataset.dl, b.dataset.n, b));
 }
-const hrs = m => m >= 60 ? Math.floor(m / 60) + " ghante" + (m % 60 ? " " + m % 60 + " min" : "") : m + " min";
+const hrs = m => m >= 60 ? Math.floor(m / 60) + " hr" + (m % 60 ? " " + m % 60 + " min" : "") : m + " min";
 
 /* ---------- fast upload: browser seedha Google Drive par; na chale to 8 MB ke tukdon mein ---------- */
 function putDirect(url, file, prog) {
@@ -393,7 +393,7 @@ async function sendFile(file, opts, set) {
       if (r.done) id = r.id; else { at = r.next || at + part.size; prog(at); }
     }
   }
-  set(100, "Save ho raha hai…");
+  set(100, "Saving…");
   return { sid: s.sid, file: id };
 }
 /* PPTX ki slides ginti: ZIP ki file list (central directory) padh kar, poori file khole bina */
@@ -412,15 +412,15 @@ async function countSlides(file) {
   } catch (e) { return 0; }
 }
 async function uploadFinal(t, file) {
-  if (file.size > 2 * 1024 * 1048576) return toast("File 2 GB se chhoti honi chahiye", true);
+  if (file.size > 2 * 1024 * 1048576) return toast("The file must be smaller than 2 GB", true);
   const pg = $("#pg"), drop = $("#drop"); pg.hidden = false; drop.hidden = true; pg.dataset.busy = "1";
   const set = (p, txt) => { $("#pgb").style.width = p + "%"; $("#pgt").textContent = txt; };
-  set(0, "Shuru ho raha hai…");
+  set(0, "Starting…");
   try {
     const [up, slides] = await Promise.all([sendFile(file, { id: t.id }, set), countSlides(file)]);
     const r = await api("teamUpDone", { sid: up.sid, file: up.file, slides });
     if (!r.ok) throw new Error(r.error);
-    delete pg.dataset.busy; upd(r.task); toast("✓ File upload ho gayi. Ab 'Review ke liye bhejein' dabayein.");
+    delete pg.dataset.busy; upd(r.task); toast("✓ File uploaded. Now tap 'Send for review'.");
   } catch (e) { delete pg.dataset.busy; set(0, "⚠ " + e.message); drop.hidden = false; toast(e.message, true); }
 }
 /* download: 8 MB ke 3 tukde ek saath */
@@ -443,18 +443,18 @@ async function download(id, name, btn) {
 let LQ = "", LK = "", LS2 = "";
 async function libView() {
   const pane = $("#pane");
-  if (!LIB) { pane.innerHTML = `<div class="empty"><b>⏳</b>Library khul rahi hai…</div>`; const r = await api("teamLib"); if (!r.ok) return pane.innerHTML = `<div class="empty"><b>⚠️</b>${esc(r.error)}</div>`; LIB = r.lib; }
+  if (!LIB) { pane.innerHTML = `<div class="empty"><b>⏳</b>Opening Library…</div>`; const r = await api("teamLib"); if (!r.ok) return pane.innerHTML = `<div class="empty"><b>⚠️</b>${esc(r.error)}</div>`; LIB = r.lib; }
   if (TAB !== "lib") return;
   const subs = [...new Set(LIB.map(l => l.subject).filter(Boolean))].sort();
   pane.innerHTML = `<div class="fbar"><input type="search" id="lq" placeholder="Search: topic, class, subject, theme…" value="${esc(LQ)}"><select id="lk"><option value="">Sab type</option><option>PPT</option><option>Design</option></select>
-    <select id="ls"><option value="">Sab subject</option>${subs.map(s => `<option>${esc(s)}</option>`).join("")}</select><button class="btn pri" id="ladd">+ Apna project</button></div><div id="lres"></div>`;
+    <select id="ls"><option value="">All subjects</option>${subs.map(s => `<option>${esc(s)}</option>`).join("")}</select><button class="btn pri" id="ladd">+ Add project</button></div><div id="lres"></div>`;
   $("#lk").value = LK; $("#ls").value = LS2;
   const go = () => { LQ = $("#lq").value; LK = $("#lk").value; LS2 = $("#ls").value; const q = LQ.toLowerCase().split(/\s+/).filter(Boolean);
     const res = LIB.filter(l => (!LK || (l.kind || "PPT") === LK) && (!LS2 || l.subject === LS2) && q.every(w => [l.title, l.topic, l.cls, l.subject, l.theme, l.tags, l.note, l.byName].join(" ").toLowerCase().includes(w)));
     $("#lres").innerHTML = res.length ? `<div class="lgrid">${res.map(l => `<article class="card lib"><div class="row"><span class="pill">${esc(l.kind || "PPT")}</span>${l.cls ? `<span class="pill">${esc(l.cls)}</span>` : ""}${l.subject ? `<span class="pill">${esc(l.subject)}</span>` : ""}</div>
       <h3>${esc(l.title)}</h3><div class="meta">${l.slides ? `<span>📄 ${l.slides} slides</span>` : ""}${l.minutes ? `<span>⏱ ${hrs(l.minutes)}</span>` : ""}${l.theme ? `<span>🎨 ${esc(l.theme)}</span>` : ""}<span>👤 ${esc(l.byName || "")}</span></div>
       ${l.note ? `<p>📝 ${esc(l.note)}</p>` : ""}<div class="row"><button class="btn sm" data-dl="${esc(l.file)}" data-n="${esc(l.fileName)}">⬇ Download</button>${l.by === ME.id ? `<button class="btn sm ghost" data-le="${esc(l.id)}">✎ Edit</button>` : ""}</div></article>`).join("")}</div>`
-      : `<div class="empty"><b>📚</b>${LIB.length ? "Kuch nahi mila, doosra shabd try karein." : "Library khaali hai. Approve hua kaam yahan apne aap aata hai, ya '+ Apna project' se daalein."}</div>`;
+      : `<div class="empty"><b>📚</b>${LIB.length ? "No results. Please try another word." : "The Library is empty. Approved work appears here automatically, or you can add it with '+ Add project'."}</div>`;
     $$("#lres [data-dl]").forEach(b => b.onclick = () => download(b.dataset.dl, b.dataset.n, b));
     $$("#lres [data-le]").forEach(b => b.onclick = () => libForm(LIB.find(l => l.id === b.dataset.le)));
   };
@@ -464,37 +464,37 @@ function libForm(l, fromTask) {
   closeModal();
   const d = fromTask ? fromTask.data || {} : {}, v = l || { title: d.topic, kind: d.kind || "PPT", cls: d.cls, subject: d.subject, theme: d.theme, slides: fromTask ? fromTask.slides : "", lang: d.lang };
   const m = document.createElement("div"); m.className = "modal"; m.id = "tm"; document.body.appendChild(m); document.body.style.overflow = "hidden";
-  m.innerHTML = `<form class="mbox" id="lfm"><div class="row"><h2>${l ? "Project badlein" : "📚 Library mein project daalein"}</h2><span class="sp"></span><button type="button" class="btn sm" data-x>✕</button></div>
-    <p class="meta">Customer ka naam / number mat likhein. Sirf kaam ki baat: kya banaya, kaise banaya, kitna time laga.</p>
+  m.innerHTML = `<form class="mbox" id="lfm"><div class="row"><h2>${l ? "Edit project" : "📚 Add a project to the Library"}</h2><span class="sp"></span><button type="button" class="btn sm" data-x>✕</button></div>
+    <p class="meta">Do not write the customer name or number. Only the work details: what you made, how you made it, and how long it took.</p>
     <label class="f">Project ka naam<input type="text" id="lt" required maxlength="200" value="${esc(v.title || "")}"></label>
     <div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label class="f">Type<select id="lkd"><option>PPT</option><option>Design</option></select></label>
       <label class="f">Class<input type="text" id="lc" maxlength="40" value="${esc(v.cls || "")}" placeholder="Class 10"></label>
       <label class="f">Subject<input type="text" id="lsb" maxlength="60" value="${esc(v.subject || "")}" placeholder="Science"></label>
       <label class="f">Theme<input type="text" id="lth" maxlength="60" value="${esc(v.theme || "")}"></label>
       <label class="f">Slides<input type="number" id="lsl" min="0" value="${esc(v.slides || "")}"></label>
-      <label class="f">Kitna time laga (min)<input type="number" id="lmn" min="0" value="${esc(v.minutes || "")}"></label></div>
+      <label class="f">Time taken (min)<input type="number" id="lmn" min="0" value="${esc(v.minutes || "")}"></label></div>
     <label class="f">Tags<input type="text" id="ltg" maxlength="200" value="${esc(v.tags || "")}" placeholder="animation, hindi, quiz"></label>
-    <label class="f">Note · agli baar kya dhyan rakhein<textarea id="lnt" maxlength="2000" placeholder="Jaise: is theme mein formula slides alag rakhi, animation 'Fade' use kiya…">${esc(v.note || "")}</textarea></label>
+    <label class="f">Note · what to keep in mind next time<textarea id="lnt" maxlength="2000" placeholder="e.g. kept formula slides separate in this theme, used the 'Fade' animation…">${esc(v.note || "")}</textarea></label>
     ${l ? "" : fromTask && fromTask.file ? `<div class="file">✅ <b>${esc(fromTask.fileName)}</b><span class="meta">is task ki file</span></div><input type="hidden" id="useTask" value="1">`
-      : `<div class="drop" id="ldrop" tabindex="0" role="button">📤 <b>File chunein</b><br><small>PPTX / PDF / ZIP / design file</small></div><input type="file" id="lfi" hidden><div class="prog" id="pg" hidden><div class="bar"><i id="pgb"></i></div><span id="pgt"></span></div>`}
+      : `<div class="drop" id="ldrop" tabindex="0" role="button">📤 <b>Choose file</b><br><small>PPTX / PDF / ZIP / design file</small></div><input type="file" id="lfi" hidden><div class="prog" id="pg" hidden><div class="bar"><i id="pgb"></i></div><span id="pgt"></span></div>`}
     <div class="err" id="lerr"></div><div class="row"><button class="btn pri" id="lgo">Save</button><button type="button" class="btn" data-x>Cancel</button></div></form>`;
   $("#lkd").value = v.kind || "PPT";
   m.querySelectorAll("[data-x]").forEach(b => b.onclick = closeModal);
   let file = null; const drop = $("#ldrop");
-  if (drop) { const fi = $("#lfi"), pick = f => { if (!f) return; file = f; drop.innerHTML = `✅ <b>${esc(f.name)}</b><br><small>${mb(f.size)} · badalne ke liye click karein</small>`; if (!$("#lt").value) $("#lt").value = f.name.replace(/\.\w+$/, "").replace(/[_-]+/g, " "); };
+  if (drop) { const fi = $("#lfi"), pick = f => { if (!f) return; file = f; drop.innerHTML = `✅ <b>${esc(f.name)}</b><br><small>${mb(f.size)} · click to change</small>`; if (!$("#lt").value) $("#lt").value = f.name.replace(/\.\w+$/, "").replace(/[_-]+/g, " "); };
     drop.onclick = () => fi.click(); fi.onchange = () => pick(fi.files[0]);
     drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); }; drop.ondragleave = () => drop.classList.remove("over"); drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); pick(e.dataTransfer.files[0]); }; }
   $("#lfm").onsubmit = async e => {
     e.preventDefault(); const b = $("#lgo"); $("#lerr").textContent = "";
     const item = { id: l ? l.id : "", title: $("#lt").value.trim(), kind: $("#lkd").value, cls: $("#lc").value.trim(), subject: $("#lsb").value.trim(), theme: $("#lth").value.trim(), slides: +$("#lsl").value || 0, minutes: +$("#lmn").value || 0, tags: $("#ltg").value.trim(), note: $("#lnt").value.trim(), lang: v.lang || "" };
-    if (!item.title) return $("#lerr").textContent = "Naam likhein";
+    if (!item.title) return $("#lerr").textContent = "Please enter a name";
     b.disabled = true;
     try {
       let r;
       if (!l && $("#useTask")) { r = await api("teamLibTask", { id: fromTask.id, item }); if (r.ok) { const i = TASKS.findIndex(x => x.id === fromTask.id); if (i >= 0) TASKS[i] = r.task; } }
       else {
         if (!l) {
-          if (!file) throw new Error("File chunein");
+          if (!file) throw new Error("Please choose a file");
           $("#pg").hidden = false; drop.hidden = true;
           const set = (p, t) => { $("#pgb").style.width = p + "%"; $("#pgt").textContent = t; };
           const up = await sendFile(file, { lib: true }, set), r1 = await api("teamUpDone", { sid: up.sid, file: up.file });
@@ -505,7 +505,7 @@ function libForm(l, fromTask) {
       }
       if (!r.ok) throw new Error(r.error);
       const i = LIB ? LIB.findIndex(x => x.id === r.item.id) : -1; if (LIB) { if (i >= 0) LIB[i] = r.item; else LIB.unshift(r.item); }
-      closeModal(); toast("✓ Library mein save ho gaya"); TAB = "lib"; draw();
+      closeModal(); toast("✓ Saved to Library"); TAB = "lib"; draw();
     } catch (err) {
       b.disabled = false; $("#lerr").textContent = err.message; if (drop) { drop.hidden = false; $("#pg").hidden = true; }
     }
@@ -516,12 +516,12 @@ function libForm(l, fromTask) {
 function passView() {
   closeModal(); const m = document.createElement("div"); m.className = "modal"; m.id = "tm"; document.body.appendChild(m);
   m.innerHTML = `<form class="mbox" id="pf" style="max-width:420px"><h2>🔑 Password badlein</h2>
-    <label class="f">Purana password${pwBox("p0", "current-password")}</label>
-    <label class="f">Naya password (6+ akshar)${pwBox("p1", "new-password", 'minlength="6"')}</label>
+    <label class="f">Old password${pwBox("p0", "current-password")}</label>
+    <label class="f">New password (6+ characters)${pwBox("p1", "new-password", 'minlength="6"')}</label>
     <div class="err" id="pe"></div><div class="row"><button class="btn pri">Save</button><button type="button" class="btn" data-x>Cancel</button></div></form>`;
   m.querySelector("[data-x]").onclick = closeModal;
   $("#pf").onsubmit = async e => { e.preventDefault(); const r = await api("teamPass", { old: $("#p0").value, password: $("#p1").value });
-    if (!r.ok) return $("#pe").textContent = r.error; TT = r.tt; try { localStorage.setItem("la_team", TT); } catch (x) { } closeModal(); toast("✓ Password badal gaya"); };
+    if (!r.ok) return $("#pe").textContent = r.error; TT = r.tt; try { localStorage.setItem("la_team", TT); } catch (x) { } closeModal(); toast("✓ Password changed"); };
 }
 
 addEventListener("keydown", e => { if (e.key === "Escape" && $("#tm") && !$("#tm [data-busy]")) closeModal(); });

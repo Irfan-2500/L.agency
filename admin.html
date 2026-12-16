@@ -1124,7 +1124,7 @@ html,body{max-width:100%;overflow-x:clip}
     <div style="display:flex;flex-direction:column;gap:8px">
       <span class="phead" id="peImgsL">2. Preview images · optional</span>
       <div class="slides" id="peImgs"></div>
-      <button type="button" class="btn sm" id="peRedoPv" hidden title="Saari slides ki photo dobara banegi. Jis slide ka text box se bahar nikle, wo customer ko nahi dikhegi">🔁 Redo full preview</button>
+      <button type="button" class="btn sm" id="peRedoPv" hidden title="All slide images will be rebuilt. Slides with text overflowing a box will be hidden from customers">🔁 Redo full preview</button>
       <label class="drop" id="peDrop" for="peFiles"><b>+ Add preview images</b><br><small>JPG, PNG or WEBP · up to 12</small></label>
       <input type="file" id="peFiles" accept="image/jpeg,image/png,image/webp" multiple hidden>
     </div>
@@ -1233,7 +1233,7 @@ async function demoCall(a, d) {
   if (/^pvs/.test(a)) { await teamDemo(); return (window.GAS_DEMO_LOAD(), window.pvs_)(JSON.parse(JSON.stringify(Object.assign({}, d, { action: a, token: "demo" })))); }
   if (/^team/.test(a)) { await teamDemo(); return (window.GAS_DEMO_LOAD(), window.team_)(JSON.parse(JSON.stringify(Object.assign({}, d, { action: a, token: "demo" })))); }
   switch (a) {
-    case "adminLogin": return d.user && d.password ? ok({ token: "demo", user: d.user }) : { ok: false, error: "Admin ID aur password daalein" };
+    case "adminLogin": return d.user && d.password ? ok({ token: "demo", user: d.user }) : { ok: false, error: "Enter your Admin ID and password" };
     case "adminSummary": return ok({ user: D.user, newOrders: D.orders.filter(o => o.status === "New").length, orders: D.orders.length, themes: D.themes.length, liveThemes: D.themes.filter(t => t.show).length,
       pendingReviews: D.reviews.filter(r => !r.show).length, messages: D.messages.length, sheetUrl: "#", filesUrl: "#", imagesUrl: "#" });
     case "adminOrders": return ok({ orders: D.orders.map(o => Object.assign({}, o)), statuses: D.statuses });
@@ -1474,15 +1474,15 @@ async function startApp() {
 function siteUi(on) {
   const b = $("#siteBtn"); b.hidden = false; b.classList.toggle("off", !on); b.dataset.on = on ? "1" : "";
   b.querySelector("span").textContent = on ? "Website Live" : "Website OFF";
-  b.title = on ? "Website chal rahi hai. Click karke OFF karein." : "Website band hai (404). Click karke ON karein.";
+  b.title = on ? "The website is live. Click to turn it OFF." : "The website is off (404). Click to turn it ON.";
 }
 async function siteLoad() { const r = await call("adminSite"); if (r.ok) siteUi(r.on); }
 $("#siteBtn").onclick = async () => {
   const b = $("#siteBtn"), turnOn = !b.dataset.on;
-  if (!confirm(turnOn ? "Website wapas ON karein? Sab pages pehle jaisa khulne lagenge." :
-    "Website OFF karein?\n\nHar page par \"404 Not Found\" dikhega aur Google dheere-dheere website ko search se hata dega.\nAdmin aur Team panel chalte rahenge, yahin se wapas ON kar sakte ho.")) return;
+  if (!confirm(turnOn ? "Turn the website back ON? All pages will open as before." :
+    "Turn the website OFF?\n\nEvery page will show \"404 Not Found\" and Google will slowly remove the website from search.\nThe Admin and Team panels keep working, so you can turn it back ON from here.")) return;
   b.disabled = true; const r = await call("adminSite", { on: turnOn }); b.disabled = false;
-  if (!r.ok) return toast(r.error || "Nahi hua, dobara try karein", true);
+  if (!r.ok) return toast(r.error || "That did not work, please try again", true);
   siteUi(r.on); toast(r.on ? "✓ Website ON. 1 minute me sab pages khul jayenge." : "✓ Website OFF. 1 minute me sab pages 404 dikhayenge.");
 };
 function badge(id, n) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
@@ -1697,7 +1697,7 @@ function newOrder() {
         data: { kind: "PPT", topic: ord.topic, theme: d.theme, slides: d.slides, lang: d.language, details: d.details, refs: [] }, checklist: TM_CHECK.PPT } });
       if (a.ok) { tk = a.task; await loadTeam(true); } else tErr = a.error; }
     $("#noSave").disabled = false;
-    const msg = `Namaste ${d.name.split(" ")[0]}! PPT Store par aapka order #${r.id} ban gaya hai.\nIs link par order dekhein: preview, badlav aur payment:\n${trackUrl(r.id, d.phone)}`;
+    const msg = `Hello ${d.name.split(" ")[0]}! Your PPT Store order #${r.id} has been created.\nView your order at this link for the preview, changes and payment:\n${trackUrl(r.id, d.phone)}`;
     m.querySelector(".mbox").innerHTML = `<h2>Order #${esc(r.id)} created ✓</h2><p class="note">Send this direct link to the customer. It opens order #${esc(r.id)} without login.</p><input class="f" readonly value="${esc(trackUrl(r.id, d.phone))}" onclick="this.select()" style="width:100%;margin:8px 0">
       <div class="row"><a class="btn pri wa" href="https://wa.me/91${esc(d.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic("i-msg")} Send on WhatsApp</a><button type="button" class="btn" id="noCopy">${ic("i-copy")} Copy link</button><button type="button" class="btn" data-x>Done</button></div>
       <div class="warnbox" style="margin:12px 0 0">${tk ? `👥 Assigned to <b>${esc(tk.memberName)}</b>${tk.deadline ? ` · ⏰ ${esc(fmtTime(tk.deadline))}` : ""}<div class="row" style="margin-top:8px">${tmWa(tk) ? `<a class="btn sm wa" href="${tmWa(tk)}" target="_blank" rel="noopener">${ic("i-msg")} Notify ${esc(tk.memberName.split(" ")[0])} on WhatsApp</a>` : ""}<button type="button" class="btn sm" id="noTmEdit">📎 Add files / edit task</button></div>`
@@ -1809,9 +1809,9 @@ function drawOrders() {
     if (auto) {
       const box = s.closest(".order").querySelector("[data-ocf]");
       call("adminOrderNotify", { id: s.dataset.id, status: s.value }).then(n => {
-        if (n.ok) return toast("✅ Customer ko WhatsApp chala gaya");
-        toast(n.error || "WhatsApp nahi gaya", true);
-        if (box && wurl) box.innerHTML = `<div class="note" style="margin-top:4px;color:var(--warn)">⚠ ${esc(n.error || "WhatsApp nahi gaya")} · <a href="${esc(wurl)}" target="_blank" rel="noopener">Khud bhejein</a></div>`;
+        if (n.ok) return toast("✅ WhatsApp sent to customer");
+        toast(n.error || "WhatsApp not sent", true);
+        if (box && wurl) box.innerHTML = `<div class="note" style="margin-top:4px;color:var(--warn)">⚠ ${esc(n.error || "WhatsApp not sent")} · <a href="${esc(wurl)}" target="_blank" rel="noopener">Send it yourself</a></div>`;
       });
     }
     const o = ORD.find(x => x.row === +s.dataset.row); if (o) o.status = s.value;
@@ -1829,7 +1829,7 @@ const LD_OPEN = /^(New|Called|Interested)$/;
 const ldPill = s => `<span class="pill tm-st" style="--c:${LD_COL[s] || "var(--dim)"}">${esc(LD_HI[s] || s)}</span>`;
 const ldNum = id => /^91\d{10}$/.test(id) ? id.slice(2, 7) + " " + id.slice(7) : "+" + id;
 const ldName = l => l.name || "WhatsApp user";
-const ldWa = l => `https://wa.me/${l.id}?text=${encodeURIComponent(`Namaste ${String(l.name || "").split(" ")[0]}! PPT Store se baat kar rahe hain. `.replace("Namaste !", "Namaste!"))}`;
+const ldWa = l => `https://wa.me/${l.id}?text=${encodeURIComponent(`Hello ${String(l.name || "").split(" ")[0]}! This is PPT Store. `.replace("Hello !", "Hello!"))}`;
 const ldHot = l => l.unread || l.status === "New";
 let leadsDemoP = null;
 async function leadsDemoCall(a, d) {
@@ -2225,7 +2225,7 @@ async function loadTeam(force) {
 }
 const tmPill = s => `<span class="pill tm-st" style="--c:${TM_COL[s] || "var(--dim)"}">${esc(TM_ST_L[s] || s)}</span>`;
 const tmLeft = t => { const d = new Date(t) - Date.now(); if (isNaN(d)) return ""; const a = Math.abs(d), h = Math.floor(a / 36e5), m = Math.round(a % 36e5 / 6e4);
-  const s = h >= 48 ? Math.round(h / 24) + " din" : h ? h + "h " + m + "m" : m + " min"; return d < 0 ? s + " late" : s + " baaki"; };
+  const s = h >= 48 ? Math.round(h / 24) + " days" : h ? h + "h " + m + "m" : m + " min"; return d < 0 ? s + " late" : s + " left"; };
 const tmRed = t => t.deadline && TM_ACTIVE.test(t.status) && t.status !== "Review" && (new Date(t.deadline) < Date.now() || (!t.startedAt && new Date(t.deadline) - Date.now() < 2 * 36e5));
 const tmHrs = m => !m ? "—" : m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + "m";
 const tmTaskOf = id => TEAM && TEAM.ok ? TEAM.tasks.filter(t => t.orderId === String(id) && t.status !== "Cancelled").pop() : null;
@@ -2234,8 +2234,8 @@ const tmSite = () => /localhost|127\.|vercel\.app|^$/.test(location.hostname) ? 
 function tmWa(t, kind) {
   const m = tmMember(t.member), n = String(m && m.wa || "").replace(/\D/g, "").slice(-10); if (!/^[6-9]\d{9}$/.test(n)) return "";
   const d = t.data || {}, link = tmSite() + "/team.html";
-  const txt = kind === "changes" ? `${m.name.split(" ")[0]}, "${d.topic}" mein kuch changes chahiye. Team panel mein note dekhein aur nayi file upload karein:\n${link}`
-    : `${m.name.split(" ")[0]}, aapko naya kaam mila hai 🎯\n\n${d.kind || "PPT"}: ${d.topic}${d.slides ? "\nSlides: " + d.slides : ""}${t.deadline ? "\nDeadline: " + fmtTime(t.deadline) : ""}\n\n${TEAM.acceptMin || 60} minute mein Accept karein:\n${link}`;
+  const txt = kind === "changes" ? `${m.name.split(" ")[0]}, "${d.topic}" needs some changes. Please read the note in the Team panel and upload the new file:\n${link}`
+    : `${m.name.split(" ")[0]}, you have a new task 🎯\n\n${d.kind || "PPT"}: ${d.topic}${d.slides ? "\nSlides: " + d.slides : ""}${t.deadline ? "\nDeadline: " + fmtTime(t.deadline) : ""}\n\nPlease accept within ${TEAM.acceptMin || 60} minutes:\n${link}`;
   return `https://wa.me/91${n}?text=${encodeURIComponent(txt)}`;
 }
 function tmBox(id, html) {
@@ -2315,7 +2315,7 @@ function tmMemberForm(m) {
     b.disabled = false; if (!r.ok) return $("#mfE").textContent = r.error;
     await loadTeam(true); if (tab === "team") tmPane();
     if (!pw) { close(); return toast("✓ Saved"); }
-    const n = String(r.member.wa || "").slice(-10), msg = `Namaste ${r.member.name.split(" ")[0]}! PPT Store team panel:\n${tmSite()}/team.html\n\nLogin ID: ${r.member.login}\nPassword: ${pw}\n\n(Login ke baad 🔑 se password badal lein.)`;
+    const n = String(r.member.wa || "").slice(-10), msg = `Hello ${r.member.name.split(" ")[0]}! PPT Store team panel:\n${tmSite()}/team.html\n\nLogin ID: ${r.member.login}\nPassword: ${pw}\n\n(After logging in, change your password using 🔑.)`;
     $("#mfOk").innerHTML = `<div class="warnbox" style="margin:0">✓ Saved. Login ID <b>${esc(r.member.login)}</b> · Password <b>${esc(pw)}</b><div class="row" style="margin-top:8px">${/^[6-9]\d{9}$/.test(n) ? `<a class="btn sm wa" href="https://wa.me/91${n}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic("i-msg")} Send via WhatsApp</a>` : ""}<button class="btn sm" data-x>Done</button></div></div>`;
     $("#mfOk [data-x]").onclick = close;
   };
@@ -2437,7 +2437,7 @@ function tmOpen(id) {
         <div class="row"><button class="btn pri" id="tmAp">${ic("i-check")} ${undel ? "Deliver to customer" : "Approve" + (o ? " & deliver" : "")}</button></div><div class="note" id="tmApS"></div></div>` : ""}
     ${/^(Review|Approved)$/.test(t.status) ? `<div class="row"><input id="tmCh" placeholder="What needs to change?" maxlength="1000" style="flex:1;min-width:200px"><button class="btn danger" id="tmChB">✏️ Request changes</button></div>` : ""}
     <div class="grid2" style="font-size:.86rem">${[["Slides", d.slides], ["Language", d.lang], ["Theme", d.theme], ["Class", d.cls], ["Subject", d.subject]].filter(x => x[1]).map(([k, v]) => `<div><span class="phead">${k}</span><div>${esc(v)}</div></div>`).join("")}</div>
-    ${d.brief ? `<div><span class="phead">Aapka message</span><div class="det tm-det">${esc(d.brief)}</div></div>` : ""}
+    ${d.brief ? `<div><span class="phead">Your message</span><div class="det tm-det">${esc(d.brief)}</div></div>` : ""}
     ${(t.checklist || []).length ? `<div><span class="phead">Checklist · ${t.checklist.filter(x => x.on).length}/${t.checklist.length}</span><div class="tm-ck">${t.checklist.map(x => `<div>${x.on ? "✅" : "⬜"} ${esc(x.x)}</div>`).join("")}</div></div>` : ""}
     <div><span class="phead">Notes</span><div class="tm-notes">${(t.notes || []).map(n => `<div class="tm-nt${n.admin ? " me" : ""}"><small>${esc(n.by)} · ${fmtTime(n.t)}</small>${esc(n.x)}</div>`).join("") || `<div class="note">No notes yet.</div>`}</div>
       <div class="row" style="margin-top:8px"><input id="tmNx" placeholder="Write a note…" maxlength="1000" style="flex:1;min-width:200px"><button class="btn" id="tmNb">Send</button></div></div>
@@ -2530,15 +2530,15 @@ function statusWa(o, st) {
   if (st === "Done") {
     const c = CUST[String(o.id)];
     if (c && c.file && !c.payment) return finWa(o);
-    return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}! ✅ Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\nDekhein aur download karein:\n${trackUrl(o.id, o.mobile)}\n\n— PPT Store`)}`;
+    return `https://wa.me/91${m}?text=${encodeURIComponent(`Hello ${n}! ✅ Your PPT "${o.topic}" is ready (Order #${o.id}).\n\nView and download it here:\n${trackUrl(o.id, o.mobile)}\n\n— PPT Store`)}`;
   }
-  if (st === "Cancelled") return `https://wa.me/91${m}?text=${encodeURIComponent(`Namaste ${n}, aapka PPT order #${o.id} ("${o.topic}") cancel kar diya gaya hai.\n\nKoi sawal ho ya dobara order karna ho to isi number par message karein.\n— PPT Store`)}`;
+  if (st === "Cancelled") return `https://wa.me/91${m}?text=${encodeURIComponent(`Hello ${n}, your PPT order #${o.id} ("${o.topic}") has been cancelled.\n\nIf you have any questions or want to order again, please message us on this number.\n— PPT Store`)}`;
   return "";
 }
 function finWa(o) {
   const m = String(o.mobile || "").replace(/\D/g, "").slice(-10); if (!/^[6-9]\d{9}$/.test(m)) return "";
   const c = CUST[String(o.id)] || {}, site = /localhost|127\.|vercel\.app|^$/.test(location.hostname) ? "https://www.pptstore.in" : location.origin;
-  const t = `Namaste ${String(o.name || "").split(" ")[0]}! 🎉 Aapki PPT "${o.topic}" ready hai (Order #${o.id}).\n\n👀 ${c.demo && c.demo.length ? c.demo.length + " slides ka demo dekhein" : "Dekhein"}, ₹${c.price || ""} pay karein aur turant download karein:\n${site}/track.html#id=${o.id}&m=${m}\n\n— PPT Store`;
+  const t = `Hello ${String(o.name || "").split(" ")[0]}! 🎉 Your PPT "${o.topic}" is ready (Order #${o.id}).\n\n👀 ${c.demo && c.demo.length ? "View the " + c.demo.length + "-slide demo" : "View it"}, then pay ₹${c.price || ""} and download instantly:\n${site}/track.html#id=${o.id}&m=${m}\n\n— PPT Store`;
   return `https://wa.me/91${m}?text=${encodeURIComponent(t)}`;
 }
 function finHtml(o) {
@@ -2774,7 +2774,7 @@ function finForm(box, o, el, priceOnly) {
   if (!CUST_ON) return toast("CustomPay.gs is not deployed in Apps Script yet", true);
   const c = CUST[String(o.id)];
   el.innerHTML = `<div class="fin-form">
-    ${priceOnly ? "" : `<label>PPT / PDF / ZIP file <small style="font-weight:400;color:var(--muted)">(ek saath kai file chun sakte hain)</small><input type="file" data-f multiple accept=".pptx,.pdf,.ppt,.zip"></label>`}
+    ${priceOnly ? "" : `<label>PPT / PDF / ZIP file <small style="font-weight:400;color:var(--muted)">(you can select multiple files)</small><input type="file" data-f multiple accept=".pptx,.pdf,.ppt,.zip"></label>`}
     <label>Price (₹)<input type="number" min="1" step="1" inputmode="numeric" data-p value="${c ? esc(c.price) : ""}" placeholder="e.g. 250"></label>
     <div class="row" style="gap:6px"><button class="btn sm pri" data-go>${priceOnly ? "Save" : "Upload &amp; save"}</button><button class="btn sm" data-x>Cancel</button></div>
     <div class="note" data-st>${priceOnly ? "" : `The first ${FIN_DEMO} slides become the customer preview. For multiple chapters, select all files together (they are packed into one ZIP) or upload one ZIP. The order is marked Done on save.`}</div>
@@ -3881,7 +3881,7 @@ const sbStates = () => {
   const st = (MENU_L || []).find(c => c.k === "states"), l = st ? st.it.map(x => catnavSplit(x)[0]) : []; return l.length ? l : SB_ST; };
 const sbOpt = v => sbStates().map(x => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(sbLbl(x))}</option>`).join("");
 const sbInGrp = k => { const s0 = k.split("|")[0], g = sbGrp(); return g ? s0.startsWith(g.n + " › ") : !s0.includes(" › "); };
-const SB_T = ["Syllabus", "Previous Year Questions", "Chapter-wise PYQ", "Model Paper", "Notes", "Practice Questions", "Book & Answers"];
+const SB_T = ["Syllabus", "Previous Year Questions", "Chapter-wise PYQ", "Model Paper", "Notes", "Solutions", "Important Questions", "Practice Questions", "Book & Answers"];
 const SB_SUBJ0 = c => c <= 5 ? ["English","Hindi","Maths","EVS","Computer","General Knowledge"]
   : c <= 8 ? ["English","Hindi","Sanskrit","Maths","Science","Social Science","Computer"]
   : c <= 10 ? ["English","Hindi","Sanskrit","Maths","Science","Social Science"]
@@ -3894,26 +3894,32 @@ const SB_SUBJ = c => { const base = SB_SUBJ0(c), ex = new Set(SB_CUST[c] || []);
 const sbAddSubj = (c, x) => { (SB_CUST[c] = SB_CUST[c] || new Set()).add(x); };
 const SB_ALL = "Poori Class";   // poori class ki ek file (sab subjects) — jaise Bihar Class 10 Syllabus
 const SB_DIRECT = "Seedha file";   // menu item ki ek seedhi file (Date Sheet, Syllabus…) — class / subject nahi
-const SB_PYQ = "Previous Year Questions", SB_CPYQ = "Chapter-wise PYQ", SB_CHT = ["Notes", SB_CPYQ];
+const SB_PYQ = "Previous Year Questions", SB_CPYQ = "Chapter-wise PYQ", SB_CHT = ["Notes", "Solutions", "Important Questions", SB_CPYQ];   // chapter-wise: { name, chapters:[{name,pdf}] }
+const SB_BOOK = "Book & Answers";   // poori book ki merged file + neeche chapter-wise list: { pdf, name, chapters:[{name,pdf}] }
+/* Medium: Hindi / English + regional. Data key ka format wahi: State|Category|Class|Medium|Subject */
+const SB_MED = ["Hindi", "English", "Telugu", "Assamese", "Gujarati", "Kannada", "Bengali", "Marathi", "Tamil", "Malayalam", "Odia", "Punjabi", "Urdu"];
 const SB_F = [["pdf", "PDF", ".pdf", "#e5484d"], ["word", "Word", ".doc,.docx", "#2b6cde"], ["ppt", "PPT", ".ppt,.pptx", "#e8590c"]];
 let SB = {}, SBP = [], SBR = null, SBDIRTY = false, SBQ = "", SBFOLDER = "#";
 const SBUP = {};   // upload chal raha: "path|k" → %
 const SBS = { s: "Bihar", t: "Syllabus", c: 10, m: "Hindi", sub: "", y: 0 };
 const sbYears = () => { const d = new Date(), L = d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1; return Array.from({ length: 10 }, (_, i) => L - i); };
-const sbKind = t => t === SB_PYQ ? "sets" : SB_CHT.includes(t) ? "chapters" : "one";
+const sbKind = t => t === SB_PYQ ? "sets" : SB_CHT.includes(t) ? "chapters" : t === SB_BOOK ? "book" : "one";
+const sbOneish = k => k === "one" || k === "book";   // ek poori file wale (book me chapters bhi)
 const sbKey = (o = SBS) => o.t === SB_DIRECT ? [o.s, SB_DIRECT, 0, "-", "-"].join("|") : [o.s, o.t, o.c, o.m, o.sub].join("|") + (o.t === SB_PYQ ? "|" + o.y : "");
 const sbBusy = () => Object.keys(SBUP).length > 0;
 function sbNorm(rec, kind) {
   rec = JSON.parse(JSON.stringify(rec || {}));
   if (kind === "sets") return { sets: (rec.sets || []).map(x => typeof x === "string" ? { pdf: x } : x || {}) };
   if (kind === "chapters") return { chapters: (rec.chapters || []).map(x => x || {}) };
+  if (kind === "book") { rec.chapters = (rec.chapters || []).map(x => x || {}); return rec; }   // purana { pdf } bhi chalega
   return rec;
 }
 const sbHas = o => SB_F.some(([k]) => o && o[k]);
 function sbSummary(k, rec) {
   if (rec.sets) return rec.sets.length + " set";
-  if (rec.chapters) return rec.chapters.length + " chapter";
-  return SB_F.filter(([f]) => rec[f]).map(f => f[1]).join(" · ") || "khaali";
+  if (rec.chapters && rec.chapters.length && sbHas(rec)) return SB_F.filter(([f]) => rec[f]).map(f => f[1]).join(" · ") + " + " + rec.chapters.length + " chapter";
+  if (rec.chapters && (rec.chapters.length || !sbHas(rec))) return rec.chapters.length + " chapter";
+  return SB_F.filter(([f]) => rec[f]).map(f => f[1]).join(" · ") || "empty";
 }
 async function stateBooks() {
   loading();
@@ -3935,7 +3941,7 @@ async function stateBooks() {
       <label class="f">Category<select id="sbT">${sbGrp() ? `<option value="${SB_DIRECT}"${SBS.t === SB_DIRECT ? " selected" : ""}>📄 Seedha file (bina class / subject)</option>` : ""}${opt(SB_T.filter(x => x !== SB_CPYQ), SBS.t === SB_CPYQ ? SB_PYQ : SBS.t)}</select></label>
       <label class="f" id="sbPmW">PYQ layout<select id="sbPm"><option value="year">📅 Year-wise</option><option value="ch">📑 Chapter-wise</option></select></label>
       <label class="f">Class<select id="sbC">${opt([1,2,3,4,5,6,7,8,9,10,11,12], SBS.c)}</select></label>
-      <label class="f">Medium<select id="sbM">${opt(["Hindi", "English"], SBS.m)}</select></label>
+      <label class="f">Medium<select id="sbM">${opt(SB_MED, SBS.m)}</select></label>
       <label class="f">Subject<select id="sbSub"></select></label>
       <label class="f" id="sbYw">Saal (Year)<select id="sbY">${opt(sbYears(), SBS.y)}</select></label>
     </div>
@@ -3973,7 +3979,7 @@ async function stateBooks() {
 }
 function sbFillSel() {
   $("#sbS").value = SBS.s; $("#sbT").value = SBS.t === SB_CPYQ ? SB_PYQ : SBS.t; $("#sbPm").value = SBS.t === SB_CPYQ ? "ch" : "year"; $("#sbPmW").hidden = SBS.t !== SB_PYQ && SBS.t !== SB_CPYQ; $("#sbC").value = SBS.c; $("#sbM").value = SBS.m; $("#sbY").value = SBS.y;
-  $("#sbSub").innerHTML = (sbKind(SBS.t) === "one" ? [SB_ALL] : []).concat(SB_SUBJ(SBS.c)).map(x => `<option value="${esc(x)}"${x === SBS.sub ? " selected" : ""}>${x === SB_ALL ? "📄 Whole class – single file" : esc(x)}</option>`).join("");
+  $("#sbSub").innerHTML = (sbOneish(sbKind(SBS.t)) ? [SB_ALL] : []).concat(SB_SUBJ(SBS.c)).map(x => `<option value="${esc(x)}"${x === SBS.sub ? " selected" : ""}>${x === SB_ALL ? "📄 Whole class – single file" : esc(x)}</option>`).join("");
   $("#sbYw").hidden = SBS.t !== SB_PYQ;
   ["#sbC", "#sbM", "#sbSub"].forEach(id => $(id).closest("label").hidden = SBS.t === SB_DIRECT);
 }
@@ -3987,7 +3993,7 @@ function sbSiteUrl() {
   if (k === "chapters") return "chapters.html?" + new URLSearchParams(b);
   return "state-board.html?" + new URLSearchParams({ s: SBS.s, t: SBS.t, c: SBS.c, m: SBS.m });
 }
-function sbObj(path) { return path === "" ? SBR : path[0] === "s" ? SBR.sets[+path.slice(1)] : SBR.chapters[+path.slice(1)]; }
+function sbObj(path) { return path === "" || path === "b" ? SBR : path[0] === "s" ? SBR.sets[+path.slice(1)] : SBR.chapters[+path.slice(1)]; }
 function sbSlots(o, path) {
   return `<div class="sbfs">${SB_F.map(([k, l, , c]) => { const up = SBUP[sbKey() + "#" + path + "|" + k];
     return `<div class="sbf${o[k] ? " on" : ""}" style="--fc:${c}"><i>${l === "Word" ? "W" : l === "PPT" ? "P" : "PDF"}</i>${up != null
@@ -4006,11 +4012,17 @@ function sbDraw() {
   else if (k === "sets") h = `<p class="note" style="margin-bottom:10px">${SBS.y} question papers, one per set.</p>` +
     (SBR.sets.length ? SBR.sets.map((o, i) => `<div class="sbrow"><div class="sbh"><b class="no">Set ${i + 1}</b><span class="sp"></span><button type="button" class="btn sm danger" data-x="s${i}">🗑 Remove set</button></div>${sbSlots(o, "s" + i)}</div>`).join("") : `<div class="empty" style="padding:18px">No sets yet.</div>`) +
     `<button type="button" class="btn" data-add="set" style="margin-top:10px">${ic("i-plus")} Add set</button>`;
-  else h = `<p class="note" style="margin-bottom:10px">Chapters appear on the website in this order.</p>` +
-    (SBR.chapters.length ? SBR.chapters.map((o, i) => `<div class="sbrow"><div class="sbh"><b class="no">${i + 1}</b><input type="text" data-nm="c${i}" value="${esc(o.name || "")}" placeholder="Chapter ${i + 1} name" maxlength="120"><button type="button" class="btn sm" data-mv="c${i}|-1" aria-label="Upar"${i ? "" : " disabled"}>↑</button><button type="button" class="btn sm" data-mv="c${i}|1" aria-label="Neeche"${i < SBR.chapters.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="btn sm danger" data-x="c${i}" aria-label="Remove chapter">🗑</button></div>${sbSlots(o, "c" + i)}</div>`).join("") : `<div class="empty" style="padding:18px">No chapters yet.</div>`) +
+  else if (k === "book") h = `<div class="sbrow sbbook"><div class="sbh"><b class="no">📕</b><input type="text" data-nm="b" value="${esc(SBR.name || "")}" placeholder="Book name (e.g. Science Class 10)" maxlength="160" aria-label="Book name"></div>
+      <p class="note" style="margin:0 0 8px">Full book: merged PDF (all chapters in one file).</p>${sbSlots(SBR, "")}</div>
+    <h4 style="margin:16px 0 6px">📑 Chapter-wise</h4>` + sbChHtml();
+  else h = sbChHtml();
+  $("#sbEd").innerHTML = h;
+}
+function sbChHtml() {
+  return `<p class="note" style="margin-bottom:10px">Chapters appear on the website in this order.</p>` +
+    (SBR.chapters.length ? SBR.chapters.map((o, i) => `<div class="sbrow"><div class="sbh"><b class="no">${i + 1}</b><input type="text" data-nm="c${i}" value="${esc(o.name || "")}" placeholder="Chapter ${i + 1} name" maxlength="120"><button type="button" class="btn sm" data-mv="c${i}|-1" aria-label="Move up"${i ? "" : " disabled"}>↑</button><button type="button" class="btn sm" data-mv="c${i}|1" aria-label="Move down"${i < SBR.chapters.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="btn sm danger" data-x="c${i}" aria-label="Remove chapter">🗑</button></div>${sbSlots(o, "c" + i)}</div>`).join("") : `<div class="empty" style="padding:18px">No chapters yet.</div>`) +
     `<div class="row" style="margin-top:10px"><button type="button" class="btn" data-add="ch">${ic("i-plus")} Add chapter</button><button type="button" class="btn" data-add="bulk">📋 Bulk add</button></div>
      <div id="sbBulk" hidden style="margin-top:10px"><label class="f">One chapter per line<textarea id="sbBulkT" rows="6" placeholder="Matter in Our Surroundings&#10;Is Matter Around Us Pure&#10;Atoms and Molecules"></textarea></label><div class="row" style="margin-top:8px"><button type="button" class="btn pri sm" data-add="bulkok">Jodein</button></div></div>`;
-  $("#sbEd").innerHTML = h;
 }
 /* koi bhi badlav (naam, set, chapter, file hatana) thodi der me apne aap save — Save button ki zaroorat nahi */
 let SBT = null, SBSAVING = 0, SBQUEUE = Promise.resolve();
@@ -4043,6 +4055,10 @@ function sbInput(e) {
 let SBZ = null;   // { rows:[...], busy }
 const SBZ_EXT = { pdf: "pdf", doc: "word", docx: "word", ppt: "ppt", pptx: "ppt" };
 const SBZ_MIME = { pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
+/* "Tamil Medium", "bangla med", "oriya mdm"… → medium (sirf "medium" shabd ke saath, warna subject samjha jaye) */
+const SBZ_MED = { hindi: "Hindi", english: "English", telugu: "Telugu", assamese: "Assamese", asomiya: "Assamese", gujarati: "Gujarati", gujrati: "Gujarati", kannada: "Kannada", kanada: "Kannada",
+  bengali: "Bengali", bangla: "Bengali", marathi: "Marathi", tamil: "Tamil", malayalam: "Malayalam", odia: "Odia", oriya: "Odia", punjabi: "Punjabi", panjabi: "Punjabi", urdu: "Urdu" };
+const SBZ_MED_RE = new RegExp("\\s(" + Object.keys(SBZ_MED).join("|") + ")\\s(medium|med|mdm)\\s");
 const SBZ_ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12 };
 const SBZ_SUBJ = [["social science", "Social Science"], ["sst", "Social Science"], ["s st", "Social Science"], ["samajik vigyan", "Social Science"], ["political science", "Political Science"], ["pol sci", "Political Science"], ["polity", "Political Science"],
   ["computer science", "Computer Science"], ["business studies", "Business Studies"], ["business study", "Business Studies"], ["general knowledge", "General Knowledge"], ["gk", "General Knowledge"],
@@ -4073,11 +4089,11 @@ function sbzParse(path) {
   const sts = sbStates(), cand = [...sts.map(x => [sbLbl(x).toLowerCase().replace(/&/g, "and").replace(/[_\-.+()\[\]{},/\\|]+/g, " ").replace(/\s+/g, " ").trim(), x]), ...Object.entries(al).filter(([, v]) => sts.includes(v))].sort((a, b) => b[0].length - a[0].length);
   for (const [k, v] of cand) { const re = new RegExp("\\s" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s"); if (re.test(t)) { r.s = v; cut(re); break; } }
   // medium
-  const md = t.match(/\s(hindi|english)\s(medium|med|mdm)\s/) || t.match(/\s(hm|em)\s/);
-  if (md) { r.m = /^(hindi|hm)$/.test(md[1]) ? "Hindi" : "English"; cut(new RegExp("\\s" + md[0].trim() + "\\s")); }
+  const md = t.match(SBZ_MED_RE) || t.match(/\s(hm|em)\s/);
+  if (md) { r.m = md[1] === "hm" ? "Hindi" : md[1] === "em" ? "English" : SBZ_MED[md[1]]; cut(new RegExp("\\s" + md[0].trim() + "\\s")); }
   // category
   const TY = [[/\s(model|sample|modal)\s(question\s)?(paper|set)s?\s|\smodel\s/, "Model Paper"], [/\s(pyq|pyqs|previous\syears?|prev\syears?|question\spapers?|board\spapers?|old\spapers?|purane\sprashn)\s/, SB_PYQ],
-    [/\s(practice|mcqs?|worksheets?|abhyas)\s/, "Practice Questions"], [/\s(books?|answers?|solutions?|hal)\s/, "Book & Answers"], [/\s(notes?)\s/, "Notes"], [/\s(syllabus|pathyakram)\s/, "Syllabus"]];
+    [/\s(important|imp|objective|vvi|mahatvapurn)\s(questions?|ques|qns?|prashn)\s|\s(objectives?|vvi)\s/, "Important Questions"], [/\s(practice|mcqs?|worksheets?|abhyas)\s/, "Practice Questions"], [/\s(textbook\s)?(solutions?|hal)\s/, "Solutions"], [/\s(books?|answers?)\s/, "Book & Answers"], [/\s(notes?)\s/, "Notes"], [/\s(syllabus|pathyakram)\s/, "Syllabus"]];
   const cw = /\s(chapter\s?wise|chapterwise|ch\s?wise|adhyay\s?wise)\s/;
   for (const [re, v] of TY) if (has(re) && SB_T.includes(v)) { r.t = v; cut(re); break; }
   if (has(cw)) { cut(cw); if (!r.t || r.t === SB_PYQ) r.t = "Chapter-wise PYQ"; }
@@ -4173,10 +4189,10 @@ function sbzDraw() {
         <td${w("State")}><select data-z="${i}|s"${dis}>${sbOpt(r.s)}</select></td>
         <td${w("Category")}><select data-z="${i}|t"${dis}>${opt(SB_T, r.t)}</select></td>
         <td${w("Class")}><select data-z="${i}|c"${dis}>${opt([1,2,3,4,5,6,7,8,9,10,11,12], r.c)}</select></td>
-        <td${w("Medium")}><select data-z="${i}|m"${dis}>${opt(["Hindi", "English"], r.m)}</select></td>
+        <td${w("Medium")}><select data-z="${i}|m"${dis}>${opt(SB_MED, r.m)}</select></td>
         <td${w("Subject") || w("Subject?")}>${r.typing ? `<input type="text" data-zt="${i}" value="${esc(r.sub)}" placeholder="Subject" maxlength="40" style="padding:5px 6px;font-size:.78rem;width:130px">` : `<select data-z="${i}|sub"${dis}>${opt(SB_SUBJ(r.c), r.sub)}<option value="__new">✏️ New subject…</option></select>`}${r.newSub ? `<div class="zn">+ new subject</div>` : ""}</td>
         <td${w("Year")}>${r.t === SB_PYQ ? `<select data-z="${i}|y"${dis}>${opt(sbYears(), r.y)}</select>` : "—"}</td>
-        <td${w("Set")}>${r.t === SB_PYQ ? `<input type="number" min="1" max="20" data-z="${i}|set" value="${r.set}"${dis} aria-label="Set">` : sbKind(r.t) === "chapters" ? `<input type="number" min="1" max="80" data-z="${i}|ch" value="${r.ch}"${dis} aria-label="Chapter number" title="${esc(r.chn)}">` : "—"}</td>
+        <td${w("Set")}>${r.t === SB_PYQ ? `<input type="number" min="1" max="20" data-z="${i}|set" value="${r.set}"${dis} aria-label="Set">` : sbKind(r.t) === "chapters" ? `<input type="number" min="1" max="80" data-z="${i}|ch" value="${r.ch}"${dis} aria-label="Chapter number" title="${esc(r.chn)}">` : sbKind(r.t) === "book" ? `<input type="number" min="0" max="80" data-z="${i}|ch" value="${r.ch || 0}"${dis} aria-label="Chapter number (0 = whole book)" title="0 = poori book (merged) · 1, 2, 3… = chapter${r.chn ? " · " + esc(r.chn) : ""}">` : "—"}</td>
         <td class="zs">${r.st === "ok" ? "✅" : r.st === "bad" ? `❌ ${esc(r.err || "")}` : r.st === "up" ? `⏳ ${r.pc || 0}%` : sbzBad(r).length ? `<span class="pill bad" title="Missing: ${esc(sbzBad(r).join(", "))} — will be skipped">❌ Unmatched · ${esc(sbzBad(r).join(", "))}</span>` : r.miss.length ? `<span class="pill warn" title="Not in file name: ${esc(r.miss.join(", "))}">check</span>` : `<span class="pill ok">✓</span>`}</td></tr>`; }).join("")}</tbody></table>`
       : `<div class="empty" style="padding:18px">Choose a ZIP or files to begin.</div>`}</div>
     ${rows.length ? `<div class="row" style="margin-top:14px"><button class="btn pri" id="sbzGo" ${SBZ.busy || !on.length ? "disabled" : ""}>⬆ ${SBZ.busy ? "Uploading…" : `Upload ${on.length} file(s)`}</button><span class="note">Existing files in the same slot are replaced.</span></div>` : ""}`;
@@ -4194,7 +4210,8 @@ function sbzDraw() {
   $$("#sbZ [data-z]").forEach(el => el.onchange = () => {
     if (el.value === "__new") { rows[+el.dataset.z.split("|")[0]].typing = true; return sbzDraw(); }
     const [i, f] = el.dataset.z.split("|"), r = rows[+i], v = el.value, badBefore = sbzBad(r).length > 0;
-    r[f] = ["c", "y", "set", "ch"].includes(f) ? Math.max(1, +v || 1) : v;
+    r[f] = f === "ch" && sbKind(r.t) === "book" ? Math.max(0, +v || 0) : ["c", "y", "set", "ch"].includes(f) ? Math.max(1, +v || 1) : v;
+    if (f === "ch" && r.ch && !r.chn) r.chn = r.file;
     r.miss = r.miss.filter(x => x !== ({ s: "State", t: "Category", c: "Class", m: "Medium", sub: "Subject", y: "Year", set: "Set" })[f] && !(f === "sub" && x === "Subject?"));
     if (f === "sub") r.newSub = false;
     if (f === "c" && !SB_SUBJ(r.c).includes(r.sub)) { if (r.newSub) sbAddSubj(r.c, r.sub); else { r.sub = SB_SUBJ(r.c)[0]; r.miss.push("Subject"); } }
@@ -4216,11 +4233,13 @@ async function sbzFlush(key) {
   while (q.rows.length) {
     const batch = q.rows.splice(0), kind = sbKind(batch[0].r.t), rec = sbNorm(SB[key], kind);
     batch.forEach(({ r }) => {
-      if (kind === "one") { rec[r.fmt] = r.id; if (r.fmt === "pdf" || !rec.name) rec.name = r.file.slice(0, 160); }
+      if (kind === "book" && !r.ch) { rec[r.fmt] = r.id; if (r.fmt === "pdf" || !rec.name) rec.name = r.file.slice(0, 160); }
+      else if (kind === "one") { rec[r.fmt] = r.id; if (r.fmt === "pdf" || !rec.name) rec.name = r.file.slice(0, 160); }
       else if (kind === "sets") { while (rec.sets.length < r.set) rec.sets.push({}); rec.sets[r.set - 1][r.fmt] = r.id; }
       else { while (rec.chapters.length < r.ch) rec.chapters.push({ name: "" }); const c = rec.chapters[r.ch - 1]; c[r.fmt] = r.id; if (!String(c.name || "").trim()) c.name = (r.chn || "Chapter " + r.ch).slice(0, 120); }
     });
-    if (kind === "chapters") rec.chapters.forEach((c, i) => { if (!String(c.name || "").trim()) c.name = "Chapter " + (i + 1); });
+    if (kind === "chapters" || kind === "book") rec.chapters.forEach((c, i) => { if (!String(c.name || "").trim()) c.name = "Chapter " + (i + 1); });
+    if (kind === "book" && !rec.chapters.length) delete rec.chapters;
     let res = await call("adminSbSave", { key, rec });
     if (!res.ok) res = await call("adminSbSave", { key, rec });
     if (res.ok) { SB[key] = res.rec || rec; batch.forEach(({ r }) => r.st = "ok"); }
@@ -4301,7 +4320,8 @@ function sbNoteDraw() { const n = $("#sbNote"), saved = !!SB[sbKey()]; if (n) n.
 async function sbPut(key, k, rec, quiet) {
   const here = () => $("#sbEd") && sbKey() === key;
   const typing = () => { const a = document.activeElement; return a && a.closest && a.closest("#sbEd") && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
-  const empty = k === "one" ? !sbHas(rec) : !(rec.sets || rec.chapters).length;
+  if (k === "book" && rec.chapters && !rec.chapters.length) delete rec.chapters;   // sirf poori book → purana "one" jaisa record
+  const empty = k === "one" ? !sbHas(rec) : k === "book" ? !sbHas(rec) && !(rec.chapters || []).length : !(rec.sets || rec.chapters).length;
   if (empty) {
     if (SB[key]) { const r = await call("adminSbDelete", { key }); if (!r.ok) return toast(r.error, true); delete SB[key]; if ($("#sbList")) sbList(); }
     return;
@@ -4347,7 +4367,7 @@ async function pptView() {
       : KIND === "notes"
       ? `Upload A4 PDF notes. They appear on the Study Notes page instantly; customers pay and download automatically.`
       : `Upload PPT or PDF files. They appear on the Ready PPTs page instantly; customers pay and download automatically.`,
-      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>${KIND === "ppt" ? `<button class="btn" id="fixPv" title="Saari PPTX ki preview dobara banao: jis slide ka text box se bahar nikle, wo customer ko nahi dikhegi">🔁 Fix previews</button>` : ""}`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="chpPv" title="Har bundle ke har chapter ki ~30 slides ki photo, taaki website par chapter dabane par usi ki slides dikhein">📖 Chapter previews</button><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
+      `<a class="btn sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a>${KIND === "notes" || KIND === "book" ? `<a class="btn sm" href="ready-ppts.html?type=${KIND === "book" ? "books" : "notes"}" target="_blank" rel="noopener">${ic("i-ext")} View on site</a>` : ""}<button class="btn" id="autoPv" hidden><svg class="i"><use href="#i-image"/></svg>Auto preview</button>${KIND === "bundle" ? "" : `<button class="btn" id="fullPv" title="Generate images of every slide so customers can preview the whole chapter"><svg class="i"><use href="#i-book"/></svg>Full preview</button>${KIND === "ppt" ? `<button class="btn" id="fixPv" title="Rebuild previews for all PPTX files. Slides with text overflowing a box will be hidden from customers">🔁 Fix previews</button>` : ""}`}${KIND === "bundle" ? `<a class="btn sm" href="ready-ppts.html" target="_blank" rel="noopener">${ic("i-ext")} View on site</a><button class="btn" id="chpPv" title="Har bundle ke har chapter ki ~30 slides ki photo, taaki website par chapter dabane par usi ki slides dikhein">📖 Chapter previews</button><button class="btn" id="addZip">📦 ZIP Upload</button><button class="btn pri" id="addPack">${ic("i-plus")} New bundle</button>` : `<button class="btn pri" id="addPpt">${ic("i-plus")} ${w.add}</button>`}`) + `
   ${KIND === "ppt" ? psBox() : ""}
   ${PPAY ? "" : `<div class="warnbox slim">⚠️ <b>Online payments are off.</b> Orders will need manual UPI verification. <button class="btn sm" data-go="settings">Set up Razorpay →</button></div>`}
   <div class="stats">
@@ -4371,11 +4391,11 @@ async function pptView() {
   if ($("#chpPv")) $("#chpPv").onclick = chpAll;
   if ($("#fixPv")) $("#fixPv").onclick = e => {   // purani preview mein text-bahar (overlap) wali slides: sab dobara, card photo wahi rahe
     const l = PP.filter(p => inKind(p) && !isZipP(p) && p.file && /\.pptx$/i.test(p.fileName || ""));
-    if (!l.length) return toast("Koi PPTX nahi mili");
-    if (e.currentTarget.dataset.ok !== "1") { e.currentTarget.dataset.ok = "1"; e.currentTarget.textContent = `🔁 Pakka? ${l.length} PPT — phir dabao`; return; }
+    if (!l.length) return toast("No PPTX found");
+    if (e.currentTarget.dataset.ok !== "1") { e.currentTarget.dataset.ok = "1"; e.currentTarget.textContent = `🔁 Sure? ${l.length} PPTs. Tap again`; return; }
     e.currentTarget.disabled = true; e.currentTarget.textContent = "🔁 Fixing…";
     l.forEach(p => { pvJob(p, true); pvsQueue(p); }); drawPpts();
-    toast(`🔁 ${l.length} PPT ki preview dobara ban rahi hai — tab khula rakhein`);
+    toast(`🔁 Rebuilding previews for ${l.length} PPTs. Keep this tab open`);
   };
   $("#autoPv").onclick = () => { const l = PP.filter(p => inKind(p) && needPv(p)); l.forEach(pvJob); toast(`🖼 Generating previews for ${l.length} item(s)`); drawPpts(); };
   $$("#view [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
@@ -4567,7 +4587,7 @@ function editPpt(p) {
   PMC = ""; $("#peMenuQ").value = ""; drawPeMenu(); menuList().then(drawPeMenu);
   const rp = $("#peRedoPv"); rp.hidden = !(p && p.file && !isBook(p)); rp.disabled = false;
   rp.textContent = p && isZipP(p) ? "📖 Redo chapter previews" : "🔁 Redo full preview";
-  rp.onclick = () => { delete p._chpSkip; pvsQueue(p); rp.disabled = true; toast(isZipP(p) ? "📖 Har chapter ki preview ban rahi hai — tab khula rakhein" : "📖 Full preview dobara ban raha hai — tab khula rakhein"); };
+  rp.onclick = () => { delete p._chpSkip; pvsQueue(p); rp.disabled = true; toast(isZipP(p) ? "📖 Building a preview for each chapter. Keep this tab open" : "📖 Rebuilding the full preview. Keep this tab open"); };
   drawPeImgs(); drawPeFile(); $("#pptModal").hidden = false; $("#peName").focus();
 }
 /* Category menu: file ko home page ki category line ke item (jaise NCERT › NCERT Solutions) me dikhana.
@@ -4609,7 +4629,7 @@ function drawPeCard() {
 function drawPeImgs() {
   const s = PE.imgs; drawPeCard();
   $("#peImgs").innerHTML = s.map((x, k) => x.busy ? `<div class="sl up">${esc(x.busy)}</div>`
-    : `<div class="sl"><img src="${esc(x.url)}" alt="Preview ${k + 1}"><span class="no">${k + 1}</span><div class="ctr"><button type="button" data-im="${k}" data-d="-1" ${k ? "" : "disabled"} aria-label="Move left">←</button>${PE.card.length < 3 && !PE.card.some(c => c.ref === x.ref) ? `<button type="button" data-is="${k}" aria-label="Card ki photo banayein" title="Card ki photo banayein">⭐</button>` : ""}<button type="button" data-ix="${k}" aria-label="Remove">✕</button><button type="button" data-im="${k}" data-d="1" ${k < s.length - 1 ? "" : "disabled"} aria-label="Move right">→</button></div></div>`).join("");
+    : `<div class="sl"><img src="${esc(x.url)}" alt="Preview ${k + 1}"><span class="no">${k + 1}</span><div class="ctr"><button type="button" data-im="${k}" data-d="-1" ${k ? "" : "disabled"} aria-label="Move left">←</button>${PE.card.length < 3 && !PE.card.some(c => c.ref === x.ref) ? `<button type="button" data-is="${k}" aria-label="Use as card photo" title="Use as card photo">⭐</button>` : ""}<button type="button" data-ix="${k}" aria-label="Remove">✕</button><button type="button" data-im="${k}" data-d="1" ${k < s.length - 1 ? "" : "disabled"} aria-label="Move right">→</button></div></div>`).join("");
   $$("#peImgs [data-im]").forEach(b => b.onclick = () => { const k = +b.dataset.im, j = k + +b.dataset.d; [s[k], s[j]] = [s[j], s[k]]; drawPeImgs(); });
   $$("#peImgs [data-ix]").forEach(b => b.onclick = () => { s.splice(+b.dataset.ix, 1); drawPeImgs(); });
   $$("#peImgs [data-is]").forEach(b => b.onclick = () => { const x = s[+b.dataset.is]; if (PE.card.length < 3) PE.card.push({ ref: x.ref, url: x.url }); drawPeImgs(); });
@@ -5164,8 +5184,8 @@ async function chpAll() {
   /* Adhoora bundle bhi queue mein: jo chapter ban chuke hain wo skip, baaki wahin se aage.
      Jis bundle ke saare chapters ban chuke hon, uski sirf file-list padhi jaati hai (thoda time) */
   const l = PP.filter(p => isZipP(p) && p.file);
-  if (!l.length) return toast("Koi bundle nahi mila", true);
-  l.forEach(p => { p._chpSkip = r.ids; pvsQueue(p); }); toast(`📖 ${l.length} bundle check ho rahe hain — jo chapter baaki hain unki preview banegi, tab khula rakhein`);
+  if (!l.length) return toast("No bundles found", true);
+  l.forEach(p => { p._chpSkip = r.ids; pvsQueue(p); }); toast(`📖 Checking ${l.length} bundles. Missing chapter previews will be built. Keep this tab open`);
 }
 function pvsQueue(p) { if (!p || !p.file || PVS_Q.some(x => x.id === p.id)) return; PVS_Q.push(p); pvsRun(); }
 async function pvsAll() {
@@ -5182,7 +5202,7 @@ async function pvsRun() {
     while (PVS_Q.length) {
       const p = PVS_Q[0];
       const set = t => { box().innerHTML = `<b>📖 Full preview</b> · ${done} done · ${PVS_Q.length} left${bad ? ` · ❌ ${bad}` : ""}<small>${esc(p.title)} — ${esc(t)}</small><button type="button" class="btn sm" onclick="PVS_Q.length = Math.min(PVS_Q.length, 1)">Stop</button>`; };
-      set("shuru…");
+      set("starting…");
       try { await pvsMake(p, set); done++; } catch (e) { bad++; console.error("poora preview", p.id, e); }
       PVS_Q.shift();
     }
@@ -5258,7 +5278,7 @@ async function resumeUQ() {
     if (UQ.some(x => x.key === r.key)) continue;
     const file = await UDB.get("files", r.key);
     if (!file) { dropJob(r); continue; }
-    UQ.push(Object.assign(r, { file, st: "wait", msg: "Refresh ke baad wahin se chalu…", prog: null, resumed: true }));
+    UQ.push(Object.assign(r, { file, st: "wait", msg: "Resuming after refresh…", prog: null, resumed: true }));
   }
   if (UQ.length) { toast(`⏫ Resumed ${UQ.filter(j => j.st === "wait").length} unfinished upload(s)`); drawUQ(); pumpUQ(); }
 }
@@ -5584,7 +5604,7 @@ async function cfiles() {
     `<a class="btn sm" href="${esc(PFOLDER)}" target="_blank" rel="noopener">${ic("i-folder")} Drive folder</a><button class="btn sm" data-go="menu">${ic("i-list")} Edit menu</button>`) + `
   <div class="card"><div class="ch"><h3>Location</h3></div>
     <div class="grid2 sbsel">${cfSel()}<label class="f">Item<select id="cfI"></select></label></div></div>
-  <div class="card" style="margin-top:14px"><div class="ch"><h3 id="cfH">Files</h3><span class="sp"></span><a class="btn sm" id="cfOpen" target="_blank" rel="noopener">${ic("i-ext")} Website par dekhein</a></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3 id="cfH">Files</h3><span class="sp"></span><a class="btn sm" id="cfOpen" target="_blank" rel="noopener">${ic("i-ext")} View on website</a></div>
     <div class="row cfup"><button class="btn pri" id="cfUp">${ic("i-upload")} Upload PPT / PDF</button><button class="btn" id="cfUpN">📝 Upload notes (PDF)</button></div>
     <div class="tgrid" id="cfGrid"></div>
     <details class="cfadd" id="cfAdd"><summary>${ic("i-plus")} Link an existing file</summary>
@@ -5825,7 +5845,7 @@ async function waCard() {
   const w = r.wa;
   box.innerHTML = `<h3>WhatsApp auto message</h3>
     <p>${w.ready ? `<span class="pill ok">● ON</span> ${esc(w.number || "Connected")}` : `<span class="pill" style="color:var(--bad)">● OFF</span> ${w.phoneId ? "Saved, but switched off" : "Not connected"}`}</p>
-    <p class="note">Order status <b>Done</b> ya <b>Cancelled</b> karte hi customer ko apne aap WhatsApp jayega. Off ho to WhatsApp khulta hai aur aapko Send dabana padta hai.</p>
+    <p class="note">When you set an order to <b>Done</b> or <b>Cancelled</b>, the customer gets a WhatsApp message automatically. When this is off, WhatsApp opens and you need to tap Send.</p>
     <label class="f">Phone number ID <span>Meta → WhatsApp → API Setup</span><input type="text" id="waPid" inputmode="numeric" autocomplete="off" value="${esc(w.phoneId)}"></label>
     <label class="f">Access token <span>${w.hasToken ? "saved · paste only to change" : "permanent (System user) token"}</span><input type="password" id="waTok" autocomplete="new-password" placeholder="${w.hasToken ? "••••••••" : "EAAG…"}"></label>
     <div class="grid2"><label class="f">"Done" template<input type="text" id="waTd" autocapitalize="off" spellcheck="false" value="${esc(w.tplDone || "order_ready")}"></label>
@@ -5834,7 +5854,7 @@ async function waCard() {
       <label class="f">Website <span>tracking link</span><input type="text" inputmode="url" id="waSite" placeholder="https://www.pptstore.in" value="${esc(w.site)}"></label></div>
     <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="waOn" ${w.on ? "checked" : ""} style="width:auto"> Auto message ON</label>
     <div class="row"><button class="btn pri" type="button" id="waSave">Save &amp; Check</button></div>
-    <div class="row" style="gap:6px;margin-top:8px"><input type="tel" id="waTm" placeholder="Apna 10-digit number" maxlength="10" style="flex:1;min-width:140px"><button class="btn sm" type="button" data-wat="Done">Test "Done"</button><button class="btn sm" type="button" data-wat="Cancelled">Test "Cancelled"</button></div>`;
+    <div class="row" style="gap:6px;margin-top:8px"><input type="tel" id="waTm" placeholder="Your 10-digit number" maxlength="10" style="flex:1;min-width:140px"><button class="btn sm" type="button" data-wat="Done">Test "Done"</button><button class="btn sm" type="button" data-wat="Cancelled">Test "Cancelled"</button></div>`;
   $("#waSave").onclick = async e => {
     e.target.disabled = true; e.target.textContent = "Checking…";
     const s = await call("adminWaSave", { phoneId: $("#waPid").value, token: $("#waTok").value, tplDone: $("#waTd").value, tplCancel: $("#waTc").value, lang: $("#waLg").value, site: $("#waSite").value, on: $("#waOn").checked });
@@ -5844,7 +5864,7 @@ async function waCard() {
   };
   $$("#waCard [data-wat]").forEach(b => b.onclick = async () => {
     b.disabled = true; const t = await call("adminWaTest", { mobile: $("#waTm").value, status: b.dataset.wat }); b.disabled = false;
-    toast(t.ok ? "Test message bheja ✓ WhatsApp check karein" : t.error, !t.ok);
+    toast(t.ok ? "Test message sent ✓ Check WhatsApp" : t.error, !t.ok);
   });
 }
 async function payCard() {

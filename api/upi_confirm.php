@@ -7,15 +7,15 @@ rate_limit('upi-confirm', 10, 600);
 $id = (int)($_POST['orderId'] ?? 0);
 $phone = clean_phone($_POST['phone'] ?? '');
 $utr = preg_replace('/\s+/', '', clean($_POST['utr'] ?? '', 40));
-if (!preg_match('/^\d{12}$/', $utr)) json_err('सही 12 अंकों का UTR डालें (payment app की history में मिलेगा)। / Enter the 12-digit UTR.');
+if (!preg_match('/^\d{12}$/', $utr)) json_err('Please enter the 12-digit UTR (you can find it in your payment app history).');
 
 $o = q("SELECT * FROM orders WHERE id=? AND method='upi'", [$id])->fetch();
-if (!$o || $o['phone'] !== $phone) json_err('Order nahi mila. Page refresh karke dobara try karein.', 404);
+if (!$o || $o['phone'] !== $phone) json_err('Order not found. Please refresh the page and try again.', 404);
 if ($o['status'] === 'paid') json_out(['ok' => true, 'status' => 'paid', 'orderId' => $id, 'email' => $o['email'], 'links' => order_links($o)]);
-if ($o['status'] === 'rejected') json_err('Ye order reject ho chuka hai. WhatsApp par contact karein.');
+if ($o['status'] === 'rejected') json_err('This order has been rejected. Please contact us on WhatsApp.');
 // Ek UTR = ek hi order. Purani / kisi aur ki UTR dobara use nahi ho sakti
 if (q('SELECT id FROM orders WHERE utr=? AND id<>? LIMIT 1', [$utr, $id])->fetchColumn())
-    json_err('यह UTR पहले ही इस्तेमाल हो चुका है। अपनी इसी payment का UTR डालें। / This UTR is already used.');
+    json_err('This UTR has already been used. Please enter the UTR for this payment.');
 
 $proof = $o['proof'];
 $pf = files_list('proof');
@@ -23,7 +23,7 @@ if ($pf) {
     $f = $pf[0];
     $info = $f['error'] === UPLOAD_ERR_OK && $f['size'] <= 8 * 1048576 ? @getimagesize($f['tmp_name']) : false;
     $ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$info[2] ?? 0] ?? null;
-    if (!$ext) json_err('Screenshot JPG/PNG image honi chahiye (8 MB tak).');
+    if (!$ext) json_err('The screenshot must be a JPG/PNG image (up to 8 MB).');
     if (!is_dir(ROOT . '/storage/proofs')) mkdir(ROOT . '/storage/proofs', 0755, true);
     $proof = rand_name($ext);
     move_uploaded_file($f['tmp_name'], ROOT . '/storage/proofs/' . $proof);
