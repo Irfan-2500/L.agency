@@ -169,11 +169,11 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .rm small span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;margin-right:10px;vertical-align:middle}
 .rs{color:var(--sc);font-weight:800}
 .ra{flex:none;display:flex;gap:6px}
-.rb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:99px;font-size:.78rem;font-weight:800;border:1px solid var(--line2);color:var(--text);background:var(--card);transition:.15s}
-.rb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.rb-pdf svg{stroke:#e5484d}.rb-word svg{stroke:#2b6cde}.rb-ppt svg{stroke:#e8590c}
-.rw:hover .rb,.rb:hover{border-color:var(--sc);background:var(--sc);color:#fff}.rw:hover .rb svg,.rb:hover svg{stroke:#fff}
-@media (max-width:640px){.list.rows{padding:2px;border-radius:16px}.rw{gap:10px;padding:10px 8px}.rt{width:40px;height:40px;border-radius:10px}.rt b{font-size:.95rem}.rm b{font-size:.86rem}.rm small .md{display:none}.rm small span+span::before{display:none}.rm small{gap:2px 8px}.rb{height:32px;padding:0 10px}.ra{flex-direction:column}}
+.rb{--bc:var(--sc);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:96px;height:44px;padding:0 18px;border-radius:12px;font-size:.95rem;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--bc);box-shadow:0 8px 18px -10px var(--bc);transition:transform .15s,box-shadow .15s}
+.rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rb-pdf{--bc:#e5484d}.rb-word{--bc:#2b6cde}.rb-ppt{--bc:#e8590c}.rb-open{--bc:var(--sc)}
+.rw:hover .rb,.rb:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px var(--bc)}
+@media (max-width:640px){.list.rows{padding:2px;border-radius:16px}.rw{gap:10px;padding:10px 8px}.rt{width:40px;height:40px;border-radius:10px}.rt b{font-size:.95rem}.rm b{font-size:.86rem}.rm small .md{display:none}.rm small span+span::before{display:none}.rm small{gap:2px 8px}.rb{height:40px;min-width:78px;padding:0 12px;font-size:.88rem}.rb svg{width:18px;height:18px}.ra{flex-direction:column}}
 .it.mp .fs{gap:4px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);position:relative}
 @media (max-width:640px){.it.mp{gap:10px;padding:12px 10px 12px 14px}.it.mp .nm small .md{display:none}.it.mp .num{font-size:3.6rem;bottom:-16px}}
 @media (prefers-reduced-motion:reduce){.it{animation:none}}
