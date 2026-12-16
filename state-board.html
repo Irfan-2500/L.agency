@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>State Board Books, Syllabus &amp; Papers — PPT Store</title>
-<meta name="description" content="State board ki Syllabus, Book &amp; Answers, Previous Year Questions, Practice Questions aur Model Paper — Class 1 se 12, Hindi / English, PDF, Word aur PPT me." />
+<meta name="description" content="State board Syllabus, Book &amp; Answers, Previous Year Questions, Practice Questions and Model Papers for Class 1 to 12, in Hindi / English, as PDF, Word and PPT." />
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/uploads/brand/icon-96.png">
 <script>
 (function(){var m="system";var w=/(?:^|;)la_theme=(\w+)/.exec(window.name);if(w)m=w[1];else try{m=localStorage.getItem("la_theme")||"system"}catch(e){}
@@ -182,7 +182,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
     <div class="hrow">
       <span class="hic">🗺️</span>
       <div><h1 id="ttl">State Board</h1></div>
-      <label class="stsel"><span id="stL">State</span> <select id="stSel" aria-label="Badlein"></select></label>
+      <label class="stsel"><span id="stL">State</span> <select id="stSel" aria-label="Change state"></select></label>
     </div>
   </section>
 
@@ -191,14 +191,14 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
     <div class="row2">
       <div class="cls" id="cls" aria-label="Class"></div>
       <div class="seg" id="med"><button type="button" data-v="Hindi">हिंदी</button><button type="button" data-v="English">English</button></div>
-      <label class="q"><svg><use href="#srch"/></svg><input id="q" type="search" placeholder="Subject dhoondhein…" aria-label="Subject search"></label>
+      <label class="q"><svg><use href="#srch"/></svg><input id="q" type="search" placeholder="Search subjects…" aria-label="Subject search"></label>
     </div>
   </div>
 
   <div class="lh"><span id="cnt"></span><span class="legend"><span><i style="background:#e5484d"></i>PDF</span><span><i style="background:#2b6cde"></i>Word</span><span><i style="background:#e8590c"></i>PowerPoint</span></span></div>
   <div class="list" id="list"></div>
 
-  <div class="help"><p>Jo chahiye woh nahi mila?<small>Apne syllabus ki custom PPT ya notes 1 ghante me banwayein.</small></p><a href="index.html#custom">Custom Order →</a></div>
+  <div class="help"><p>Can’t find what you need?<small>Get a custom PPT or notes for your syllabus made in 1 hour.</small></p><a href="index.html#custom">Custom Order →</a></div>
 </div>
 <script src="js/drag-scroll.js"></script>
 <script src="js/state-files.js"></script>
@@ -272,7 +272,7 @@ function renderDirect(){
   /* poore box me kahin bhi click → pehli file (PDF) khule */
   el.onclick=e=>{if(e.target.closest("a"))return;const c=e.target.closest(".it"),f=c&&c.querySelector("a.f");if(f)f.click();};}
  /* State Books: sirf seedhi file ka card; menu item: saari files, aur kuch upload nahi to "jaldi aa raha hai" */
- const html=GRP?(rows.join("")||`<div class="it" style="--sc:#f97316"><span class="si">📄</span><div class="nm"><b>${esc(lbl)}</b><small style="display:block;color:var(--muted);font-size:.78rem;font-weight:600">Jaldi aa raha hai — abhi file upload nahi hui</small></div></div>`):hasD?rows[0]:"";
+ const html=GRP?(rows.join("")||`<div class="it" style="--sc:#f97316"><span class="si">📄</span><div class="nm"><b>${esc(lbl)}</b><small style="display:block;color:var(--muted);font-size:.78rem;font-weight:600">Coming soon. The file has not been uploaded yet</small></div></div>`):hasD?rows[0]:"";
  el.hidden=!html;el.innerHTML=html;
  const only=GRP||(hasD&&!more);
  [".flt",".lh","#list","#pm"].forEach(q=>{const x=document.querySelector(q);if(x)x.style.display=only?"none":"";});
@@ -290,7 +290,7 @@ function renderClassFile(){
  el.hidden=!show;if(!show){el.innerHTML="";return false;}
  const p=key.split("|"),r=F[key],nm=`${sbLabel(s.st)} Class ${s.c} ${s.t}`;
  const arr='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',seo=SEO_PG[[s.st,s.t,s.c].join("|")];
- el.innerHTML=`<div class="it" style="--sc:#e5484d;cursor:pointer"><span class="si">📄</span><div class="nm"><b>${esc(nm)}</b><small>${esc(sbMedLabel(p[3]))} Medium · sab subjects</small></div>${FMT.filter(f=>r[FK[f[0]]]).map(f=>`<a class="f ob"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:p[3],sub:ALL,f:f[0]})}" title="${esc(nm)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${f[0]==="PPT"?"PPT":f[0]} kholein</a>`).join("")}</div>`+(seo?`<a class="it ch" style="--sc:#7c3aed" href="${seo}" data-ui="state_seo_page"><span class="si">📑</span><div class="nm"><b>Subject-wise Chapter List</b><small>Har subject ke chapters, marks aur month-wise syllabus</small></div><span class="ob soft">Dekhein ${arr}</span></a>`:"");
+ el.innerHTML=`<div class="it" style="--sc:#e5484d;cursor:pointer"><span class="si">📄</span><div class="nm"><b>${esc(nm)}</b><small>${esc(p[3])} Medium · all subjects</small></div>${FMT.filter(f=>r[FK[f[0]]]).map(f=>`<a class="f ob"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:p[3],sub:ALL,f:f[0]})}" title="${esc(nm)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">Open ${f[0]==="PPT"?"PPT":f[0]}</a>`).join("")}</div>`+(seo?`<a class="it ch" style="--sc:#7c3aed" href="${seo}" data-ui="state_seo_page"><span class="si">📑</span><div class="nm"><b>Subject-wise Chapter List</b><small>Chapters, marks and month-wise syllabus for every subject</small></div><span class="ob soft">View ${arr}</span></a>`:"");
  return true;
 }
 const SEO_PG={"Bihar|Syllabus|10":"/bihar-board-class-10-syllabus.html","Bihar|Syllabus|12":"/bihar-board-class-12-syllabus.html"};
@@ -320,22 +320,22 @@ function render(){
  const subHas=x=>Object.keys(SF).some(q=>{const p=q.split("|");return p[0]===s.st&&p[1]===subT&&+p[2]===s.c&&p[3]===s.m&&p[4]===x&&hasF(SF[q]);});
  const HAS=new Set(subs0.filter(subHas)),subs=subs0.filter(x=>HAS.has(x)).concat(subs0.filter(x=>!HAS.has(x)));
  /* PYQ tab: Year-wise / Chapter-wise switch */
- let pmEl=$("pm");if(!pmEl){pmEl=document.createElement("div");pmEl.id="pm";pmEl.className="pm";pmEl.setAttribute("role","group");pmEl.setAttribute("aria-label","PYQ dekhne ka tareeka");$("list").before(pmEl);
+ let pmEl=$("pm");if(!pmEl){pmEl=document.createElement("div");pmEl.id="pm";pmEl.className="pm";pmEl.setAttribute("role","group");pmEl.setAttribute("aria-label","How to view PYQs");$("list").before(pmEl);
   pmEl.onclick=e=>{const b=e.target.closest("button");if(b){s.pm=b.dataset.v;render();}};}
  pmEl.hidden=s.t!==PYQ;
  pmEl.innerHTML=[["year","📅 Year-wise"],["ch","📑 Chapter-wise"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${s.pm===v}">${l}</button>`).join("");
  const chT=s.t===PYQ&&s.pm==="ch"?CPYQ:CHT.includes(s.t)?s.t:"";
  document.querySelector(".legend").style.visibility=(s.t===PYQ||chT)?"hidden":"";
- $("cnt").innerHTML=`<b>${subs.length}</b> ${s.t===MP?"model papers":"subjects"} · Class ${s.c}${HAS.size&&HAS.size<subs.length?` · <b>${HAS.size}</b> me files`:""}${autoFrom?` · <span class="msw">${esc(sbMedLabel(autoFrom))} me abhi file nahi, ${esc(sbMedLabel(s.m))} Medium dikha rahe hain</span>`:""}`;
+ $("cnt").innerHTML=`<b>${subs.length}</b> ${s.t===MP?"model papers":"subjects"} · Class ${s.c}${HAS.size&&HAS.size<subs.length?` · files in <b>${HAS.size}</b>`:""}${autoFrom?` · <span class="msw">No files in ${esc(autoFrom)} Medium yet, showing ${esc(s.m)} Medium</span>`:""}`;
  $("list").classList.toggle("mp",s.t===MP);
  $("list").innerHTML=subs.length?subs.map((x,i)=>{const [e,c]=SI[x]||["📘","#f97316"];
   if(chT){const n=(((window.STATE_FILES||{})[[s.st,chT,s.c,s.m,x].join("|")]||{}).chapters||[]).length;
    return `<a class="it ch" style="--sc:${c};animation-delay:${i*35}ms" href="chapters.html?${new URLSearchParams({s:s.st,t:chT,c:s.c,m:s.m,sub:x})}" data-ui="state_chapters"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b><small>${n?n+" chapters":({[CPYQ]:"Chapter wise PYQ","Solutions":"Chapter wise solutions","Important Questions":"Chapter wise important questions"})[chT]||"Chapter wise notes"}</small></div><span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></a>`;}
-  if(s.t===MP)return `<div class="it mp" style="--sc:${c};animation-delay:${i*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b>${esc(x)}</b><small><span class="yb">${MPY}</span>Model Paper<span class="md">· ${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} ${MPY} Model Paper — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;
+  if(s.t===MP)return `<div class="it mp" style="--sc:${c};animation-delay:${i*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b>${esc(x)}</b><small><span class="yb">${MPY}</span>Model Paper<span class="md">· ${esc(s.m)} Medium</span></small></div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} ${MPY} Model Paper — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;
   if(s.t===PYQ)return `<div class="it py" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b></div><div class="yrs">${YEARS.map(y=>`<a class="yr" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x,y})}" data-ui="state_pyq_year">${y}</a>`).join("")}</div></div>`;
   const nb=s.t===BOOK?((((window.STATE_FILES||{})[[s.st,s.t,s.c,s.m,x].join("|")]||{}).chapters)||[]).length:0;   /* Book & Answers: poori book + chapter-wise list */
   return `<div class="it" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b>${nb?`<a class="chl" href="chapters.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x})}" data-ui="state_book_chapters">📑 ${nb} chapters →</a>`:""}</div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`}).join("")
-  :`<div class="none">"${esc(s.q)}" naam ka subject nahi mila.</div>`;
+  :`<div class="none">No subject named "${esc(s.q)}" found.</div>`;
  if(subs.length)[...$("list").children].forEach((el,i)=>el.classList.toggle("off",HAS.size>0&&!HAS.has(subs[i])));
  /* Model Paper: jo files upload hain, unke title (file ka naam) se ek list — ek line = ek paper */
  if(s.t===MP){const F=window.STATE_FILES||{},FK={PDF:"pdf",Word:"word",PPT:"ppt"},nat=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
@@ -343,7 +343,7 @@ function render(){
    .map(([q,p])=>({sub:p[4],r:F[q],t:String((F[q]||{}).name||`${p[4]} Model Paper ${MPY}`)})).filter(x=>!k||(x.t+" "+x.sub).toLowerCase().includes(k)).sort((a,b)=>nat.compare(a.t,b.t));
   if(up.length){$("cnt").innerHTML=`<b>${up.length}</b> model papers · Class ${s.c}`;
    $("list").innerHTML=up.map((x,i)=>{const [e,c]=SI[x.sub]||["📘","#2563eb"],fm=FMT.filter(f=>x.r[FK[f[0]]]);
-    return `<div class="it mp one" style="--sc:${c};animation-delay:${Math.min(i,12)*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="yb">${esc(x.sub)}</span>Model Paper<span class="md">· ${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="fs">${fm.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x.sub,f:f[0]})}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;}).join("");
+    return `<div class="it mp one" style="--sc:${c};animation-delay:${Math.min(i,12)*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="yb">${esc(x.sub)}</span>Model Paper<span class="md">· ${esc(s.m)} Medium</span></small></div><div class="fs">${fm.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x.sub,f:f[0]})}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;}).join("");
    $("list").classList.add("one");}
   else $("list").classList.remove("one");}
  else $("list").classList.remove("one");

@@ -65,7 +65,7 @@ function json_out(array $data, int $code = 200): void {
 }
 function json_err(string $msg, int $code = 400): void { json_out(['ok' => false, 'error' => $msg], $code); }
 function api_start(string $method = 'POST'): void {
-    if (!is_installed()) json_err('Website abhi setup nahi hui hai.', 503);
+    if (!is_installed()) json_err('The website is not set up yet.', 503);
     if ($_SERVER['REQUEST_METHOD'] !== $method) json_err('Method not allowed', 405);
     // honeypot: bots ye chhupa hua field bhar dete hain
     if ($method === 'POST' && !empty($_POST['website'])) json_out(['ok' => true]);
@@ -84,7 +84,7 @@ function limit_hit(string $key, int $max, int $seconds, bool $record = true): bo
     return false;
 }
 function rate_limit(string $key, int $max, int $seconds): void {
-    if (limit_hit($key, $max, $seconds)) json_err('Bahut zyada requests. Thodi der baad try karein.', 429);
+    if (limit_hit($key, $max, $seconds)) json_err('Too many requests. Please try again later.', 429);
 }
 
 /* ---------- SETTINGS (admin panel se badalne wali) ---------- */
@@ -238,20 +238,20 @@ function send_sms_otp(string $phone, string $code): bool {
 
 /* ---------- FILE UPLOAD HELPERS ---------- */
 function upload_error_text(int $code): string {
-    return [UPLOAD_ERR_INI_SIZE => 'File bahut badi hai (server limit).', UPLOAD_ERR_FORM_SIZE => 'File bahut badi hai.',
-            UPLOAD_ERR_PARTIAL => 'File poori upload nahi hui.', UPLOAD_ERR_NO_FILE => 'Koi file nahi chuni.'][$code] ?? 'Upload fail ho gaya.';
+    return [UPLOAD_ERR_INI_SIZE => 'The file is too large (server limit).', UPLOAD_ERR_FORM_SIZE => 'The file is too large.',
+            UPLOAD_ERR_PARTIAL => 'The file was not fully uploaded.', UPLOAD_ERR_NO_FILE => 'No file selected.'][$code] ?? 'Upload failed.';
 }
 function rand_name(string $ext): string { return bin2hex(random_bytes(10)) . '.' . strtolower($ext); }
 /* Image save: sirf asli JPG/PNG/WEBP/GIF, public folder mein */
 function save_image(array $f, string $dir): string {
     if (($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) throw new RuntimeException(upload_error_text((int)$f['error']));
-    if ($f['size'] > 15 * 1048576) throw new RuntimeException('Image 15 MB se chhoti honi chahiye.');
+    if ($f['size'] > 15 * 1048576) throw new RuntimeException('The image must be smaller than 15 MB.');
     $info = @getimagesize($f['tmp_name']);
     $ext = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp', IMAGETYPE_GIF => 'gif'][$info[2] ?? 0] ?? null;
-    if (!$ext) throw new RuntimeException('Sirf JPG, PNG, WEBP ya GIF image chalegi.');
+    if (!$ext) throw new RuntimeException('Only JPG, PNG, WEBP or GIF images are allowed.');
     if (!is_dir(ROOT . "/$dir")) mkdir(ROOT . "/$dir", 0755, true);
     $name = rand_name($ext);
-    if (!move_uploaded_file($f['tmp_name'], ROOT . "/$dir/$name")) throw new RuntimeException('Image save nahi hui. Folder permission check karein.');
+    if (!move_uploaded_file($f['tmp_name'], ROOT . "/$dir/$name")) throw new RuntimeException('The image could not be saved. Please check folder permissions.');
     return "$dir/$name";
 }
 /* Normalise $_FILES['x'] (multiple) into a list */

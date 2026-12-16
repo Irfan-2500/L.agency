@@ -72,12 +72,12 @@ const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return send(res, 405, { ok: false, error: "POST only" });
-  if (!process.env.ANTHROPIC_API_KEY && !GEMINI_KEY) return send(res, 503, { ok: false, error: "AI PPT abhi band hai. Thodi der baad try karein." });
+  if (!process.env.ANTHROPIC_API_KEY && !GEMINI_KEY) return send(res, 503, { ok: false, error: "AI PPT is currently unavailable. Please try again later." });
   const b = req.body || {};
   if (b.website) return send(res, 400, { ok: false, error: "Spam" });
 
   const topic = clean(b.topic, 200);
-  if (topic.length < 3) return send(res, 400, { ok: false, error: "Topic likhiye (kam se kam 3 akshar)." });
+  if (topic.length < 3) return send(res, 400, { ok: false, error: "Please enter a topic (at least 3 characters)." });
   const count = Math.min(15, Math.max(3, parseInt(b.slides, 10) || 8));
   const language = ["English", "Hindi", "Hinglish"].includes(b.language) ? b.language : "English";
   const tone = ["Formal", "Casual", "Friendly", "Exam-focused"].includes(b.tone) ? b.tone : "Formal";
@@ -86,7 +86,7 @@ module.exports = async (req, res) => {
   const extra = clean(b.extra, 400);
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "x";
-  if (limited(ip)) return send(res, 429, { ok: false, error: `Ek ghante mein ${PER_HOUR} PPT tak bana sakte hain. Thodi der baad try karein.` });
+  if (limited(ip)) return send(res, 429, { ok: false, error: `You can create up to ${PER_HOUR} PPTs per hour. Please try again later.` });
 
   let prompt = `Topic: ${topic}\nNumber of slides: ${count}\nLanguage: ${language}\nTone: ${tone}\nAudience: ${audience}`;
   if (extra) prompt += `\nExtra instructions from the user: ${extra}`;
@@ -107,8 +107,8 @@ module.exports = async (req, res) => {
     };
     if (FALLBACK_OK) { params.betas = ["server-side-fallback-2026-07-01"]; params.fallbacks = "default"; }
     const msg = await client.beta.messages.stream(params).finalMessage();
-    if (msg.stop_reason === "refusal") return send(res, 422, { ok: false, error: "Is topic par PPT nahi ban saki. Doosra topic try karein." });
-    if (msg.stop_reason === "max_tokens") return send(res, 502, { ok: false, error: "PPT bahut lambi ho gayi. Kam slides chunein." });
+    if (msg.stop_reason === "refusal") return send(res, 422, { ok: false, error: "Could not create a PPT on this topic. Please try another topic." });
+    if (msg.stop_reason === "max_tokens") return send(res, 502, { ok: false, error: "The PPT is too long. Please choose fewer slides." });
     const text = msg.content.filter(c => c.type === "text").map(c => c.text).join("");
     const deck = JSON.parse(text);
     if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) throw new Error("empty deck");
@@ -116,10 +116,10 @@ module.exports = async (req, res) => {
   } catch (e) {
     const code = e && e.status;
     console.error("ai-ppt", code || "", e && e.message);
-    if (e && (e.name === "TimeoutError" || e.name === "AbortError")) return send(res, 504, { ok: false, error: "AI ne bahut der laga di. Kam slides chunkar dobara try karein." });
-    if (code === 422) return send(res, 422, { ok: false, error: "Is topic par PPT nahi ban saki. Doosra topic try karein." });
-    if (code === 429 || code === 529) return send(res, 503, { ok: false, error: "AI abhi busy hai. 1 minute baad try karein." });
-    send(res, 500, { ok: false, error: "PPT nahi ban saki. Dobara try karein." });
+    if (e && (e.name === "TimeoutError" || e.name === "AbortError")) return send(res, 504, { ok: false, error: "The AI took too long. Please choose fewer slides and try again." });
+    if (code === 422) return send(res, 422, { ok: false, error: "Could not create a PPT on this topic. Please try another topic." });
+    if (code === 429 || code === 529) return send(res, 503, { ok: false, error: "The AI is busy right now. Please try again in 1 minute." });
+    send(res, 500, { ok: false, error: "Could not create the PPT. Please try again." });
   }
 };
 

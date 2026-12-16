@@ -279,7 +279,7 @@ function boardFilePage(D, ss, fs) {
 <div class="facts">${[nm, cls, x.sub, isPYQ ? "Previous Year Paper (PYQ)" : x.t, x.y, med, sets ? sets + " sets" : "", ...fmts, "Free"].filter(Boolean).map(s => `<span>${E(s)}</span>`).join("")}</div>
 <div class="btns"><a class="btn p" href="${E(sbLink(k, v))}">Open &amp; Download PDF</a>${isPYQ ? `<a class="btn" href="${E(subHub)}">All ${E(x.sub)} papers (year-wise)</a>` : `<a class="btn" href="/board/${ss}">All ${E(nm)} files</a>`}</div>
 ${isPYQ ? `<p class="txt">Download the ${E(nm)} ${E(cls)} ${E(x.sub)} question paper ${E(x.y || "")} in PDF, ${E(med.toLowerCase())}. This is the real board exam paper${sets ? " with " + sets + " sets" : ""}, free to view and download on PPT Store. Practise it like a mock test: set a timer for the full exam time, attempt the objective (MCQ) section first, then the short and long answer questions, and check which chapters carry the most marks.</p>
-<p class="txt">Ye ${E(st)} Board ${lvl ? E(lvl) + " (Class " + E(x.c) + ")" : "Class " + E(x.c)} ${E(x.sub)} ka ${x.y ? E(x.y) + " ka " : ""}asli board exam question paper hai. Pichhle saal ke paper solve karne se exam pattern, important questions aur marks distribution samajh aata hai. Kam se kam pichhle 5 saal ke paper zaroor solve karein.</p>`
+<p class="txt">Solving previous year papers helps you understand the exam pattern, important questions and marks distribution. Try to solve papers from at least the last 5 years.</p>`
   : `<p class="txt">${E(nm)} Class ${E(x.c)} ${E(x.sub)} ${E(x.t)}${x.y ? " " + E(x.y) : ""}${x.m ? " in " + E(x.m) + " medium" : ""}. View and download it free on PPT Store${fmts.length ? " in " + E(fmts.join(", ")) : ""}.</p>`}
 ${chapters.length ? `<h2>Chapters</h2><ol style="padding-left:20px;color:var(--muted)">${chapters.map(c => `<li>${E(c)}</li>`).join("")}</ol>` : ""}
 ${sameSub.length ? `<h2>${E(stN)} Class ${E(x.c)} ${E(x.sub)} question papers – other years</h2>${yrChips(sameSub)}` : ""}
@@ -316,7 +316,7 @@ function pyqHubPage(D, st, ss, c, subSlug) {
   const body = `${crumbs(crumb)}<h1>${E(name)} PDF${range ? " (" + E(range) + ")" : ""}</h1>
 <p class="sub">${E(nm)} ${lvl ? E(lvl) + " · " : ""}Class ${E(c)} · Year-wise${sub ? "" : " &amp; subject-wise"} · Free PDF</p>
 <p class="txt">Download ${E(nm)} Class ${E(c)}${lvl ? " (" + E(lvl) + ")" : ""}${sub ? " " + E(sub) : ""} previous year question papers in PDF${range ? " from " + E(range) : ""}. These are the real board exam papers, free to view and download. ${sub ? "" : "Choose a subject to see all its years, or open any year directly."}</p>
-<p class="txt">${E(st)} Board ${lvl ? E(lvl) : "Class " + E(c)}${sub ? " " + E(sub) : ""} ke pichhle saal ke saare question paper yahan saal-wise diye gaye hain. Exam se pehle kam se kam 5 saal ke paper solve karein.</p>
+<p class="txt">All ${E(st)} Board ${lvl ? E(lvl) : "Class " + E(c)}${sub ? " " + E(sub) : ""} previous year question papers are listed here year-wise. Solve at least 5 years of papers before your exam.</p>
 <h2>${E(name)} – year-wise</h2>
 <table class="yr"><thead><tr><th>Subject</th><th>Years</th></tr></thead><tbody>${rows}</tbody></table>
 ${otherSubs.length ? `<h2>Other subjects – ${E(stN)} Class ${E(c)}</h2><div class="chips">${otherSubs.map(s => `<a href="${E(pyqHubUrl(st, c, s))}">${E(s)} question papers</a>`).join("")}</div>` : ""}

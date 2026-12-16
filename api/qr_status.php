@@ -7,7 +7,7 @@ rate_limit('qr-status', 400, 1800);
 $id = (int)($_POST['orderId'] ?? 0);
 $phone = clean_phone($_POST['phone'] ?? '');
 $o = q("SELECT * FROM orders WHERE id=? AND method='qr'", [$id])->fetch();
-if (!$o || $o['phone'] !== $phone) json_err('Order nahi mila.', 404);
+if (!$o || $o['phone'] !== $phone) json_err('Order not found.', 404);
 
 if ($o['status'] !== 'paid') {
     [$code, $res] = rzp_api('GET', 'payments/qr_codes/' . rawurlencode($o['rzp_order_id']) . '/payments');

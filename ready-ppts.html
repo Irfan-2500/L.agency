@@ -488,17 +488,17 @@ body.hdr-hide .toolbar{top:0}
       <button type="button" role="radio" data-mode="light" title="Light theme" aria-label="Light"><svg class="i"><use href="#i-sun"/></svg></button>
       <button type="button" role="radio" data-mode="system" title="System default" aria-label="System"><svg class="i"><use href="#i-monitor"/></svg></button>
     </div>
-    <a href="account.html" class="my-btn" title="Pehle khareedi PPTs dobara download karein"><svg class="i"><use href="#i-user"/></svg><span class="hidden-sm">My PPTs</span></a>
+    <a href="account.html" class="my-btn" title="Download your past purchases again"><svg class="i"><use href="#i-user"/></svg><span class="hidden-sm">My PPTs</span></a>
     <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg class="i"><use href="#i-bag"/></svg><span class="cart-count" id="cartCount" data-n="0">0</span></button>
   </div>
 </header>
 
 <section class="hero container">
   <div class="h-row"><a href="index.html" class="h-back" id="hBack" aria-label="Back" title="Back"><svg class="i"><use href="#i-left"/></svg></a>
-  <h1 id="hTitle">PPT तैयार है, <span class="grad-text">अब बस अपनी क्लास में जान डालिए!</span></h1></div>
-  <div class="h-row2"><div class="kind" role="tablist" aria-label="Kya dekhna hai"><button type="button" role="tab" data-kind="ppt">📊 Ready PPTs</button><button type="button" role="tab" data-kind="notes">📝 PDF Study Notes</button><button type="button" role="tab" data-kind="books">📚 Books</button></div><div class="ticker" role="marquee" aria-label="Updates"><b>Note</b><div class="tk-win"><div class="tk-run" id="hText"><span>Choose your PPT by class, subject and language. Editable file on your screen and email right after payment.</span></div></div></div></div>
+  <h1 id="hTitle">Your PPT is ready. <span class="grad-text">Now bring your class to life!</span></h1></div>
+  <div class="h-row2"><div class="kind" role="tablist" aria-label="What do you want to browse"><button type="button" role="tab" data-kind="ppt">📊 Ready PPTs</button><button type="button" role="tab" data-kind="notes">📝 PDF Study Notes</button><button type="button" role="tab" data-kind="books">📚 Books</button></div><div class="ticker" role="marquee" aria-label="Updates"><b>Note</b><div class="tk-win"><div class="tk-run" id="hText"><span>Choose your PPT by class, subject and language. Editable file on your screen and email right after payment.</span></div></div></div></div>
 </section>
-<section class="samples" id="samples" hidden aria-label="Sample slides aur pages"><div class="s-track" id="sTrack"></div></section>
+<section class="samples" id="samples" hidden aria-label="Sample slides and pages"><div class="s-track" id="sTrack"></div></section>
 
 <div class="toolbar">
   <div class="container">
@@ -536,8 +536,8 @@ body.hdr-hide .toolbar{top:0}
   <div class="d-foot">
     <div class="total"><span>Total</span><b id="cartTotal">₹0</b></div>
     <button class="btn btn-gold" id="checkout"><svg class="i"><use href="#i-card"/></svg>Checkout</button>
-    <p class="note">Payment ke turant baad download link milega.</p>
-    <div class="pdfnote" id="cartBook" hidden>📄 Cart ki Books <b>PDF eBook</b> hain, hard copy nahi. Ghar par kitab nahi aayegi.</div>
+    <p class="note">You get the download link right after payment.</p>
+    <div class="pdfnote" id="cartBook" hidden>📄 Books in your cart are <b>PDF eBooks</b>, not printed copies. Nothing will be shipped to your home.</div>
   </div>
 </aside>
 
@@ -556,30 +556,30 @@ body.hdr-hide .toolbar{top:0}
       <div class="pay-items" id="payItems" hidden></div>
       <div class="pdfnote" id="payBook" hidden></div>
       <div class="walbox" id="walBox" hidden></div>
-      <div class="pay-alert" id="payAlert" role="alert" hidden>⚠ Pehle apna <b>Name</b>, <b>Mobile number</b> aur <b>Email</b> bharein, tab QR aur payment khulega.</div>
+      <div class="pay-alert" id="payAlert" role="alert" hidden>⚠ Please enter your <b>Name</b>, <b>Mobile number</b> and <b>Email</b> first to unlock the QR code and payment.</div>
       <form class="form" id="payForm" novalidate>
         <div class="row2">
-          <label id="p-name">Name *<input id="payName" autocomplete="name" placeholder="Aapka naam"><span class="err">Naam likhiye</span></label>
-          <label id="p-phone">Mobile (WhatsApp) *<input id="payPhone" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="10-digit mobile"><span class="err">Sahi 10-digit number likhiye</span></label>
+          <label id="p-name">Name *<input id="payName" autocomplete="name" placeholder="Your name"><span class="err">Please enter your name</span></label>
+          <label id="p-phone">Mobile (WhatsApp) *<input id="payPhone" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="10-digit mobile"><span class="err">Please enter a valid 10-digit number</span></label>
         </div>
-        <label id="p-email">Email * <small style="color:var(--dim);font-weight:500">(download link aur login OTP yahan aayega)</small><input id="payEmail" inputmode="email" autocomplete="email" placeholder="you@example.com"><span class="err">Sahi email likhiye</span></label>
+        <label id="p-email">Email * <small style="color:var(--dim);font-weight:500">(your download link and login OTP will be sent here)</small><input id="payEmail" inputmode="email" autocomplete="email" placeholder="you@example.com"><span class="err">Please enter a valid email</span></label>
         <input type="text" class="hp" id="payHp" tabindex="-1" autocomplete="off" aria-hidden="true">
       </form>
       <div class="form" id="cpnBox" hidden style="margin-top:12px">
-        <label id="p-cpn">Coupon code hai? <small style="color:var(--dim);font-weight:500">(optional)</small>
+        <label id="p-cpn">Have a coupon code? <small style="color:var(--dim);font-weight:500">(optional)</small>
           <span class="utr"><input id="cpnIn" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. DIWALI20" style="text-transform:uppercase"><button class="btn btn-gold" id="cpnBtn" type="button">Apply</button></span></label>
         <p class="note" id="cpnMsg" role="status"></p>
       </div>
       <div class="upi" id="upiBox"></div>
       <div class="form" id="utrWrap" hidden>
-        <label id="p-utr">Payment ho gaya? UTR number daalein
+        <label id="p-utr">Paid already? Enter the UTR number
           <span class="utr"><input id="payUtr" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12 digit UTR number"><button class="btn btn-gold" id="utrBtn" type="button">Confirm</button></span>
-          <span class="err">सही 12 अंकों का UTR डालें / Enter 12-digit UTR</span></label>
-        <button type="button" class="utr-help" id="utrHelpBtn" aria-expanded="false">❓ UTR kahan milega? Example dekhein</button>
-        <div class="utr-pic" id="utrPic" hidden><img alt="PhonePe payment screen par UTR number ki jagah" loading="lazy" data-src="uploads/payment/utr-help.webp">
-          <p class="note">Payment app → History → apni payment kholiye → <b>UTR</b> (12 digit) copy karke upar daaliye.</p></div>
+          <span class="err">Please enter the 12-digit UTR</span></label>
+        <button type="button" class="utr-help" id="utrHelpBtn" aria-expanded="false">❓ Where do I find the UTR? See an example</button>
+        <div class="utr-pic" id="utrPic" hidden><img alt="Where the UTR number appears on the PhonePe payment screen" loading="lazy" data-src="uploads/payment/utr-help.webp">
+          <p class="note">Payment app → History → open your payment → copy the <b>UTR</b> (12 digits) and paste it above.</p></div>
       </div>
-      <button class="btn btn-wa" id="payWa" type="button" hidden style="width:100%;margin-top:12px"><svg class="i"><use href="#i-msg"/></svg>WhatsApp par order karein</button>
+      <button class="btn btn-wa" id="payWa" type="button" hidden style="width:100%;margin-top:12px"><svg class="i"><use href="#i-msg"/></svg>Order on WhatsApp</button>
       <p class="note" id="payNote" style="margin-top:10px"></p>
     </div>
     <div class="done" id="payDone" hidden></div>
@@ -634,8 +634,8 @@ let PRODUCTS = [], API = false, PAY = false, VPAY = false, SPAY = false;   /* VP
 const SCRIPT = String((window.LA_CONFIG || {}).orderUrl || "").trim();
 async function postS(action, body){   /* Google Script (admin panel) */
   try { const r = await fetch(SCRIPT, { method:"POST", body:JSON.stringify({ action, ...body }), headers:{ "Content-Type":"text/plain;charset=utf-8" } }); const j = await r.json().catch(() => ({}));
-    return j.ok ? j : { ok:false, error:j.error || "Kuch gadbad ho gayi. Dobara try karein." }; }
-  catch(e) { return { ok:false, error:"Internet check karein aur dobara try karein." }; }
+    return j.ok ? j : { ok:false, error:j.error || "Something went wrong. Please try again." }; }
+  catch(e) { return { ok:false, error:"Please check your internet connection and try again." }; }
 }
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("la_cart")) || []; } catch(e) {}
@@ -653,18 +653,18 @@ const isNote = p => !isBook(p) && (p.cat === "notes" || arr(p.level).includes(NO
 const tall = p => isNote(p) || isBook(p);   /* khadi (A4 / kitab) cover wale cards */
 const kindOf = p => isBook(p) ? "books" : isNote(p) ? "notes" : "ppt";
 const lv = p => arr(p.level).filter(l => l !== NOTE_TAG && !isBookTag(l));
-const PDF_NOTE = "📄 Ye PDF eBook hai, hard copy (chhapi hui kitab) nahi. Payment ke baad PDF download hogi, ghar par kuch nahi aayega.";
+const PDF_NOTE = "📄 This is a PDF eBook, not a printed book. You can download the PDF after payment. Nothing will be shipped to your home.";
 const pdfNote = (cls = "") => `<div class="pdfnote ${cls}">${PDF_NOTE}</div>`;
 const bkLabel = p => { const b = bookOf(p); return b.cat ? b.cat.name + (b.sub ? " › " + b.sub[1] : "") : "Book"; };
 const VIEW = () => PRODUCTS.filter(p => kindOf(p) === KIND);
 const W = () => NOTES ? { one:"Notes", many:"Notes", all:"All Study Notes" } : BOOKS ? { one:"Book", many:"Books", all:"All Books" } : { one:"PPT", many:"PPTs", all:"All PPTs" };
 const HERO = {
-  ppt:{ kick:"Ready to Use PPT", title:`PPT तैयार है, <span class="grad-text">अब बस अपनी क्लास में जान डालिए!</span>`, text:["Choose your PPT by class, subject and language. Editable file on your screen and email right after payment.", "क्लास, विषय और भाषा से अपनी PPT चुनिए। पेमेंट होते ही एडिटेबल फाइल आपकी स्क्रीन और ईमेल पर।"],
+  ppt:{ kick:"Ready to Use PPT", title:`Your PPT is ready. <span class="grad-text">Now bring your class to life!</span>`, text:["Choose your PPT by class, subject and language. Editable file on your screen and email right after payment."],
     perks:["100% Editable .pptx","Instant Download","UPI Payment","High & Best Quality"], q:"Search: topic, subject, class… (e.g. Physics, Class 10, Hindi)" },
-  notes:{ kick:"Study Notes", title:`Har class aur exam ke <span class="grad-text">Study Notes</span>`, text:["Chapter-wise notes for school boards and competitive exams, in Hindi and English medium. A4 PDF, download right after payment.", "स्कूल बोर्ड और प्रतियोगी परीक्षाओं के अध्याय-वार नोट्स, हिंदी और इंग्लिश मीडियम में। A4 PDF, पेमेंट होते ही डाउनलोड करें।"],
+  notes:{ kick:"Study Notes", title:`<span class="grad-text">Study Notes</span> for every class and exam`, text:["Chapter-wise notes for school boards and competitive exams, in Hindi and English medium. A4 PDF, download right after payment."],
     perks:["A4 size PDF (print ready)","Hindi & English Medium","Instant Download","Definitions, formulas, solved questions"], q:"Search: chapter, subject, class, exam… (e.g. Science, Class 10, SSC)" },
-  books:{ kick:"Books", title:`हर पाठक के लिए <span class="grad-text">Books</span>`, text:["All books here are PDF eBooks (digital), not printed hard copies. Pick a category, pay by UPI and download the PDF instantly.", "यहाँ सभी किताबें PDF eBook हैं, छपी हुई हार्ड कॉपी नहीं। कैटेगरी चुनिए, UPI से पेमेंट कीजिए और तुरंत PDF डाउनलोड कीजिए।"],
-    perks:["PDF eBook (hard copy nahi)","6 categories","Instant PDF Download","UPI Payment"], q:"Search: book name, author, exam… (e.g. Novel, NEET, Ramayan)" } };
+  books:{ kick:"Books", title:`<span class="grad-text">Books</span> for every reader`, text:["All books here are PDF eBooks (digital), not printed hard copies. Pick a category, pay by UPI and download the PDF instantly."],
+    perks:["PDF eBook (not a printed copy)","6 categories","Instant PDF Download","UPI Payment"], q:"Search: book name, author, exam… (e.g. Novel, NEET, Ramayan)" } };
 const SAMPLES = [1,2,3,4,5,6,7,8].map(n => `uploads/notes/sample-${n}.webp`);
 /* Ready PPTs: admin mein "⭐ Featured" wali PPT ki slides (warna sabse nayi PPT ki); 10 se kam hon to baaki PPTs se bharte hain */
 function pptSlides(){
@@ -743,7 +743,7 @@ function setKind(n, push){
 document.querySelector(".kind").onclick = e => { const b = e.target.closest("button"); if (!b) return; setKind(b.dataset.kind, true); render(); };
 
 /* ---------- FILTERS ---------- */
-const PRICE = [[29,"₹29 tak"],[49,"₹49 tak"],[99,"₹99 tak"],[199,"₹199 tak"],[Infinity,"₹199 se zyada"]];
+const PRICE = [[29,"Up to ₹29"],[49,"Up to ₹49"],[99,"Up to ₹99"],[199,"Up to ₹199"],[Infinity,"Above ₹199"]];
 /* Class / Subject: poori list hamesha dikhe (admin panel wali list), chahe PPT abhi na ho */
 const CLASS_ALL = [...Array.from({ length: 12 }, (_, i) => "Class " + (i + 1)), "Competitive Exams", "College / UG"];
 const SUBJ_ALL = ["Hindi","English","Maths","Science","Physics","Chemistry","Biology","Social Science","History","Geography","Political Science","Economics","Sanskrit","Computer Science","EVS","GK & Current Affairs","Reasoning / MAT","Accountancy","Business Studies","Physical Education","Corporate / Training"];
@@ -817,7 +817,7 @@ const PPT_LOGO = `<span class="ppt-logo" title="PowerPoint (.pptx) file"><img sr
 const ribbon = b => ({ best:`<span class="ribbon r-best">BEST SELLER</span>`, new:`<span class="ribbon r-new">NEW</span>`, feat:`<span class="ribbon r-feat">FEATURED</span>`, pack:`<span class="ribbon r-pack">🎁 PACKAGE</span>` })[b] || "";
 /* Kitni baar biki: har purchase par Google Sheet mein +1 hota hai, yahan wahi number (0 bhi dikhe) */
 const soldTag = p => { const n = Math.max(0, +p.sales || 0);
-  return `<span class="sold" title="${n} customers ne ye PPT khareedi">🔥 <b>${n.toLocaleString("en-IN")}</b> Sold</span>`; };
+  return `<span class="sold" title="${n} customers bought this PPT">🔥 <b>${n.toLocaleString("en-IN")}</b> Sold</span>`; };
 /* PPT card par saari slides baari-baari "fly" hokar har 5 second me badalti rehti hain */
 const WIPE = { i:{}, at:{} }, FLY_MS = 5000;
 function wipeTick(){
@@ -850,13 +850,13 @@ function card(p){
     <div class="c-body">
       <div class="srow">${soldTag(p)}${favBtn(p.id)}</div>
       <h3>${esc(p.title)}</h3>
-      ${isBook(p) ? `<span class="pdfpill">📄 PDF eBook · hard copy nahi</span>` : ""}
+      ${isBook(p) ? `<span class="pdfpill">📄 PDF eBook · not a printed copy</span>` : ""}
       <p>${esc(p.desc)}</p>
       <div class="tags">${(isBook(p) ? [bkLabel(p), langTxt(p.lang), ...lv(p).filter(l => l !== "Other"), p.subject] : [langOf(p), ...lv(p).filter(l => l !== "Other"), p.subject, p.anim ? "Animated" : ""]).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <div class="price"><b>${inr(p.price)}</b>${off ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="acts${isBook(p) ? " nocus" : ""}">
-        <button class="btn btn-ghost btn-sm add ${inCart ? "added" : ""}" onclick="toggleCart(${p.id})" aria-label="${inCart ? "In cart" : "Add to cart"}" title="${inCart ? "Cart mein hai" : "Add to Cart"}">${icon(inCart ? "i-check" : "i-bag","width:16px")}<span class="lbl">${inCart ? "In Cart" : "Add to Cart"}</span></button>
-        ${isBook(p) ? "" : `<a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(p.title)}${p.thumb ? "&img=" + encodeURIComponent(p.thumb) : ""}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(p.title)}">${icon("i-pen","width:15px")}<span>Custom</span></a>`}
+        <button class="btn btn-ghost btn-sm add ${inCart ? "added" : ""}" onclick="toggleCart(${p.id})" aria-label="${inCart ? "In cart" : "Add to cart"}" title="${inCart ? "In your cart" : "Add to Cart"}">${icon(inCart ? "i-check" : "i-bag","width:16px")}<span class="lbl">${inCart ? "In Cart" : "Add to Cart"}</span></button>
+        ${isBook(p) ? "" : `<a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(p.title)}${p.thumb ? "&img=" + encodeURIComponent(p.thumb) : ""}" title="Customize: request additions or changes" aria-label="Customize ${esc(p.title)}">${icon("i-pen","width:15px")}<span>Custom</span></a>`}
         <button class="btn btn-ghost btn-sm shr" onclick="sharePpt(${p.id},event)" aria-label="Share ${esc(p.title)}" title="Share">${icon("i-share","width:16px")}</button>
         <button class="btn btn-gold btn-sm" onclick="buyNow(${p.id})">${icon("i-dl","width:15px")}Buy Now</button>
       </div>
@@ -918,7 +918,7 @@ function bundleCard(b, k){
   const allIn = b.ids.every(id => cart.includes(id));
   const covers = b.items.map((p, j) => `<span class="bsl" data-p="${j < 4 ? j : "x"}" style="${thumbStyle(p)}">${p.thumb ? "" : `<span class="gt">${esc(p.title)}</span>`}</span>`).join("");
   return `<article class="bcard">
-    <button class="bstage" data-bund="${k}" onclick="openBundle(${k})" aria-label="${esc(b.title)}: saare chapters dekhein">
+    <button class="bstage" data-bund="${k}" onclick="openBundle(${k})" aria-label="${esc(b.title)}: view all chapters">
       <span class="bbadges"><span>COMPLETE SUBJECT</span>${off ? `<span class="bv">BEST VALUE</span>` : ""}</span>
       <span class="bstk">${covers}</span>
       <span class="bpos">1 / ${b.items.length} · ${esc(String(b.items[0].title).replace(/_/g, " "))}</span>
@@ -929,9 +929,9 @@ function bundleCard(b, k){
       <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
       <div class="bacts">
         <button class="btn btn-gold btn-sm bbuy" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy</button>
-        <button class="btn btn-ghost btn-sm" onclick="openBundle(${k})" aria-label="Saare chapters dekhein" title="Saare chapters dekhein">${icon("i-layers","width:15px")}<span class="bl">Chapters</span></button>
-        <button class="btn btn-ghost btn-sm add ${allIn ? "added" : ""}" onclick="bundleCart(${k})" aria-label="${allIn ? "Bundle cart se hatayein" : "Poora bundle cart mein daalein"}" title="${allIn ? "Cart mein hai" : "Add Bundle to Cart"}">${icon(allIn ? "i-check" : "i-bag","width:16px")}</button>
-        <a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(b.title)}" title="Customize — kuch add ya change karwayein" aria-label="Customize ${esc(b.title)}">${icon("i-pen","width:15px")}</a>
+        <button class="btn btn-ghost btn-sm" onclick="openBundle(${k})" aria-label="View all chapters" title="View all chapters">${icon("i-layers","width:15px")}<span class="bl">Chapters</span></button>
+        <button class="btn btn-ghost btn-sm add ${allIn ? "added" : ""}" onclick="bundleCart(${k})" aria-label="${allIn ? "Remove bundle from cart" : "Add the full bundle to cart"}" title="${allIn ? "In your cart" : "Add Bundle to Cart"}">${icon(allIn ? "i-check" : "i-bag","width:16px")}</button>
+        <a class="btn btn-sm ed" href="order.html?theme=${encodeURIComponent(b.title)}" title="Customize: request additions or changes" aria-label="Customize ${esc(b.title)}">${icon("i-pen","width:15px")}</a>
       </div>
     </div></article>`;
 }
@@ -945,15 +945,15 @@ function renderBundles(list){
   const sk = b => { const x = String(b.subject || "").trim().toLowerCase(); return SUBJ[x] || x; }, ck = b => (String(b.cls).match(/\d+/) || [b.cls])[0];
   const rows = [], at = {};
   BUNDLES.forEach((b, k) => { const key = ck(b) + "|" + sk(b); if (!(key in at)) { at[key] = rows.length; rows.push({ b, ks:[] }); } rows[at[key]].ks.push(k); });
-  box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Poore subject ke saare chapters, ek payment mein.</p></div>
+  box.innerHTML = BUNDLES.length ? `<div class="b-head"><h2>📚 Complete Subject Bundles</h2><p>Every chapter of the subject in one payment.</p></div>
     <div class="bgroups">${rows.map(r => `<div class="brow"><h3 class="brh">${esc(r.b.cls)} · ${esc(r.b.subject)}${r.ks.length > 1 ? `<small>${r.ks.length} ↔</small>` : ""}</h3>
       <div class="btrack">${r.ks.map(k => bundleCard(BUNDLES[k], k)).join("")}</div></div>`).join("")}</div>` : "";
   BSTK.k = {};
 }
 function bundleCart(k){
   const b = BUNDLES[k]; if (!b) return;
-  if (b.ids.every(id => cart.includes(id))) { cart = cart.filter(id => !b.ids.includes(id)); toast("Bundle cart se hata diya"); }
-  else { b.ids.forEach(id => { if (!cart.includes(id)) cart.push(id); }); toast(b.manual ? "✓ Bundle cart mein add ho gaya" : `✓ ${b.items.length} chapters cart mein add ho gaye`); }
+  if (b.ids.every(id => cart.includes(id))) { cart = cart.filter(id => !b.ids.includes(id)); toast("Bundle removed from cart"); }
+  else { b.ids.forEach(id => { if (!cart.includes(id)) cart.push(id); }); toast(b.manual ? "✓ Bundle added to cart" : `✓ ${b.items.length} chapters added to cart`); }
   saveCart();
 }
 function buyBundle(k){
@@ -967,7 +967,7 @@ function openBundle(k){
   $("#previewBody").innerHTML = `<div class="m-info">
     <span class="bbadges" style="position:static"><span>COMPLETE SUBJECT</span>${off ? `<span class="bv">BEST VALUE</span>` : ""}</span>
     <h3>${esc(b.title)}</h3>
-    <p>${b.items.length} chapters · ${b.slides ? b.slides + " slides · " : ""}${esc(langTxt(b.lang))} Medium${b.boards.length ? " · " + esc(b.boards.join(" / ")) : ""}. Kisi bhi chapter par click karke uski slides dekhein.</p>
+    <p>${b.items.length} chapters · ${b.slides ? b.slides + " slides · " : ""}${esc(langTxt(b.lang))} Medium${b.boards.length ? " · " + esc(b.boards.join(" / ")) : ""}. Click any chapter to see its slides.</p>
     <div class="chs">${b.items.map((p, j) => `<button type="button" class="ch" onclick="openChapter(${k},${j})"><i>${j + 1}</i><span class="mini" style="${thumbStyle(p)}"></span>
       <span><b>${esc(String(p.title).replace(/_/g, " "))}</b><small data-chn="${j}">${p.slides ? p.slides + " slides · " : ""}👁 Preview</small></span><span>${b.manual ? "" : `<small>${inr(p.price)}</small>`}</span></button>`).join("")}</div>
     <div class="m-buy">
@@ -998,7 +998,7 @@ function openChapter(k, j){
     $("#previewBody").innerHTML = `<button type="button" class="pv-back" onclick="openBundle(${k})">${icon("i-left","width:15px")}Back to chapters</button>
       <div class="stage" id="stage">
         ${imgs.length ? `<img id="stageImg" src="${esc(imgs[0])}" alt="${esc(t)} slide 1">` : `<span class="gt" style="position:absolute;inset:auto 20px 20px;color:#fff;font:700 1.5rem 'Space Grotesk','Hind'">${esc(t)}</span>`}
-        <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>Baaki ${Math.max(0, n - imgs.length)} slides poore bundle ke saath</span><button type="button" class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy ${inr(Math.round(b.price))}</button></div>
+        <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>The other ${Math.max(0, n - imgs.length)} slides come with the full bundle</span><button type="button" class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy ${inr(Math.round(b.price))}</button></div>
         ${S > 1 ? `<button class="s-nav s-prev" onclick="slide(-1)" aria-label="Previous slide">${icon("i-left")}</button><button class="s-nav s-next" onclick="slide(1)" aria-label="Next slide">${icon("i-right")}</button><span class="s-pos" id="spos">1 / ${n}</span>` : ""}
       </div>
       ${S > 1 ? `<div class="strip bl">${slots.map((x, q) => `<button class="${q ? "" : "on"}${x.lock ? " lk" : ""}" onclick="slide(${q},true)" aria-label="Slide ${q + 1}${x.lock ? " (locked)" : ""}">${x.src ? `<img src="${esc(x.src)}" alt="" loading="lazy">` : ""}<span>${x.lock ? `+${n - imgs.length}` : q + 1}</span></button>`).join("")}</div>` : ""}
@@ -1006,7 +1006,7 @@ function openChapter(k, j){
         <span class="bbadges" style="position:static"><span>CHAPTER ${j + 1} / ${N}</span></span>
         <h3>${esc(t)}</h3>
         <div class="tags">${[ready && n ? `${n} Slides` : "", langTxt(b.lang), b.cls, b.subject, "Editable .pptx"].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
-        <p style="font-size:.78rem;color:var(--dim)">${!c ? "⏳ Slides load ho rahi hain…" : ready ? `👀 Is chapter ki ${imgs.length} slides free preview${n > imgs.length ? ` · kul ${n} slides` : ""} · poora chapter <b>${esc(b.title)}</b> mein milega.` : "🛠 Is chapter ki slides ki preview jald aa rahi hai. Abhi cover dikh raha hai."}</p>
+        <p style="font-size:.78rem;color:var(--dim)">${!c ? "⏳ Loading slides…" : ready ? `👀 Free preview of ${imgs.length} slides from this chapter${n > imgs.length ? ` · ${n} slides in total` : ""} · the full chapter is included in <b>${esc(b.title)}</b>.` : "🛠 A slide preview for this chapter is coming soon. For now you can see the cover."}</p>
         <div class="m-buy">
           <div class="price"><b>${inr(Math.round(b.price))}</b>${off ? `<s>${inr(Math.round(b.mrp))}</s><em>${off}% OFF</em>` : ""}</div>
           <div class="grow">${nav}<button class="btn btn-gold btn-sm" onclick="buyBundle(${k})">${icon("i-dl","width:15px")}Buy Complete Bundle</button></div>
@@ -1044,9 +1044,9 @@ function render(){
   const grid = KIND !== "ppt" ? show : show.filter(p => !isZipP(p) && !inB.has(p.id));
   if (!grid.length && show.length) $("#resultTxt").textContent = "";   // sab chapters bundle mein: khaali "K-12" heading na dikhe
   $("#grid").innerHTML = grid.length ? grid.map(card).join("") : show.length ? ""
-    : BOOKS ? `<div class="empty"><b>${V.length ? "Is category mein abhi koi Book nahi hai" : "Books jald aa rahi hain"}</b>Doosri category dekhiye, ya WhatsApp par apni pasand ki kitab maangiye. <a class="clear" href="${waURL("Hi PPT Store! Mujhe ye Book chahiye: ")}" target="_blank" rel="noopener">WhatsApp par poochhein →</a></div>`
-    : NOTES ? `<div class="empty"><b>${V.length ? "Is filter mein koi Notes nahi mile" : "Notes jald aa rahe hain"}</b>Tab tak Ready PPTs dekhiye, ya WhatsApp par apne chapter ke notes maangiye. <button class="clear" type="button" onclick="setKind(false,true);render()">Ready PPTs dekhein →</button></div>`
-    : `<div class="empty"><b>${V.length ? "Is filter mein koi PPT nahi mili" : "Ready PPTs jald aa rahi hain"}</b>Filter badal kar dekhiye, ya apni custom PPT banwaiye. <a class="clear" href="order.html">PPT Order Now →</a></div>`;
+    : BOOKS ? `<div class="empty"><b>${V.length ? "No books in this category yet" : "Books are coming soon"}</b>Try another category, or ask for the book you want on WhatsApp. <a class="clear" href="${waURL("Hi PPT Store! I am looking for this book: ")}" target="_blank" rel="noopener">WhatsApp par poochhein →</a></div>`
+    : NOTES ? `<div class="empty"><b>${V.length ? "No notes match this filter" : "Notes are coming soon"}</b>Meanwhile, browse Ready PPTs, or ask for notes on your chapter on WhatsApp. <button class="clear" type="button" onclick="setKind(false,true);render()">Browse Ready PPTs →</button></div>`
+    : `<div class="empty"><b>${V.length ? "No PPTs match this filter" : "Ready PPTs are coming soon"}</b>Try a different filter, or order a custom PPT. <a class="clear" href="order.html">PPT Order Now →</a></div>`;
   renderBundles(list);
   $("#more").hidden = list.length <= show.length;
   renderCart();
@@ -1092,8 +1092,8 @@ let rowPause = 0, rowX = 0, rowT = 0;
 /* ---------- CART ---------- */
 function saveCart(){ try { localStorage.setItem("la_cart", JSON.stringify(cart)); } catch(e) {} render(); }
 function toggleCart(id){
-  if (cart.includes(id)) { cart = cart.filter(x => x !== id); toast("Cart se hata diya"); }
-  else { cart.push(id); toast("✓ Cart mein add ho gaya"); }
+  if (cart.includes(id)) { cart = cart.filter(x => x !== id); toast("Removed from cart"); }
+  else { cart.push(id); toast("✓ Added to cart"); }
   saveCart();
 }
 /* Buy Now: PPT cart mein jodo aur cart kholo, wahan total dekh kar aage badho */
@@ -1105,9 +1105,9 @@ function renderCart(){
   const items = cart.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
   $("#cartCount").textContent = items.length; $("#cartCount").dataset.n = items.length;
   $("#cartBody").innerHTML = items.length ? items.map(p => `<div class="ci"><span class="mini${tall(p) ? " a4" : ""}" style="${thumbStyle(p)}"></span>
-      <div><b>${esc(p.title)}</b><small>${isBook(p) ? "📄 PDF eBook (hard copy nahi) · " : ""}${inr(p.price)}</small></div>
+      <div><b>${esc(p.title)}</b><small>${isBook(p) ? "📄 PDF eBook (not a printed copy) · " : ""}${inr(p.price)}</small></div>
       <button onclick="toggleCart(${p.id})" aria-label="Remove ${esc(p.title)}">${icon("i-trash")}</button></div>`).join("")
-    : `<div class="empty" style="padding:40px 10px"><b>Cart khaali hai</b>PPT par "Add to Cart" dabaiye.</div>`;
+    : `<div class="empty" style="padding:40px 10px"><b>Your cart is empty</b>Tap "Add to Cart" on any PPT.</div>`;
   const total = items.reduce((s,p) => s + p.price, 0);
   $("#cartTotal").textContent = inr(total);
   $("#cartBook").hidden = !items.some(isBook);
@@ -1162,23 +1162,23 @@ function sharePpt(id, ev){
   /* Poori link wali line par click = link copy; button par ✓ Copied dikhe */
   const row = bx.querySelector(".sh-row"), cpd = ok => { row.classList.toggle("ok", !!ok); bx.querySelector(".sh-cp").innerHTML = ok ? icon("i-check","width:16px") : icon("i-link","width:16px");
     bx.querySelector(".sh-row small").textContent = ok ? "✓ Link copied" : url.replace(/^https?:\/\//, ""); if (ok) setTimeout(() => { if (row.isConnected) cpd(false); }, 2500); };
-  row.onclick = () => copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copy ho gaya" : "Copy nahi hua"); });
+  row.onclick = () => copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copied" : "Could not copy"); });
   const btn = ev && ev.currentTarget || (ev && ev.target && ev.target.closest(".shr")), r = btn ? btn.getBoundingClientRect() : null, W = Math.min(340, innerWidth - 16);
   bx.style.width = W + "px";
   if (r && innerWidth > 560) { bx.style.left = Math.max(8, Math.min(innerWidth - W - 8, r.right - W)) + "px"; bx.style.top = (r.bottom + 8 + 150 > innerHeight ? r.top - 8 - 132 : r.bottom + 8) + "px"; bx.style.bottom = ""; }
   else { bx.style.left = ((innerWidth - W) / 2) + "px"; bx.style.top = ""; bx.style.bottom = "14px"; }
   bx.classList.add("on");
-  copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copy ho gaya" : "Link par click karke copy karein"); });
+  copyTxt(url).then(ok => { cpd(ok); toast(ok ? "✓ Link copied" : "Tap the link to copy it"); });
 }
 const waShare = m => `https://wa.me/?text=${encodeURIComponent(m)}`;
 /* Favourite (♡) aur Recently Viewed: My Account mein dikhte hain (isi phone par yaad) */
 const favs = () => { try { return JSON.parse(localStorage.getItem("la_fav") || "[]"); } catch(e) { return []; } };
-const favBtn = (id, cls = "fav") => { const on = favs().includes(id); return `<button type="button" class="${cls} fv${on ? " on" : ""}" data-fav="${id}" onclick="event.stopPropagation();toggleFav(${id})" aria-pressed="${on}" aria-label="${on ? "Favourite se hatayein" : "Favourite mein save karein"}" title="${on ? "Saved ❤️" : "Save (Favourite)"}">${on ? "❤️" : "🤍"}</button>`; };
+const favBtn = (id, cls = "fav") => { const on = favs().includes(id); return `<button type="button" class="${cls} fv${on ? " on" : ""}" data-fav="${id}" onclick="event.stopPropagation();toggleFav(${id})" aria-pressed="${on}" aria-label="${on ? "Remove from favourites" : "Save to favourites"}" title="${on ? "Saved ❤️" : "Save (Favourite)"}">${on ? "❤️" : "🤍"}</button>`; };
 function toggleFav(id){
   let f = favs(); const on = !f.includes(id); f = on ? [id, ...f].slice(0, 100) : f.filter(x => x !== id);
   try { localStorage.setItem("la_fav", JSON.stringify(f)); } catch(e) {}
   document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => { b.classList.toggle("on", on); b.textContent = on ? "❤️" : "🤍"; b.setAttribute("aria-pressed", on); b.title = on ? "Saved ❤️" : "Save (Favourite)"; });
-  toast(on ? "❤️ Favourite mein save — My Account mein dikhegi" : "Favourite se hata diya");
+  toast(on ? "❤️ Saved to favourites. You can find it in My Account" : "Removed from favourites");
 }
 function seen(id){ try { const L = JSON.parse(localStorage.getItem("la_recent") || "[]").filter(x => x.id !== id); L.unshift({ id, t:Date.now() }); localStorage.setItem("la_recent", JSON.stringify(L.slice(0, 30))); } catch(e) {} }
 function openPreview(id, full){
@@ -1193,7 +1193,7 @@ function openPreview(id, full){
   $("#previewBody").innerHTML = `${bk ? `<button type="button" class="pv-back" onclick="openBundle(${PV_FROM})">${icon("i-left","width:15px")}Back to chapters</button>` : ""}
     <div class="stage${tall(p) ? " a4" : ""}${bk && slots[0] && slots[0].lock ? " bl" : ""}" id="stage" style="${imgs.length ? "" : thumbStyle(p)}">
       ${imgs.length ? `<img id="stageImg" src="${esc(slots[0].src || imgs[0])}" alt="${esc(p.title)} slide 1">` : `<span class="gt" style="position:absolute;inset:auto 20px 20px;color:#fff;font:700 1.5rem 'Space Grotesk','Hind'">${esc(p.title)}</span>`}
-      <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>Poori ${N} ${tall(p) ? "pages" : "slides"} ke liye kharidein</span><button type="button" class="btn btn-gold btn-sm" onclick="hideModal('previewModal');buyNow(${p.id})">${icon("i-dl","width:15px")}Buy ${inr(p.price)}</button></div>
+      <div class="lk-cta" id="lkCta" hidden><b id="lkT"></b><span>Buy to unlock all ${N} ${tall(p) ? "pages" : "slides"}</span><button type="button" class="btn btn-gold btn-sm" onclick="hideModal('previewModal');buyNow(${p.id})">${icon("i-dl","width:15px")}Buy ${inr(p.price)}</button></div>
       ${N > 1 ? `<button class="s-nav s-prev" onclick="slide(-1)" aria-label="Previous slide">${icon("i-left")}</button><button class="s-nav s-next" onclick="slide(1)" aria-label="Next slide">${icon("i-right")}</button><span class="s-pos" id="spos">1 / ${N}</span>` : ""}
     </div>
     ${N > 1 ? `<div class="strip${tall(p) ? " a4" : ""}${bk ? " bl" : ""}">${slots.map((x,k) => `<button class="${k ? "" : "on"}${x.lock ? " lk" : ""}" onclick="slide(${k},true)" aria-label="${tall(p) ? "Page" : "Slide"} ${k+1}${x.lock ? " (locked)" : ""}">${x.src ? `<img src="${esc(x.src)}" alt="" loading="lazy">` : ""}<span>${k+1}</span></button>`).join("")}</div>` : ""}
@@ -1201,7 +1201,7 @@ function openPreview(id, full){
       ${soldTag(p)}
       <h3>${esc(p.title)}</h3>${isBook(p) ? pdfNote() : ""}<p>${esc(p.desc)}</p>
       <div class="tags">${(isBook(p) ? [bkLabel(p), p.slides ? `${p.slides} Pages` : "", "PDF eBook", langTxt(p.lang), ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p)] : isNote(p) ? [p.slides ? `${p.slides} Pages` : "", "A4 size PDF", "Print ready", langOf(p), ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p)] : [p.slides ? `${p.slides} Slides` : "", langTxt(p.lang), `${p.theme} Theme`, ...lv(p).filter(l => l !== "Other"), p.subject, ...brd(p), p.type === "pdf" ? "PDF file" : p.type === "zip" ? "📦 PPT Bundle (ZIP)" : "16:9 HD", p.type === "pdf" || p.type === "zip" ? "" : "Editable .pptx"]).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      ${N && all ? `<p style="font-size:.78rem;color:var(--dim)">👀 Poora chapter preview: saari ${N} ${tall(p) ? "pages" : "slides"} dekhein · ${tall(p) ? "PDF" : "editable file"} kharidne ke baad download hogi.</p>` : N ? `<p style="font-size:.78rem;color:var(--dim)">🔒 ${slots.filter(x => !x.lock).length} ${isNote(p) ? "page" : "slides"} free preview · baaki ${slots.filter(x => x.lock).length} kharidne ke baad khulengi (kul ${N}).</p>` : ""}
+      ${N && all ? `<p style="font-size:.78rem;color:var(--dim)">👀 Full chapter preview: see all ${N} ${tall(p) ? "pages" : "slides"} · the ${tall(p) ? "PDF" : "editable file"} can be downloaded after purchase.</p>` : N ? `<p style="font-size:.78rem;color:var(--dim)">🔒 ${slots.filter(x => !x.lock).length} ${isNote(p) ? "page" : "slides"} free preview · the other ${slots.filter(x => x.lock).length} unlock after purchase (${N} in total).</p>` : ""}
       <div class="m-buy">
         <div class="price"><b>${inr(p.price)}</b>${off ? `<s>${inr(p.mrp)}</s><em>${off}% OFF</em>` : ""}</div>
         <div class="grow">
@@ -1250,27 +1250,27 @@ function openPay(ids){
   payIds = ids.filter(id => PRODUCTS.some(p => p.id === id)); if (!payIds.length) return;
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id)); payTotal = items.reduce((s,p) => s + p.price, 0);
   const bks = items.filter(isBook); $("#payBook").hidden = !bks.length;
-  if (bks.length) $("#payBook").innerHTML = `📄 <b>Dhyan dein:</b> ${bks.length > 1 ? "Ye books" : `"${esc(bks[0].title)}"`} <b>PDF eBook</b> hai, <b>hard copy (chhapi hui kitab) nahi</b>. Payment ke baad sirf PDF download milegi, courier se kuch nahi aayega.`;
+  if (bks.length) $("#payBook").innerHTML = `📄 <b>Please note:</b> ${bks.length > 1 ? "These books are" : `"${esc(bks[0].title)}" is`} a <b>PDF eBook</b>, <b>not a printed book</b>. After payment you get a PDF download only. Nothing will be shipped by courier.`;
   COUPON = null; $("#cpnBox").hidden = true;   /* Coupon box hataya (website changes #11) */ $("#cpnIn").value = ""; $("#cpnMsg").textContent = "";
   $("#payItems").innerHTML = items.map(p => `<div class="pi"><b>${esc(p.title)}</b><span>${inr(p.price)}</span></div>`).join("") + (items.length > 1 ? `<div class="pi tot"><span>Total</span><span>${inr(payTotal)}</span></div>` : "");
   const m = payMode(), u = CONFIG.upi || {}, hasId = /@/.test(u.id || ""), showApps = m !== "upi" || hasId;
   stopQr(); qrSt = { orderId:0, busy:false, timer:0 };
   $("#upiBox").hidden = m === "wa"; $("#payWa").hidden = m !== "wa"; $("#utrWrap").hidden = true; $("#payUtr").value = "";
-  $("#upiBox").innerHTML = m === "wa" ? "" : VPAY ? `<h4>PhonePe / Google Pay / Paytm se <b class="js-amt">${inr(payTotal)}</b> pay karein</h4>
+  $("#upiBox").innerHTML = m === "wa" ? "" : VPAY ? `<h4>Pay <b class="js-amt">${inr(payTotal)}</b> with PhonePe / Google Pay / Paytm</h4>
     <div class="apps">${APPS.map(a => `<button type="button" data-app="${a.id}">${a.ic}${a.name}</button>`).join("")}</div>
     <button type="button" class="btn btn-gold pay-all" data-app="other">💳 Pay <span class="js-amt">${inr(payTotal)}</span> · Card / Netbanking</button>` : `
     ${m === "upi" ? `<div class="qr-box locked" id="qrBox"><div class="qr" id="qrImg">${(!hasId && u.qr) ? `<img src="${esc(u.qr)}" alt="UPI QR code">` : ""}</div>
-      <button type="button" class="qr-lock" id="qrLock"><span>🔒 Name, Mobile aur Email bharein,<br>QR khul jayega</span></button></div>
+      <button type="button" class="qr-lock" id="qrLock"><span>🔒 Enter your Name, Mobile and Email<br>to unlock the QR code</span></button></div>
     ${hasId ? `<div class="upi-id">UPI ID: <b>${esc(u.id)}</b> · amount fixed ${inr(payTotal)}</div>` : ""}
-    <div class="or">ya app se pay karein</div>` : ""}
+    <div class="or">or pay with an app</div>` : ""}
     ${showApps ? `
     <div class="apps">${APPS.map(a => `<button type="button" data-app="${a.id}">${a.ic}${a.name}</button>`).join("")}</div>` : ""}`;
   /* rzp: asli QR details ke baad banta hai, tab tak blur ke peeche ek namuna QR */
   if (VPAY && hasId) drawUpiQr();
   if (!VPAY && m === "upi" && hasId) loadQR().then(() => { if (qrSt.orderId) return; const q = qrcode(0, "M"); q.addData(hasId ? upiLink("upi://pay", payTotal) : location.origin + "/ready-ppts.html"); q.make(); $("#qrImg").innerHTML = q.createSvgTag({ cellSize:4, margin:0, alt:"UPI QR code" }); })
     .catch(() => { $("#qrImg").innerHTML = u.qr ? `<img src="${esc(u.qr)}" alt="UPI QR code">` : ""; });
-  $("#payNote").textContent = { rzp: VPAY ? "🔒 Upar ke buttons (Razorpay) se pay karne par PPT turant yahin download hogi." : "🔒 Razorpay se safe payment. Amount fixed hai, payment hote hi PPT yahin download hogi.", demo:"",
-    upi: !API ? "Pay karke UTR (12 digit) daalein. Payment check hone ke baad hi PPT milegi." : CONFIG.upiInstant ? "UTR daalte hi PPT yahin download ho jayegi." : "Payment check hone ke baad download link Email par aayega aur My PPTs mein khulega (10–30 min).", wa:"Online payment jald shuru hoga. Abhi WhatsApp par order karein." }[m];
+  $("#payNote").textContent = { rzp: VPAY ? "🔒 Pay with the buttons above (Razorpay) and your PPT downloads right here instantly." : "🔒 Secure payment via Razorpay. The amount is fixed, and your PPT downloads right here once payment is done.", demo:"",
+    upi: !API ? "Pay and enter the UTR (12 digits). You will get the PPT once the payment is verified." : CONFIG.upiInstant ? "Your PPT downloads right here as soon as you enter the UTR." : "Once the payment is verified, the download link will be emailed to you and will appear in My PPTs (10 to 30 min).", wa:"Online payment is coming soon. Please order on WhatsApp for now." }[m];
   $("#payMain").hidden = false; $("#payDone").hidden = true;
   try { const s = JSON.parse(localStorage.getItem("la_buyer") || "{}"); ["payName","payEmail","payPhone"].forEach(k => { if (s[k] && !$("#"+k).value) $("#"+k).value = s[k]; }); } catch(e) {}
   $("#payAlert").hidden = true; ["p-name","p-phone","p-email"].forEach(id => $("#"+id).classList.remove("bad"));
@@ -1345,7 +1345,7 @@ $("#cpnBtn").onclick = async () => {
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id)), full = items.reduce((s,p) => s + p.price, 0);
   $("#payItems .pi.cpn")?.remove();
   if (!r.ok) { COUPON = null; payTotal = full; $("#cpnMsg").style.color = "#f87171"; $("#cpnMsg").textContent = "⚠ " + r.error; }
-  else { COUPON = r; payTotal = r.total; $("#cpnMsg").style.color = "#22c55e"; $("#cpnMsg").textContent = `✓ ${r.code} lag gaya: ${r.label}. Ab sirf ${inr(r.total)} dena hai.`;
+  else { COUPON = r; payTotal = r.total; $("#cpnMsg").style.color = "#22c55e"; $("#cpnMsg").textContent = `✓ ${r.code} applied: ${r.label}. You now pay only ${inr(r.total)}.`;
     $("#payItems").insertAdjacentHTML("beforeend", `<div class="pi tot cpn"><span>Coupon ${esc(r.code)}</span><span style="color:#22c55e">−${inr(r.off)} → ${inr(r.total)}</span></div>`); }
   document.querySelectorAll(".js-amt").forEach(x => x.textContent = inr(payTotal));
   if (VPAY) drawUpiQr();
@@ -1371,7 +1371,7 @@ const stopQr = () => clearTimeout(qrSt.timer);
 async function makeQr(){
   if (payMode() !== "rzp" || VPAY || !$("#qrImg") || qrSt.orderId || qrSt.busy) return;
   const d = buyer(true); if (!d) return;
-  qrSt.busy = true; $("#qrImg").innerHTML = `<div class="qr-wait">QR ban raha hai…</div>`;
+  qrSt.busy = true; $("#qrImg").innerHTML = `<div class="qr-wait">Generating QR code…</div>`;
   const o = await post("api/qr.php", { ...d, items:JSON.stringify(payIds), website:$("#payHp").value });
   qrSt.busy = false;
   if (!o.ok) { $("#qrImg").innerHTML = `<div class="qr-wait">${esc(o.error)}</div>`; return; }
@@ -1408,17 +1408,17 @@ function loadQR(){
 async function post(url, fields){
   const fd = new FormData(); Object.entries(fields).forEach(([k,v]) => fd.append(k, v ?? ""));
   try { const r = await fetch(url, { method:"POST", body:fd, headers:{ Accept:"application/json" } }); const j = await r.json().catch(() => ({}));
-    return r.ok && j.ok ? j : { ok:false, error:j.error || "Kuch gadbad ho gayi. Dobara try karein." }; }
-  catch(e) { return { ok:false, error:"Internet check karein aur dobara try karein." }; }
+    return r.ok && j.ok ? j : { ok:false, error:j.error || "Something went wrong. Please try again." }; }
+  catch(e) { return { ok:false, error:"Please check your internet connection and try again." }; }
 }
 async function postJ(url, body){
   try { const r = await fetch(url, { method:"POST", body:JSON.stringify(body), headers:{ "Content-Type":"application/json", Accept:"application/json" } }); const j = await r.json().catch(() => ({}));
-    return r.ok && j.ok ? j : { ok:false, error:j.error || "Kuch gadbad ho gayi. Dobara try karein." }; }
-  catch(e) { return { ok:false, error:"Internet check karein aur dobara try karein." }; }
+    return r.ok && j.ok ? j : { ok:false, error:j.error || "Something went wrong. Please try again." }; }
+  catch(e) { return { ok:false, error:"Please check your internet connection and try again." }; }
 }
 function loadRazorpay(){
   return new Promise((ok, no) => { if (window.Razorpay) return ok();
-    const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(new Error("Payment page load nahi hua. Internet check karein.")); document.head.appendChild(s); });
+    const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(new Error("The payment page did not load. Please check your internet connection.")); document.head.appendChild(s); });
 }
 const appsBusy = (on, btn) => { document.querySelectorAll(".apps button").forEach(b => b.disabled = on); if (btn) { if (on) btn.dataset.lbl = btn.lastChild.textContent; btn.lastChild.textContent = on ? " Opening…" : btn.dataset.lbl || APPS.find(a => a.id === btn.dataset.app).name; } };
 
@@ -1427,7 +1427,7 @@ $("#upiBox").onclick = async e => {
   const app = APPS.find(a => a.id === btn.dataset.app), d = buyer(); if (!d) return;
   const m = payMode();
   if (m === "upi") {
-    if (!isMobile()) { toast("📱 App mobile par khulega. Computer par QR scan karein."); return; }
+    if (!isMobile()) { toast("📱 The app opens on mobile only. On a computer, please scan the QR code."); return; }
     /* App khulta hai (amount fixed). Wapas aakar UTR daalna zaroori, tabhi order aage badhega */
     location.href = upiLink(app.deep, payTotal); setTimeout(() => { $("#utrWrap").hidden = false; $("#payUtr").focus(); }, 800); return; }
   appsBusy(true, btn);
@@ -1442,7 +1442,7 @@ $("#upiBox").onclick = async e => {
     description: payIds.length > 1 ? `${payIds.length} PPTs` : PRODUCTS.find(p => p.id === payIds[0]).title,
     modal:{ ondismiss:() => appsBusy(false, btn) },
     handler: async resp => {
-      $("#payNote").textContent = "Payment verify ho raha hai…";
+      $("#payNote").textContent = "Verifying payment…";
       const v = SPAY ? await postS("payVerify", resp) : VPAY ? await postJ("api/pay-verify", resp) : await post("api/verify.php", resp); appsBusy(false, btn);
       if (!v.ok) { toast("⚠ " + v.error); return; }
       paid(d, VPAY ? v.paymentId : v.orderId, v.links);
@@ -1450,7 +1450,7 @@ $("#upiBox").onclick = async e => {
   if (app.rzp) opts.config = { display:{ blocks:{ app:{ name:`Pay with ${app.name}`, instruments:[{ method:"upi", flows:["intent","qr"], apps:[app.rzp] }] } },
     sequence:["block.app"], preferences:{ show_default_blocks:false } } };
   const rzp = new Razorpay(opts);
-  rzp.on("payment.failed", r => { appsBusy(false, btn); toast("⚠ Payment fail: " + (r.error?.description || "dobara try karein")); });
+  rzp.on("payment.failed", r => { appsBusy(false, btn); toast("⚠ Payment fail: " + (r.error?.description || "please try again")); });
   rzp.open();
 };
 
@@ -1465,22 +1465,22 @@ function paid(d, orderId, links){
   if (VPAY) {   /* Vercel: links yahin, 7 din chalenge */
     try { const old = JSON.parse(localStorage.getItem("la_bought") || "[]"); localStorage.setItem("la_bought", JSON.stringify([...links, ...old].slice(0, 30))); } catch(e) {}
     $("#payDone").innerHTML = `<div class="tick">${icon("i-check")}</div><h3>🎉 Congratulations! Payment Successful</h3>
-      <p style="color:var(--muted)">Abhi download kar lein${SPAY ? "" : " (link 7 din chalega)"}. Payment ID: <b>${esc(orderId)}</b></p>
+      <p style="color:var(--muted)">Please download it now${SPAY ? "" : " (the link is valid for 7 days)"}. Payment ID: <b>${esc(orderId)}</b></p>
       ${links.map(l => `<a class="btn btn-gold" style="width:100%;margin-top:8px" href="${esc(dlUrl(l.url))}" download>${icon("i-dl")} ${esc(l.title)}</a>`).join("")}
-      <p style="color:var(--dim);font-size:.82rem;margin-top:12px">Koi dikkat? WhatsApp par Payment ID bhejein.</p>`;
+      <p style="color:var(--dim);font-size:.82rem;margin-top:12px">Any problem? Send us your Payment ID on WhatsApp.</p>`;
     const a = $("#payDone a.btn-gold"); if (a) setTimeout(() => a.click(), 900);
     return;
   }
   /* Download page (My PPTs) par le jao: wahan khareedi PPT download hoti hai */
   const go = `account.html?new=${orderId || "demo&ids=" + payIds.join(",")}`;
   $("#payDone").innerHTML = `<div class="tick">${icon("i-check")}</div><h3>🎉 Congratulations! Payment Successful</h3>
-    <p style="color:var(--muted)">Aapka download page khul raha hai…</p>
-    <a class="btn btn-gold" href="${go}">${icon("i-dl")} Download page kholein</a>`;
+    <p style="color:var(--muted)">Opening your download page…</p>
+    <a class="btn btn-gold" href="${go}">${icon("i-dl")} Open download page</a>`;
   setTimeout(() => { location.href = go; }, 1200);
 }
 
 $("#utrHelpBtn").onclick = () => { const pic = $("#utrPic"), img = pic.querySelector("img"); if (!img.src) img.src = img.dataset.src;
-  pic.hidden = !pic.hidden; $("#utrHelpBtn").setAttribute("aria-expanded", String(!pic.hidden)); $("#utrHelpBtn").textContent = pic.hidden ? "❓ UTR kahan milega? Example dekhein" : "✕ Example band karein"; };
+  pic.hidden = !pic.hidden; $("#utrHelpBtn").setAttribute("aria-expanded", String(!pic.hidden)); $("#utrHelpBtn").textContent = pic.hidden ? "❓ Where do I find the UTR? See an example" : "✕ Hide example"; };
 /* Sirf UPI ID wala tareeka: UTR se confirm */
 $("#utrBtn").onclick = async () => {
   const d = buyer(); if (!d) return;
@@ -1500,18 +1500,18 @@ $("#utrBtn").onclick = async () => {
 function checking(d, orderId, utr){
   cart = cart.filter(id => !payIds.includes(id)); saveCart();
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id));
-  const msg = `Hi PPT Store! Maine UPI se payment kar diya hai.\n${orderId ? `Order #${orderId}\n` : ""}${items.map(p => `• ${p.title} — ${inr(p.price)}`).join("\n")}\nTotal: ${inr(payTotal)}\nUTR: ${utr}\nEmail: ${d.email}`;
+  const msg = `Hi PPT Store! I have paid via UPI.\n${orderId ? `Order #${orderId}\n` : ""}${items.map(p => `• ${p.title} — ${inr(p.price)}`).join("\n")}\nTotal: ${inr(payTotal)}\nUTR: ${utr}\nEmail: ${d.email}`;
   $("#payMain").hidden = true; $("#payDone").hidden = false;
-  $("#payDone").innerHTML = `<div class="tick" style="background:rgba(245,158,11,.15);color:#f59e0b">⏳</div><h3>पेमेंट चेक हो रहा है 🙏</h3>
-    <p style="color:var(--muted)">${orderId ? `Order #${orderId} · ` : ""}UTR <b>${esc(utr)}</b><br>${orderId ? `पेमेंट मिलते ही PPT का download link <b>${esc(d.email)}</b> पर आ जाएगा और <b>My PPTs</b> में download खुल जाएगा (आमतौर पर 10–30 मिनट)।` : `नीचे बटन से WhatsApp पर UTR भेजें। हमारे खाते में पेमेंट आया है, यह check करके PPT <b>${esc(d.email)}</b> / WhatsApp पर भेजी जाएगी।`}<br><small style="color:var(--dim)">We'll verify your payment, then send the download link.</small></p>
-    <a class="btn btn-wa" href="${esc(waURL(msg))}" target="_blank" rel="noopener">${icon("i-msg")} जल्दी चाहिए? WhatsApp पर screenshot भेजें</a>
-    ${orderId ? `<a class="btn btn-ghost" href="account.html">My PPTs खोलें</a>` : window.claude ? `<button class="btn btn-ghost" id="demoApprove">(Demo) Admin ने ✓ Paid किया → Download देखें</button>` : ""}`;
+  $("#payDone").innerHTML = `<div class="tick" style="background:rgba(245,158,11,.15);color:#f59e0b">⏳</div><h3>Checking your payment 🙏</h3>
+    <p style="color:var(--muted)">${orderId ? `Order #${orderId} · ` : ""}UTR <b>${esc(utr)}</b><br>${orderId ? `Once we receive the payment, the PPT download link will be sent to <b>${esc(d.email)}</b> and the download will open in <b>My PPTs</b> (usually within 10 to 30 minutes).` : `Send the UTR on WhatsApp using the button below. Once we confirm the payment, your PPT will be sent to <b>${esc(d.email)}</b> / WhatsApp.`}</p>
+    <a class="btn btn-wa" href="${esc(waURL(msg))}" target="_blank" rel="noopener">${icon("i-msg")} Need it faster? Send a screenshot on WhatsApp</a>
+    ${orderId ? `<a class="btn btn-ghost" href="account.html">Open My PPTs</a>` : window.claude ? `<button class="btn btn-ghost" id="demoApprove">(Demo) Admin marked ✓ Paid → see Download</button>` : ""}`;
   const da = $("#demoApprove"); if (da) da.onclick = () => paid(d, 0, []);
 }
 $("#payWa").onclick = () => {
   const d = buyer(); if (!d) return;
   const items = payIds.map(id => PRODUCTS.find(p => p.id === id));
-  window.open(waURL(`Hi PPT Store! Mujhe ye${items.some(isBook) ? " (PDF)" : " Ready PPT" + (items.length > 1 ? "s" : "")} chahiye:\n${items.map(p => `• ${p.title} — ${inr(p.price)}`).join("\n")}\nTotal: ${inr(payTotal)}\n\nEmail: ${d.email}\nPhone: ${d.phone}`), "_blank");
+  window.open(waURL(`Hi PPT Store! I would like to buy${items.some(isBook) ? " this PDF" : " the following Ready PPT" + (items.length > 1 ? "s" : "")}:\n${items.map(p => `• ${p.title} — ${inr(p.price)}`).join("\n")}\nTotal: ${inr(payTotal)}\n\nEmail: ${d.email}\nPhone: ${d.phone}`), "_blank");
 };
 
 let tt; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }

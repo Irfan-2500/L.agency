@@ -11,7 +11,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PPT Store" />
 <meta property="og:title" content="AI PPT Maker – PPT Store" />
-<meta property="og:description" content="Topic likho, AI slides banayega. Edit karo aur PPTX / PDF download karo." />
+<meta property="og:description" content="Type a topic and AI creates the slides. Edit them and download as PPTX or PDF." />
 <meta property="og:url" content="https://www.pptstore.in/ai-ppt.html" />
 <meta property="og:image" content="https://www.pptstore.in/uploads/brand/og-image.jpg" />
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/uploads/brand/icon-192.png">
@@ -167,16 +167,16 @@ select.tb{padding-right:6px}
   <section id="step1">
     <div class="hero">
       <span class="badge">✨ AI PPT Maker</span>
-      <h1>Topic likho, <span class="grad">AI PPT bana dega</span></h1>
-      <p>Hindi, English ya Hinglish mein slides. Edit karo, theme badlo, aur PowerPoint (PPTX) ya PDF download karo.</p>
+      <h1>Type a topic, <span class="grad">AI makes your PPT</span></h1>
+      <p>Slides in Hindi, English or Hinglish. Edit them, change the theme, and download as PowerPoint (PPTX) or PDF.</p>
     </div>
     <form class="card form" id="genForm" autocomplete="off">
       <div class="f">
         <label for="topic">Topic</label>
-        <input class="in" id="topic" name="topic" maxlength="200" required placeholder="jaise: Photosynthesis, Class 10 Science">
+        <input class="in" id="topic" name="topic" maxlength="200" required placeholder="e.g. Photosynthesis, Class 10 Science">
       </div>
       <div class="f">
-        <span class="lbl">Kitni slides?</span>
+        <span class="lbl">How many slides?</span>
         <div class="range"><input type="range" id="slides" min="3" max="15" value="8" aria-label="Number of slides"><output id="slidesOut">8</output></div>
       </div>
       <div class="row">
@@ -190,41 +190,41 @@ select.tb{padding-right:6px}
         </div>
       </div>
       <div class="f">
-        <label for="audience">Audience (kiske liye?)</label>
-        <input class="in" id="audience" list="audList" maxlength="80" placeholder="jaise: Class 10 students" value="">
+        <label for="audience">Audience (who is it for?)</label>
+        <input class="in" id="audience" list="audList" maxlength="80" placeholder="e.g. Class 10 students" value="">
         <datalist id="audList"><option value="Class 6-8 students"><option value="Class 9-10 students"><option value="Class 11-12 students"><option value="College students"><option value="Teachers / coaching class"><option value="Business meeting"></datalist>
       </div>
       <div class="f">
-        <span class="lbl">Notes ya PDF se banaye (optional)</span>
+        <span class="lbl">Create from notes or a PDF (optional)</span>
         <label class="drop" id="drop" for="file">
           <span class="ic">📄</span>
-          <span><b id="fileName">PDF ya .txt file chunein</b><span id="fileInfo">AI isi content se slides banayega</span></span>
-          <button type="button" class="x" id="fileClear" hidden>Hatao</button>
+          <span><b id="fileName">Choose a PDF or .txt file</b><span id="fileInfo">AI will create slides from this content</span></span>
+          <button type="button" class="x" id="fileClear" hidden>Remove</button>
         </label>
         <input type="file" id="file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
       </div>
       <div class="f">
-        <label for="extra">Aur kuch? (optional)</label>
-        <textarea class="in" id="extra" maxlength="400" placeholder="jaise: har slide par ek example do, last mein 3 MCQ daalo"></textarea>
+        <label for="extra">Anything else? (optional)</label>
+        <textarea class="in" id="extra" maxlength="400" placeholder="e.g. add one example on each slide, and 3 MCQs at the end"></textarea>
       </div>
       <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-p btn-big" id="genBtn" type="submit">✨ PPT Banao</button>
+      <button class="btn btn-p btn-big" id="genBtn" type="submit">✨ Create PPT</button>
       <div class="err" id="err" role="alert"></div>
-      <p class="foot-note">Free hai. Slides AI banata hai, isliye download se pehle ek baar padh lein.</p>
+      <p class="foot-note">It is free. The slides are made by AI, so please review them once before downloading.</p>
     </form>
   </section>
 
   <!-- loading -->
   <section class="loading" id="loading" aria-live="polite">
     <div class="spin"></div>
-    <b id="loadMsg">Slides ban rahi hain…</b>
-    <p>Isme 20–60 second lag sakte hain. Page band mat kijiye.</p>
+    <b id="loadMsg">Creating slides…</b>
+    <p>This can take 20 to 60 seconds. Please do not close the page.</p>
   </section>
 
   <!-- STEP 2: editor -->
   <section class="editor" id="editor">
     <div class="bar">
-      <button class="btn" id="newBtn" type="button">← Nayi PPT</button>
+      <button class="btn" id="newBtn" type="button">← New PPT</button>
       <div class="themes" id="themes" role="group" aria-label="Theme"></div>
       <span class="sp"></span>
       <button class="btn" id="presentBtn" type="button">▶ Present</button>
@@ -236,21 +236,21 @@ select.tb{padding-right:6px}
       <div class="main">
         <div class="stage-tools">
           <select class="tb" id="layoutSel" aria-label="Slide layout"></select>
-          <button class="tb" id="upBtn" type="button" title="Upar le jao">↑</button>
-          <button class="tb" id="downBtn" type="button" title="Neeche le jao">↓</button>
+          <button class="tb" id="upBtn" type="button" title="Move up">↑</button>
+          <button class="tb" id="downBtn" type="button" title="Move down">↓</button>
           <button class="tb" id="dupBtn" type="button">⧉ Copy</button>
           <button class="tb" id="imgBtn" type="button">🖼 Photo</button>
-          <button class="tb" id="imgDel" type="button">Photo hatao</button>
+          <button class="tb" id="imgDel" type="button">Remove photo</button>
           <button class="tb del" id="delBtn" type="button">🗑 Delete</button>
-          <span class="hint">Slide par click karke text badlein</span>
+          <span class="hint">Click on the slide to edit text</span>
           <input type="file" id="imgFile" accept="image/*" hidden>
         </div>
         <div class="fit" id="stage"></div>
         <div class="f notes">
           <label for="notes">Speaker notes</label>
-          <textarea class="in" id="notes" placeholder="Is slide par kya bolna hai"></textarea>
+          <textarea class="in" id="notes" placeholder="What to say on this slide"></textarea>
         </div>
-        <div class="upsell"><p><b>Designer wali PPT chahiye?</b> Hamari team 1 ghante mein custom PPT bana deti hai.</p><a class="btn" href="order.html">Custom PPT Order karein →</a></div>
+        <div class="upsell"><p><b>Need a designer-made PPT?</b> Our team creates a custom PPT in 1 hour.</p><a class="btn" href="order.html">Order a Custom PPT →</a></div>
       </div>
     </div>
   </section>
@@ -294,18 +294,18 @@ document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e =
 
 $("#file").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
-  $("#fileName").textContent = f.name; $("#fileInfo").textContent = "Padh rahe hain…"; $("#fileClear").hidden = false;
+  $("#fileName").textContent = f.name; $("#fileInfo").textContent = "Reading file…"; $("#fileClear").hidden = false;
   try {
     sourceText = /\.pdf$/i.test(f.name) || f.type === "application/pdf" ? await readPdf(f) : (await f.text());
     sourceText = sourceText.replace(/\s+/g, " ").trim();
-    if (sourceText.length < 40) { sourceText = ""; $("#fileInfo").textContent = "Is file mein text nahi mila (scan wali PDF ho sakti hai)."; return; }
+    if (sourceText.length < 40) { sourceText = ""; $("#fileInfo").textContent = "No text found in this file (it may be a scanned PDF)."; return; }
     const cut = sourceText.length > 30000;
     sourceText = sourceText.slice(0, 30000);
-    $("#fileInfo").textContent = `${sourceText.length.toLocaleString("en-IN")} akshar mile${cut ? " (pehle 30,000 use honge)" : ""}`;
+    $("#fileInfo").textContent = `${sourceText.length.toLocaleString("en-IN")} characters found${cut ? " (the first 30,000 will be used)" : ""}`;
     if (!$("#topic").value.trim()) $("#topic").value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
-  } catch (err) { sourceText = ""; $("#fileInfo").textContent = "File nahi padh paaye. Doosri file try karein."; }
+  } catch (err) { sourceText = ""; $("#fileInfo").textContent = "Could not read the file. Please try another file."; }
 });
-$("#fileClear").addEventListener("click", e => { e.preventDefault(); sourceText = ""; $("#file").value = ""; $("#fileName").textContent = "PDF ya .txt file chunein"; $("#fileInfo").textContent = "AI isi content se slides banayega"; $("#fileClear").hidden = true; });
+$("#fileClear").addEventListener("click", e => { e.preventDefault(); sourceText = ""; $("#file").value = ""; $("#fileName").textContent = "Choose a PDF or .txt file"; $("#fileInfo").textContent = "AI will create slides from this content"; $("#fileClear").hidden = true; });
 
 function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 async function readPdf(f){
@@ -322,12 +322,12 @@ async function readPdf(f){
   return out;
 }
 
-const MSGS = ["Slides ban rahi hain…", "Topic samajh rahe hain…", "Points likh rahe hain…", "Speaker notes jod rahe hain…", "Bas thoda aur…"];
+const MSGS = ["Creating slides…", "Understanding the topic…", "Writing the points…", "Adding speaker notes…", "Almost done…"];
 $("#genForm").addEventListener("submit", async e => {
   e.preventDefault();
   const topic = $("#topic").value.trim();
   $("#err").textContent = "";
-  if (topic.length < 3) { $("#err").textContent = "Topic likhiye."; $("#topic").focus(); return; }
+  if (topic.length < 3) { $("#err").textContent = "Please enter a topic."; $("#topic").focus(); return; }
   $("#genBtn").disabled = true;
   show("loading");
   let mi = 0; const tick = setInterval(() => { $("#loadMsg").textContent = MSGS[++mi % MSGS.length]; }, 6000);
@@ -337,13 +337,13 @@ $("#genForm").addEventListener("submit", async e => {
       audience: $("#audience").value.trim(), extra: $("#extra").value.trim(), source: sourceText, website: $("#website").value
     })});
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) throw new Error(j.error || "PPT nahi ban saki. Dobara try karein.");
+    if (!r.ok || !j.ok) throw new Error(j.error || "Could not create the PPT. Please try again.");
     lang = opts.language;
     deck = normalize(j.deck); deck.lang = lang; cur = 0;
     save(); openEditor();
     fetchImages();
   } catch (err) {
-    show("step1"); $("#err").textContent = err && err.name === "TimeoutError" ? "Bahut der lag gayi. Kam slides chunkar dobara try karein." : (err.message || "Network error. Dobara try karein.");
+    show("step1"); $("#err").textContent = err && err.name === "TimeoutError" ? "This took too long. Please choose fewer slides and try again." : (err.message || "Network error. Please try again.");
   } finally { clearInterval(tick); $("#genBtn").disabled = false; }
 });
 
@@ -378,7 +378,7 @@ function show(id){ ["step1","loading","editor"].forEach(x => { const el = $("#" 
 /* ---------- slide rendering ---------- */
 function vars(t){ const T = THEMES[t]; return `--s-bg:#${T.bg};--s-bg2:#${T.bg2};--s-card:#${T.card};--s-text:#${T.text};--s-muted:#${T.muted};--s-accent:#${T.accent};--s-accent2:#${T.accent2}`; }
 function ed(edit, k, ph){ return edit ? ` contenteditable="true" spellcheck="false" data-k="${k}" data-ph="${esc(ph)}"` : ""; }
-function list(items, edit, k, cls){ const it = items.length ? items : (edit ? [""] : []); return `<ul class="${cls||""}"${ed(edit,k,"Point likhein")}>${it.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; }
+function list(items, edit, k, cls){ const it = items.length ? items : (edit ? [""] : []); return `<ul class="${cls||""}"${ed(edit,k,"Add a point")}>${it.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; }
 function box(x,y,w,h,extra){ return `style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra||""}"`; }
 
 function slideHTML(s, i, edit){
@@ -386,7 +386,7 @@ function slideHTML(s, i, edit){
   const T = `class="b ttl"`;
   let h = "";
   const imgBlock = (x,y,w,hh) => s.img ? `<div class="im" ${box(x,y,w,hh,`background-image:url('${esc(s.img.url)}')`)}></div>${s.img.by ? `<span class="credit" style="left:${x+8}px">Photo: ${esc(s.img.by)} / Pexels</span>` : ""}`
-    : `<div class="im ph" ${box(x,y,w,hh)}>${edit ? "🖼 Photo jodne ke liye upar “Photo” dabayein" : ""}</div>`;
+    : `<div class="im ph" ${box(x,y,w,hh)}>${edit ? "🖼 Tap “Photo” above to add an image" : ""}</div>`;
   switch (s.layout) {
     case "title": {
       const w = s.img ? 470 : 840;
@@ -401,7 +401,7 @@ function slideHTML(s, i, edit){
       h += `<div class="rect" ${box(0,0,960,540,"background:var(--s-bg2)")}></div>`;
       h += `<div class="rect" ${box(440,170,80,8,"background:var(--s-accent);border-radius:4px")}></div>`;
       h += `<div ${T} ${box(80,195,800,110,"font-size:44px;text-align:center;display:flex;align-items:center;justify-content:center")}${ed(edit,"title","Section title")}>${esc(s.title)}</div>`;
-      h += `<div class="b" ${box(80,310,800,60,"font-size:22px;text-align:center;color:var(--s-muted)")}${ed(edit,"bullets.0","Ek line")}>${esc(s.bullets[0] || "")}</div>`;
+      h += `<div class="b" ${box(80,310,800,60,"font-size:22px;text-align:center;color:var(--s-muted)")}${ed(edit,"bullets.0","One line")}>${esc(s.bullets[0] || "")}</div>`;
       break;
     case "image-left":
       h += imgBlock(0, 0, 400, 540);
@@ -506,7 +506,7 @@ const move = d => { const j = cur + d; if (j < 0 || j >= deck.slides.length) ret
 $("#upBtn").addEventListener("click", () => move(-1));
 $("#downBtn").addEventListener("click", () => move(1));
 $("#dupBtn").addEventListener("click", () => { deck.slides.splice(cur + 1, 0, JSON.parse(JSON.stringify(deck.slides[cur]))); cur++; save(); renderAll(); });
-$("#delBtn").addEventListener("click", () => { if (deck.slides.length <= 1) return; deck.slides.splice(cur, 1); cur = Math.min(cur, deck.slides.length - 1); save(); renderAll(); toast("Slide delete ho gayi"); });
+$("#delBtn").addEventListener("click", () => { if (deck.slides.length <= 1) return; deck.slides.splice(cur, 1); cur = Math.min(cur, deck.slides.length - 1); save(); renderAll(); toast("Slide deleted"); });
 $("#imgBtn").addEventListener("click", () => $("#imgFile").click());
 $("#imgDel").addEventListener("click", () => { deck.slides[cur].img = null; save(); renderAll(); });
 $("#imgFile").addEventListener("change", e => {
@@ -522,7 +522,7 @@ $("#imgFile").addEventListener("change", e => {
   img.src = url;
 });
 $("#newBtn").addEventListener("click", () => { if (!confirmNew()) return; deck = null; try { localStorage.removeItem(KEY); } catch(e){} show("step1"); });
-function confirmNew(){ return window.confirm("Nayi PPT banayein? Ye wali PPT hat jayegi (pehle download kar lein)."); }
+function confirmNew(){ return window.confirm("Start a new PPT? This PPT will be removed (download it first)."); }
 
 /* ---------- present ---------- */
 let pi = 0;
@@ -553,7 +553,7 @@ $("#pdfBtn").addEventListener("click", async () => {
     return new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = m[1]; });
   })));
   const t = document.title; document.title = fileBase();
-  toast("Print window mein “Save as PDF” chunein");
+  toast("Choose “Save as PDF” in the print window");
   setTimeout(() => { window.print(); document.title = t; }, 300);
 });
 
@@ -565,7 +565,7 @@ async function toDataUrl(url){
 
 $("#pptxBtn").addEventListener("click", async () => {
   const btn = $("#pptxBtn"), old = btn.textContent;
-  btn.disabled = true; btn.textContent = "Ban rahi hai…";
+  btn.disabled = true; btn.textContent = "Creating…";
   try {
     if (!window.PptxGenJS) await loadScript("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js");
     const T = THEMES[theme], pptx = new PptxGenJS();
@@ -636,8 +636,8 @@ $("#pptxBtn").addEventListener("click", async () => {
       if (s.notes) sl.addNotes(s.notes);
     }
     await pptx.writeFile({fileName: fileBase() + ".pptx"});
-    toast("PPTX download ho gayi");
-  } catch (e) { console.error(e); toast("Download nahi hua. Dobara try karein."); }
+    toast("PPTX downloaded");
+  } catch (e) { console.error(e); toast("Download failed. Please try again."); }
   finally { btn.disabled = false; btn.textContent = old; }
 });
 
