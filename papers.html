@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Previous Year Question Papers — PPT Store</title>
-<meta name="description" content="State board ke pichhle 10 saal ke question papers — har saal ke sabhi set, PDF me dekhein aur download karein." />
+<meta name="description" content="State board question papers from the last 10 years, with every set for each year. View and download them as PDF." />
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/uploads/brand/icon-96.png">
 <script>
 (function(){var m="system";var w=/(?:^|;)la_theme=(\w+)/.exec(window.name);if(w)m=w[1];else try{m=localStorage.getItem("la_theme")||"system"}catch(e){}
@@ -88,7 +88,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="index.html"><img src="uploads/brand/logo.webp" alt="PPT Store logo" width="50" height="22">PPT Store</a>
-    <a class="back" id="bk" href="state-board.html">← Wapas</a>
+    <a class="back" id="bk" href="state-board.html">← Back</a>
   </div>
   <section class="hero">
     <div class="crumb"><a href="index.html">Home</a>›<a href="state-books.html">State Books</a>›<a id="crSt" href="#"></a>›<span>Previous Year</span></div>
@@ -97,10 +97,10 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
       <div><h1 id="ttl"></h1><div class="hsub" id="hsub"></div></div>
     </div>
   </section>
-  <nav class="yb" id="yb" aria-label="Saal" data-drag></nav>
+  <nav class="yb" id="yb" aria-label="Year" data-drag></nav>
   <div class="lh"><span id="cnt"></span></div>
   <div class="sets" id="sets"></div>
-  <div class="help"><span class="hi">💬</span><p>Kisi aur saal ya set ka paper chahiye?<small>Hume batayein, hum aapke liye la denge.</small></p><a href="index.html#custom">Request karein →</a></div>
+  <div class="help"><span class="hi">💬</span><p>Need a paper from another year or set?<small>Let us know and we will get it for you.</small></p><a href="index.html#custom">Request it →</a></div>
 </div>
 <script src="js/drag-scroll.js"></script>
 <script src="js/state-files.js"></script>
@@ -125,8 +125,8 @@ function render(){
  $("yb").querySelectorAll("a").forEach(a=>a.setAttribute("aria-current",+a.dataset.y===y));
  const rec=(window.STATE_FILES||{})[[P.s,T,P.c,P.m,P.sub,y].join("|")]||{};sets=(rec.sets||[]).map((u,i)=>({u,i})).filter(({u})=>typeof u==="string"?u:u&&["pdf","word","ppt"].some(k=>u[k]));
  $("cnt").innerHTML=sets.length?`<b>${sets.length}</b> set · ${y}`:"";
- $("sets").innerHTML=sets.length?sets.map(({u,i})=>`<a class="set"${NEWTAB} href="view.html?${new URLSearchParams({...P,t:T,f:"PDF",y,set:i+1})}"><div class="tx"><b>Set ${i+1}</b><small>${y} · ${["pdf","word","ppt"].filter(k=>typeof u==="string"?k==="pdf":u[k]).map(k=>({pdf:"PDF",word:"Word",ppt:"PPT"})[k]).join(" · ")}</small></div><span class="vw" title="Dekhein" aria-label="Dekhein"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></span></a>`).join("")
-  :`<div class="none" style="grid-column:1/-1"><div class="big">📂</div><b>${y} ke paper jaldi aa rahe hain</b>Is saal ke ${esc(P.sub)} ke question paper abhi upload nahi hue hain.<br><a href="index.html#custom">Request karein →</a></div>`;
+ $("sets").innerHTML=sets.length?sets.map(({u,i})=>`<a class="set"${NEWTAB} href="view.html?${new URLSearchParams({...P,t:T,f:"PDF",y,set:i+1})}"><div class="tx"><b>Set ${i+1}</b><small>${y} · ${["pdf","word","ppt"].filter(k=>typeof u==="string"?k==="pdf":u[k]).map(k=>({pdf:"PDF",word:"Word",ppt:"PPT"})[k]).join(" · ")}</small></div><span class="vw" title="View" aria-label="View"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></span></a>`).join("")
+  :`<div class="none" style="grid-column:1/-1"><div class="big">📂</div><b>${y} papers are coming soon</b>The ${esc(P.sub)} question papers for this year have not been uploaded yet.<br><a href="index.html#custom">Request it →</a></div>`;
  try{history.replaceState(null,"","?"+new URLSearchParams({...P,y}));}catch(_){}
 }
 /* Saal badalna — page reload ke bina, turant */

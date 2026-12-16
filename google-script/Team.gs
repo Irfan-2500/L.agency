@@ -111,13 +111,13 @@ function teamWho_(d) {
 }
 function teamLogin_(d) {
   const login = tStr_(d.login, 60).toLowerCase(), pw = String(d.password || '');
-  if (!login || !pw) return { ok: false, error: 'Login ID aur password daalein' };
+  if (!login || !pw) return { ok: false, error: 'Enter your Login ID and password' };
   const c = CacheService.getScriptCache(), k = 'tl_' + login, fails = +(c.get(k) || 0);
-  if (fails >= 8) return { ok: false, error: 'Bahut baar galat password. 15 minute baad try karein.' };
+  if (fails >= 8) return { ok: false, error: 'Too many wrong passwords. Please try again after 15 minutes.' };
   const m = tMembers_().find(x => String(x.login).toLowerCase() === login);
   const temp = !!(m && m.tmpHash && +m.tmpUntil > Date.now() && tHash_(pw, m.tmpSalt) === m.tmpHash);    // "password bhool gaye" wala temporary password
-  if (!m || ((!m.hash || tHash_(pw, m.salt) !== m.hash) && !temp)) { c.put(k, String(fails + 1), 900); return { ok: false, error: 'Login ID ya password galat hai' }; }
-  if (!m.active) return { ok: false, error: 'Aapka login band hai. Admin se baat karein.' };
+  if (!m || ((!m.hash || tHash_(pw, m.salt) !== m.hash) && !temp)) { c.put(k, String(fails + 1), 900); return { ok: false, error: 'Wrong Login ID or password' }; }
+  if (!m.active) return { ok: false, error: 'Your login is disabled. Please contact the admin.' };
   c.remove(k);
   if (temp) { m.salt = m.tmpSalt; m.hash = m.tmpHash; m.tv = (+m.tv || 0) + 1; }     // temporary hi ab password; purane login band
   if (m.tmpHash) { delete m.tmpSalt; delete m.tmpHash; delete m.tmpUntil; }
@@ -129,13 +129,13 @@ const tMemPublic_ = m => ({ id: m.id, name: m.name, role: m.role, login: m.login
    Purana password tab tak chalta rehta hai (koi aur reset karke login band nahi kar sakta). 24 ghante valid. */
 function teamForgot_(d) {
   const login = tStr_(d.login, 60).toLowerCase(), wa = String(d.wa || '').replace(/\D/g, '').slice(-10);
-  if (!login || wa.length !== 10) return { ok: false, error: 'Login ID aur apna WhatsApp number (10 digit) daalein' };
+  if (!login || wa.length !== 10) return { ok: false, error: 'Enter your Login ID and WhatsApp number (10 digits)' };
   const c = CacheService.getScriptCache(), k = 'tf_' + login, n = +(c.get(k) || 0);
-  if (n >= 3) return { ok: false, error: 'Request pehle hi bhej di hai. Thodi der baad try karein ya admin ko WhatsApp karein.' };
+  if (n >= 3) return { ok: false, error: 'A request has already been sent. Please try again later or WhatsApp the admin.' };
   c.put(k, String(n + 1), 3600);
   const m = tMembers_().find(x => String(x.login).toLowerCase() === login);
-  if (!m || String(m.wa || '').replace(/\D/g, '').slice(-10) !== wa) return { ok: false, error: 'Login ID aur WhatsApp number match nahi hue' };
-  if (!m.active) return { ok: false, error: 'Aapka login band hai. Admin se baat karein.' };
+  if (!m || String(m.wa || '').replace(/\D/g, '').slice(-10) !== wa) return { ok: false, error: 'The Login ID and WhatsApp number do not match' };
+  if (!m.active) return { ok: false, error: 'Your login is disabled. Please contact the admin.' };
   const tmp = Utilities.getUuid().replace(/-/g, '').slice(0, 8);
   m.tmpSalt = Utilities.getUuid(); m.tmpHash = tHash_(tmp, m.tmpSalt); m.tmpUntil = Date.now() + 864e5; tSaveMem_(m);
   if (typeof mail_ === 'function') mail_('🔑 Team password reset — ' + m.name,
@@ -147,10 +147,10 @@ function teamForgot_(d) {
 }
 const tEsc_ = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 function teamPass_(who, d) {
-  if (who.admin) return { ok: false, error: 'Admin password Settings se badlein' };
+  if (who.admin) return { ok: false, error: 'Change the admin password from Settings' };
   const m = who.member, nw = String(d.password || '');
-  if (tHash_(String(d.old || ''), m.salt) !== m.hash) return { ok: false, error: 'Purana password galat hai' };
-  if (nw.length < 6) return { ok: false, error: 'Naya password kam se kam 6 akshar' };
+  if (tHash_(String(d.old || ''), m.salt) !== m.hash) return { ok: false, error: 'The old password is wrong' };
+  if (nw.length < 6) return { ok: false, error: 'The new password must have at least 6 characters' };
   m.salt = Utilities.getUuid(); m.hash = tHash_(nw, m.salt); m.tv = (+m.tv || 0) + 1; tSaveMem_(m);
   return { ok: true, tt: tToken_(m) };
 }
@@ -176,7 +176,7 @@ function tTaskFor_(t) {
   return o;
 }
 function teamMe_(who) {
-  if (who.admin) return { ok: false, error: 'Admin ke liye Admin panel kholiye' };
+  if (who.admin) return { ok: false, error: 'Admins, please use the Admin panel' };
   const me = who.member, all = tLock_(() => tExpire_(tTasks_()));
   return { ok: true, me: tMemPublic_(me), tasks: all.filter(t => t.member === me.id || (t.done && t.doneBy === me.id)).map(tTaskFor_), now: tNow_(), acceptMin: TEAM_ACCEPT_MIN };
 }
@@ -240,13 +240,13 @@ function teamUpStart_(who, d) {
 }
 function teamUpChunk_(d) {
   const s = JSON.parse(CacheService.getScriptCache().get('tu_' + String(d.sid || '')) || 'null');
-  if (!s) return { ok: false, stop: true, error: 'Upload session khatam, dobara upload karein' };
+  if (!s) return { ok: false, stop: true, error: 'The upload session has ended. Please upload again' };
   const bytes = Utilities.base64Decode(String(d.data || '')), start = Math.round(+d.start || 0), end = start + bytes.length - 1;
   const r = UrlFetchApp.fetch(s.url, { method: 'put', payload: bytes, contentType: 'application/octet-stream', muteHttpExceptions: true, headers: { 'Content-Range': `bytes ${start}-${end}/${s.size}` } });
   const c = r.getResponseCode();
   if (c === 308) { const rg = (r.getHeaders().Range || r.getHeaders().range || ''), m = /-(\d+)$/.exec(rg); return { ok: true, next: m ? +m[1] + 1 : end + 1 }; }
   if (c === 200 || c === 201) { const j = JSON.parse(r.getContentText()); return { ok: true, done: true, id: j.id }; }
-  return { ok: false, error: 'Upload mein dikkat (' + c + ')' };
+  return { ok: false, error: 'Upload problem (' + c + ')' };
 }
 /* upload pura → file task / library se jodo (session se match karke, koi aur file id nahi chalegi) */
 function teamUpDone_(who, d) {

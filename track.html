@@ -12,7 +12,7 @@
 var l=m==="light"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);
 var r=document.documentElement;r.classList.toggle("light",l);r.setAttribute("data-mode",m);})();
 </script>
-<meta name="description" content="Apne custom PPT order ka status dekhein: order number aur mobile number daalein." />
+<meta name="description" content="Check the status of your custom PPT order. Enter your order number and mobile number." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
@@ -272,7 +272,7 @@ html.light .rd-h .pill{color:#a16207}
 <main class="container">
   <section class="box" id="find">
     <span class="ic"><svg class="i"><use href="#i-zap"/></svg></span>
-    <div><h1>Track Your Order</h1><p>Apna mobile number aur koi bhi ek order number daalein. Login ke baad is mobile ke saare orders yahin dikhenge.<span class="en">Sign in with your mobile number and any one order number to see all your orders.</span></p></div>
+    <div><h1>Track Your Order</h1><p>Enter your mobile number and any one order number. After you sign in, you can see all orders for this mobile number here.</p></div>
     <form id="fTrack" novalidate style="display:grid;gap:14px">
       <label>Mobile number<input id="tPhone" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="10-digit mobile"></label>
       <label>Order number<input id="tId" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="e.g. 12"></label>
@@ -281,7 +281,7 @@ html.light .rd-h .pill{color:#a16207}
     <p class="msg" id="msg" role="alert"></p>
   </section>
   <section class="box" id="res" hidden style="margin-top:18px"></section>
-  <section class="mine" id="mine" hidden aria-label="Mere saare orders"></section>
+  <section class="mine" id="mine" hidden aria-label="All my orders"></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>
@@ -289,20 +289,20 @@ html.light .rd-h .pill{color:#a16207}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LA = window.LA_CONFIG || {}, SCRIPT = String(LA.orderUrl || "").trim(), WA = String(LA.whatsapp || "919711069435");
-const STEPS = [["New", "Order mil gaya", "Hum aapka order dekh rahe hain"], ["In Progress", "PPT ban rahi hai", "Designer aapki PPT par kaam kar raha hai"], ["Done", "PPT ready hai", "Ready hote hi yahin demo, payment aur download milega"], ["Paid", "Order complete", "Payment mil gaya. Dhanyavaad! 🙏"]];
-const DEMO = { id:"12", time:new Date(Date.now() - 5 * 36e5).toISOString(), name:"Rahul", topic:"Physics Class 12 — Electric Charges", theme:"Blue Science", slides:"25", status:"Done", language:"Hindi", files:1, details:"Board: CBSE\nChapter 1 poora, har topic ke baad 2 MCQ. Animation chahiye.", changes:[],
+const STEPS = [["New", "Order received", "We are reviewing your order"], ["In Progress", "PPT in progress", "A designer is working on your PPT"], ["Done", "PPT is ready", "Once ready, the demo, payment and download appear here"], ["Paid", "Order complete", "Payment received. Thank you! 🙏"]];
+const DEMO = { id:"12", time:new Date(Date.now() - 5 * 36e5).toISOString(), name:"Rahul", topic:"Physics Class 12 — Electric Charges", theme:"Blue Science", slides:"25", status:"Done", language:"Hindi", files:1, details:"Board: CBSE\nFull Chapter 1, with 2 MCQs after each topic. Animation needed.", changes:[],
   ppt:{ price:250, slides:25, type:"pptx", payments:true, demo:["dark-chalk-physics-1","dark-chalk-physics-2","dark-chalk-physics-3","dark-chalk-physics-4","formula-board-maths-1","formula-board-maths-2","formula-board-maths-3","formula-board-maths-4","blue-red-gradient-1","blue-red-gradient-2"].map(n => `uploads/themes/samples/${n}.webp`) } };
 const isDemo = () => !!(LA.previewDemo || window.claude || !SCRIPT);
 async function api(action, body){
   try { const r = await fetch(SCRIPT, { method:"POST", body:JSON.stringify({ action, ...body }), headers:{ "Content-Type":"text/plain;charset=utf-8" } });
     return await r.json(); }
-  catch(e) { return { ok:false, net:true, error:"इंटरनेट चेक करके दोबारा try करें। / Check internet and retry." }; }
+  catch(e) { return { ok:false, net:true, error:"Please check your internet connection and try again." }; }
 }
 async function track(id, phone){
-  if (isDemo()) return id === "12" ? JSON.parse(JSON.stringify({ ok:true, ...DEMO })) : { ok:false, error:"Demo: order number 12 aur koi bhi mobile daalein." };
+  if (isDemo()) return id === "12" ? JSON.parse(JSON.stringify({ ok:true, ...DEMO })) : { ok:false, error:"Demo: enter order number 12 and any mobile number." };
   let j = await api("customTrack", { id, phone });
   if (!j.ok && /Unknown action/i.test(j.error || "")) j = await api("track", { id, phone });   /* Google Script purana ho to bhi status dikhe */
-  return j.ok ? j : { ok:false, error:/Unknown action/i.test(j.error || "") ? "Order tracking jald shuru hoga. Abhi WhatsApp par poochhein." : j.error };
+  return j.ok ? j : { ok:false, error:/Unknown action/i.test(j.error || "") ? "Order tracking is coming soon. Please ask us on WhatsApp for now." : j.error };
 }
 /* Drive link → seedha download (mobile par Drive app / account chooser nahi khulta) */
 const dlUrl = u => { const m = /drive\.google\.com\/.*(?:[?&]id=|\/d\/)([\w-]{20,})/.exec(u || ""); return m ? `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t` : u; };
@@ -322,88 +322,88 @@ function show(o){
   CUR = o; stopQr();
   if (o.download) o.status = "Paid";
   const k = STEPS.findIndex(s => s[0] === o.status), when = new Date(o.time).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
-  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi PPT Store! Mera order #${o.id} ka status kya hai?`)}`;
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi PPT Store! What is the status of my order #${o.id}?`)}`;
   const steps = STEPS.map(s => s.slice());
-  if (o.ppt) steps[2][2] = "Neeche demo dekhein, pay karein aur turant download karein 👇";
-  if (o.download) steps[3][2] = "Payment mil gaya. PPT download karein 🙏";
+  if (o.ppt) steps[2][2] = "See the demo below, then pay and download instantly 👇";
+  if (o.download) steps[3][2] = "Payment received. Download your PPT 🙏";
   $("#res").classList.toggle("wide", !!o.ppt);
-  const kvs = [o.theme && o.theme !== "—" && ["Theme", o.theme], o.slides && o.slides !== "—" && ["Slides", o.slides], o.language && o.language !== "—" && ["Language", o.language], o.files && ["Aapki files", o.files + " file" + (o.files > 1 ? "s" : "") + " mili"]].filter(Boolean);
+  const kvs = [o.theme && o.theme !== "—" && ["Theme", o.theme], o.slides && o.slides !== "—" && ["Slides", o.slides], o.language && o.language !== "—" && ["Language", o.language], o.files && ["Your files", o.files + " file" + (o.files > 1 ? "s" : "") + " received"]].filter(Boolean);
   const n = MINE.length, dk = o.status === "Cancelled" ? -1 : k;
   $("#res").innerHTML = `${!WHO ? "" : `<div class="prof"><span class="who">👤 ${esc(o.name)} <small>· ******${esc(String(WHO.phone).slice(-4))}</small></span>
       <a href="account.html">📂 My PPTs</a><button type="button" id="allOrd" aria-expanded="${!$("#mine").hidden}"${n > 1 ? "" : " hidden"}>🧾 Orders (${n})</button><button type="button" class="lo" id="other">Logout</button></div>`}
     <div class="oh"><h1>Order #${esc(o.id)}</h1><small>${esc(when)}</small></div>
     <div class="otopic">${esc(o.topic)}</div>
-    ${kvs.length || (o.details && o.details !== "—") ? `<details class="odet"><summary>Order details</summary><div class="kv">${kvs.map(([a, v]) => `<div><span>${a}:</span> ${esc(v)}</div>`).join("")}${o.details && o.details !== "—" ? `<div><span>Aapne kya likha:</span><div class="det">${esc(o.details)}</div></div>` : ""}</div></details>` : ""}
+    ${kvs.length || (o.details && o.details !== "—") ? `<details class="odet"><summary>Order details</summary><div class="kv">${kvs.map(([a, v]) => `<div><span>${a}:</span> ${esc(v)}</div>`).join("")}${o.details && o.details !== "—" ? `<div><span>Your notes:</span><div class="det">${esc(o.details)}</div></div>` : ""}</div></details>` : ""}
     ${o.download ? doneHtml(o) : ""}
-    ${o.status === "Cancelled" ? `<div class="cancel">❌ Ye order cancel ho gaya hai. Koi sawaal ho to WhatsApp karein.</div>`
+    ${o.status === "Cancelled" ? `<div class="cancel">❌ This order has been cancelled. If you have any questions, message us on WhatsApp.</div>`
       : `<div class="mstep">${steps.map((s, i) => `<div class="${i < dk || (i === dk && i === STEPS.length - 1) ? "done" : i === dk ? "now" : ""}"><i>${i < dk || (i === dk && i === STEPS.length - 1) ? "✓" : i + 1}</i>${s[1]}</div>`).join("")}</div>
         <p class="mnow">${esc((steps[Math.max(0, k)] || steps[0])[2])}</p>`}
     ${o.ppt ? readyHtml(o) : ""}
     ${chgHtml(o)}
     <div class="oacts">${!o.download && !o.ppt && o.status !== "Cancelled" && o.status !== "Paid" ? `<button type="button" class="btn btn-ghost" id="bell"></button>` : ""}<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener"><svg class="i"><use href="#i-msg"/></svg>WhatsApp</a></div>
-    ${isDemo() ? "" : `<p class="live-n"><span class="live">Live: status apne aap update hota hai</span></p>`}`;
+    ${isDemo() ? "" : `<p class="live-n"><span class="live">Live: status updates automatically</span></p>`}`;
   $("#res").hidden = false; bellUi();
   if (o.ppt) { drawSlide(0); if (o.ppt.payments) makeQr(); twal(); }
   if (!show.done) $("#res").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function doneHtml(o){
   return `<div class="okbox" id="okbox"><span class="tick">${icon("i-check")}</span>
-    <h2>🎉 Order complete!</h2><p>Payment mil gaya, dhanyavaad! Apni PPT abhi download kar lein.${o.paymentId ? `<br>Payment ID: <b>${esc(o.paymentId)}</b>` : ""}</p>
-    <a class="btn btn-gold" id="dlBtn" href="${esc(dlUrl(o.download))}" target="_blank" rel="noopener">${icon("i-dl")} PPT download karein</a>
-    ${partsHtml(o.parts, "Saari PPT is ek ZIP file mein hain. Download ke baad ZIP kholein (Extract).")}
-    <p style="font-size:.78rem">Download na ho to kabhi bhi isi page par order number + mobile daal kar dobara download kar sakte hain.</p></div>`;
+    <h2>🎉 Order complete!</h2><p>Payment received, thank you! Please download your PPT now.${o.paymentId ? `<br>Payment ID: <b>${esc(o.paymentId)}</b>` : ""}</p>
+    <a class="btn btn-gold" id="dlBtn" href="${esc(dlUrl(o.download))}" target="_blank" rel="noopener">${icon("i-dl")} Download PPT</a>
+    ${partsHtml(o.parts, "All PPTs are in one ZIP file. After downloading, open (extract) the ZIP.")}
+    <p style="font-size:.78rem">If the download fails, you can come back to this page anytime and download again with your order number and mobile.</p></div>`;
 }
 /* ZIP mein kai PPT: customer ko list dikhe (naam + slides) */
 const partName = n => String(n || "").replace(/\.(pptx?|pdf)$/i, "").replace(/[_]+/g, " ").trim();
-const partsHtml = (parts, note) => parts && parts.length > 1 ? `<details class="parts" open><summary>📚 Is order mein ${parts.length} PPT hain</summary><ol>${parts.map(x => `<li><span>${esc(partName(x.name))}</span>${x.slides ? `<small>${esc(x.slides)} slides</small>` : ""}</li>`).join("")}</ol>${note ? `<p class="lock-n" style="text-align:left">${note}</p>` : ""}</details>` : "";
+const partsHtml = (parts, note) => parts && parts.length > 1 ? `<details class="parts" open><summary>📚 This order has ${parts.length} PPTs</summary><ol>${parts.map(x => `<li><span>${esc(partName(x.name))}</span>${x.slides ? `<small>${esc(x.slides)} slides</small>` : ""}</li>`).join("")}</ol>${note ? `<p class="lock-n" style="text-align:left">${note}</p>` : ""}</details>` : "";
 function readyHtml(o){
   const p = o.ppt, d = p.demo || [];
   return `<div class="rd">
-    <div class="rd-h"><h2>🎉 Aapki PPT ready hai!</h2><span class="pill">${p.slides ? `${esc(p.slides)} slides · ` : ""}${inr(p.price)}</span></div>
-    ${partsHtml(p.parts, "Pay karne ke baad saari PPT ek ZIP file mein download hongi.")}
+    <div class="rd-h"><h2>🎉 Your PPT is ready!</h2><span class="pill">${p.slides ? `${esc(p.slides)} slides · ` : ""}${inr(p.price)}</span></div>
+    ${partsHtml(p.parts, "After payment, all PPTs download as one ZIP file.")}
     ${d.length ? `<div class="demo">
       <div class="stage" id="stage"><img id="sImg" alt="PPT demo slide">
-        <div class="lk-cta" id="lkCta" hidden><span class="lk-ic">🔒</span><b id="lkT"></b><small>${inr(p.price)} pay karke poori PPT paayein</small><button type="button" class="btn btn-gold" id="lkPay">Pay karke unlock karein</button></div>
+        <div class="lk-cta" id="lkCta" hidden><span class="lk-ic">🔒</span><b id="lkT"></b><small>Pay ${inr(p.price)} to get the full PPT</small><button type="button" class="btn btn-gold" id="lkPay">Pay to unlock</button></div>
         <button type="button" class="nav-b l" id="sPrev" aria-label="Pichhli slide">${icon("i-left")}</button><button type="button" class="nav-b r" id="sNext" aria-label="Agli slide">${icon("i-right")}</button>
         <span class="cnt" id="sCnt"></span></div>
       <div class="thumbs" id="thumbs">${slots(p).map((x, i) => `<button type="button" data-i="${i}" class="${x.lock ? "lk" : ""}${x.real ? " lr" : ""}" aria-label="${x.lock ? `Slide ${i + 1} locked` : `Slide ${i + 1}`}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${x.more ? "+" + x.more : x.lock ? "🔒" : i + 1}</span></button>`).join("")}</div>
-      <p class="lock-n">🔒 ${d.length} slides free demo${totSlides(p) > d.length ? ` · baaki ${totSlides(p) - d.length} slides lock hain (kul ${totSlides(p)})` : ""}. Payment ke baad poori PPT turant download hogi.</p></div>` : ""}
+      <p class="lock-n">🔒 ${d.length} slides free demo${totSlides(p) > d.length ? ` · the other ${totSlides(p) - d.length} slides are locked (${totSlides(p)} in total)` : ""}. The full PPT downloads instantly after payment.</p></div>` : ""}
     <div class="paybox" id="paybox">
-      <h3>Pay <b>${inr(p.price)}</b> aur PPT turant download karein</h3>
+      <h3>Pay <b>${inr(p.price)}</b> and download your PPT instantly</h3>
       <div class="pseg" role="tablist"><button type="button" data-pm="qr" class="on" role="tab">📱 UPI / QR</button><button type="button" data-pm="wal" role="tab">👛 Wallet</button></div>
-      <div class="pmq" id="pmQr">${p.payments ? `<div class="qr-wrap" id="qrWrap"><div class="qr" id="qrImg"><div class="wait">QR ban raha hai…</div></div>
-          <span class="live" id="qrLive" hidden>PhonePe / GPay / Paytm se scan karein · payment ka intezaar</span></div>
-        <div class="or" id="qrOr">ya app se pay karein</div>
+      <div class="pmq" id="pmQr">${p.payments ? `<div class="qr-wrap" id="qrWrap"><div class="qr" id="qrImg"><div class="wait">Generating QR code…</div></div>
+          <span class="live" id="qrLive" hidden>Scan with PhonePe / GPay / Paytm · waiting for payment</span></div>
+        <div class="or" id="qrOr">or pay with an app</div>
         <div class="apps" id="apps">${APPS.filter(a => !a.hide).map(a => `<button type="button" data-app="${a.id}">${a.ic}<span>${a.name}</span></button>`).join("")}
           <button type="button" class="btn btn-gold pay-all" data-app="card">💳 Pay ${inr(p.price)}</button></div>
-        <p class="pay-note" id="payNote">🔒 Razorpay se safe payment. Amount fixed hai, payment hote hi yahin download ka button aa jayega.</p>`
-      : `<p class="pay-note">Online payment abhi band hai. WhatsApp par order #${esc(o.id)} bhejein, ya Wallet se pay karein.</p>`}</div>
-      <div class="twal" id="twal" hidden><div class="tw-b">👛 Wallet check ho raha hai…</div></div>
+        <p class="pay-note" id="payNote">🔒 Secure payment via Razorpay. The amount is fixed, and the download button appears here once payment is done.</p>`
+      : `<p class="pay-note">Online payment is currently unavailable. Send order #${esc(o.id)} to us on WhatsApp, or pay with your Wallet.</p>`}</div>
+      <div class="twal" id="twal" hidden><div class="tw-b">👛 Checking wallet…</div></div>
     </div></div>`;
 }
 /* Badlav (change request): PPT ready ho ya ban rahi ho, customer likh kar bhej sake */
 function chgHtml(o){
   const l = o.changes || [], can = o.status !== "Cancelled" && (o.ppt || o.download || o.status === "Done" || o.status === "In Progress");
   if (!l.length && !can) return "";
-  return `<details class="chgd"${l.some(c => c.status !== "Done") ? " open" : ""}><summary>✏️ PPT mein badlav chahiye?</summary><div class="chg" id="chg">
-    ${l.map(c => `<div class="it"><small>${new Date(c.time).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })} · ${c.status === "Done" ? "✅ Ho gaya" : "⏳ Chal raha hai"}</small>${esc(c.text)}</div>`).join("")}
-    ${can ? `<textarea id="chgT" maxlength="2000" placeholder="Jaise: Slide 5 ka color badlein, slide 8 mein ek diagram jodein…"></textarea>
-    <button type="button" class="btn btn-ghost" id="chgB">Badlav bhejein</button><p class="pay-note" style="margin:0">Badlav bhejne par PPT dobara ready hone tak payment ruk jayega.</p>` : ""}</div></details>`;
+  return `<details class="chgd"${l.some(c => c.status !== "Done") ? " open" : ""}><summary>✏️ Need changes in your PPT?</summary><div class="chg" id="chg">
+    ${l.map(c => `<div class="it"><small>${new Date(c.time).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })} · ${c.status === "Done" ? "✅ Done" : "⏳ In progress"}</small>${esc(c.text)}</div>`).join("")}
+    ${can ? `<textarea id="chgT" maxlength="2000" placeholder="For example: change the colour on slide 5, add a diagram to slide 8…"></textarea>
+    <button type="button" class="btn btn-ghost" id="chgB">Send changes</button><p class="pay-note" style="margin:0">After you send changes, payment is paused until the PPT is ready again.</p>` : ""}</div></details>`;
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("#chgB"); if (!b || !WHO) return;
-  const text = $("#chgT").value.trim(); if (text.length < 3) { toast("Kya badlav chahiye, thoda likhein."); return $("#chgT").focus(); }
-  b.disabled = true; b.textContent = "Bhej rahe hain…";
+  const text = $("#chgT").value.trim(); if (text.length < 3) { toast("Please describe the changes you need."); return $("#chgT").focus(); }
+  b.disabled = true; b.textContent = "Sending…";
   const r = isDemo() ? { ok:true, status:"In Progress", changes:(CUR.changes || []).concat([{ time:new Date().toISOString(), text, status:"Open" }]) } : await api("customChange", { ...WHO, text });
-  b.disabled = false; b.textContent = "Badlav bhejein";
+  b.disabled = false; b.textContent = "Send changes";
   if (!r.ok) return toast("⚠ " + r.error);
-  toast("✓ Badlav bhej diya. PPT update hote hi yahin dikhegi.");
+  toast("✓ Changes sent. The updated PPT will appear here.");
   const o = Object.assign({}, CUR, { changes:r.changes, status:r.status, ppt:r.status === "Done" ? CUR.ppt : null });
   show.done = true; show(o); show.done = false; LAST = sig(o); drawMine();
 });
 /* Login ke baad: is mobile ke saare orders + order number se search */
 let MINE = [], MQ = "";
-const MST = { New:"Order mila", "In Progress":"Ban rahi hai", Done:"Ready · Pay karein", Paid:"Paid ✓", Cancelled:"Cancelled" };
+const MST = { New:"Order received", "In Progress":"In progress", Done:"Ready · Pay now", Paid:"Paid ✓", Cancelled:"Cancelled" };
 async function loadMine(){
   if (!WHO) return;
   const r = isDemo() ? { ok:true, orders:[{ id:"12", time:DEMO.time, topic:DEMO.topic, slides:DEMO.slides, status:"Done", ready:true, price:250 }, { id:"9", time:new Date(Date.now() - 9 * 864e5).toISOString(), topic:"Class 8 Science — Cell", slides:"18", status:"Paid", ready:true, price:180 }] } : await api("customMine", WHO);
@@ -414,10 +414,10 @@ function drawMine(){
   const box = $("#mine"); if (!WHO || MINE.length < 2 || !drawMine.open) { box.hidden = true; const b0 = $("#allOrd"); if (b0) { b0.textContent = `🧾 Orders (${MINE.length})`; b0.hidden = MINE.length < 2; } return; }
   const q = MQ.replace(/\D/g, ""), l = MINE.filter(o => !q || String(o.id).includes(q));
   box.hidden = false;
-  box.innerHTML = `<h2>📂 Mere saare orders <small>${MINE.length} orders · ******${esc(String(WHO.phone).slice(-4))}</small></h2>
-    ${MINE.length > 4 ? `<input type="search" id="mq" inputmode="numeric" placeholder="Order number se dhoondhein" value="${esc(MQ)}" aria-label="Order number se dhoondhein">` : ""}
+  box.innerHTML = `<h2>📂 All my orders <small>${MINE.length} orders · ******${esc(String(WHO.phone).slice(-4))}</small></h2>
+    ${MINE.length > 4 ? `<input type="search" id="mq" inputmode="numeric" placeholder="Search by order number" value="${esc(MQ)}" aria-label="Search by order number">` : ""}
     <div style="display:grid;gap:8px">${l.map(o => { const st = o.id === String(CUR && CUR.id) && CUR ? CUR.status : o.status;
-      return `<button type="button" class="mo${o.id === String(WHO.id) ? " on" : ""}" data-mo="${esc(o.id)}"><span class="n">#${esc(o.id)}</span><span><b>${esc(o.topic)}</b><small>${new Date(o.time).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" })}${o.slides && o.slides !== "—" ? " · " + esc(o.slides) + " slides" : ""}${o.price ? " · " + inr(o.price) : ""}</small></span><span class="st ${st === "Done" ? "ready" : st === "Paid" ? "paid" : ""}">${esc(MST[st] || st)}</span></button>`; }).join("") || `<p class="pay-note">Is number ka koi order nahi mila.</p>`}</div>`;
+      return `<button type="button" class="mo${o.id === String(WHO.id) ? " on" : ""}" data-mo="${esc(o.id)}"><span class="n">#${esc(o.id)}</span><span><b>${esc(o.topic)}</b><small>${new Date(o.time).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" })}${o.slides && o.slides !== "—" ? " · " + esc(o.slides) + " slides" : ""}${o.price ? " · " + inr(o.price) : ""}</small></span><span class="st ${st === "Done" ? "ready" : st === "Paid" ? "paid" : ""}">${esc(MST[st] || st)}</span></button>`; }).join("") || `<p class="pay-note">No order found for this number.</p>`}</div>`;
   const i = $("#mq"); if (i) { i.oninput = () => { MQ = i.value; drawMine(); const j = $("#mq"); j.focus(); j.setSelectionRange(j.value.length, j.value.length); }; }
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-mo]"); if (!b || !WHO || b.dataset.mo === String(WHO.id)) return;
@@ -445,7 +445,7 @@ function drawSlide(i){
   const p = CUR && CUR.ppt, d = (p && p.demo) || []; if (!d.length || !$("#sImg")) return;
   const S = slots(p); SI = Math.max(0, Math.min(S.length - 1, i)); const x = S[SI];
   $("#sImg").src = x.src; $("#sCnt").textContent = x.more ? `+${x.more} slides` : `Slide ${SI + 1} / ${totSlides(p)}`;
-  $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("lr", !!x.real); $("#lkCta").hidden = !x.lock; if (x.lock) $("#lkT").textContent = x.more ? `${x.more} aur slides locked hain` : `Slide ${SI + 1} locked`;
+  $("#stage").classList.toggle("lk", x.lock); $("#stage").classList.toggle("lr", !!x.real); $("#lkCta").hidden = !x.lock; if (x.lock) $("#lkT").textContent = x.more ? `${x.more} more slides are locked` : `Slide ${SI + 1} locked`;
   $("#sPrev").disabled = SI === 0; $("#sNext").disabled = SI === S.length - 1;
   document.querySelectorAll("#thumbs button").forEach((b, j) => b.classList.toggle("on", j === SI));
   const t = document.querySelector(`#thumbs button[data-i="${SI}"]`); if (t) t.scrollIntoView({ block:"nearest", inline:"nearest" });
@@ -480,16 +480,16 @@ function pollQr(){
   clearTimeout(QR.timer);
   QR.timer = setTimeout(async () => {
     if (!QR.id) return;
-    if (Date.now() > QR.until) { $("#qrImg").innerHTML = `<button type="button" class="wait" id="qrNew">QR ka time khatam. Naya QR banane ke liye yahan dabayein</button>`; $("#qrLive").hidden = true; QR.id = ""; return; }
+    if (Date.now() > QR.until) { $("#qrImg").innerHTML = `<button type="button" class="wait" id="qrNew">QR code expired. Tap here to generate a new one</button>`; $("#qrLive").hidden = true; QR.id = ""; return; }
     if (!document.hidden) { const r = await api("customPayStatus", { ...WHO, qrId:QR.id }); if (r.ok && r.paid) return paidNow(r); }
     pollQr();
   }, 4000);
 }
-document.addEventListener("click", e => { if (e.target.closest("#qrNew")) { $("#qrImg").innerHTML = `<div class="wait">QR ban raha hai…</div>`; makeQr(); } });
+document.addEventListener("click", e => { if (e.target.closest("#qrNew")) { $("#qrImg").innerHTML = `<div class="wait">Generating QR code…</div>`; makeQr(); } });
 
 function loadRazorpay(){
   return new Promise((ok, no) => { if (window.Razorpay) return ok();
-    const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(new Error("Payment page load nahi hua. Internet check karein.")); document.head.appendChild(s); });
+    const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(new Error("The payment page did not load. Please check your internet connection.")); document.head.appendChild(s); });
 }
 const appsBusy = on => document.querySelectorAll("#apps button").forEach(b => b.disabled = on);
 document.addEventListener("click", async e => {
@@ -504,7 +504,7 @@ document.addEventListener("click", async e => {
   const opts = { key:o.key, amount:o.amount, currency:"INR", name:"PPT Store", image:location.origin + "/uploads/brand/logo-200.webp", order_id:o.rzpOrderId, prefill:o.prefill, theme:{ color:"#8b2cff" },
     description:o.title || `Order #${CUR.id}`, modal:{ ondismiss:() => appsBusy(false) },
     handler: async resp => {
-      $("#payNote").textContent = "Payment verify ho raha hai…";
+      $("#payNote").textContent = "Verifying payment…";
       let v = await api("customPayVerify", { ...WHO, ...resp });
       if (!v.ok && v.net) v = await api("customPayVerify", { ...WHO, ...resp });
       appsBusy(false);
@@ -513,7 +513,7 @@ document.addEventListener("click", async e => {
     } };
   if (app.rzp) opts.config = { display:{ blocks:{ app:{ name:`Pay with ${app.name}`, instruments:[{ method:"upi", flows:["intent","qr"], apps:[app.rzp] }] } }, sequence:["block.app"], preferences:{ show_default_blocks:false } } };
   const rzp = new Razorpay(opts);
-  rzp.on("payment.failed", r => { appsBusy(false); toast("⚠ Payment fail: " + (r.error?.description || "dobara try karein")); });
+  rzp.on("payment.failed", r => { appsBusy(false); toast("⚠ Payment fail: " + (r.error?.description || "please try again")); });
   rzp.open();
 });
 /* Wallet se payment: My PPTs wala login (la_acct) → balance → Confirm → paisa kata, download turant */
@@ -529,12 +529,12 @@ async function twal(){
     if (r.ok && r.loggedIn && r.wallet) { signed = true; bal = Number(r.balance) || 0; }
     else if (!r.ok && !r.net) return twalOff(r.error); }
   const b = $("#twal"); if (!b) return; TW.bal = bal;
-  if (!signed) { b.innerHTML = `<p class="pay-note">Apne mobile number se sign in karein. Wallet mein paisa add karein aur yahin se pay karein.</p>
-      <a class="btn btn-gold" href="account.html#t=wallet">👛 Sign in / Wallet kholein</a>`; return; }
+  if (!signed) { b.innerHTML = `<p class="pay-note">Sign in with your mobile number. Add money to your Wallet and pay right here.</p>
+      <a class="btn btn-gold" href="account.html#t=wallet">👛 Sign in / Open Wallet</a>`; return; }
   const need = Math.max(0, Math.round((price - bal) * 100) / 100);
   b.innerHTML = `<div class="tw-b"><span>👛 Wallet balance</span><b class="${need ? "low" : ""}">${inr(bal)}</b></div>
-    ${need ? `<p class="pay-note">${inr(need)} aur chahiye. Wallet mein paisa add karke yahan wapas aayein.</p><a class="btn btn-gold" href="account.html#t=wallet">➕ Wallet mein paisa add karein</a>`
-      : `<button type="button" class="btn btn-gold" id="twPay">✓ Confirm · ${inr(price)} pay karein</button><p class="pay-note">${inr(price)} wallet se katenge. Payment hote hi PPT download hogi.</p>`}`;
+    ${need ? `<p class="pay-note">You need ${inr(need)} more. Add money to your Wallet and come back here.</p><a class="btn btn-gold" href="account.html#t=wallet">➕ Add money to Wallet</a>`
+      : `<button type="button" class="btn btn-gold" id="twPay">✓ Confirm · Pay ${inr(price)}</button><p class="pay-note">${inr(price)} will be deducted from your wallet. Your PPT downloads once payment is done.</p>`}`;
   if (!need) payTab("wal");   // wallet mein poora paisa: wallet wala tab pehle khule
 }
 function payTab(k){
@@ -544,20 +544,20 @@ function payTab(k){
 document.addEventListener("click", e => { const b = e.target.closest(".pseg [data-pm]"); if (b) payTab(b.dataset.pm); });
 function twalOff(err){
   const b = $("#twal"); if (!b) return;
-  b.innerHTML = `<p class="pay-note">${/Unknown action/i.test(err || "") ? "Wallet payment abhi chalu ho raha hai." : esc(err || "Wallet abhi nahi khula.")} Payment ke liye WhatsApp par order #${esc(CUR.id)} bhejein.</p>`;
+  b.innerHTML = `<p class="pay-note">${/Unknown action/i.test(err || "") ? "Wallet payment is being set up." : esc(err || "Wallet could not be opened.")} To pay, send order #${esc(CUR.id)} to us on WhatsApp.</p>`;
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("#twPay"); if (!b || !CUR || !WHO) return;
-  b.disabled = true; b.textContent = "Payment ho raha hai…";
+  b.disabled = true; b.textContent = "Processing payment…";
   let r;
   if (isDemo()) { const W = WDEMO() || { bal:0, h:[] }, price = Number(CUR.ppt.price) || 0;
-    if (W.bal < price) r = { ok:false, low:true, error:"Wallet mein balance kam hai." };
+    if (W.bal < price) r = { ok:false, low:true, error:"Your wallet balance is too low." };
     else { W.bal -= price; W.h = (W.h || []).concat([{ time:new Date().toISOString(), type:"Purchase", amount:-price, balance:W.bal, note:"Custom PPT · Order #" + CUR.id }]); try { localStorage.setItem("la_wdemo", JSON.stringify(W)); } catch(x) {}
       r = { ok:true, paid:true, download:"demo/ppt/photosynthesis.pptx", paymentId:"WALLET-ORD-" + CUR.id }; } }
   else r = await api("walletPayOrder", { token:ATOK(), ...WHO });
   if (r.ok && r.paid) return paidNow(r);
   b.disabled = false; b.textContent = "✓ Confirm · Pay";
-  toast("⚠ " + (r.error || "Payment nahi hua. Dobara try karein."));
+  toast("⚠ " + (r.error || "Payment failed. Please try again."));
   if (r.low || r.auth) twal();
 });
 /* Payment ho gaya: Order complete + Download */
@@ -566,7 +566,7 @@ function paidNow(r){
   const o = Object.assign({}, CUR, { ppt:null, status:"Paid", download:r.download, paymentId:r.paymentId });
   show.done = true; show(o); show.done = false; LAST = sig(o);
   $("#okbox").scrollIntoView({ behavior:"smooth", block:"center" });
-  toast("🎉 Payment ho gaya! Download shuru ho raha hai…");
+  toast("🎉 Payment successful! Your download is starting…");
   setTimeout(() => { const a = $("#dlBtn"); if (a && !isDemo()) a.click(); }, 1200);
 }
 let toastT; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
@@ -574,7 +574,7 @@ let toastT; function toast(m){ const t = $("#toast"); t.textContent = m; t.class
 const SAVE = "la_track";
 const sig = o => [o.status, o.ppt ? o.ppt.price + "|" + (o.ppt.demo || []).length + "|" + o.ppt.payments : "", o.download || ""].join("~");
 async function open_(id, phone, quiet){
-  const b = $("#tBtn"); if (!quiet) { b.disabled = true; b.textContent = "Dhoondh rahe hain…"; }
+  const b = $("#tBtn"); if (!quiet) { b.disabled = true; b.textContent = "Searching…"; }
   const r = await track(id, phone); b.disabled = false; b.textContent = "Login / Track";
   if (!r.ok) { if (quiet && r.net) return setTimeout(() => open_(id, phone, true), 8000);   /* net nahi → thodi der baad */
     $("#find").hidden = false; $("#res").hidden = true; $("#msg").textContent = r.error; return; }
@@ -585,8 +585,8 @@ async function open_(id, phone, quiet){
 $("#fTrack").onsubmit = e => {
   e.preventDefault();
   const id = $("#tId").value.replace(/\D/g, ""), phone = $("#tPhone").value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
-  if (!id) { $("#msg").textContent = "Order number daalein (jaise 12)."; $("#tId").focus(); return; }
-  if (!/^[6-9]\d{9}$/.test(phone)) { $("#msg").textContent = "Sahi 10-digit mobile number daalein."; $("#tPhone").focus(); return; }
+  if (!id) { $("#msg").textContent = "Enter your order number (for example 12)."; $("#tId").focus(); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { $("#msg").textContent = "Enter a valid 10-digit mobile number."; $("#tPhone").focus(); return; }
   $("#msg").textContent = ""; open_(id, phone);
 };
 /* Doosra order: form wapas */
@@ -605,8 +605,8 @@ function live(){
     if (r.ok && WHO && sig(r) !== LAST) {
       const was = CUR ? CUR.status : "", s2 = sig(r); LAST = s2;
       if (!(CUR && CUR.download && !r.download)) { show.done = true; show(r); show.done = false; }
-      if ((r.ppt || r.status === "Done") && was !== "Done" && was !== "Paid") ping("🎉 Aapki PPT ready hai!", `Order #${r.id}: demo dekhein aur pay karke download karein.`);
-      else if (r.status !== was) ping("Order #" + r.id + " update", STEPS.concat([["Cancelled", "Order cancel ho gaya"]]).find(x => x[0] === r.status)?.[1] || r.status);
+      if ((r.ppt || r.status === "Done") && was !== "Done" && was !== "Paid") ping("🎉 Your PPT is ready!", `Order #${r.id}: view the demo, then pay and download.`);
+      else if (r.status !== was) ping("Order #" + r.id + " update", STEPS.concat([["Cancelled", "Order cancelled"]]).find(x => x[0] === r.status)?.[1] || r.status);
     }
     live();
   }, 15000);
@@ -623,11 +623,11 @@ function ping(title, body){
   const t0 = document.title; let k = 0; clearInterval(ping.t); ping.t = setInterval(() => { document.title = k++ % 2 ? t0 : "🔔 " + title; if (!document.hidden && k > 6) { clearInterval(ping.t); document.title = t0; } }, 1000);
 }
 document.addEventListener("click", async e => { const b = e.target.closest("#bell"); if (!b) return;
-  if (!canNotify()) return toast("Is browser mein notification nahi chalta. Page khula rakhein, status apne aap badlega.");
+  if (!canNotify()) return toast("This browser does not support notifications. Keep this page open and the status will update automatically.");
   const p = await Notification.requestPermission(); bellUi();
-  toast(p === "granted" ? "🔔 Ho gaya! PPT ready hote hi notification aayega." : "Notification band hai. Browser settings se Allow karein."); });
+  toast(p === "granted" ? "🔔 Done! You will get a notification as soon as your PPT is ready." : "Notifications are blocked. Please allow them in your browser settings."); });
 function bellUi(){ const b = $("#bell"); if (!b) return; const on = canNotify() && Notification.permission === "granted";
-  b.innerHTML = on ? "🔔 Alert chalu hai" : "🔔 Ready hone par alert"; b.title = on ? "PPT ready hote hi notification aayega" : "PPT ready hone par phone par notification paayein"; b.disabled = on; }
+  b.innerHTML = on ? "🔔 Alert is on" : "🔔 Alert me when ready"; b.title = on ? "You will be notified as soon as your PPT is ready" : "Get a notification on your phone when your PPT is ready"; b.disabled = on; }
 
 (function(){
   const h = new URLSearchParams(location.hash.slice(1)); let s = {};
@@ -636,10 +636,10 @@ function bellUi(){ const b = $("#bell"); if (!b) return; const on = canNotify() 
   if (hid && /^[6-9]\d{9}$/.test(hm)) {   /* Admin ka direct link: seedha order khule, login nahi */
     history.replaceState(null, "", location.pathname + "#id=" + hid);
     $("#tId").value = hid; $("#tPhone").value = hm; $("#find").hidden = true; $("#res").hidden = false;
-    $("#res").innerHTML = `<p style="text-align:center;color:var(--muted)">Order #${esc(hid)} khul raha hai…</p>`; open_(hid, hm, true); return;
+    $("#res").innerHTML = `<p style="text-align:center;color:var(--muted)">Opening order #${esc(hid)}…</p>`; open_(hid, hm, true); return;
   }
   $("#tId").value = (hid || s.id || "").replace(/\D/g, ""); if (s.phone) $("#tPhone").value = s.phone;
-  if (s.id && s.phone && (!hid || hid === String(s.id))) { $("#find").hidden = true; $("#res").hidden = false; $("#res").innerHTML = `<p style="text-align:center;color:var(--muted)">Order #${esc(s.id)} khul raha hai…</p>`; open_(String(s.id), String(s.phone), true); }
+  if (s.id && s.phone && (!hid || hid === String(s.id))) { $("#find").hidden = true; $("#res").hidden = false; $("#res").innerHTML = `<p style="text-align:center;color:var(--muted)">Opening order #${esc(s.id)}…</p>`; open_(String(s.id), String(s.phone), true); }
 })();
 </script>
 <script>/* Theme switch: homepage wali choice (la_theme) har page par same */

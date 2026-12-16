@@ -110,12 +110,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <header class="bar">
-  <a class="bk" id="bk" href="state-board.html" title="Wapas" aria-label="Wapas jaayein"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="bk" id="bk" href="state-board.html" title="Back" aria-label="Go back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
   <svg class="fi" id="fi" viewBox="0 0 34 40"></svg>
   <div class="tt"><b id="ttl">File</b><small id="sub"></small></div>
   <nav class="fmt" id="fmt"></nav>
   <a class="btn dlb" id="dl" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span> Download</span></a>
-  <button class="xbtn" id="cls" type="button" title="Band karein" aria-label="Band karein"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="xbtn" id="cls" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </header>
 <main class="stage" id="stage"></main>
 <script src="catalog.js"></script>
@@ -134,7 +134,7 @@ const $=id=>document.getElementById(id);
 const Y=qs.get("y")||"",SET=+qs.get("set")||0;
 const key=[P.s,P.t,P.c,P.m,P.sub].join("|")+(Y?"|"+Y:"");
 /* Admin Panel wala data: pehli baar (browser me yaad na ho) to aane tak rukte hain */
-if(!(window.STATE_FILES||{})[key]&&window.SB_READY){$("stage").innerHTML=`<div class="load">File khul rahi hai…</div>`;await window.SB_READY;}
+if(!(window.STATE_FILES||{})[key]&&window.SB_READY){$("stage").innerHTML=`<div class="load">Opening file…</div>`;await window.SB_READY;}
 const REC0=JSON.stringify((window.STATE_FILES||{})[key]||null);
 document.addEventListener("sbdata",()=>{if(JSON.stringify((window.STATE_FILES||{})[key]||null)!==REC0)location.reload();});
 let rec=(window.STATE_FILES||{})[key]||{};
@@ -168,7 +168,7 @@ function viewUrl(u){
 /* PDF ko page par hi dikhana (phone par bhi chalta hai) + zoom, magnifier, page number */
 function showPdf(u){
  const st=$("stage");
- st.innerHTML=`<div class="load" id="ld">File khul rahi hai…</div><div class="pdfw" id="pw"></div><div class="lens" id="lens"><canvas></canvas></div>
+ st.innerHTML=`<div class="load" id="ld">Opening file…</div><div class="pdfw" id="pw"></div><div class="lens" id="lens"><canvas></canvas></div>
  <div class="tb" id="tb" hidden>
   <button type="button" id="pPrev" title="Pichhla page">‹</button>
   <span class="pgi"><input id="pNum" inputmode="numeric" aria-label="Page number" value="1"> / <span id="pTot">1</span></span>
@@ -243,9 +243,9 @@ async function viewer(doc){
 }
 /* Word / PPT ko page par hi dikhana (phone par bhi) — na chale to Office viewer */
 /* File ka data lana — data: link ko seedha decode, baaki fetch */
-const NOPV=`<div class="empty"><div class="box"><div class="big">📄</div><h2>Yahan preview nahi khul paya</h2><p>Page refresh karein, ya file download karke dekhein.</p></div></div>`;
+const NOPV=`<div class="empty"><div class="box"><div class="big">📄</div><h2>Preview could not open here</h2><p>Please refresh the page, or download the file to view it.</p></div></div>`;
 async function getBlob(u){
- if(u.startsWith("drive:")){if(!window.SB_BLOB)throw 0;return window.SB_BLOB(u,p=>{const l=document.querySelector(".load");if(l)l.textContent=`File khul rahi hai… ${Math.round(p*100)}%`;});}
+ if(u.startsWith("drive:")){if(!window.SB_BLOB)throw 0;return window.SB_BLOB(u,p=>{const l=document.querySelector(".load");if(l)l.textContent=`Opening file… ${Math.round(p*100)}%`;});}
  if(u.startsWith("data:")){const i=u.indexOf(","),mt=u.slice(5,i).split(";")[0],b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return new Blob([a],{type:mt});}
  const r=await fetch(u);if(!r.ok)throw 0;return r.blob();
 }
@@ -265,14 +265,14 @@ function loadPrice(){const p=product(),U=String((window.LA_CONFIG||{}).orderUrl|
 function inCart(id){try{return (JSON.parse(localStorage.getItem("la_cart"))||[]).includes(id);}catch(_){return false;}}
 function vtoast(t){let el=$("vt");if(!el){el=document.createElement("div");el.id="vt";el.className="vtoast";document.body.appendChild(el);}el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800);}
 function buyBtns(){const p=product();
- if(!p)return `<a class="bn" href="index.html#custom">🛒 Poori PPT kharidein</a>`;
+ if(!p)return `<a class="bn" href="index.html#custom">🛒 Buy the full PPT</a>`;
  const pr=p.price?` ₹${p.price}${p.mrp>p.price?` <s>₹${p.mrp}</s>`:""}`:"";
- return `<button type="button" class="ac${inCart(p.id)?" on":""}" data-act="cart">${inCart(p.id)?"✓ Cart me hai":"🛒 Add to Cart"}</button><a class="bn" href="ready-ppts.html?pay=${p.id}">⚡ Buy Now${pr}</a>`;}
+ return `<button type="button" class="ac${inCart(p.id)?" on":""}" data-act="cart">${inCart(p.id)?"✓ In cart":"🛒 Add to Cart"}</button><a class="bn" href="ready-ppts.html?pay=${p.id}">⚡ Buy Now${pr}</a>`;}
 document.addEventListener("click",e=>{const b=e.target.closest('[data-act="cart"]');if(!b)return;const p=product();if(!p)return;
  let c=[];try{c=JSON.parse(localStorage.getItem("la_cart"))||[];}catch(_){}
  if(c.includes(p.id)){location.href="ready-ppts.html?cart=1";return;}
  c.push(p.id);try{localStorage.setItem("la_cart",JSON.stringify(c));}catch(_){}
- document.querySelectorAll('[data-act="cart"]').forEach(x=>{x.classList.add("on");x.textContent="✓ Cart me hai";});vtoast("✓ Cart me add ho gaya");});
+ document.querySelectorAll('[data-act="cart"]').forEach(x=>{x.classList.add("on");x.textContent="✓ In cart";});vtoast("✓ Added to cart");});
 function lockSlides(oi){
  const ws=[...oi.querySelectorAll(".pptx-preview-slide-wrapper")],N=ws.length;
  ws.forEach((w,i)=>{const n=document.createElement("span");n.className="sn";n.textContent=`${i+1} / ${N}`;w.appendChild(n);});
@@ -280,18 +280,18 @@ function lockSlides(oi){
  LOCKED=true;
  ws.slice(FREE).forEach((w,i)=>{w.classList.add("lk");w.setAttribute("aria-hidden","true");
   const o=document.createElement("div");o.className="lko";
-  o.innerHTML=`<span class="lc"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>`+(i===0?`<b>Aage ki ${N-FREE} slide lock hain</b><small>Poori PPT dekhne aur download ke liye kharidein</small><div class="bb">${buyBtns()}</div>`:`<small>Slide ${FREE+i+1} · Locked</small>`);
+  o.innerHTML=`<span class="lc"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>`+(i===0?`<b>The next ${N-FREE} slides are locked</b><small>Buy to view and download the full PPT</small><div class="bb">${buyBtns()}</div>`:`<small>Slide ${FREE+i+1} · Locked</small>`);
   w.appendChild(o);});
  const bar=document.createElement("div");bar.className="buybar";
- bar.innerHTML=`<div class="bt"><b>${FREE} slide free · ${N-FREE} locked 🔒</b>Poori ${N} slide ki PPT paayein</div><div class="bb">${buyBtns()}</div>`;
+ bar.innerHTML=`<div class="bt"><b>${FREE} slides free · ${N-FREE} locked 🔒</b>Get the full ${N}-slide PPT</div><div class="bb">${buyBtns()}</div>`;
  document.body.appendChild(bar);$("ow").style.paddingBottom="90px";loadPrice();
- const d=$("dl");d.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span> Buy karke Download</span>`;
+ const d=$("dl");d.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span> Buy to Download</span>`;
 }
 async function showOffice(v){
  const st=$("stage"),J="https://cdn.jsdelivr.net/npm/";
- st.innerHTML=`<div class="load">File khul rahi hai…</div><div class="ofw" id="ow"><div class="ofin" id="oi"></div></div>`;
+ st.innerHTML=`<div class="load">Opening file…</div><div class="ofw" id="ow"><div class="ofin" id="oi"></div></div>`;
  const fail=()=>{if(window.self!==window.top||/^(data|drive):/.test(v.office)){st.innerHTML=NOPV;return;}
-  st.innerHTML=`<div class="load">File khul rahi hai…</div><iframe src="${esc(v.view)}" title="${esc(P.sub)} ${esc(P.f)}" allow="fullscreen"></iframe>`;};
+  st.innerHTML=`<div class="load">Opening file…</div><iframe src="${esc(v.view)}" title="${esc(P.sub)} ${esc(P.f)}" allow="fullscreen"></iframe>`;};
  try{
   const buf=await (await getBlob(v.office)).arrayBuffer(),oi=$("oi");
   if(P.f==="Word"){
@@ -314,7 +314,7 @@ if(raw){
  const v=viewUrl(raw);
  if(v.pdf){showPdf(v.view);}
  else if(v.office)showOffice(v);
- else $("stage").innerHTML=`<div class="load">File khul rahi hai…</div><iframe src="${esc(v.view)}" title="${esc(P.sub)} ${esc(P.f)}" allow="fullscreen"></iframe>`;
+ else $("stage").innerHTML=`<div class="load">Opening file…</div><iframe src="${esc(v.view)}" title="${esc(P.sub)} ${esc(P.f)}" allow="fullscreen"></iframe>`;
  const a=$("dl"),ext={PDF:"pdf",Word:"docx",PPT:"pptx"}[P.f]||"pdf",nm=(Y?`${P.s} Class ${P.c} ${P.sub} ${Y} Paper Set ${SET} ${P.m}`:CH?`${P.s} Class ${P.c} ${P.sub} ${P.t} Ch ${CH} ${CHN} ${P.m}`:`${P.s} ${P.t} Class ${P.c} ${P.sub} ${P.m}`).replace(/[^\w\- ]+/g,"").trim()+"."+ext;
  a.href=v.dl;a.hidden=false;
  if(!v.dl.startsWith("drive:")&&new URL(v.dl).origin===location.origin){a.removeAttribute("target");a.download=nm;}
@@ -326,12 +326,12 @@ if(raw){
    if(window.self!==window.top&&window.claude&&claude.use){const dw=await claude.use("downloads").catch(()=>null);if(dw){await dw.save({filename:nm,data:bl}).catch(()=>{});return;}}
    const b=URL.createObjectURL(bl);
    const x=document.createElement("a");x.href=b;x.download=nm;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(b),4e4);}
-  catch(_){if(v.dl.startsWith("drive:"))vtoast("Download nahi hua — dobara try karein");else if(window.self===window.top)window.open(v.dl,"_blank","noopener");else location.href=v.dl;}
+  catch(_){if(v.dl.startsWith("drive:"))vtoast("Download failed. Please try again");else if(window.self===window.top)window.open(v.dl,"_blank","noopener");else location.href=v.dl;}
   finally{a.innerHTML=t;}
  };
 }else{
  const shop="ready-ppts.html?q="+encodeURIComponent(`${P.s} ${P.t} Class ${P.c} ${P.sub} ${P.m} ${P.f}`);
- $("stage").innerHTML=`<div class="empty"><div class="box"><div class="big">📂</div><h2>Yeh file jaldi aa rahi hai</h2><p>${esc(P.sub)} (${esc(P.t)}, Class ${esc(P.c)}, ${esc(P.m)}) ki ${esc(P.f)} file abhi upload nahi hui hai.</p><div class="acts"><a class="btn pri" href="index.html#custom">Custom banwayein →</a><a class="btn" href="${shop}">Shop me dhoondhein</a></div></div></div>`;
+ $("stage").innerHTML=`<div class="empty"><div class="box"><div class="big">📂</div><h2>This file is coming soon</h2><p>The ${esc(P.f)} file for ${esc(ALLC?"Full Class":P.sub)} (${esc(P.t)}, Class ${esc(P.c)}, ${esc(P.m)}) has not been uploaded yet.</p><div class="acts"><a class="btn pri" href="index.html#custom">Order Custom →</a><a class="btn" href="${shop}">Search the Shop</a></div></div></div>`;
 }
 })();
 </script>

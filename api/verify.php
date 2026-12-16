@@ -10,10 +10,10 @@ $sig = clean($_POST['razorpay_signature'] ?? '', 128);
 if (!$oid || !$pid || !$sig) json_err('Payment details missing.');
 
 $expected = hash_hmac('sha256', "$oid|$pid", (string)$CFG['razorpay']['key_secret']);
-if (!hash_equals($expected, $sig)) json_err('Payment verify nahi hua. Agar paise kate hain to WhatsApp par batayein.');
+if (!hash_equals($expected, $sig)) json_err('Payment could not be verified. If money was deducted, please tell us on WhatsApp.');
 
 $o = q('SELECT * FROM orders WHERE rzp_order_id=?', [$oid])->fetch();
-if (!$o) json_err('Order nahi mila.', 404);
+if (!$o) json_err('Order not found.', 404);
 
 $links = mark_order_paid($o, $pid);
 cust_login($o['phone']);

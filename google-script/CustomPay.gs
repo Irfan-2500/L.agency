@@ -102,38 +102,38 @@ function inCustomFolder_(id) {
 }
 function adminCustomPdf_(d) {
   const c = customOf_(clip_(d.id, 30));
-  if (!c || !c.file) return { ok: false, error: 'Is order par PPT file nahi hai' };
+  if (!c || !c.file) return { ok: false, error: 'This order has no PPT file' };
   if (/\.pdf$/i.test(c.fileName)) return { ok: true, pdf: c.file, keep: true };
-  if (!/\.pptx?$/i.test(c.fileName)) return { ok: false, error: 'Sirf PPT / PPTX / PDF ka demo ban sakta hai' };
+  if (!/\.pptx?$/i.test(c.fileName)) return { ok: false, error: 'A demo can only be made from PPT / PPTX / PDF' };
   const tok = ScriptApp.getOAuthToken();
   const cp = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + c.file + '/copy?supportsAllDrives=true&fields=id', {
     method: 'post', contentType: 'application/json', payload: JSON.stringify({ name: 'tmp-demo-' + c.id, mimeType: 'application/vnd.google-apps.presentation', parents: [customFolder_().getId()] }),
     headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true });
-  if (cp.getResponseCode() >= 300) return { ok: false, error: 'Google PPT ko convert nahi kar paya (code ' + cp.getResponseCode() + ')' };
+  if (cp.getResponseCode() >= 300) return { ok: false, error: 'Google could not convert the PPT (code ' + cp.getResponseCode() + ')' };
   const gid = JSON.parse(cp.getContentText()).id;
   try {
     const ex = UrlFetchApp.fetch('https://docs.google.com/presentation/d/' + gid + '/export/pdf', { headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true });
-    if (ex.getResponseCode() >= 300) return { ok: false, error: 'PDF nahi bani (code ' + ex.getResponseCode() + ')' };
+    if (ex.getResponseCode() >= 300) return { ok: false, error: 'Could not create PDF (code ' + ex.getResponseCode() + ')' };
     const f = customFolder_().createFile(ex.getBlob().setName('Order ' + c.id + ' - demo.pdf'));
     return { ok: true, pdf: f.getId(), size: f.getSize() };
   } finally { try { DriveApp.getFileById(gid).setTrashed(true); } catch (e) { } }
 }
 function adminCustomFile_(d) {
   const id = clip_(d.file, 100);
-  if (!/^[\w-]{10,100}$/.test(id) || !inCustomFolder_(id)) return { ok: false, error: 'File nahi mili' };
+  if (!/^[\w-]{10,100}$/.test(id) || !inCustomFolder_(id)) return { ok: false, error: 'File not found' };
   const start = Math.max(0, Number(d.start) || 0), len = Math.min(8 * 1048576, Math.max(1, Number(d.len) || 1048576));
   const res = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&supportsAllDrives=true', {
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + start + '-' + (start + len - 1) }, muteHttpExceptions: true });
   const code = res.getResponseCode();
   if (code === 416) return { ok: true, data: '', total: DriveApp.getFileById(id).getSize() };
-  if (code >= 300) return { ok: false, error: 'File nahi padh paya (code ' + code + ')' };
+  if (code >= 300) return { ok: false, error: 'Could not read file (code ' + code + ')' };
   const total = Number((String(header_(res, 'Content-Range') || '').split('/')[1])) || DriveApp.getFileById(id).getSize();
   return { ok: true, data: Utilities.base64Encode(res.getBlob().getBytes()), total: total };
 }
 function adminCustomStart_(d) {
   const name = clip_(d.name, 200), ext = (name.split('.').pop() || '').toLowerCase(), size = Number(d.size) || 0;
-  if (PPT_EXT.indexOf(ext) < 0) return { ok: false, error: 'Sirf PPT, PPTX, PDF ya ZIP file' };
-  if (size < 1 || size > MAX_FILE_MB * 1048576) return { ok: false, error: 'File khaali hai ya ' + MAX_FILE_MB + ' MB se badi hai' };
+  if (PPT_EXT.indexOf(ext) < 0) return { ok: false, error: 'Only PPT, PPTX, PDF or ZIP files' };
+  if (size < 1 || size > MAX_FILE_MB * 1048576) return { ok: false, error: 'File is empty or larger than ' + MAX_FILE_MB + ' MB' };
   // origin (pptstore.in) mile to Drive is website ko seedha upload karne deta hai (browser → Drive, Script beech mein nahi = bahut tez)
   const origin = CUSTOM_ORIGINS.test(String(d.origin || '')) ? String(d.origin) : '';
   const headers = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Length': String(size), 'X-Upload-Content-Type': clip_(d.mime, 100) || 'application/octet-stream' };
@@ -144,19 +144,19 @@ function adminCustomStart_(d) {
     headers: headers, muteHttpExceptions: true, followRedirects: false
   });
   const loc = header_(res, 'Location');
-  if (res.getResponseCode() !== 200 || !loc) return { ok: false, error: 'Drive upload shuru nahi hua (code ' + res.getResponseCode() + ')' };
+  if (res.getResponseCode() !== 200 || !loc) return { ok: false, error: 'Drive upload did not start (code ' + res.getResponseCode() + ')' };
   return { ok: true, session: loc, direct: !!origin };
 }
 function adminCustomSave_(d) {
   const id = clip_(d.id, 30), order = orderRow_(id);
-  if (!id || !order) return { ok: false, error: 'Order nahi mila — refresh karein' };
+  if (!id || !order) return { ok: false, error: 'Order not found. Please refresh' };
   const price = Math.round(Number(d.price) * 100) / 100;
-  if (!(price >= 1)) return { ok: false, error: 'Daam kam se kam ₹1 hona chahiye' };
+  if (!(price >= 1)) return { ok: false, error: 'Price must be at least ₹1' };
   const sh = customSheet_(), old = customOf_(id);
-  if (old && old.payment) return { ok: false, error: 'Is order ka payment ho chuka hai, ab PPT nahi badal sakte' };
+  if (old && old.payment) return { ok: false, error: 'This order is already paid, the PPT can no longer be changed' };
   const file = clip_(d.file, 100) || (old ? old.file : '');
-  if (!/^[\w-]{10,100}$/.test(file)) return { ok: false, error: 'PPT / PDF file upload karein' };
-  let f; try { f = DriveApp.getFileById(file); } catch (e) { return { ok: false, error: 'File Drive mein nahi mili, dobara upload karein' }; }
+  if (!/^[\w-]{10,100}$/.test(file)) return { ok: false, error: 'Please upload a PPT / PDF file' };
+  let f; try { f = DriveApp.getFileById(file); } catch (e) { return { ok: false, error: 'File not found in Drive, please upload again' }; }
   const refs = Array.isArray(d.refs) ? d.refs.map(cleanRef_).filter(String).slice(0, CUSTOM_DEMO) : (old ? old.refs : []);
   const lock = Array.isArray(d.lock) ? d.lock.map(cleanRef_).filter(String).slice(0, CUSTOM_LOCK) : (old && (file === old.file) ? old.lockRefs : []);
   if (old) {
@@ -180,7 +180,7 @@ function adminCustomSave_(d) {
 function adminCustomRemove_(d) {
   const c = customOf_(clip_(d.id, 30));
   if (!c) return { ok: true };
-  if (c.payment) return { ok: false, error: 'Payment ho chuka hai, ise hata nahi sakte' };
+  if (c.payment) return { ok: false, error: 'Payment is already done, this cannot be removed' };
   trashDrive_(c.refs); trashDrive_(c.lockRefs);
   if (c.file) { try { DriveApp.getFileById(c.file).setTrashed(true); } catch (e) { } }
   customSheet_().deleteRow(c.row);
@@ -247,14 +247,14 @@ function customUtrDateOk_(utr) {
 function customPayUtr_(d) {
   const r = customReady_(d); if (!r.ok || r.paid) return r;
   const utr = String(d.utr || '').replace(/\s+/g, '');
-  if (!/^\d{12}$/.test(utr)) return { ok: false, error: 'Sahi 12 digit UTR daalein (payment app ki History mein milega).' };
-  if (!customUpi_()) return { ok: false, error: 'UPI payment abhi band hai. WhatsApp karein.' };
+  if (!/^\d{12}$/.test(utr)) return { ok: false, error: 'Please enter the 12-digit UTR (you can find it in your payment app History).' };
+  if (!customUpi_()) return { ok: false, error: 'UPI payment is currently unavailable. Please message us on WhatsApp.' };
   const x = r.x, u = customUpi_();
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   let c;
   try {
     const used = rows_(customSheet_()).some(function (row) { return str_(row[0]) !== String(x.t.id) && (str_(row[12]) === utr || str_(row[7]) === 'UTR ' + utr); });
-    if (used) return { ok: false, error: 'Ye UTR pehle hi kisi aur order mein use ho chuki hai. Isi payment ki UTR daalein.' };
+    if (used) return { ok: false, error: 'This UTR has already been used for another order. Please enter the UTR for this payment.' };
     c = customOf_(x.t.id);
     if (c.utr !== utr) customSheet_().getRange(c.row, 13, 1, 2).setValues([[utr, new Date()]]);
   } finally { lock.releaseLock(); }
@@ -268,10 +268,10 @@ function customPayUtr_(d) {
 function customReady_(d) {
   const x = customFind_(d);
   if (!x.t.ok) return x.t;
-  if (!x.c || !x.c.file) return { ok: false, error: 'PPT abhi ready nahi hai.' };
+  if (!x.c || !x.c.file) return { ok: false, error: 'The PPT is not ready yet.' };
   if (x.t.status === 'Paid') return { ok: true, paid: true, download: customDl_(x.c), paymentId: x.c.payment };
-  if (x.t.status !== 'Done') return { ok: false, error: 'Is order ka payment abhi nahi ho sakta.' };
-  if (!payOn_()) return { ok: false, error: 'Online payment abhi band hai. WhatsApp par baat karein.' };
+  if (x.t.status !== 'Done') return { ok: false, error: 'Payment for this order is not available yet.' };
+  if (!payOn_()) return { ok: false, error: 'Online payment is currently unavailable. Please contact us on WhatsApp.' };
   return { ok: true, x: x };
 }
 function customPayOrder_(d) {
@@ -280,14 +280,14 @@ function customPayOrder_(d) {
   try {
     const ro = rzp_('orders', { amount: Math.round(c.price * 100), currency: 'INR', receipt: 'cu_' + t.id + '_' + Date.now(), notes: { custom: t.id, name: str_(o[2]), phone: mob_(o[3]) } });
     return { ok: true, key: rzpKeys_().id, amount: ro.amount, rzpOrderId: ro.id, prefill: { name: str_(o[2]), contact: mob_(o[3]) }, title: 'Order #' + t.id + ' — ' + t.topic };
-  } catch (e) { return { ok: false, error: 'Payment shuru nahi hua: ' + e.message }; }
+  } catch (e) { return { ok: false, error: 'Could not start payment: ' + e.message }; }
 }
 function customPayVerify_(d) {
   const r = customReady_(d); if (!r.ok || r.paid) return r;
   const o = String(d.razorpay_order_id || ''), p = String(d.razorpay_payment_id || ''), s = String(d.razorpay_signature || '');
-  if (!o || !p || hex_(Utilities.computeHmacSha256Signature(o + '|' + p, rzpKeys_().secret)) !== s) return { ok: false, error: 'Payment verify nahi hua. Paisa kata ho to WhatsApp karein.' };
-  let ro; try { ro = rzp_('orders/' + encodeURIComponent(o)); } catch (e) { return { ok: false, error: 'Payment check nahi ho paya. WhatsApp karein, payment ID: ' + p }; }
-  if (String((ro.notes || {}).custom) !== String(r.x.t.id)) return { ok: false, error: 'Ye payment is order ka nahi hai.' };
+  if (!o || !p || hex_(Utilities.computeHmacSha256Signature(o + '|' + p, rzpKeys_().secret)) !== s) return { ok: false, error: 'Payment could not be verified. If money was deducted, please message us on WhatsApp.' };
+  let ro; try { ro = rzp_('orders/' + encodeURIComponent(o)); } catch (e) { return { ok: false, error: 'Could not check the payment. Please message us on WhatsApp with your payment ID: ' + p }; }
+  if (String((ro.notes || {}).custom) !== String(r.x.t.id)) return { ok: false, error: 'This payment does not belong to this order.' };
   return customPaid_(r.x, p, o, Number(ro.amount_paid || ro.amount) || 0);
 }
 /* Razorpay QR: amount fixed, ek baar chalne wala, 30 min tak. Wahi QR dobara mile (har refresh par naya nahi) */
@@ -297,7 +297,7 @@ function customPayQr_(d) {
   const hit = cache.get(key); if (hit) return Object.assign({ ok: true }, JSON.parse(hit));
   let out;
   try {
-    if (cache.get('cqr_off')) throw new Error('Razorpay QR Codes band');      // pichhli baar fail hua: 6 ghante seedha UPI ID wala QR
+    if (cache.get('cqr_off')) throw new Error('Razorpay QR Codes disabled');      // pichhli baar fail hua: 6 ghante seedha UPI ID wala QR
     const q = rzp_('payments/qr_codes', { type: 'upi_qr', name: 'PPT Store', usage: 'single_use', fixed_amount: true, payment_amount: amount,
       description: 'Order #' + t.id, close_by: Math.floor(Date.now() / 1000) + 1800, notes: { custom: t.id } });
     out = { qrId: q.id, image: q.image_url, amount: amount };
@@ -306,7 +306,7 @@ function customPayQr_(d) {
        Pehle yahan Payment Link (rzp.io) ka QR tha — wo PhonePe mein "You are leaving PhonePe" dikhata tha. */
     if (!cache.get('cqr_off')) cache.put('cqr_off', '1', 21600);
     const u = customUpi_();
-    if (!u) return { ok: false, noQr: true, error: 'QR nahi bana: ' + e.message };
+    if (!u) return { ok: false, noQr: true, error: 'Could not create QR code: ' + e.message };
     return { ok: true, upi: customUpiLink_(u, c.price, t.id), upiId: u.id, upiName: u.name, amount: amount, utr: c.utr || '' };
   }
   cache.put(key, JSON.stringify(out), 1500);
@@ -319,7 +319,7 @@ function customPayStatus_(d) {
   if (/^plink_\w+$/.test(qrId)) {
     try {
       const pl = rzp_('payment_links/' + qrId);
-      if (String((pl.notes || {}).custom) !== String(r.x.t.id)) return { ok: false, error: 'Ye link is order ka nahi hai.' };
+      if (String((pl.notes || {}).custom) !== String(r.x.t.id)) return { ok: false, error: 'This link does not belong to this order.' };
       const pays = (pl.payments || []).filter(function (x) { return x.status === 'captured'; });
       if (pl.status !== 'paid' || Number(pl.amount_paid) < Math.round(r.x.c.price * 100) || !pays.length) return { ok: true, paid: false };
       return customPaid_(r.x, pays[0].payment_id, qrId, Number(pl.amount_paid) || 0);
@@ -328,7 +328,7 @@ function customPayStatus_(d) {
   if (!/^qr_\w+$/.test(qrId)) return { ok: true, paid: false };
   try {
     const q = rzp_('payments/qr_codes/' + qrId);
-    if (String((q.notes || {}).custom) !== String(r.x.t.id)) return { ok: false, error: 'Ye QR is order ka nahi hai.' };
+    if (String((q.notes || {}).custom) !== String(r.x.t.id)) return { ok: false, error: 'This QR code does not belong to this order.' };
     const list = rzp_('payments/qr_codes/' + qrId + '/payments').items || [];
     const p = list.filter(function (x) { return x.status === 'captured' && Number(x.amount) >= Math.round(r.x.c.price * 100); })[0];
     if (!p) return { ok: true, paid: false };

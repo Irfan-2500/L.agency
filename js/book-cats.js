@@ -6,18 +6,18 @@
    Nayi category / type jodni ho to sirf is list mein jodein. id chhota rakhein (Script 40 akshar tak rakhta hai). */
 var BOOK_TAG = "Books";
 var BOOK_CATS = [
-  { id: "fiction",   e: "📖", name: "Fiction Books",      hi: "काल्पनिक पुस्तकें",
+  { id: "fiction",   e: "📖", name: "Fiction Books",      hi: "Fiction",
     sub: [["novel","Novel"],["story","Story"],["mystery","Mystery"],["thriller","Thriller"],["fantasy","Fantasy"],["other","Other Fiction"]] },
-  { id: "nonfiction", e: "🧭", name: "Non-Fiction Books", hi: "वास्तविक जानकारी पर आधारित",
+  { id: "nonfiction", e: "🧭", name: "Non-Fiction Books", hi: "Based on real facts",
     sub: [["biography","Biography"],["history","History"],["science","Science"],["selfhelp","Self-help"],["gk","General Knowledge"],["other","Other Non-Fiction"]] },
-  { id: "edu",       e: "🎓", name: "Educational Books",  hi: "शैक्षिक पुस्तकें",
+  { id: "edu",       e: "🎓", name: "Educational Books",  hi: "Educational",
     sub: [["ncert","NCERT"],["textbook","Textbooks"],["reference","Reference Books"],["guide","Guide Books"],["qbank","Question Banks"],["other","Other Educational"]] },
-  { id: "exam",      e: "🏆", name: "Competitive Exam Books", hi: "प्रतियोगी परीक्षा",
+  { id: "exam",      e: "🏆", name: "Competitive Exam Books", hi: "Competitive exams",
     sub: [["jnv","JNV"],["neet","NEET"],["jee","JEE"],["upsc","UPSC"],["ssc","SSC"],["ctet","CTET"],["tgtpgt","TGT / PGT"],["other","Other Exams"]] },
-  { id: "kids",      e: "🧸", name: "Children's Books",   hi: "बाल साहित्य",
+  { id: "kids",      e: "🧸", name: "Children's Books",   hi: "For children",
     sub: [["picture","Picture Books"],["activity","Activity Books"],["story","Story Books"],["coloring","Coloring Books"],["other","Other Kids Books"]] },
-  { id: "religious", e: "🪔", name: "Religious & Spiritual", hi: "धार्मिक व आध्यात्मिक",
-    sub: [["granth","धार्मिक ग्रंथ (Holy Texts)"],["spiritual","आध्यात्मिक पुस्तकें (Spiritual)"],["puja","पूजा-पाठ (Puja Path)"],["other","Other Religious"]] }
+  { id: "religious", e: "🪔", name: "Religious & Spiritual", hi: "Religious and spiritual",
+    sub: [["granth","Holy Texts"],["spiritual","Spiritual Books"],["puja","Puja Path"],["other","Other Religious"]] }
 ];
 /* p.level se kitab ki category / type nikaalna: { c, s, cat, sub } (na mile to khaali) */
 function bookOf(p) {

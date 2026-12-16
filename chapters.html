@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Chapter Wise — PPT Store</title>
-<meta name="description" content="State board ke har subject ke chapter wise notes — PDF, Word aur PPT me dekhein aur download karein." />
+<meta name="description" content="Chapter-wise notes for every state board subject. View and download them as PDF, Word and PPT." />
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/uploads/brand/icon-96.png">
 <script>
 (function(){var m="system";var w=/(?:^|;)la_theme=(\w+)/.exec(window.name);if(w)m=w[1];else try{m=localStorage.getItem("la_theme")||"system"}catch(e){}
@@ -86,7 +86,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="index.html"><img src="uploads/brand/logo.webp" alt="PPT Store logo" width="50" height="22">PPT Store</a>
-    <a class="back" id="bk" href="state-board.html">← Wapas</a>
+    <a class="back" id="bk" href="state-board.html">← Back</a>
   </div>
   <section class="hero">
     <div class="crumb"><a href="index.html">Home</a>›<a href="state-books.html">State Books</a>›<a id="crSt" href="#"></a>›<span id="crT"></span></div>
@@ -95,11 +95,11 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
       <div><h1 id="ttl"></h1><div class="hsub" id="hsub"></div></div>
     </div>
   </section>
-  <label class="cq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chapter dhoondhein…" aria-label="Chapter search"></label>
+  <label class="cq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search chapters…" aria-label="Chapter search"></label>
   <div class="chs" id="bk1" hidden style="margin-bottom:14px"></div>
   <div class="lh"><span id="cnt"></span></div>
   <div class="chs" id="chs"></div>
-  <div class="help"><span class="hi">💬</span><p>Kisi chapter ki file chahiye jo yahan nahi hai?<small>Hume batayein, hum aapke liye bana denge.</small></p><a href="index.html#custom">Request karein →</a></div>
+  <div class="help"><span class="hi">💬</span><p>Need a chapter file that is not listed here?<small>Let us know and we will make it for you.</small></p><a href="index.html#custom">Request it →</a></div>
 </div>
 <script src="js/state-files.js"></script>
 <script src="config.js"></script>
@@ -123,13 +123,13 @@ function render(){
  /* Book & Answers: poori book ki merged file upar, chapters neeche */
  const bf=["pdf","word","ppt"].find(f=>REC[f]);
  $("bk1").hidden=!bf;
- $("bk1").innerHTML=bf?`<a class="chp bk"${NEWTAB} href="view.html?${new URLSearchParams({...P,f:FC[bf][0]})}" data-ui="state_book_full"><span class="no">📕</span><div class="tx"><b>${esc(REC.name||P.sub+" — Poori Book")}</b><small>Poori book · ${chs.length?"sab chapters ek file me":"ek file"}</small></div><span class="vw" aria-label="Dekhein">${eye}</span></a>`:"";
+ $("bk1").innerHTML=bf?`<a class="chp bk"${NEWTAB} href="view.html?${new URLSearchParams({...P,f:FC[bf][0]})}" data-ui="state_book_full"><span class="no">📕</span><div class="tx"><b>${esc(REC.name||P.sub+" — Full Book")}</b><small>Full book · ${chs.length?"all chapters in one file":"one file"}</small></div><span class="vw" aria-label="View">${eye}</span></a>`:"";
  const k=$("q").value.trim().toLowerCase(),list=chs.map((x,i)=>({...x,n:i+1})).filter(x=>!k||(x.name||"").toLowerCase().includes(k)||String(x.n)===k);
  $("cnt").innerHTML=chs.length?`<b>${list.length}</b> chapter${list.length===1?"":"s"}`:"";
- $("chs").innerHTML=!chs.length?`<div class="none" style="grid-column:1/-1"><div class="big">📂</div>${bf?`<b>Chapter-wise files jaldi aa rahi hain</b>Abhi upar poori book dekhein.`:`<b>Chapters jaldi aa rahe hain</b>${esc(P.sub)} ke ${esc(P.t)} abhi upload nahi hue hain.`}<br><a href="index.html#custom">Request karein →</a></div>`
+ $("chs").innerHTML=!chs.length?`<div class="none" style="grid-column:1/-1"><div class="big">📂</div>${bf?`<b>Chapter-wise files are coming soon</b>For now, see the full book above.`:`<b>Chapters are coming soon</b>${esc(P.t)} for ${esc(P.sub)} has not been uploaded yet.`}<br><a href="index.html#custom">Request it →</a></div>`
   :list.length?list.map(x=>{const f=Object.keys(FC).find(f=>x[f])||"pdf";
-   return `<a class="chp"${NEWTAB} href="view.html?${new URLSearchParams({...P,f:FC[f][0],ch:x.n})}"><span class="no">${x.n}</span><div class="tx"><b>${esc(x.name||"Chapter "+x.n)}</b></div><span class="vw" aria-label="Dekhein">${eye}</span></a>`}).join("")
-  :`<div class="none" style="grid-column:1/-1"><b>"${esc($("q").value)}" naam ka chapter nahi mila</b></div>`;
+   return `<a class="chp"${NEWTAB} href="view.html?${new URLSearchParams({...P,f:FC[f][0],ch:x.n})}"><span class="no">${x.n}</span><div class="tx"><b>${esc(x.name||"Chapter "+x.n)}</b></div><span class="vw" aria-label="View">${eye}</span></a>`}).join("")
+  :`<div class="none" style="grid-column:1/-1"><b>No chapter named "${esc($("q").value)}" found</b></div>`;
 }
 $("q").oninput=render;document.addEventListener("sbdata",()=>{load();render();});render();
 })();
