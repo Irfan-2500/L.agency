@@ -155,7 +155,25 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .it.mp .nm b{font-size:1.05rem}
 .it.mp .nm small{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;font-size:.74rem;font-weight:600}
 .it.mp .yb{padding:2px 8px;border-radius:99px;background:var(--sc);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.02em}
-.f.fgo .go{width:30px;height:36px;background:color-mix(in srgb,var(--sc) 14%,transparent)}
+/* Uploaded files: ek hi card me saaf rows */
+.list.rows{display:block!important;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.rw{display:flex;align-items:center;gap:14px;padding:12px 12px;border-radius:14px;cursor:pointer;transition:background .15s;animation:up .3s ease-out both}
+.rw+.rw{box-shadow:0 -1px 0 var(--line)}
+.rw:hover{background:color-mix(in srgb,var(--sc) 6%,var(--card2));box-shadow:none}.rw:hover+.rw{box-shadow:none}
+.rt{flex:none;width:48px;height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:color-mix(in srgb,var(--sc) 13%,transparent);color:var(--sc);line-height:1}
+.rt b{font:700 1.1rem 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.rt i{font-style:normal;font-size:.56rem;font-weight:800;opacity:.75;margin-top:3px;letter-spacing:.04em}
+.rm{flex:1;min-width:0}
+.rm b{display:block;font-size:.96rem;font-weight:800;line-height:1.3}
+.rm small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:3px;font-size:.74rem;font-weight:600;color:var(--muted)}
+.rm small span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;margin-right:10px;vertical-align:middle}
+.rs{color:var(--sc);font-weight:800}
+.ra{flex:none;display:flex;gap:6px}
+.rb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:99px;font-size:.78rem;font-weight:800;border:1px solid var(--line2);color:var(--text);background:var(--card);transition:.15s}
+.rb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rb-pdf svg{stroke:#e5484d}.rb-word svg{stroke:#2b6cde}.rb-ppt svg{stroke:#e8590c}
+.rw:hover .rb,.rb:hover{border-color:var(--sc);background:var(--sc);color:#fff}.rw:hover .rb svg,.rb:hover svg{stroke:#fff}
+@media (max-width:640px){.list.rows{padding:2px;border-radius:16px}.rw{gap:10px;padding:10px 8px}.rt{width:40px;height:40px;border-radius:10px}.rt b{font-size:.95rem}.rm b{font-size:.86rem}.rm small .md{display:none}.rm small span+span::before{display:none}.rm small{gap:2px 8px}.rb{height:32px;padding:0 10px}.ra{flex-direction:column}}
 .it.mp .fs{gap:4px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);position:relative}
 @media (max-width:640px){.it.mp{gap:10px;padding:12px 10px 12px 14px}.it.mp .nm small .md{display:none}.it.mp .num{font-size:3.6rem;bottom:-16px}}
 @media (prefers-reduced-motion:reduce){.it{animation:none}}
@@ -339,7 +357,7 @@ function render(){
  /* Har section (Model Paper, PYQ, Notes, Solutions…): jo files upload hain, unki ek saaf list — ek line = ek file / ek subject */
  {const F=window.STATE_FILES||{},FK={PDF:"pdf",Word:"word",PPT:"ppt"},nat=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
   const T=s.t===PYQ?[s.pm==="ch"?CPYQ:PYQ]:[s.t],TL={[PYQ]:"Previous Year Paper",[CPYQ]:"Chapter-wise PYQ"};
-  const arr='<span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>';
+  const arr='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',dl='<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
   const up=Object.keys(F).map(q=>[q,q.split("|")]).filter(([q,p])=>p[0]===s.st&&T.includes(p[1])&&+p[2]===s.c&&p[3]===s.m&&p[4]&&p[4]!=="-"&&p[4]!==ALL&&hasF(F[q]))
    .map(([q,p])=>{const r=F[q]||{},y=p[5]||"",tl=TL[p[1]]||p[1];
     return {p,sub:p[4],y,r,tl,t:String(r.name||(p[1]===MP?`${p[4]} Model Paper ${y||MPY}`:`${sbLabel(s.st)} Class ${s.c} ${p[4]}${y?" "+y:""} ${tl}`))};})
@@ -349,12 +367,13 @@ function render(){
    $("list").innerHTML=up.map((x,i)=>{const [e,c]=SI[x.sub]||SI[x.sub.replace(/\s*\(.*$/,"")]||["📘","#2563eb"],fm=FMT.filter(f=>x.r[FK[f[0]]]);
     const base={s:s.st,t:x.p[1],c:s.c,m:s.m,sub:x.sub},ys=x.y?{y:x.y}:{},nch=(x.r.chapters||[]).length,nset=(x.r.sets||[]).length;
     let btn,info="";
-    if(fm.length)btn=fm.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams(Object.assign({},base,ys,{f:f[0]}))}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("");
-    else if(nset){btn=`<a class="f" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x.sub,y:x.y})}" title="${esc(x.t)}" data-ui="state_pyq_year">${icon(FMT[0])}<em>PDF</em></a>`;info=nset>1?` · ${nset} sets`:"";}
-    else{btn=`<a class="f fgo" href="chapters.html?${new URLSearchParams(base)}" title="${esc(x.t)}" data-ui="state_chapters">${arr}<em>OPEN</em></a>`;info=` · ${nch} chapters`;}
-    return `<div class="it mp one" style="--sc:${c};animation-delay:${Math.min(i,12)*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="yb">${esc(x.sub)}${x.y&&!x.sub.includes(x.y)?" ("+esc(x.y)+")":""}</span>${esc(x.tl)}${info}<span class="md">· ${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="fs">${btn}</div></div>`;}).join("");
-   $("list").classList.add("mp","one");document.querySelector(".legend").style.visibility="hidden";}
-  else $("list").classList.remove("one");}
+    if(fm.length)btn=fm.map(f=>`<a class="rb rb-${f[0].toLowerCase()}"${NEWTAB} href="view.html?${new URLSearchParams(Object.assign({},base,ys,{f:f[0]}))}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${dl}${f[0]}</a>`).join("");
+    else if(nset){btn=`<a class="rb rb-pdf" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x.sub,y:x.y})}" title="${esc(x.t)}" data-ui="state_pyq_year">${dl}PDF</a>`;info=nset>1?` · ${nset} sets`:"";}
+    else{btn=`<a class="rb rb-open" href="chapters.html?${new URLSearchParams(base)}" title="${esc(x.t)}" data-ui="state_chapters">Open${arr}</a>`;info=` · ${nch} chapters`;}
+    const ab=x.sub.replace(/\s*\(.*$/,"").replace(/[^A-Za-zऀ-ॿ ]/g,"").trim(),tag=(ab.split(/\s+/).length>1?ab.split(/\s+/).map(w=>w[0]).join("").slice(0,2):ab.slice(0,2))||"•";
+    return `<div class="rw" style="--sc:${c};animation-delay:${Math.min(i,12)*30}ms"><span class="rt"><b>${esc(tag)}</b><i>${esc(x.y||String(i+1).padStart(2,"0"))}</i></span><div class="rm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="rs">${esc(x.sub.replace(/\s*\(.*$/,""))}</span><span>${esc(x.tl)}${info}</span><span class="md">${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="ra">${btn}</div></div>`;}).join("");
+   $("list").classList.remove("mp");$("list").classList.add("rows","one");document.querySelector(".legend").style.visibility="hidden";}
+  else $("list").classList.remove("one","rows");}
  document.title=`${sbLabel(s.st)} ${s.t} Class ${s.c} — PPT Store`;
  if(renderDirect())document.title=`${sbLabel(s.st)} — PPT Store`;
  else if(renderClassFile())document.title=`${sbLabel(s.st)} Class ${s.c} ${s.t} — PPT Store`;
@@ -366,7 +385,7 @@ $("med").onclick=e=>{const b=e.target.closest("button");if(b){s.m=b.dataset.v;s.
 $("stSel").onchange=e=>{s.st=e.target.value;s.mLock=false;render();};
 if(matchMedia("(max-width:640px)").matches)$("q").placeholder=$("q").dataset.short;
 $("q").oninput=e=>{s.q=e.target.value;render();};
-$("list").addEventListener("click",e=>{if(e.target.closest("a"))return;const r=e.target.closest(".it.mp"),f=r&&r.querySelector("a.f");if(f)f.click();});   /* Model Paper: poori line par click = PDF */
+$("list").addEventListener("click",e=>{if(e.target.closest("a"))return;{const w=e.target.closest(".rw"),a=w&&w.querySelector("a.rb");if(a){a.click();return;}}const r=e.target.closest(".it.mp"),f=r&&r.querySelector("a.f");if(f)f.click();});   /* Model Paper: poori line par click = PDF */
 document.addEventListener("sbdata",render);
 render();
 {const t=document.querySelector('.tab[aria-pressed="true"]');if(t)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-12;}
