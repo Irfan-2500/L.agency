@@ -55,17 +55,14 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .tab:hover{color:var(--text);background:var(--card2)}
 .tab[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:0 6px 14px -8px var(--c)}
 .row2{display:flex;gap:8px;align-items:center}
-/* Class: group me gol number */
-.cls{flex:1;min-width:0;max-width:580px;display:grid;grid-template-columns:2fr 2fr 3fr 5fr;gap:4px;padding:4px;overflow:visible;border-radius:14px;background:var(--card2);border:1px solid var(--line2)}
-.cg{--g:#f97316;min-width:0;display:flex;flex-direction:column;gap:3px;padding:4px 3px 3px;border-radius:10px;background:color-mix(in srgb,var(--g) 7%,transparent)}
-.cg:nth-child(1){--g:#9333ea}.cg:nth-child(2){--g:#f97316}.cg:nth-child(3){--g:#2563eb}.cg:nth-child(4){--g:#16a34a}
-.cg>span{display:block;text-align:center;font-size:.58rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.cg>span i{font-style:normal}
-.cg>div{display:flex;gap:3px}
-.cl{flex:1;min-width:0;height:34px;border-radius:9px;display:grid;place-items:center;font-size:.9rem;font-weight:800;color:var(--text);background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
-.cl:hover{border-color:var(--g);color:var(--g)}
-.cl[aria-pressed="true"]{background:linear-gradient(135deg,#f97316,#c2410c);border-color:transparent;color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px -6px #c2410c}
-@media (max-width:640px){.cls{gap:3px;padding:3px}.cg{padding:3px 2px 2px}.cg>div{gap:2px}.cl{height:32px;font-size:.82rem;border-radius:7px}.cg>span{font-size:.5rem;letter-spacing:.03em}.cg>span i{display:none}}
+/* Class: ek saaf line, 12 se 1 */
+.cls{flex:1;min-width:0;max-width:600px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--card2);border:1px solid var(--line);overflow:visible}
+.clsL{flex:none;padding:0 6px 0 6px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.cl{flex:1;min-width:0;height:30px;border-radius:8px;display:grid;place-items:center;font-size:.86rem;font-weight:700;color:var(--muted);transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.cl:hover{color:var(--text);background:var(--card)}
+.cl[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:0 4px 10px -6px var(--c)}
+.cls.few{flex:none;width:auto}.cls.few .clsL{display:none}.cls.few .cl{flex:none;padding:0 14px}
+@media (max-width:640px){.cls{gap:2px;padding:3px}.clsL{display:none}.cls.few{flex-basis:auto!important}.cl{height:32px;font-size:.84rem;border-radius:7px}}
 .seg{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
 .seg button{height:28px;padding:0 11px;border-radius:7px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
@@ -116,12 +113,22 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .yr i{font-style:normal;font-size:.7rem;opacity:.6}
 .none{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:16px}
 
-/* Help */
-.help{margin-top:22px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line2)}
-.help .hi{font-size:1.6rem}
-.help p{flex:1;font-size:.88rem}
-.help small{display:block;color:var(--muted);font-size:.78rem}
-.help a{flex:none;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#f97316,#c2410c);color:#fff;font-weight:800;font-size:.84rem;box-shadow:0 10px 20px -12px #c2410c}
+/* Help: patli si line */
+.help{margin-top:18px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--card);border:1px dashed var(--line2)}
+.help p{flex:1;font-size:.84rem;font-weight:700}
+.help small{display:block;color:var(--muted);font-size:.76rem;font-weight:500}
+.help a{flex:none;padding:8px 14px;border-radius:10px;border:1px solid var(--c);color:var(--c);font-weight:800;font-size:.8rem;transition:.15s}
+.help a:hover{background:var(--c);color:#fff}
+
+/* Poori class ki file + chapter list: ek jaise saaf card */
+#ccf .it{min-height:68px}
+#ccf .si{background:color-mix(in srgb,var(--sc) 12%,transparent);border:0}
+#ccf .nm small{display:block!important;color:var(--muted);font-size:.76rem;font-weight:600}
+.ob{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;font-size:.8rem;font-weight:800;color:#fff;background:var(--sc);transition:.15s;white-space:nowrap}
+.ob svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ob.soft{color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent)}
+.it:hover .ob.soft{background:var(--sc);color:#fff}
+#ccf .f.ob{width:auto;flex-direction:row;padding:0 14px;border-radius:10px}#ccf .f.ob:hover{transform:none;box-shadow:0 8px 16px -10px var(--sc);background:var(--sc)}
 
 @media (max-width:640px){
  .hero{padding:12px 14px;border-radius:16px}
@@ -133,7 +140,8 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
  .si{width:36px;height:36px;font-size:1.05rem;border-radius:10px}
  .nm b{font-size:.88rem;white-space:normal}.nm b span{display:block;font-size:.74rem}.nm small{display:none}
  .fs{gap:2px}.f{width:36px}.f svg{width:24px;height:29px}.f em{font-size:.5rem}
- .help{flex-wrap:wrap}.help a{width:100%;text-align:center}
+ .help{padding:10px 10px 10px 14px}.help small{display:none}.help a{padding:8px 12px}
+ #ccf .nm small{font-size:.72rem}.ob,#ccf .f.ob{height:34px;padding:0 11px}
 }
 @media (min-width:1000px){.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.q{width:220px}}
 /* Model Paper: numbered cards (subject rang, saal ka badge, file buttons) */
@@ -190,7 +198,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
   <div class="lh"><span id="cnt"></span><span class="legend"><span><i style="background:#e5484d"></i>PDF</span><span><i style="background:#2b6cde"></i>Word</span><span><i style="background:#e8590c"></i>PowerPoint</span></span></div>
   <div class="list" id="list"></div>
 
-  <div class="help"><span class="hi">💬</span><p>Aapko jo chahiye woh nahi mila?<small>Apne syllabus ki custom PPT ya notes 1 ghante me banwayein.</small></p><a href="index.html#custom">Custom Order →</a></div>
+  <div class="help"><p>Jo chahiye woh nahi mila?<small>Apne syllabus ki custom PPT ya notes 1 ghante me banwayein.</small></p><a href="index.html#custom">Custom Order →</a></div>
 </div>
 <script src="js/drag-scroll.js"></script>
 <script src="js/state-files.js"></script>
@@ -232,8 +240,18 @@ const ord=n=>n+(n==1?"st":n==2?"nd":n==3?"rd":"th");
 $("stSel").innerHTML=STATES.map(x=>`<option value="${esc(x)}">${esc(GRP?sbLabel(x):x)}</option>`).join("");
 if(GRP){$("crG").textContent=GRP;$("stL").textContent=GRP;}
 $("tabs").innerHTML=TYPES.map(([t,e])=>`<button type="button" class="tab" data-v="${esc(t)}"><span>${e}</span>${esc(t)}</button>`).join("");
-const CG=[["Senior",11,12],["High School",9,10],["Middle",6,8],["Primary",1,5]];   /* ulta kram: 12 se 1 */
-$("cls").innerHTML=CG.map(([n,a,z])=>`<div class="cg"><span>${n.replace(" School","<i> School</i>")}</span><div>${Array.from({length:z-a+1},(_,i)=>`<button type="button" class="cl" data-v="${z-i}" title="Class ${z-i}" aria-label="Class ${z-i}">${z-i}</button>`).join("")}</div></div>`).join("");
+/* Class buttons (ulta kram: 12 se 1). PYQ board exam ke hote hain → sirf 12 aur 10 (aur woh class jiski PYQ file upload ho) */
+function classList(){
+ if(s.t!==PYQ)return Array.from({length:12},(_,i)=>12-i);
+ const up=Object.keys(window.STATE_FILES||{}).map(q=>q.split("|")).filter(p=>p[0]===s.st&&(p[1]===PYQ||p[1]===CPYQ)).map(p=>+p[2]);
+ return [...new Set([12,10].concat(up))].filter(c=>c>=1&&c<=12).sort((a,b)=>b-a);
+}
+function renderClasses(){
+ const L=classList();if(!L.includes(s.c))s.c=L.includes(10)?10:L[0];
+ const key=L.join(",");if($("cls").dataset.k===key)return;$("cls").dataset.k=key;
+ $("cls").classList.toggle("few",L.length<6);
+ $("cls").innerHTML=`<span class="clsL">Class</span>`+L.map(c=>`<button type="button" class="cl" data-v="${c}" title="Class ${c}" aria-label="Class ${c}">${L.length<6?"Class "+c:c}</button>`).join("");
+}
 const icon=([k,g,l])=>`<svg viewBox="0 0 34 40"><path d="M4 0h18l12 12v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="url(#${g})"/><use href="#fold"/><text x="15" y="30" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans,Arial" font-weight="800" font-size="${l.length>1?9:15}">${l}</text></svg>`;
 const DIRECT="Seedha file",dKey=st=>[st,DIRECT,0,"-","-"].join("|");
 /* menu item (NCERT, CBSE…): class / subject chooser nahi — jo file upload hui hai wahi seedhi dikhao.
@@ -271,7 +289,8 @@ function renderClassFile(){
  ["#list",".lh"].forEach(q=>{const x=document.querySelector(q);if(x)x.style.display=show?"none":"";});
  el.hidden=!show;if(!show){el.innerHTML="";return false;}
  const p=key.split("|"),r=F[key],nm=`${sbLabel(s.st)} Class ${s.c} ${s.t}`;
- el.innerHTML=`<div class="it" style="--sc:#e5484d;cursor:pointer"><span class="si">📄</span><div class="nm"><b>${esc(nm)}</b><small style="display:block;color:var(--muted);font-size:.78rem;font-weight:600">${esc(p[3])} Medium · sab subjects</small></div><div class="fs">${FMT.filter(f=>r[FK[f[0]]]).map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:p[3],sub:ALL,f:f[0]})}" title="${esc(nm)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`+(SEO_PG[[s.st,s.t,s.c].join("|")]?`<a class="it ch" style="--sc:#7c3aed" href="${SEO_PG[[s.st,s.t,s.c].join("|")]}" data-ui="state_seo_page"><span class="si">📑</span><div class="nm"><b>Har subject ki Chapter List</b><small>Subject-wise chapters, marks aur month-wise syllabus</small></div><span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></a>`:"");
+ const arr='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',seo=SEO_PG[[s.st,s.t,s.c].join("|")];
+ el.innerHTML=`<div class="it" style="--sc:#e5484d;cursor:pointer"><span class="si">📄</span><div class="nm"><b>${esc(nm)}</b><small>${esc(sbMedLabel(p[3]))} Medium · sab subjects</small></div>${FMT.filter(f=>r[FK[f[0]]]).map(f=>`<a class="f ob"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:p[3],sub:ALL,f:f[0]})}" title="${esc(nm)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${f[0]==="PPT"?"PPT":f[0]} kholein</a>`).join("")}</div>`+(seo?`<a class="it ch" style="--sc:#7c3aed" href="${seo}" data-ui="state_seo_page"><span class="si">📑</span><div class="nm"><b>Subject-wise Chapter List</b><small>Har subject ke chapters, marks aur month-wise syllabus</small></div><span class="ob soft">Dekhein ${arr}</span></a>`:"");
  return true;
 }
 const SEO_PG={"Bihar|Syllabus|10":"/bihar-board-class-10-syllabus.html","Bihar|Syllabus|12":"/bihar-board-class-12-syllabus.html"};
@@ -282,6 +301,7 @@ const medHas=m=>{const F=window.STATE_FILES||{},T=tabTs();return Object.keys(F).
 function render(){
  /* chune hue medium me is state + class + category ki koi file nahi → us medium par jao jisme files hain (pehle English, phir baaki).
     User ne khud medium dabaya ho to wahi rehne do, jab tak state / class / category na badle */
+ renderClasses();
  let autoFrom="";
  if(!GRP&&!s.mLock&&!medHas(s.m)){const alt=["English"].concat(SB_MEDIUMS.filter(m=>m!=="English")).find(m=>m!==s.m&&medHas(m));if(alt){autoFrom=s.m;s.m=alt;}}
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===s.t));
