@@ -61,6 +61,9 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .clsL{font-size:.74rem;font-weight:700;color:var(--muted)}
 .cls select{appearance:none;-webkit-appearance:none;height:34px;font-size:.9rem;font-weight:800;color:var(--text);outline:0;padding-right:2px}
 .cls select option{color:#16131f;background:#fff}
+.cls[hidden]{display:none}
+#subSel{max-width:170px;text-overflow:ellipsis}
+.row2{flex-wrap:wrap}.q{flex:1;min-width:180px}
 .cls svg{position:absolute;right:10px;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .seg{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
 .seg button{height:28px;padding:0 11px;border-radius:7px;font-size:.78rem;font-weight:700;color:var(--muted)}
@@ -133,7 +136,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
  .hero{padding:12px 14px;border-radius:16px}
  h1{font-size:1.2rem}.hic{width:36px;height:36px;font-size:1.1rem}
  .hrow{flex-wrap:wrap}.stsel{margin-left:0;width:100%}.stsel select{flex:1;max-width:none}
- .row2{flex-wrap:nowrap;gap:6px}.cls{padding:0 26px 0 10px}.cls svg{right:8px}.q{flex:1;min-width:0;width:auto}.seg button{padding:0 9px}
+ .row2{flex-wrap:wrap;gap:6px}.cls{flex:1 1 auto;padding:0 26px 0 10px}.cls svg{right:8px}.cls select{flex:1;min-width:0}#subSel{max-width:none}.q{flex:1 1 100%;width:auto}
  .lh .legend{display:none}
  .it{gap:10px;padding:10px}
  .si{width:36px;height:36px;font-size:1.05rem;border-radius:10px}
@@ -155,6 +158,25 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .it.mp .nm b{font-size:1.05rem}
 .it.mp .nm small{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;font-size:.74rem;font-weight:600}
 .it.mp .yb{padding:2px 8px;border-radius:99px;background:var(--sc);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.02em}
+/* Uploaded files: ek hi card me saaf rows */
+.list.rows{display:block!important;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.rw{display:flex;align-items:center;gap:14px;padding:12px 12px;border-radius:14px;cursor:pointer;transition:background .15s;animation:up .3s ease-out both}
+.rw+.rw{box-shadow:0 -1px 0 var(--line)}
+.rw:hover{background:color-mix(in srgb,var(--sc) 6%,var(--card2));box-shadow:none}.rw:hover+.rw{box-shadow:none}
+.rt{flex:none;width:48px;height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:color-mix(in srgb,var(--sc) 13%,transparent);color:var(--sc);line-height:1}
+.rt b{font:700 1.1rem 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.rt i{font-style:normal;font-size:.56rem;font-weight:800;opacity:.75;margin-top:3px;letter-spacing:.04em}
+.rm{flex:1;min-width:0}
+.rm b{display:block;font-size:.96rem;font-weight:800;line-height:1.3}
+.rm small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:3px;font-size:.74rem;font-weight:600;color:var(--muted)}
+.rm small span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;margin-right:10px;vertical-align:middle}
+.rs{color:var(--sc);font-weight:800}
+.ra{flex:none;display:flex;gap:6px}
+.rb{--bc:var(--sc);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:96px;height:44px;padding:0 18px;border-radius:12px;font-size:.95rem;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--bc);box-shadow:0 8px 18px -10px var(--bc);transition:transform .15s,box-shadow .15s}
+.rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rb-pdf{--bc:#e5484d}.rb-word{--bc:#2b6cde}.rb-ppt{--bc:#e8590c}.rb-open{--bc:var(--sc)}
+.rw:hover .rb,.rb:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px var(--bc)}
+@media (max-width:640px){.list.rows{padding:2px;border-radius:16px}.rw{gap:10px;padding:10px 8px}.rt{width:40px;height:40px;border-radius:10px}.rt b{font-size:.95rem}.rm b{font-size:.86rem}.rm small .md{display:none}.rm small span+span::before{display:none}.rm small{gap:2px 8px}.rb{height:40px;min-width:78px;padding:0 12px;font-size:.88rem}.rb svg{width:18px;height:18px}.ra{flex-direction:column}}
 .it.mp .fs{gap:4px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);position:relative}
 @media (max-width:640px){.it.mp{gap:10px;padding:12px 10px 12px 14px}.it.mp .nm small .md{display:none}.it.mp .num{font-size:3.6rem;bottom:-16px}}
 @media (prefers-reduced-motion:reduce){.it{animation:none}}
@@ -189,7 +211,10 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
     <div class="tabs" id="tabs" data-drag></div>
     <div class="row2">
       <label class="cls" id="cls"><span class="clsL">Class</span><select id="clsSel" aria-label="Choose class"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
-      <div class="seg" id="med"><button type="button" data-v="Hindi">हिंदी</button><button type="button" data-v="English">English</button></div>
+      <label class="cls" id="yrD" hidden><span class="clsL">Year</span><select id="yrSel" aria-label="Choose year"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+      <label class="cls" id="subD"><span class="clsL">Subject</span><select id="subSel" aria-label="Choose subject"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+      <label class="cls" id="medD"><span class="clsL">Medium</span><select id="med" aria-label="Choose medium"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+      <label class="cls" id="pmD" hidden><span class="clsL">View</span><select id="pmSel" aria-label="Year-wise or chapter-wise"><option value="year">Year-wise</option><option value="ch">Chapter-wise</option></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
       <label class="q"><svg><use href="#srch"/></svg><input id="q" type="search" placeholder="Search subjects…" data-short="Search…" aria-label="Subject search"></label>
     </div>
   </div>
@@ -232,7 +257,7 @@ const NEWTAB=window.self===window.top?' target="_blank" rel="noopener"':"";
 const FMT=[["PDF","gP","PDF"],["Word","gW","W"],["PPT","gT","P"]];
 const qs=new URLSearchParams(location.search);
 const s={st:STATES.includes(QS0)?QS0:STATES[0],t:qs.get("t")===CPYQ?PYQ:TYPES.some(x=>x[0]===qs.get("t"))?qs.get("t"):TYPES[0][0],pm:qs.get("t")===CPYQ||qs.get("pm")==="ch"?"ch":"year",
- c:+qs.get("c")>=1&&+qs.get("c")<=12?+qs.get("c"):10,m:sbMed(qs.get("m")),q:""};
+ c:+qs.get("c")>=1&&+qs.get("c")<=12?+qs.get("c"):10,m:sbMed(qs.get("m")),q:"",sub:"",y:""};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const $=id=>document.getElementById(id);
 const ord=n=>n+(n==1?"st":n==2?"nd":n==3?"rd":"th");
@@ -307,12 +332,12 @@ function render(){
  /* Medium: Hindi / English hamesha; regional (Tamil, Bengali…) tabhi jab is state me uski file ho */
  {const have=new Set(Object.keys(window.STATE_FILES||{}).map(q=>q.split("|")).filter(p=>p[0]===s.st).map(p=>p[3]));
   const meds=SB_MEDIUMS.filter((m,i)=>i<2||have.has(m)||m===s.m);
-  $("med").innerHTML=meds.map(m=>`<button type="button" data-v="${esc(m)}" aria-pressed="${m===s.m}"${m==="Urdu"?' dir="rtl"':""}>${esc(sbMedLabel(m))}</button>`).join("");}
+  $("med").innerHTML=meds.map(m=>`<option value="${esc(m)}">${esc(sbMedLabel(m))}</option>`).join("");$("med").value=s.m;}
  $("stSel").value=s.st;$("crSt").textContent=GRP?sbLabel(s.st):s.st;
  $("ttl").textContent=sbLabel(s.st);
  document.querySelector(".hic").textContent=GRP?(GCAT&&GCAT.e)||"📁":IC[s.st]||"🗺️";
  const base=SUBJ(s.c),ext=[...new Set(Object.keys(window.STATE_FILES||{}).map(q=>q.split("|")).filter(p=>p[0]===s.st&&(p[1]===s.t||(s.t===PYQ&&p[1]===CPYQ))&&+p[2]===s.c&&p[3]===s.m&&p[4]&&p[4]!=="-"&&p[4]!=="Poori Class"&&!base.includes(p[4])).map(p=>p[4]))].sort();   /* admin ne joda naya subject (Home Science…) */
- const all=base.concat(ext),k=s.q.trim().toLowerCase(),subs0=all.filter(x=>!k||x.toLowerCase().includes(k));
+ const all=base.concat(ext),k=s.q.trim().toLowerCase(),subs0=all.filter(x=>(!k||x.toLowerCase().includes(k))&&(!s.sub||x===s.sub));
  /* jin subjects ki file upload ho chuki hai woh upar, khaali (bina file) neeche halke */
  const chT0=s.t===PYQ&&s.pm==="ch"?CPYQ:CHT.includes(s.t)?s.t:"",subT=chT0||s.t,SF=window.STATE_FILES||{};
  const subHas=x=>Object.keys(SF).some(q=>{const p=q.split("|");return p[0]===s.st&&p[1]===subT&&+p[2]===s.c&&p[3]===s.m&&p[4]===x&&hasF(SF[q]);});
@@ -320,7 +345,7 @@ function render(){
  /* PYQ tab: Year-wise / Chapter-wise switch */
  let pmEl=$("pm");if(!pmEl){pmEl=document.createElement("div");pmEl.id="pm";pmEl.className="pm";pmEl.setAttribute("role","group");pmEl.setAttribute("aria-label","How to view PYQs");$("list").before(pmEl);
   pmEl.onclick=e=>{const b=e.target.closest("button");if(b){s.pm=b.dataset.v;render();}};}
- pmEl.hidden=s.t!==PYQ;
+ pmEl.hidden=true;$("pmD").hidden=s.t!==PYQ;$("pmSel").value=s.pm;
  pmEl.innerHTML=[["year","📅 Year-wise"],["ch","📑 Chapter-wise"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${s.pm===v}">${l}</button>`).join("");
  const chT=s.t===PYQ&&s.pm==="ch"?CPYQ:CHT.includes(s.t)?s.t:"";
  document.querySelector(".legend").style.visibility=(s.t===PYQ||chT)?"hidden":"";
@@ -330,33 +355,55 @@ function render(){
   if(chT){const n=(((window.STATE_FILES||{})[[s.st,chT,s.c,s.m,x].join("|")]||{}).chapters||[]).length;
    return `<a class="it ch" style="--sc:${c};animation-delay:${i*35}ms" href="chapters.html?${new URLSearchParams({s:s.st,t:chT,c:s.c,m:s.m,sub:x})}" data-ui="state_chapters"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b><small>${n?n+" chapters":({[CPYQ]:"Chapter wise PYQ","Solutions":"Chapter wise solutions","Important Questions":"Chapter wise important questions"})[chT]||"Chapter wise notes"}</small></div><span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></a>`;}
   if(s.t===MP)return `<div class="it mp" style="--sc:${c};animation-delay:${i*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b>${esc(x)}</b><small><span class="yb">${MPY}</span>Model Paper<span class="md">· ${esc(s.m)} Medium</span></small></div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} ${MPY} Model Paper — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;
-  if(s.t===PYQ)return `<div class="it py" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b></div><div class="yrs">${YEARS.map(y=>`<a class="yr" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x,y})}" data-ui="state_pyq_year">${y}</a>`).join("")}</div></div>`;
+  if(s.t===PYQ)return `<div class="it py" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b></div><div class="yrs">${YEARS.filter(y=>!s.y||String(y)===s.y).map(y=>`<a class="yr" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x,y})}" data-ui="state_pyq_year">${y}</a>`).join("")}</div></div>`;
   const nb=s.t===BOOK?((((window.STATE_FILES||{})[[s.st,s.t,s.c,s.m,x].join("|")]||{}).chapters)||[]).length:0;   /* Book & Answers: poori book + chapter-wise list */
   return `<div class="it" style="--sc:${c};animation-delay:${i*35}ms"><span class="si">${e}</span><div class="nm"><b>${esc(x)}</b>${nb?`<a class="chl" href="chapters.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x})}" data-ui="state_book_chapters">📑 ${nb} chapters →</a>`:""}</div><div class="fs">${FMT.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x,f:f[0]})}" title="${esc(x)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`}).join("")
   :`<div class="none">No subject named "${esc(s.q)}" found.</div>`;
  if(subs.length)[...$("list").children].forEach((el,i)=>el.classList.toggle("off",HAS.size>0&&!HAS.has(subs[i])));
- /* Model Paper: jo files upload hain, unke title (file ka naam) se ek list — ek line = ek paper */
- if(s.t===MP){const F=window.STATE_FILES||{},FK={PDF:"pdf",Word:"word",PPT:"ppt"},nat=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
-  const up=Object.keys(F).map(q=>[q,q.split("|")]).filter(([q,p])=>p[0]===s.st&&p[1]===MP&&+p[2]===s.c&&p[3]===s.m&&p[4]&&p[4]!=="Poori Class"&&FMT.some(f=>(F[q]||{})[FK[f[0]]]))
-   .map(([q,p])=>({sub:p[4],r:F[q],t:String((F[q]||{}).name||`${p[4]} Model Paper ${MPY}`)})).filter(x=>!k||(x.t+" "+x.sub).toLowerCase().includes(k)).sort((a,b)=>nat.compare(a.t,b.t));
-  if(up.length){$("cnt").innerHTML=`<b>${up.length}</b> model papers · Class ${s.c}`;
-   $("list").innerHTML=up.map((x,i)=>{const [e,c]=SI[x.sub]||["📘","#2563eb"],fm=FMT.filter(f=>x.r[FK[f[0]]]);
-    return `<div class="it mp one" style="--sc:${c};animation-delay:${Math.min(i,12)*35}ms"><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="si">${e}<b>${i+1}</b></span><div class="nm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="yb">${esc(x.sub)}</span>Model Paper<span class="md">· ${esc(s.m)} Medium</span></small></div><div class="fs">${fm.map(f=>`<a class="f"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:s.m,sub:x.sub,f:f[0]})}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${icon(f)}<em>${f[0].toUpperCase()}</em></a>`).join("")}</div></div>`;}).join("");
-   $("list").classList.add("one");}
-  else $("list").classList.remove("one");}
- else $("list").classList.remove("one");
+ /* Har section (Model Paper, PYQ, Notes, Solutions…): jo files upload hain, unki ek saaf list — ek line = ek file / ek subject */
+ {const F=window.STATE_FILES||{},FK={PDF:"pdf",Word:"word",PPT:"ppt"},nat=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+  const T=s.t===PYQ?[s.pm==="ch"?CPYQ:PYQ]:[s.t],TL={[PYQ]:"Previous Year Paper",[CPYQ]:"Chapter-wise PYQ"};
+  const arr='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',dl='<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+  const up0=Object.keys(F).map(q=>[q,q.split("|")]).filter(([q,p])=>p[0]===s.st&&T.includes(p[1])&&+p[2]===s.c&&p[3]===s.m&&p[4]&&p[4]!=="-"&&p[4]!==ALL&&hasF(F[q]))
+   .map(([q,p])=>{const r=F[q]||{},y=p[5]||"",tl=TL[p[1]]||p[1];
+    return {p,sub:p[4],y,r,tl,t:String(r.name||(p[1]===MP?`${p[4]} Model Paper ${y||MPY}`:`${sbLabel(s.st)} Class ${s.c} ${p[4]}${y?" "+y:""} ${tl}`))};})
+   .sort((a,b)=>nat.compare(a.t,b.t));
+  const cs=t=>String(t).replace(/\s*\(.*$/,"");
+  up0.forEach(x=>{x.yr=String(x.y||(x.sub.match(/\((\d{4})\)/)||[])[1]||(x.t.match(/\b(?:19|20)\d\d\b/)||[])[0]||"");});
+  /* Dropdowns: Subject + Year — upload hui files se, warna subject list / pichhle 10 saal */
+  const SO=up0.length?[...new Set(up0.map(x=>cs(x.sub)))].sort(nat.compare):all,
+   YO=up0.length?[...new Set(up0.map(x=>x.yr).filter(Boolean))].sort((a,b)=>b-a):(s.t===PYQ&&s.pm!=="ch"?YEARS.map(String):[]);
+  $("subSel").innerHTML=`<option value="">All subjects</option>`+SO.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");$("subSel").value=s.sub;
+  $("yrSel").innerHTML=`<option value="">All years</option>`+YO.map(x=>`<option value="${x}">${x}</option>`).join("");$("yrSel").value=s.y;$("yrD").hidden=!YO.length;
+  const up=up0.filter(x=>(!k||(x.t+" "+x.sub).toLowerCase().includes(k))&&(!s.sub||cs(x.sub)===s.sub)&&(!s.y||x.yr===s.y));
+  if(up0.length&&!up.length){$("cnt").innerHTML=`<b>0</b> files · Class ${s.c}`;$("list").classList.remove("mp","one");$("list").classList.add("rows");$("list").innerHTML=`<div class="none">No file for this choice. Try "All subjects" or "All years".</div>`;}
+  else if(up.length){
+   $("cnt").innerHTML=`<b>${up.length}</b> ${up.length>1?"files":"file"} · Class ${s.c}`;
+   $("list").innerHTML=up.map((x,i)=>{const [e,c]=SI[x.sub]||SI[x.sub.replace(/\s*\(.*$/,"")]||["📘","#2563eb"],fm=FMT.filter(f=>x.r[FK[f[0]]]);
+    const base={s:s.st,t:x.p[1],c:s.c,m:s.m,sub:x.sub},ys=x.y?{y:x.y}:{},nch=(x.r.chapters||[]).length,nset=(x.r.sets||[]).length;
+    let btn,info="";
+    if(fm.length)btn=fm.map(f=>`<a class="rb rb-${f[0].toLowerCase()}"${NEWTAB} href="view.html?${new URLSearchParams(Object.assign({},base,ys,{f:f[0]}))}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${dl}${f[0]}</a>`).join("");
+    else if(nset){btn=`<a class="rb rb-pdf" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x.sub,y:x.y})}" title="${esc(x.t)}" data-ui="state_pyq_year">${dl}PDF</a>`;info=nset>1?` · ${nset} sets`:"";}
+    else{btn=`<a class="rb rb-open" href="chapters.html?${new URLSearchParams(base)}" title="${esc(x.t)}" data-ui="state_chapters">Open${arr}</a>`;info=` · ${nch} chapters`;}
+    const ab=x.sub.replace(/\s*\(.*$/,"").replace(/[^A-Za-zऀ-ॿ ]/g,"").trim(),tag=(ab.split(/\s+/).length>1?ab.split(/\s+/).map(w=>w[0]).join("").slice(0,2):ab.slice(0,2))||"•";
+    return `<div class="rw" style="--sc:${c};animation-delay:${Math.min(i,12)*30}ms"><span class="rt"><b>${esc(tag)}</b><i>${esc(x.y||String(i+1).padStart(2,"0"))}</i></span><div class="rm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="rs">${esc(x.sub.replace(/\s*\(.*$/,""))}</span><span>${esc(x.tl)}${info}</span><span class="md">${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="ra">${btn}</div></div>`;}).join("");
+   $("list").classList.remove("mp");$("list").classList.add("rows","one");document.querySelector(".legend").style.visibility="hidden";}
+  else $("list").classList.remove("one","rows");}
  document.title=`${sbLabel(s.st)} ${s.t} Class ${s.c} — PPT Store`;
  if(renderDirect())document.title=`${sbLabel(s.st)} — PPT Store`;
  else if(renderClassFile())document.title=`${sbLabel(s.st)} Class ${s.c} ${s.t} — PPT Store`;
  history.replaceState(null,"","?"+new URLSearchParams(Object.assign({s:s.st,t:s.t,c:s.c,m:s.m},s.t===PYQ&&s.pm==="ch"?{pm:"ch"}:{})));
 }
-$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){s.t=b.dataset.v;s.mLock=false;render();}};
-$("clsSel").onchange=e=>{s.c=+e.target.value;s.mLock=false;render();};
-$("med").onclick=e=>{const b=e.target.closest("button");if(b){s.m=b.dataset.v;s.mLock=true;render();}};
-$("stSel").onchange=e=>{s.st=e.target.value;s.mLock=false;render();};
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){s.t=b.dataset.v;s.mLock=false;s.sub="";s.y="";render();}};
+$("clsSel").onchange=e=>{s.c=+e.target.value;s.mLock=false;s.sub="";s.y="";render();};
+$("med").onchange=e=>{s.m=e.target.value;s.mLock=true;s.sub="";s.y="";render();};
+$("subSel").onchange=e=>{s.sub=e.target.value;render();};
+$("yrSel").onchange=e=>{s.y=e.target.value;render();};
+$("pmSel").onchange=e=>{s.pm=e.target.value;s.sub="";s.y="";render();};
+$("stSel").onchange=e=>{s.st=e.target.value;s.mLock=false;s.sub="";s.y="";render();};
 if(matchMedia("(max-width:640px)").matches)$("q").placeholder=$("q").dataset.short;
 $("q").oninput=e=>{s.q=e.target.value;render();};
-$("list").addEventListener("click",e=>{if(e.target.closest("a"))return;const r=e.target.closest(".it.mp"),f=r&&r.querySelector("a.f");if(f)f.click();});   /* Model Paper: poori line par click = PDF */
+$("list").addEventListener("click",e=>{if(e.target.closest("a"))return;{const w=e.target.closest(".rw"),a=w&&w.querySelector("a.rb");if(a){a.click();return;}}const r=e.target.closest(".it.mp"),f=r&&r.querySelector("a.f");if(f)f.click();});   /* Model Paper: poori line par click = PDF */
 document.addEventListener("sbdata",render);
 render();
 {const t=document.querySelector('.tab[aria-pressed="true"]');if(t)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-12;}
