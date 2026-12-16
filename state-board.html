@@ -56,13 +56,12 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
 .tab[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:0 6px 14px -8px var(--c)}
 .row2{display:flex;gap:8px;align-items:center}
 /* Class: ek saaf line, 12 se 1 */
-.cls{flex:1;min-width:0;max-width:600px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--card2);border:1px solid var(--line);overflow:visible}
-.clsL{flex:none;padding:0 6px 0 6px;font-size:.74rem;font-weight:700;color:var(--muted)}
-.cl{flex:1;min-width:0;height:30px;border-radius:8px;display:grid;place-items:center;font-size:.86rem;font-weight:700;color:var(--muted);transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
-.cl:hover{color:var(--text);background:var(--card)}
-.cl[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:0 4px 10px -6px var(--c)}
-.cls.few{flex:none;width:auto}.cls.few .clsL{display:none}.cls.few .cl{flex:none;padding:0 14px}
-@media (max-width:640px){.cls{gap:2px;padding:3px}.clsL{display:none}.cls.few{flex-basis:auto!important}.cl{height:32px;font-size:.84rem;border-radius:7px}}
+.cls{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 30px 0 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);cursor:pointer;overflow:visible}
+.cls:hover,.cls:focus-within{border-color:var(--c)}
+.clsL{font-size:.74rem;font-weight:700;color:var(--muted)}
+.cls select{appearance:none;-webkit-appearance:none;height:34px;font-size:.9rem;font-weight:800;color:var(--text);outline:0;padding-right:2px}
+.cls select option{color:#16131f;background:#fff}
+.cls svg{position:absolute;right:10px;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .seg{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
 .seg button{height:28px;padding:0 11px;border-radius:7px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
@@ -134,7 +133,7 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
  .hero{padding:12px 14px;border-radius:16px}
  h1{font-size:1.2rem}.hic{width:36px;height:36px;font-size:1.1rem}
  .hrow{flex-wrap:wrap}.stsel{margin-left:0;width:100%}.stsel select{flex:1;max-width:none}
- .row2{flex-wrap:wrap}.cls{flex-basis:100%}.q{flex:1;width:auto}
+ .row2{flex-wrap:nowrap;gap:6px}.cls{padding:0 26px 0 10px}.cls svg{right:8px}.q{flex:1;min-width:0;width:auto}.seg button{padding:0 9px}
  .lh .legend{display:none}
  .it{gap:10px;padding:10px}
  .si{width:36px;height:36px;font-size:1.05rem;border-radius:10px}
@@ -189,9 +188,9 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.15}
   <div class="flt">
     <div class="tabs" id="tabs" data-drag></div>
     <div class="row2">
-      <div class="cls" id="cls" aria-label="Class"></div>
+      <label class="cls" id="cls"><span class="clsL">Class</span><select id="clsSel" aria-label="Choose class"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
       <div class="seg" id="med"><button type="button" data-v="Hindi">हिंदी</button><button type="button" data-v="English">English</button></div>
-      <label class="q"><svg><use href="#srch"/></svg><input id="q" type="search" placeholder="Search subjects…" aria-label="Subject search"></label>
+      <label class="q"><svg><use href="#srch"/></svg><input id="q" type="search" placeholder="Search subjects…" data-short="Search…" aria-label="Subject search"></label>
     </div>
   </div>
 
@@ -248,9 +247,9 @@ function classList(){
 }
 function renderClasses(){
  const L=classList();if(!L.includes(s.c))s.c=L.includes(10)?10:L[0];
- const key=L.join(",");if($("cls").dataset.k===key)return;$("cls").dataset.k=key;
- $("cls").classList.toggle("few",L.length<6);
- $("cls").innerHTML=`<span class="clsL">Class</span>`+L.map(c=>`<button type="button" class="cl" data-v="${c}" title="Class ${c}" aria-label="Class ${c}">${L.length<6?"Class "+c:c}</button>`).join("");
+ const key=L.join(",");if($("clsSel").dataset.k!==key){$("clsSel").dataset.k=key;
+  $("clsSel").innerHTML=L.map(c=>`<option value="${c}">${c}</option>`).join("");}
+ $("clsSel").value=s.c;
 }
 const icon=([k,g,l])=>`<svg viewBox="0 0 34 40"><path d="M4 0h18l12 12v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="url(#${g})"/><use href="#fold"/><text x="15" y="30" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans,Arial" font-weight="800" font-size="${l.length>1?9:15}">${l}</text></svg>`;
 const DIRECT="Seedha file",dKey=st=>[st,DIRECT,0,"-","-"].join("|");
@@ -305,7 +304,6 @@ function render(){
  let autoFrom="";
  if(!GRP&&!s.mLock&&!medHas(s.m)){const alt=["English"].concat(SB_MEDIUMS.filter(m=>m!=="English")).find(m=>m!==s.m&&medHas(m));if(alt){autoFrom=s.m;s.m=alt;}}
  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===s.t));
- document.querySelectorAll(".cl").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===s.c));
  /* Medium: Hindi / English hamesha; regional (Tamil, Bengali…) tabhi jab is state me uski file ho */
  {const have=new Set(Object.keys(window.STATE_FILES||{}).map(q=>q.split("|")).filter(p=>p[0]===s.st).map(p=>p[3]));
   const meds=SB_MEDIUMS.filter((m,i)=>i<2||have.has(m)||m===s.m);
@@ -353,14 +351,14 @@ function render(){
  history.replaceState(null,"","?"+new URLSearchParams(Object.assign({s:s.st,t:s.t,c:s.c,m:s.m},s.t===PYQ&&s.pm==="ch"?{pm:"ch"}:{})));
 }
 $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){s.t=b.dataset.v;s.mLock=false;render();}};
-$("cls").onclick=e=>{const b=e.target.closest(".cl");if(b){s.c=+b.dataset.v;s.mLock=false;render();}};
+$("clsSel").onchange=e=>{s.c=+e.target.value;s.mLock=false;render();};
 $("med").onclick=e=>{const b=e.target.closest("button");if(b){s.m=b.dataset.v;s.mLock=true;render();}};
 $("stSel").onchange=e=>{s.st=e.target.value;s.mLock=false;render();};
+if(matchMedia("(max-width:640px)").matches)$("q").placeholder=$("q").dataset.short;
 $("q").oninput=e=>{s.q=e.target.value;render();};
 $("list").addEventListener("click",e=>{if(e.target.closest("a"))return;const r=e.target.closest(".it.mp"),f=r&&r.querySelector("a.f");if(f)f.click();});   /* Model Paper: poori line par click = PDF */
 document.addEventListener("sbdata",render);
 render();
-const a=document.querySelector('.cl[aria-pressed="true"]');if(a)a.scrollIntoView({inline:"center",block:"nearest"});
 {const t=document.querySelector('.tab[aria-pressed="true"]');if(t)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-12;}
 })();
 </script>
