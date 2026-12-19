@@ -309,10 +309,11 @@ function renderClassFile(){
  const k0=[s.st,s.t,s.c,s.m,ALL].join("|"),key=has(k0)?k0:Object.keys(F).find(k=>{const p=k.split("|");return p[0]===s.st&&p[1]===s.t&&+p[2]===s.c&&p[4]===ALL&&has(k);});
  let el=$("ccf");if(!el){el=document.createElement("div");el.id="ccf";el.className="list";el.style.margin="14px 0";$("list").before(el);
   el.onclick=e=>{if(e.target.closest("a"))return;const f=el.querySelector("a.f");if(f)f.click();};}
- const show=!!key&&s.t!==PYQ;
+ /* Syllabus tab: har state me "Class X Syllabus" card (file abhi na ho to "coming soon" page khulta hai) */
+ const show=(!!key||s.t==="Syllabus")&&s.t!==PYQ;
  ["#list",".lh"].forEach(q=>{const x=document.querySelector(q);if(x)x.style.display=show?"none":"";});
  el.hidden=!show;if(!show){el.innerHTML="";return false;}
- const p=key.split("|"),r=F[key],nm=`${sbLabel(s.st)} Class ${s.c} ${s.t}`;
+ const p=key?key.split("|"):[s.st,s.t,s.c,s.m,ALL],r=key?F[key]:{pdf:1},nm=`${sbLabel(s.st)} Class ${s.c} ${s.t}`;
  const arr='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',seo=SEO_PG[[s.st,s.t,s.c].join("|")];
  el.innerHTML=`<div class="it" style="--sc:#e5484d;cursor:pointer"><span class="si">📄</span><div class="nm"><b>${esc(nm)}</b><small>${esc(p[3])} Medium · all subjects</small></div>${FMT.filter(f=>r[FK[f[0]]]).map(f=>`<a class="f ob"${NEWTAB} href="view.html?${new URLSearchParams({s:s.st,t:s.t,c:s.c,m:p[3],sub:ALL,f:f[0]})}" title="${esc(nm)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">Open ${f[0]==="PPT"?"PPT":f[0]}</a>`).join("")}</div>`+(seo?`<a class="it ch" style="--sc:#7c3aed" href="${seo}" data-ui="state_seo_page"><span class="si">📑</span><div class="nm"><b>Subject-wise Chapter List</b><small>Chapters, marks and month-wise syllabus for every subject</small></div><span class="ob soft">View ${arr}</span></a>`:"");
  return true;
@@ -375,18 +376,26 @@ function render(){
    YO=up0.length?[...new Set(up0.map(x=>x.yr).filter(Boolean))].sort((a,b)=>b-a):(s.t===PYQ&&s.pm!=="ch"?YEARS.map(String):[]);
   $("subSel").innerHTML=`<option value="">All subjects</option>`+SO.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");$("subSel").value=s.sub;
   $("yrSel").innerHTML=`<option value="">All years</option>`+YO.map(x=>`<option value="${x}">${x}</option>`).join("");$("yrSel").value=s.y;$("yrD").hidden=!YO.length;
+  /* Kuch upload nahi hua → bhi wahi line wala design: har subject ki ek line (file na ho to "coming soon" page khulta hai) */
+  const FAKE=!up0.length,chF=s.t===PYQ&&s.pm==="ch"?CPYQ:CHT.includes(s.t)?s.t:"",yrF=s.t===PYQ&&!chF?String(s.y||LAST):"";
+  if(FAKE)all.forEach(x=>{const tl=chF?(TL[chF]||chF):(TL[T[0]]||T[0]),y=s.t===MP?String(MPY):yrF;
+   up0.push({p:[s.st,chF||T[0],s.c,s.m,x],sub:x,y:yrF,yr:yrF,r:{},tl,fk:1,
+    t:s.t===MP?`${sbLabel(s.st)} Class ${s.c} ${x} Model Paper ${MPY}`:`${sbLabel(s.st)} Class ${s.c} ${x}${yrF?" "+yrF:""} ${tl}`,tg:y});});
   const up=up0.filter(x=>(!k||(x.t+" "+x.sub).toLowerCase().includes(k))&&(!s.sub||cs(x.sub)===s.sub)&&(!s.y||x.yr===s.y));
-  if(up0.length&&!up.length){$("cnt").innerHTML=`<b>0</b> files · Class ${s.c}`;$("list").classList.remove("mp","one");$("list").classList.add("rows");$("list").innerHTML=`<div class="none">No file for this choice. Try "All subjects" or "All years".</div>`;}
+  if(!FAKE&&up0.length&&!up.length){$("cnt").innerHTML=`<b>0</b> files · Class ${s.c}`;$("list").classList.remove("mp","one");$("list").classList.add("rows");$("list").innerHTML=`<div class="none">No file for this choice. Try "All subjects" or "All years".</div>`;}
   else if(up.length){
-   $("cnt").innerHTML=`<b>${up.length}</b> ${up.length>1?"files":"file"} · Class ${s.c}`;
+   $("cnt").innerHTML=FAKE?`<b>${up.length}</b> ${up.length>1?"subjects":"subject"} · Class ${s.c}`:`<b>${up.length}</b> ${up.length>1?"files":"file"} · Class ${s.c}`;
    $("list").innerHTML=up.map((x,i)=>{const [e,c]=SI[x.sub]||SI[x.sub.replace(/\s*\(.*$/,"")]||["📘","#2563eb"],fm=FMT.filter(f=>x.r[FK[f[0]]]);
     const base={s:s.st,t:x.p[1],c:s.c,m:s.m,sub:x.sub},ys=x.y?{y:x.y}:{},nch=(x.r.chapters||[]).length,nset=(x.r.sets||[]).length;
     let btn,info="";
-    if(fm.length)btn=fm.map(f=>`<a class="rb rb-${f[0].toLowerCase()}"${NEWTAB} href="view.html?${new URLSearchParams(Object.assign({},base,ys,{f:f[0]}))}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${dl}${f[0]}</a>`).join("");
+    if(x.fk)btn=chF?`<a class="rb rb-open" href="chapters.html?${new URLSearchParams(base)}" title="${esc(x.t)}" data-ui="state_chapters">Open${arr}</a>`
+     :yrF?`<a class="rb rb-pdf" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x.sub,y:yrF})}" title="${esc(x.t)}" data-ui="state_pyq_year">${dl}PDF</a>`
+     :`<a class="rb rb-pdf"${NEWTAB} href="view.html?${new URLSearchParams(Object.assign({},base,{f:"PDF"}))}" title="${esc(x.t)} — PDF" data-ui="state_file">${dl}PDF</a>`;
+    else if(fm.length)btn=fm.map(f=>`<a class="rb rb-${f[0].toLowerCase()}"${NEWTAB} href="view.html?${new URLSearchParams(Object.assign({},base,ys,{f:f[0]}))}" title="${esc(x.t)} — ${f[0]==="PPT"?"PowerPoint":f[0]}" data-ui="state_file">${dl}${f[0]}</a>`).join("");
     else if(nset){btn=`<a class="rb rb-pdf" href="papers.html?${new URLSearchParams({s:s.st,c:s.c,m:s.m,sub:x.sub,y:x.y})}" title="${esc(x.t)}" data-ui="state_pyq_year">${dl}PDF</a>`;info=nset>1?` · ${nset} sets`:"";}
     else{btn=`<a class="rb rb-open" href="chapters.html?${new URLSearchParams(base)}" title="${esc(x.t)}" data-ui="state_chapters">Open${arr}</a>`;info=` · ${nch} chapters`;}
     const ab=x.sub.replace(/\s*\(.*$/,"").replace(/[^A-Za-zऀ-ॿ ]/g,"").trim(),tag=(ab.split(/\s+/).length>1?ab.split(/\s+/).map(w=>w[0]).join("").slice(0,2):ab.slice(0,2))||"•";
-    return `<div class="rw" style="--sc:${c};animation-delay:${Math.min(i,12)*30}ms"><span class="rt"><b>${esc(tag)}</b><i>${esc(x.y||String(i+1).padStart(2,"0"))}</i></span><div class="rm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="rs">${esc(x.sub.replace(/\s*\(.*$/,""))}</span><span>${esc(x.tl)}${info}</span><span class="md">${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="ra">${btn}</div></div>`;}).join("");
+    return `<div class="rw" style="--sc:${c};animation-delay:${Math.min(i,12)*30}ms"><span class="rt"><b>${esc(tag)}</b><i>${esc(x.tg||x.y||String(i+1).padStart(2,"0"))}</i></span><div class="rm"><b title="${esc(x.t)}">${esc(x.t)}</b><small><span class="rs">${esc(x.sub.replace(/\s*\(.*$/,""))}</span><span>${esc(x.tl)}${info}</span><span class="md">${esc(sbMedLabel(s.m))} Medium</span></small></div><div class="ra">${btn}</div></div>`;}).join("");
    $("list").classList.remove("mp");$("list").classList.add("rows","one");document.querySelector(".legend").style.visibility="hidden";}
   else $("list").classList.remove("one","rows");}
  document.title=`${sbLabel(s.st)} ${s.t} Class ${s.c} — PPT Store`;
