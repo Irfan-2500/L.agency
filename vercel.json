@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pptstore.in"
+        }
+      ],
+      "destination": "https://www.pptstore.in/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/uploads/themes/samples/:file",
@@ -75,6 +88,15 @@
     },
     {
       "source": "/(papers|chapters).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/state-board.html",
       "headers": [
         {
           "key": "X-Robots-Tag",

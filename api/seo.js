@@ -80,6 +80,17 @@ const faqLD = qa => ({ "@context": "https://schema.org", "@type": "FAQPage", mai
 const faqHTML = qa => `<h2>FAQs</h2>${qa.map(([q, a]) => `<details><summary>${E(q)}</summary><p class="txt">${E(a)}</p></details>`).join("")}`;
 const nSets = v => arr(v && v.sets).length;
 
+/* Hindi search (कम competition): Hindi belt boards ke PYQ pages par Hindi heading + ek line.
+   Log aisa search karte hain: "बिहार बोर्ड कक्षा 10 विज्ञान प्रश्न पत्र 2024 PDF" */
+const HI_ST = { Bihar: "बिहार बोर्ड", UP: "यूपी बोर्ड", "Madhya Pradesh": "एमपी बोर्ड", Rajasthan: "राजस्थान बोर्ड", Jharkhand: "झारखंड बोर्ड", Chhattisgarh: "छत्तीसगढ़ बोर्ड", Haryana: "हरियाणा बोर्ड" };
+const HI_LV = { Bihar: { 10: "मैट्रिक", 12: "इंटर" }, UP: { 10: "हाईस्कूल", 12: "इंटरमीडिएट" }, Jharkhand: { 10: "मैट्रिक", 12: "इंटर" } };
+const HI_SUB = { science: "विज्ञान", maths: "गणित", mathematics: "गणित", "social-science": "सामाजिक विज्ञान", hindi: "हिंदी", english: "अंग्रेजी", sanskrit: "संस्कृत", urdu: "उर्दू",
+  physics: "भौतिकी", chemistry: "रसायन विज्ञान", biology: "जीव विज्ञान", history: "इतिहास", geography: "भूगोल", economics: "अर्थशास्त्र", "political-science": "राजनीति विज्ञान",
+  accountancy: "लेखाशास्त्र", "business-studies": "व्यवसाय अध्ययन", "home-science": "गृह विज्ञान", psychology: "मनोविज्ञान", sociology: "समाजशास्त्र", philosophy: "दर्शनशास्त्र",
+  music: "संगीत", agriculture: "कृषि", computer: "कंप्यूटर", "computer-science": "कंप्यूटर विज्ञान", maithili: "मैथिली", bhojpuri: "भोजपुरी", arabic: "अरबी", persian: "फ़ारसी", bengali: "बांग्ला" };
+const hiName = (st, c, sub) => { const s = HI_ST[st]; if (!s) return ""; const lv = HI_LV[st] && HI_LV[st][c];
+  return `${s} कक्षा ${c}${lv ? " (" + lv + ")" : ""}${sub ? " " + (HI_SUB[slug(sub)] || sub) : ""}`; };
+
 /* Menu item ki apni bani hui page ho to wahi khulti hai */
 const LEVEL_ALIAS = { Bihar: { 10: "Matric", 12: "Inter" }, UP: { 10: "High School", 12: "Intermediate" }, Jharkhand: { 10: "Matric", 12: "Inter" } };
 const BOARD_PAGES = { Bihar: [["/bihar-board-class-10-syllabus.html", "Class 10 Syllabus 2026-27"], ["/bihar-board-class-12-syllabus.html", "Class 12 Syllabus 2026-27"]] };
@@ -186,7 +197,11 @@ ${related.length ? `<h2>Related study material</h2>${pptList(related)}` : ""}`;
   const ld = [crumbLD(crumb.map(([n, u]) => [n, u || url])), {
     "@context": "https://schema.org", "@type": "Product", name: p.title, description: clip(p.desc || p.title, 300), sku: String(p.id),
     category: [kind, ...lv, p.subject].filter(Boolean).join(", "), brand: { "@type": "Brand", name: "PPT Store" }, ...(im ? { image: im } : {}),
-    offers: { "@type": "Offer", price: String(p.price || 0), priceCurrency: "INR", availability: "https://schema.org/InStock", url: SITE + url } }];
+    offers: { "@type": "Offer", price: String(p.price || 0), priceCurrency: "INR", availability: "https://schema.org/InStock", url: SITE + url, itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "PPT Store", url: SITE },
+      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "IN", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: SITE + "/refund.html" },
+      shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "INR" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
+        deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" } } } } }];
   /* Share link (?s=1): WhatsApp / Telegram ko upar ke og:image (chapter ki slide) milti hai; insaan seedha store mein isi PPT ka preview dekhe */
   const go = (isBook(p) ? "/ready-ppts.html?type=books&" : isNote(p) ? "/ready-ppts.html?type=notes&" : "/ready-ppts.html?") + qs({ id: p.id });
   return page({ url, title, desc, body: body + `<script>if(/[?&]s=1\\b/.test(location.search))location.replace(${JSON.stringify(go)})</script>`, ld, image: im });
@@ -279,7 +294,9 @@ function boardFilePage(D, ss, fs) {
 <div class="facts">${[nm, cls, x.sub, isPYQ ? "Previous Year Paper (PYQ)" : x.t, x.y, med, sets ? sets + " sets" : "", ...fmts, "Free"].filter(Boolean).map(s => `<span>${E(s)}</span>`).join("")}</div>
 <div class="btns"><a class="btn p" href="${E(sbLink(k, v))}">Open &amp; Download PDF</a>${isPYQ ? `<a class="btn" href="${E(subHub)}">All ${E(x.sub)} papers (year-wise)</a>` : `<a class="btn" href="/board/${ss}">All ${E(nm)} files</a>`}</div>
 ${isPYQ ? `<p class="txt">Download the ${E(nm)} ${E(cls)} ${E(x.sub)} question paper ${E(x.y || "")} in PDF, ${E(med.toLowerCase())}. This is the real board exam paper${sets ? " with " + sets + " sets" : ""}, free to view and download on PPT Store. Practise it like a mock test: set a timer for the full exam time, attempt the objective (MCQ) section first, then the short and long answer questions, and check which chapters carry the most marks.</p>
-<p class="txt">Solving previous year papers helps you understand the exam pattern, important questions and marks distribution. Try to solve papers from at least the last 5 years.</p>`
+<p class="txt">Solving previous year papers helps you understand the exam pattern, important questions and marks distribution. Try to solve papers from at least the last 5 years.</p>${hiName(st, x.c) ? `
+<h2 lang="hi">${E(hiName(st, x.c, x.sub))} प्रश्न पत्र ${E(x.y || "")} PDF</h2>
+<p class="txt" lang="hi">${E(hiName(st, x.c, x.sub))} का ${E(x.y ? x.y + " का " : "")}असली बोर्ड परीक्षा प्रश्न पत्र (PYQ) PDF में मुफ्त डाउनलोड करें${x.m ? " (" + E(/hindi/i.test(x.m) ? "हिंदी" : /english/i.test(x.m) ? "अंग्रेजी" : x.m) + " माध्यम)" : ""}। परीक्षा से पहले कम से कम पिछले 5 साल के प्रश्न पत्र हल करें।</p>` : ""}`
   : `<p class="txt">${E(nm)} Class ${E(x.c)} ${E(x.sub)} ${E(x.t)}${x.y ? " " + E(x.y) : ""}${x.m ? " in " + E(x.m) + " medium" : ""}. View and download it free on PPT Store${fmts.length ? " in " + E(fmts.join(", ")) : ""}.</p>`}
 ${chapters.length ? `<h2>Chapters</h2><ol style="padding-left:20px;color:var(--muted)">${chapters.map(c => `<li>${E(c)}</li>`).join("")}</ol>` : ""}
 ${sameSub.length ? `<h2>${E(stN)} Class ${E(x.c)} ${E(x.sub)} question papers – other years</h2>${yrChips(sameSub)}` : ""}
@@ -317,6 +334,7 @@ function pyqHubPage(D, st, ss, c, subSlug) {
 <p class="sub">${E(nm)} ${lvl ? E(lvl) + " · " : ""}Class ${E(c)} · Year-wise${sub ? "" : " &amp; subject-wise"} · Free PDF</p>
 <p class="txt">Download ${E(nm)} Class ${E(c)}${lvl ? " (" + E(lvl) + ")" : ""}${sub ? " " + E(sub) : ""} previous year question papers in PDF${range ? " from " + E(range) : ""}. These are the real board exam papers, free to view and download. ${sub ? "" : "Choose a subject to see all its years, or open any year directly."}</p>
 <p class="txt">All ${E(st)} Board ${lvl ? E(lvl) : "Class " + E(c)}${sub ? " " + E(sub) : ""} previous year question papers are listed here year-wise. Solve at least 5 years of papers before your exam.</p>
+${hiName(st, c) ? `<p class="txt" lang="hi">${E(hiName(st, c, sub))} के पिछले वर्षों के प्रश्न पत्र (Previous Year Question Papers)${range ? " " + E(range) : ""} PDF में, साल-वार${sub ? "" : " और विषय-वार"}। सभी प्रश्न पत्र मुफ्त डाउनलोड करें।</p>` : ""}
 <h2>${E(name)} – year-wise</h2>
 <table class="yr"><thead><tr><th>Subject</th><th>Years</th></tr></thead><tbody>${rows}</tbody></table>
 ${otherSubs.length ? `<h2>Other subjects – ${E(stN)} Class ${E(c)}</h2><div class="chips">${otherSubs.map(s => `<a href="${E(pyqHubUrl(st, c, s))}">${E(s)} question papers</a>`).join("")}</div>` : ""}
@@ -349,6 +367,15 @@ function openFile(D, q) {
   return { redirect: "/view.html?" + qs({ s: x.st, t: x.t, c: x.c, m: x.m, sub: x.sub, f, y: x.y }), code: 302 };
 }
 
+/* Hub par har Ready PPT / Notes / Book ka link (sirf sitemap kaafi nahi: Google andar ke links se pages ko zaroori samajhta hai) */
+function allGroups(D, skip) {
+  const seen = new Set(skip.map(p => p.id)), rest = D.products.filter(p => !seen.has(p.id));
+  if (!rest.length) return "";
+  const groups = [["Ready-made PPTs", p => !isNote(p) && !isBook(p)], ["Study Notes PDF", isNote], ["Books PDF", isBook]];
+  return groups.map(([n, f]) => { const ps = rest.filter(f).sort((a, b) => String(a.title).localeCompare(String(b.title))).slice(0, 400);
+    return ps.length ? `<h2>All ${E(n)}</h2>${pptList(ps)}` : ""; }).join("");
+}
+
 function hubPage(D) {
   const url = "/study-material";
   const title = "Study Material – State Boards, CBSE, NCERT, JEE, NEET Notes, PYQ & PPT | PPT Store";
@@ -361,21 +388,25 @@ function hubPage(D) {
 ${pyqH.length ? `<h2>Previous Year Question Papers (PDF)</h2><div class="chips">${pyqH.map(([st, c]) => `<a href="${E(pyqHubUrl(st, c))}">${E((ALIAS[st] ? st + " Board" : st) + " Class " + c + " Previous Year Papers")}</a>`).join("")}</div>` : ""}
 <h2 id="boards">State Boards</h2><div class="chips">${STATES.map(x => `<a href="/board/${slug(x)}">${E(ALIAS[x] || x)}</a>`).join("")}</div>
 ${D.cats.filter(c => c.k !== "states" && c.it.length).map(c => `<h2>${E(c.n)}</h2><div class="chips">${c.it.map(it => { const u = `/topic/${slug(c.n)}/${slug(it)}`; return `<a href="${E(ITEM_PAGE[u] || u)}">${E(it)}</a>`; }).join("")}</div>`).join("")}
-${recent.length ? `<h2>Latest files</h2>${pptList(recent)}` : ""}`;
+${recent.length ? `<h2>Latest files</h2>${pptList(recent)}` : ""}
+${allGroups(D, recent)}`;
   return page({ url, title, desc, body, ld: [crumbLD([["Home", "/"], ["Study Material", url]])] });
 }
 
+/* lastmod sirf tab jab asli tareekh pata ho: har URL par "aaj" likhne se Google lastmod ko hi ignore kar deta hai.
+   Ready PPT pages me preview image bhi jaati hai (Google Images se "class 10 science ppt" wala traffic). */
+const ymdOf = v => { const d = new Date(typeof v === "string" && /^\d+$/.test(v) ? Number(v) : v); return v && !isNaN(d) && d.getFullYear() > 2020 ? d.toISOString().slice(0, 10) : ""; };
 function sitemap(D) {
-  const today = new Date().toISOString().slice(0, 10), u = [];
-  const add = (loc, pr, lm) => u.push(`<url><loc>${E(SITE + "/" + loc.replace(/^\//, ""))}</loc><lastmod>${lm || today}</lastmod><priority>${pr}</priority></url>`);
+  const u = [];
+  const add = (loc, pr, lm, im) => u.push(`<url><loc>${E(SITE + "/" + loc.replace(/^\//, ""))}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ""}<priority>${pr}</priority>${im ? `<image:image><image:loc>${E(im)}</image:loc></image:image>` : ""}</url>`);
   STATIC.forEach(([l, p]) => add(l, p));
   STATES.forEach(st => { if (Object.keys(D.files).some(k => sbParts(k).st === st)) add("/board/" + slug(st), "0.8"); });
   Object.keys(D.files).filter(k => !sbParts(k).st.includes(" › ")).forEach(k => add(sbUrl(k), "0.6"));
   const hubs = new Set(); Object.keys(D.files).forEach(k => { const x = sbParts(k); if (x.t !== PYQ || !stateOf(slug(x.st))) return; hubs.add(pyqHubUrl(x.st, x.c)); hubs.add(pyqHubUrl(x.st, x.c, x.sub)); });
   hubs.forEach(h => add(h, "0.8"));
   D.cats.forEach(c => { if (c.k === "states") return; let any = 0; c.it.forEach(it => { if (itemCount(D, c.n, it)) { any = 1; const u = `/topic/${slug(c.n)}/${slug(it)}`; if (!ITEM_PAGE[u]) add(u, "0.7"); } }); if (any) add(`/topic/${slug(c.n)}`, "0.7"); });
-  D.products.forEach(p => add(pptUrl(p), "0.7", p.added ? new Date(p.added).toISOString().slice(0, 10) : ""));
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.join("\n")}\n</urlset>\n`;
+  D.products.forEach(p => add(pptUrl(p), "0.7", ymdOf(p.added), img(p)));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${u.join("\n")}\n</urlset>\n`;
 }
 
 module.exports = async (req, res) => {
