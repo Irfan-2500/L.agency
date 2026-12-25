@@ -244,6 +244,7 @@ label.f span{font-weight:500;color:var(--dim)}
 #cTab em{font-style:normal;opacity:.7;margin-left:4px}
 .order .chgs{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
 .order .chg{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.order .onote{grid-column:1/-1;font-size:.86rem;min-width:0}.order .onote .nv{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--info) 9%,transparent);border:1px solid color-mix(in srgb,var(--info) 35%,transparent);white-space:pre-wrap;overflow-wrap:anywhere}.order.s-Cancelled .onote .nv{background:color-mix(in srgb,var(--bad) 9%,transparent);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}.order .onote small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;margin-bottom:2px;white-space:normal}.order .onote .btn{flex:none}.order .onote textarea{width:100%;min-height:64px;resize:vertical;font:inherit}.order .onote .add{background:none;border:0;padding:0;color:var(--info);font:inherit;font-weight:700;cursor:pointer}
 .order .chg small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;margin-bottom:2px;white-space:normal}.order .chg.done{opacity:.6;background:var(--bg2);border-color:var(--line)}.order .chg .btn{flex:none}
 .fin .note{color:var(--muted);font-size:.8rem}
 .fin-empty{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -1243,6 +1244,8 @@ async function demoCall(a, d) {
     case "adminWaSave": D.wa = { on: !!d.on, ready: !!(d.on && d.phoneId), phoneId: d.phoneId, number: d.phoneId ? "+91 97110 69435 · PPT Store" : "", hasToken: !!d.token || !!(D.wa && D.wa.hasToken), tplDone: d.tplDone, tplCancel: d.tplCancel, lang: d.lang, site: d.site }; return ok({ wa: D.wa });
     case "adminWaTest": return ok();
     case "adminOrderNotify": return ok();
+    case "adminOrderNotes": return ok({ notes: Object.assign({}, D.notes || (D.notes = { [String(D.orders[6].id)]: "Customer ne payment nahi kiya aur files bhi nahi bheji, isliye order cancel kiya." })) });
+    case "adminOrderNoteSet": { const o = D.orders.find(x => x.row === d.row); D.notes = D.notes || {}; if (o) { if (String(d.note || "").trim()) D.notes[String(o.id)] = String(d.note).trim().slice(0, 500); else delete D.notes[String(o.id)]; } return ok({ note: String(d.note || "").trim().slice(0, 500) }); }
     case "adminChangeSet": { const c = (D.chg || []).find(x => x.row === d.row); if (c) c.status = d.status; return ok(); }
     case "adminOrderNew": { const id = Math.max(...D.orders.map(o => +o.id || 0)) + 1; D.orders.unshift({ row: D.orders.length + 2, time: new Date().toISOString(), id, name: d.name, mobile: "+91 " + d.phone, wa: "https://wa.me/91" + d.phone, topic: d.topic || "—", theme: d.theme || "—", slides: d.slides || "—", language: d.language || "—", details: d.details || "—", files: "—", failed: "—", from: "Admin panel", status: "New" }); return ok({ id }); }
     case "adminThemes": return ok({ themes: D.themes.map(t => Object.assign({}, t)) });
@@ -1628,15 +1631,16 @@ async function dash() {
 }
 
 /* ---------- Orders ---------- */
-let NEW_ORD = false, ORD = [], STAT = [], OQ = "", OST = "", OTM = "", OSORT = "new", CUST = {}, CUST_ON = false, CUST_PAY = false, CHG = [], CHG_ON = false;
+let NEW_ORD = false, ORD = [], STAT = [], OQ = "", OST = "", OTM = "", OSORT = "new", CUST = {}, CUST_ON = false, CUST_PAY = false, CHG = [], CHG_ON = false, NOTES = {}, NOTE_ON = false;
 const chgOf = id => CHG.filter(c => c.id === String(id));
 /* Direct link: order + mobile link mein hi, customer ko kuch type nahi karna padta */
 const mob10 = v => { const m = String(v || "").replace(/\D/g, "").slice(-10); return /^[6-9]\d{9}$/.test(m) ? m : ""; };
 const trackUrl = (id, ph) => location.origin + "/track.html#id=" + encodeURIComponent(id) + (mob10(ph) ? "&m=" + mob10(ph) : "");
 async function orders() {
   loading();
-  const [r, cu, ch] = await Promise.all([call("adminOrders"), call("adminCustomList"), call("adminChanges"), loadTeam(true)]); if (!r.ok) return fail(r.error);
+  const [r, cu, ch, nt] = await Promise.all([call("adminOrders"), call("adminCustomList"), call("adminChanges"), call("adminOrderNotes"), loadTeam(true)]); if (!r.ok) return fail(r.error);
   CHG_ON = !!ch.ok; CHG = ch.ok ? ch.changes : [];
+  NOTE_ON = !!nt.ok; NOTES = nt.ok && nt.notes ? nt.notes : {};
   ORD = r.orders; STAT = r.statuses;
   CUST = {}; CUST_ON = !!cu.ok; CUST_PAY = !!cu.payments; if (cu.ok) cu.items.forEach(c => CUST[String(c.id)] = c);
   badge("#nOrders", ORD.filter(o => String(o.status).split(" ")[0] === "New").length);
@@ -1723,6 +1727,30 @@ function chgHtml(o) {
   const l = chgOf(o.id); if (!l.length) return "";
   return `<div class="chgs">${l.map(c => `<div class="chg ${c.status === "Done" ? "done" : ""}"><div><small>✏️ Change request · ${fmtTime(c.time)}${c.status === "Done" ? " · done" : ""}</small>${esc(c.text)}</div><button class="btn sm" data-chg="${c.row}">${c.status === "Done" ? "Reopen" : ic("i-check") + " Mark done"}</button></div>`).join("")}</div>`;
 }
+/* Customer ke liye note: cancel ka reason / order kyu ruka hai. Track page par status ke saath dikhta hai */
+function noteHtml(o, edit) {
+  if (!NOTE_ON) return "";
+  const n = NOTES[String(o.id)] || "", k = esc(okey(o));
+  if (edit) return `<textarea data-ntx="${k}" maxlength="500" placeholder="${o.status === "Cancelled" ? "Why was this order cancelled? e.g. Payment not received, files not sent…" : "Why is the order on hold? e.g. Waiting for your chapter PDF…"}" aria-label="Note for customer">${esc(n)}</textarea>
+    <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm pri" data-nsv="${k}">${ic("i-check")} Save</button>${n ? `<button class="btn sm danger" data-nrm="${k}">Remove</button>` : ""}<button class="btn sm" data-ncl="${k}">Close</button><small class="note" style="margin:0">Customer sees this on the Track page.</small></div>`;
+  if (n) return `<div class="nv"><div><small>💬 Note for customer${o.status === "Cancelled" ? " · cancel reason" : ""}</small>${esc(n)}</div><button class="btn sm" data-ned="${k}">Edit</button></div>`;
+  return `<button type="button" class="add" data-ned="${k}">+ ${o.status === "Cancelled" ? "Add cancel reason for customer" : "Add note for customer"}</button>`;
+}
+function bindNote(box) {
+  const k = box.dataset.onote, [row, id] = k.split("|"), o = ORD.find(x => okey(x) === k); if (!o) return;
+  const draw = edit => { box.innerHTML = noteHtml(o, edit); bindNote(box); if (edit) { const t = box.querySelector("textarea"); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } };
+  box.querySelectorAll("[data-ned]").forEach(b => b.onclick = () => draw(true));
+  box.querySelectorAll("[data-ncl]").forEach(b => b.onclick = () => draw(false));
+  const save = async (b, note) => {
+    b.disabled = true; const r = await call("adminOrderNoteSet", { row: +row, id, note }); b.disabled = false;
+    if (!r.ok) return toast(r.error, true);
+    const v = String(r.note != null ? r.note : note).trim(); if (v) NOTES[String(id)] = v; else delete NOTES[String(id)];
+    draw(false); toast(v ? "Note saved · customer can see it" : "Note removed");
+    const wl = box.closest(".order").querySelector("[data-ocf] a.wa"), wu = o.status === "Cancelled" && statusWa(o, "Cancelled"); if (wl && wu) wl.href = wu;
+  };
+  box.querySelectorAll("[data-nsv]").forEach(b => b.onclick = () => save(b, box.querySelector("textarea").value));
+  box.querySelectorAll("[data-nrm]").forEach(b => b.onclick = () => save(b, ""));
+}
 function filteredOrders() {
   const q = OQ.toLowerCase();
   const list = ORD.filter(o => (!OST || o.status === OST) && (!OTM || tmOF(o, OTM)) && (!q || [o.name, o.mobile, o.topic, o.details, o.theme, String(o.id)].join(" ").toLowerCase().includes(q)));
@@ -1773,6 +1801,7 @@ function drawOrders() {
       ${o.details && o.details !== "—" ? `<div class="det clamp" data-more title="Click to expand">${esc(o.details)}</div>` : ""}
       ${files ? `<div class="files">${files}</div>` : ""}
       ${o.failed && o.failed !== "—" ? `<div class="files" style="color:var(--warn)">⚠ Not uploaded: ${esc(o.failed)}</div>` : ""}
+      ${NOTE_ON ? `<div class="onote" data-onote="${esc(okey(o))}">${noteHtml(o)}</div>` : ""}
       ${chgHtml(o)}
       ${o.status === "Cancelled" || !TEAM || !TEAM.ok ? "" : `<div class="fin" data-tm="${esc(o.id)}">${tmStrip(o)}</div>`}
       ${o.status === "Cancelled" ? "" : `<div class="fin" data-fin="${esc(o.id)}">${finHtml(o)}</div>`}
@@ -1796,6 +1825,7 @@ function drawOrders() {
     if (!r.ok) return toast(r.error, true);
     c.status = st; drawOrders(); toast(st === "Done" ? "Change marked done" : "Change reopened");
   });
+  $$("#olist [data-onote]").forEach(bindNote);
   $$("#olist [data-fin]").forEach(bindFin);
   $$("#olist [data-tm]").forEach(tmBindStrip);
   $$("#olist select").forEach(s => s.onchange = async () => {
@@ -1817,6 +1847,7 @@ function drawOrders() {
     const o = ORD.find(x => x.row === +s.dataset.row); if (o) o.status = s.value;
     s.closest(".order").className = "order s-" + s.value.split(" ")[0];
     const fb = s.closest(".order").querySelector("[data-fin]"); if (fb && o) { fb.innerHTML = finHtml(o); bindFin(fb); }
+    const nb = s.closest(".order").querySelector("[data-onote]"); if (nb && o) { nb.innerHTML = noteHtml(o, /^(Cancelled|In Progress)$/.test(s.value) && !NOTES[String(o.id)]); bindNote(nb); const t = nb.querySelector("textarea"); if (t) t.focus(); }
     drawChips(); badge("#nOrders", ORD.filter(o => String(o.status).split(" ")[0] === "New").length);
     toast("Status: " + s.value);
   });
@@ -2532,7 +2563,7 @@ function statusWa(o, st) {
     if (c && c.file && !c.payment) return finWa(o);
     return `https://wa.me/91${m}?text=${encodeURIComponent(`Hello ${n}! ✅ Your PPT "${o.topic}" is ready (Order #${o.id}).\n\nView and download it here:\n${trackUrl(o.id, o.mobile)}\n\n— PPT Store`)}`;
   }
-  if (st === "Cancelled") return `https://wa.me/91${m}?text=${encodeURIComponent(`Hello ${n}, your PPT order #${o.id} ("${o.topic}") has been cancelled.\n\nIf you have any questions or want to order again, please message us on this number.\n— PPT Store`)}`;
+  if (st === "Cancelled") return `https://wa.me/91${m}?text=${encodeURIComponent(`Hello ${n}, your PPT order #${o.id} ("${o.topic}") has been cancelled.${NOTES[String(o.id)] ? `\n\nReason: ${NOTES[String(o.id)]}` : ""}\n\nIf you have any questions or want to order again, please message us on this number.\n— PPT Store`)}`;
   return "";
 }
 function finWa(o) {

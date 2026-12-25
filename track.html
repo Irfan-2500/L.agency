@@ -155,6 +155,9 @@ details.odet .kv{margin-top:8px}details.chgd .chg{border-top:0;padding-top:8px}
 .chg .it{font-size:.84rem;padding:9px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
 .chg .it small{display:block;color:var(--muted);font-size:.74rem;margin-bottom:3px}
 .cancel{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#f87171;border-radius:12px;padding:12px 14px;font-weight:700}
+.cancel .why{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(239,68,68,.3);font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.onote{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.35);border-radius:12px;padding:11px 14px;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.onote b{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px;white-space:normal}
 /* ===== PPT READY: demo + payment + download ===== */
 #res.wide{width:min(760px,100%)}
 .rd{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:16px}
@@ -300,8 +303,9 @@ async function api(action, body){
 }
 async function track(id, phone){
   if (isDemo()) return id === "12" ? JSON.parse(JSON.stringify({ ok:true, ...DEMO })) : { ok:false, error:"Demo: enter order number 12 and any mobile number." };
-  let j = await api("customTrack", { id, phone });
-  if (!j.ok && /Unknown action/i.test(j.error || "")) j = await api("track", { id, phone });   /* Google Script purana ho to bhi status dikhe */
+  let [j, nt] = await Promise.all([api("customTrack", { id, phone }), api("customNote", { id, phone })]);
+  if (!j.ok && /Unknown action/i.test(j.error || "")) j = await api("track", { id, phone });
+  if (j.ok) j.note = nt && nt.ok ? String(nt.note || "") : "";   /* admin ka note: cancel ka reason / order kyu ruka hai */   /* Google Script purana ho to bhi status dikhe */
   return j.ok ? j : { ok:false, error:/Unknown action/i.test(j.error || "") ? "Order tracking is coming soon. Please ask us on WhatsApp for now." : j.error };
 }
 /* Drive link → seedha download (mobile par Drive app / account chooser nahi khulta) */
@@ -335,9 +339,10 @@ function show(o){
     <div class="otopic">${esc(o.topic)}</div>
     ${kvs.length || (o.details && o.details !== "—") ? `<details class="odet"><summary>Order details</summary><div class="kv">${kvs.map(([a, v]) => `<div><span>${a}:</span> ${esc(v)}</div>`).join("")}${o.details && o.details !== "—" ? `<div><span>Your notes:</span><div class="det">${esc(o.details)}</div></div>` : ""}</div></details>` : ""}
     ${o.download ? doneHtml(o) : ""}
-    ${o.status === "Cancelled" ? `<div class="cancel">❌ This order has been cancelled. If you have any questions, message us on WhatsApp.</div>`
+    ${o.status === "Cancelled" ? `<div class="cancel">❌ This order has been cancelled. If you have any questions, message us on WhatsApp.${o.note ? `<span class="why">Reason: ${esc(o.note)}</span>` : ""}</div>`
       : `<div class="mstep">${steps.map((s, i) => `<div class="${i < dk || (i === dk && i === STEPS.length - 1) ? "done" : i === dk ? "now" : ""}"><i>${i < dk || (i === dk && i === STEPS.length - 1) ? "✓" : i + 1}</i>${s[1]}</div>`).join("")}</div>
-        <p class="mnow">${esc((steps[Math.max(0, k)] || steps[0])[2])}</p>`}
+        <p class="mnow">${esc((steps[Math.max(0, k)] || steps[0])[2])}</p>
+        ${o.note ? `<div class="onote"><b>💬 Message from PPT Store</b>${esc(o.note)}</div>` : ""}`}
     ${o.ppt ? readyHtml(o) : ""}
     ${chgHtml(o)}
     <div class="oacts">${!o.download && !o.ppt && o.status !== "Cancelled" && o.status !== "Paid" ? `<button type="button" class="btn btn-ghost" id="bell"></button>` : ""}<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener"><svg class="i"><use href="#i-msg"/></svg>WhatsApp</a></div>
@@ -572,7 +577,7 @@ function paidNow(r){
 let toastT; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
 /* Order khula rahe: number + mobile is phone par yaad, refresh / dobara aane par seedha status */
 const SAVE = "la_track";
-const sig = o => [o.status, o.ppt ? o.ppt.price + "|" + (o.ppt.demo || []).length + "|" + o.ppt.payments : "", o.download || ""].join("~");
+const sig = o => [o.status, o.note || "", o.ppt ? o.ppt.price + "|" + (o.ppt.demo || []).length + "|" + o.ppt.payments : "", o.download || ""].join("~");
 async function open_(id, phone, quiet){
   const b = $("#tBtn"); if (!quiet) { b.disabled = true; b.textContent = "Searching…"; }
   const r = await track(id, phone); b.disabled = false; b.textContent = "Login / Track";
