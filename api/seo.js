@@ -163,6 +163,7 @@ ${body}
 <footer><a href="/">Home</a><a href="/ready-ppts.html">Ready PPTs</a><a href="/study-material">Study Material</a><a href="/state-books.html">State Boards</a><a href="/order.html">Custom PPT</a><a href="/contact.html">Contact</a></footer>
 </div>
 <script src="/js/track.js" defer></script>
+<script src="/js/ads.js" defer></script>
 </body>
 </html>`;
 }
