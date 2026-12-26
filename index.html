@@ -3160,7 +3160,9 @@ function rdShow(list){
     return { rd:true, zip:p.type === "zip" || /\.zip$/i.test(p.fileName || ""), note:isNt(p), id:+p.id, name:p.title, type:isNt(p) ? "Study Notes" : "Ready PPT", img:p.thumb, slides:pics, slots:pvSlots(pics, +p.slides || 0), price:p.price, mrp:p.mrp, lang:p.lang, subject:p.subject, level:p.level || [], n:+p.slides || 0 }; };
   const isBk = p => (p.level || []).includes("Books");   /* Books (sell) ka apna tab hai ready-ppts.html?type=books par; yahan PPT / Notes row mein nahi */
   list = list.filter(p => !isBk(p));
-  const ppts = list.filter(p => !isNt(p)), notes = list.filter(isNt);
+  /* Home ki "Ready to Use PPT" line mein sirf All Chapter bundles (ZIP / "Bundle" / "All Chapters" wali); single PPT (jaise MAT topics) View All page par milti hain */
+  const isBund = p => p.type === "zip" || /\.zip$/i.test(p.fileName || p.file_name || "") || /bundle|all\s*\d*\s*chapters?/i.test(p.title || "");
+  const ppts = list.filter(p => !isNt(p) && isBund(p)), notes = list.filter(isNt);
   RD_LIST = ppts.map(toLb); NT_LIST = notes.map(toLb); RD_RAW = [["rd", ppts, "openRd"], ["nt", notes, "openNt"]];
   rdRender(); if (String(thState.q || "").trim()) renderThemes();
 }
