@@ -1,4 +1,5 @@
 google-script/
+server.js
 cf/
 wrangler.toml
 _headers
