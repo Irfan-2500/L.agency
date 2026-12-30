@@ -39,6 +39,10 @@ const isBook = p => arr(p.level).includes("Books");   /* admin ke "Books (sell)"
 const isNote = p => !isBook(p) && (p.cat === "notes" || arr(p.level).includes("Study Notes"));
 const tagLv = l => l !== "Study Notes" && l !== "Other" && l !== "Books" && !/^bk:/.test(l);
 
+/* Admin me file ke naam jaise "History_Class_12_12_Chapters" ya "Class10 Maths" aate hain; Google aur log "Class 10 Maths" search karte hain.
+   Page par saaf naam dikhao, URL purane naam (t0) se hi bane taaki purane links na tootein. */
+const tidy = t => String(t || "").replace(/_+/g, " ").replace(/\b(Class|कक्षा)(\d)/gi, "$1 $2").replace(/\s+/g, " ").trim();
+
 /* ---------- data (Google Script), memory cache ---------- */
 let memo = { t: 0 };
 async function getJSON(action) {
@@ -50,14 +54,14 @@ async function data() {
   const [p, s, d] = await Promise.all([getJSON("ppts"), getJSON("stateFiles"), getJSON("data")]);
   let cats = CATNAV;
   try { const raw = d && d.settings && d.settings.catnav; const j = raw ? (typeof raw === "string" ? JSON.parse(raw) : raw) : null; if (j && Array.isArray(j.cats) && j.cats.length) cats = j.cats; } catch (e) {}
-  const products = (p && p.ok && Array.isArray(p.products)) ? p.products.filter(x => x && x.id && x.title) : (memo.products || []);
+  const products = (p && p.ok && Array.isArray(p.products)) ? p.products.filter(x => x && x.id && x.title).map(x => ({ ...x, t0: x.t0 || x.title, title: tidy(x.title) })) : (memo.products || []);
   const files = (s && s.ok && s.files && typeof s.files === "object") ? s.files : (memo.files || {});
   memo = { t: Date.now(), products, files, cats: (cats || []).filter(c => c && c.n).map(c => ({ n: String(c.n), d: String(c.d || ""), it: arr(c.it).map(x => String(x).split(" | ")[0].trim()).filter(Boolean), k: c.k })) };
   return memo;
 }
 
 /* ---------- helpers for each kind of page ---------- */
-const pptUrl = p => "/ppt/" + p.id + "-" + slug(p.title);
+const pptUrl = p => "/ppt/" + p.id + "-" + slug(p.t0 || p.title);
 const sbParts = k => { const [st, t, c, m, sub, y] = String(k).split("|"); return { st, t, c, m, sub, y }; };
 const sbTitle = (k) => { const x = sbParts(k); return [ALIAS[x.st] ? x.st + " Board" : x.st, "Class " + x.c, x.sub, x.t === "Previous Year Questions" ? "Previous Year Paper" : x.t, x.y, x.m ? x.m + " Medium" : ""].filter(Boolean).join(" "); };
 const sbUrl = k => { const x = sbParts(k); return "/board/" + slug(x.st) + "/" + slug([x.t, "class", x.c, x.m, x.sub, x.y].filter(Boolean).join(" ")); };
@@ -171,6 +175,57 @@ const crumbs = (items) => '<nav class="crumb" aria-label="Breadcrumb">' + items.
 const crumbLD = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + (u || "") })) });
 const pptList = ps => '<ul class="list">' + ps.map(p => `<li><a href="${E(pptUrl(p))}"><b>${E(p.title)}</b><small>${E([kindOf(p), arr(p.level).filter(tagLv)[0], p.subject, p.lang, p.price ? "₹" + p.price : ""].filter(Boolean).join(" · "))}</small></a></li>`).join("") + "</ul>";
 
+/* ---------- Class + subject pages (asli kamai wale searches) ----------
+     /class-10            "Class 10 PPT & Notes PDF – All Subjects"
+     /class-10/maths      "Class 10 Maths PPT & Notes PDF – Hindi & English Medium"
+   Har Ready PPT / Notes jiska level "Class N" hai, apne aap yahan aa jaata hai. */
+const clsOf = p => { for (const l of arr(p.level)) { const m = /^class\s*(\d{1,2})\b/i.exec(String(l).trim()); if (m) return String(Number(m[1])); } return ""; };
+const clsUrl = (c, sub) => "/class-" + c + (sub ? "/" + slug(sub) : "");
+const forCls = (D, c, ss) => D.products.filter(p => clsOf(p) === String(Number(c)) && (!ss || slug(p.subject) === ss));
+const subsOf = ps => { const m = new Map(); ps.forEach(p => { const k = slug(p.subject); if (k) { const e = m.get(k) || { n: p.subject, k, ps: [] }; e.ps.push(p); m.set(k, e); } }); return [...m.values()].sort((a, b) => b.ps.length - a.ps.length || a.n.localeCompare(b.n)); };
+const kindsLabel = ps => { const pp = ps.some(p => !isNote(p) && !isBook(p)), nt = ps.some(isNote), bk = ps.some(isBook); return [pp ? "PPT" : "", nt ? "Notes PDF" : "", bk ? "Book PDF" : ""].filter(Boolean).join(" & ").replace("PPT & Notes PDF & Book PDF", "PPT, Notes & Book PDF"); };
+const medLabel = ps => { const h = ps.some(p => /hindi|both/i.test(p.lang || "")), e = ps.some(p => /english|both/i.test(p.lang || "")); return h && e ? "Hindi & English Medium" : h ? "Hindi Medium" : e ? "English Medium" : ""; };
+const allCls = D => [...new Set(D.products.map(clsOf).filter(Boolean))].sort((a, b) => b - a);
+
+function classPage(D, c, ss) {
+  const ps = forCls(D, c, ss);
+  if (!ps.length) { if (ss || c < 1 || c > 12) return null;   /* home page Class 1–12 ke links ke liye: khaali class bhi khule, par Google me na jaaye */
+    const others = allCls(D);
+    return page({ url: clsUrl(c), title: `Class ${c} PPT & Notes | PPT Store`, desc: `Class ${c} PPT and notes are being added. Order a custom Class ${c} PPT in Hindi or English medium and get it in 1 hour.`, noindex: true,
+      body: `${crumbs([["Home", "/"], [`Class ${c}`]])}<h1>Class ${E(c)} PPT &amp; Notes</h1><p class="txt">Class ${E(c)} files are being added. Need one now? <a href="/order.html">Order a custom PPT</a> and get it in 1 hour.</p>${others.length ? `<h2>Available classes</h2><div class="chips">${others.map(x => `<a href="${E(clsUrl(x))}">Class ${E(x)}</a>`).join("")}</div>` : ""}` }); }
+  const sub = ss ? ps[0].subject : "", url = clsUrl(c, sub), kinds = kindsLabel(ps), med = medLabel(ps);
+  const name = `Class ${c}${sub ? " " + sub : ""} ${kinds}`;
+  const title = fit(name, sub ? (med ? " – " + med : " Download") : " – All Subjects" + (med ? ", " + med.replace(" Medium", "") : ""));
+  const hiSub = sub && HI_SUB[ss] ? " " + HI_SUB[ss] : "";
+  const desc = clip(`Ready-made, editable Class ${c}${sub ? " " + sub : ""} ${kinds.replace("Notes", "notes").replace("Book", "book")}${med ? ", " + med : ""}${sub ? "" : ", all subjects"}: ${ps.slice(0, 3).map(p => p.title).join(", ")}. CBSE, NCERT & State Board syllabus. Instant download.`, 158);
+  const crumb = [["Home", "/"], [`Class ${c}`, sub ? clsUrl(c) : ""], ...(sub ? [[sub]] : [])];
+  const pptsN = ps.filter(p => !isNote(p) && !isBook(p)), notes = ps.filter(isNote), books = ps.filter(isBook);
+  const subs = subsOf(forCls(D, c)).filter(x => x.k !== ss);
+  const otherCls = sub ? allCls(D).filter(x => x !== String(c) && forCls(D, x, ss).length) : allCls(D).filter(x => x !== String(c));
+  const pyq = Object.keys(D.files).map(sbParts).filter(x => x.t === PYQ && String(x.c) === String(c) && stateOf(slug(x.st)) && (!ss || slug(x.sub) === ss));
+  const pyqLinks = [...new Map(pyq.map(x => [x.st, x])).values()].slice(0, 8).map(x => [pyqHubUrl(x.st, c, ss ? x.sub : ""), `${ALIAS[x.st] ? x.st + " Board" : x.st} Class ${c}${ss ? " " + x.sub : ""} Previous Year Papers`]);
+  const qa = [
+    [`Where can I download Class ${c}${sub ? " " + sub : ""} ${kinds}?`, `All Class ${c}${sub ? " " + sub : ""} files are listed on this page. Open any file to see its preview slides or pages, pay by UPI and download it instantly.`],
+    [`Are these PPTs editable?`, `Yes. PPTs are fully editable in PowerPoint, Google Slides and WPS Office, so you can change text, colours and add your school or coaching name.`],
+    [`Is Hindi medium available?`, med === "Hindi & English Medium" ? `Yes, Class ${c}${sub ? " " + sub : ""} files are available in both Hindi medium and English medium.` : med ? `Files on this page are in ${med.toLowerCase()}. Need the other medium? Order a custom PPT and get it in 1 hour.` : `Order a custom PPT in Hindi or English medium and get it in 1 hour.`],
+    [`Which syllabus do they follow?`, `They follow the NCERT / CBSE chapters, which most State Boards (Bihar, UP, MP, Rajasthan and others) also use for Class ${c}.`]
+  ];
+  const body = `${crumbs(crumb)}<h1>${E(name)}${med ? " (" + E(med) + ")" : ""}</h1>
+<p class="sub">${ps.length} files · Chapter-wise · Editable · Instant download</p>
+<p class="txt">Ready-made Class ${E(c)}${sub ? " " + E(sub) : ""} ${E(kinds)} for teachers and students${med ? ", in " + E(med.toLowerCase()) : ""}. Every file follows the NCERT / CBSE syllabus used by most State Boards, with clear diagrams, examples and practice questions. Open a file to see its preview before you buy.</p>
+${hiSub || /hindi/i.test(med) ? `<p class="txt" lang="hi">कक्षा ${E(c)}${E(hiSub)} की रेडीमेड PPT और नोट्स PDF${/hindi/i.test(med) ? " हिंदी माध्यम में" : ""}। प्रीव्यू देखें और तुरंत डाउनलोड करें।</p>` : ""}
+${pptsN.length ? `<h2>Class ${E(c)}${sub ? " " + E(sub) : ""} PPT</h2>${pptList(pptsN)}` : ""}
+${notes.length ? `<h2>Class ${E(c)}${sub ? " " + E(sub) : ""} Notes PDF</h2>${pptList(notes)}` : ""}
+${books.length ? `<h2>Class ${E(c)}${sub ? " " + E(sub) : ""} Books PDF</h2>${pptList(books)}` : ""}
+<div class="btns"><a class="btn p" href="/ready-ppts.html">Open the store</a><a class="btn" href="/order.html">Custom PPT in 1 hour</a></div>
+${subs.length ? `<h2>Other Class ${E(c)} subjects</h2><div class="chips">${subs.map(x => `<a href="${E(clsUrl(c, x.n))}">Class ${E(c)} ${E(x.n)}</a>`).join("")}</div>` : ""}
+${otherCls.length ? `<h2>${sub ? E(sub) + " – other classes" : "Other classes"}</h2><div class="chips">${otherCls.map(x => `<a href="${E(clsUrl(x, sub))}">Class ${E(x)}${sub ? " " + E(sub) : ""}</a>`).join("")}</div>` : ""}
+${pyqLinks.length ? `<h2>Previous year question papers</h2><div class="chips">${pyqLinks.map(([u, n]) => `<a href="${E(u)}">${E(n)}</a>`).join("")}</div>` : ""}
+${faqHTML(qa)}`;
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name, itemListElement: ps.slice(0, 100).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + pptUrl(p), name: p.title })) };
+  return page({ url, title, desc, body, ld: [crumbLD(crumb.map(([n, u]) => [n, u || url])), list, faqLD(qa)], image: img(ps.find(img) || {}) || undefined });
+}
+
 /* ---------- pages ---------- */
 function pptPage(D, id) {
   const p = D.products.find(x => String(x.id) === String(id));
@@ -181,9 +236,11 @@ function pptPage(D, id) {
   const topics = []; D.cats.forEach(c => c.it.forEach(it => { if (tags.includes(catKey(c.n, it))) topics.push([c.n, it]); }));
   const title = fit(`${p.title}${lv.length && !p.title.includes(lv[0]) ? " – " + lv[0] : ""}${p.subject && !p.title.includes(p.subject) ? " " + p.subject : ""}`, ` ${kind} Download`);
   const desc = clip(`${p.title}: ${p.desc || ""} ${[lv.join(", "), p.subject, boards.join(", "), p.lang ? p.lang + " medium" : ""].filter(Boolean).join(" · ")}. Editable ${kind}${p.slides ? ", " + p.slides + (isNote(p) || isBook(p) ? " pages" : " slides") : ""}, instant download.`, 158);
-  const open = (isBook(p) ? "/ready-ppts.html?type=books&" : isNote(p) ? "/ready-ppts.html?type=notes&" : "/ready-ppts.html?") + qs({ q: p.title });
+  const open = (isBook(p) ? "/ready-ppts.html?type=books&" : isNote(p) ? "/ready-ppts.html?type=notes&" : "/ready-ppts.html?") + qs({ q: p.t0 || p.title });
   const im = img(p), url = pptUrl(p);
-  const crumb = [["Home", "/"], [isBook(p) ? "Books" : isNote(p) ? "Study Notes" : "Ready PPTs", isBook(p) ? "/ready-ppts.html?type=books" : isNote(p) ? "/ready-ppts.html?type=notes" : "/ready-ppts.html"], [p.title]];
+  const pc = clsOf(p), ps = pc && slug(p.subject) ? p.subject : "";
+  const crumb = pc ? [["Home", "/"], [`Class ${pc}`, clsUrl(pc)], ...(ps ? [[`Class ${pc} ${ps}`, clsUrl(pc, ps)]] : []), [p.title]]
+    : [["Home", "/"], [isBook(p) ? "Books" : isNote(p) ? "Study Notes" : "Ready PPTs", isBook(p) ? "/ready-ppts.html?type=books" : isNote(p) ? "/ready-ppts.html?type=notes" : "/ready-ppts.html"], [p.title]];
   const related = D.products.filter(x => x.id !== p.id && (x.subject === p.subject || arr(x.level).some(l => lv.includes(l)))).slice(0, 8);
   const body = `${crumbs(crumb)}
 <div class="hero${im ? " two" : ""}"><div>
@@ -192,6 +249,7 @@ function pptPage(D, id) {
 ${p.price ? `<p class="price">₹${E(p.price)}${p.mrp > p.price ? `<s>₹${E(p.mrp)}</s>` : ""}</p>` : ""}
 <p class="txt">${E(p.desc || p.title)}</p>
 <div class="btns"><a class="btn p" href="${E(open)}">Preview &amp; Buy</a><a class="btn" href="/order.html">Need a custom version?</a></div>
+${pc ? `<p class="txt">More: <a href="${E(clsUrl(pc, ps))}">all Class ${E(pc)}${ps ? " " + E(ps) : ""} PPT &amp; notes</a></p>` : ""}
 </div>${im ? `<img src="${E(im)}" alt="${E(p.title)} preview" loading="lazy">` : ""}</div>
 ${topics.length ? `<h2>Listed in</h2><div class="chips">${topics.map(([c, it]) => `<a href="/topic/${slug(c)}/${slug(it)}">${E(c + " · " + it)}</a>`).join("")}</div>` : ""}
 ${related.length ? `<h2>Related study material</h2>${pptList(related)}` : ""}`;
@@ -387,6 +445,7 @@ function hubPage(D) {
 <p class="sub">Every board and exam in one place · Hindi &amp; English</p>
 <div class="btns"><a class="btn p" href="/cbse-date-sheet-2027.html">CBSE Date Sheet 2027 – Class 10 &amp; 12</a></div>
 ${pyqH.length ? `<h2>Previous Year Question Papers (PDF)</h2><div class="chips">${pyqH.map(([st, c]) => `<a href="${E(pyqHubUrl(st, c))}">${E((ALIAS[st] ? st + " Board" : st) + " Class " + c + " Previous Year Papers")}</a>`).join("")}</div>` : ""}
+${allCls(D).length ? `<h2>Ready PPT &amp; Notes by class</h2><div class="chips">${allCls(D).map(c => `<a href="${E(clsUrl(c))}">Class ${E(c)} PPT &amp; Notes</a>`).join("")}</div>` : ""}
 <h2 id="boards">State Boards</h2><div class="chips">${STATES.map(x => `<a href="/board/${slug(x)}">${E(ALIAS[x] || x)}</a>`).join("")}</div>
 ${D.cats.filter(c => c.k !== "states" && c.it.length).map(c => `<h2>${E(c.n)}</h2><div class="chips">${c.it.map(it => { const u = `/topic/${slug(c.n)}/${slug(it)}`; return `<a href="${E(ITEM_PAGE[u] || u)}">${E(it)}</a>`; }).join("")}</div>`).join("")}
 ${recent.length ? `<h2>Latest files</h2>${pptList(recent)}` : ""}
@@ -406,6 +465,7 @@ function sitemap(D) {
   const hubs = new Set(); Object.keys(D.files).forEach(k => { const x = sbParts(k); if (x.t !== PYQ || !stateOf(slug(x.st))) return; hubs.add(pyqHubUrl(x.st, x.c)); hubs.add(pyqHubUrl(x.st, x.c, x.sub)); });
   hubs.forEach(h => add(h, "0.8"));
   D.cats.forEach(c => { if (c.k === "states") return; let any = 0; c.it.forEach(it => { if (itemCount(D, c.n, it)) { any = 1; const u = `/topic/${slug(c.n)}/${slug(it)}`; if (!ITEM_PAGE[u]) add(u, "0.7"); } }); if (any) add(`/topic/${slug(c.n)}`, "0.7"); });
+  allCls(D).forEach(c => { add(clsUrl(c), "0.8"); subsOf(forCls(D, c)).forEach(x => add(clsUrl(c, x.n), "0.8")); });
   D.products.forEach(p => add(pptUrl(p), "0.7", ymdOf(p.added), img(p)));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${u.join("\n")}\n</urlset>\n`;
 }
@@ -422,9 +482,10 @@ module.exports = async (req, res) => {
   else if (r === "file") out = openFile(D, q);
   else if (r === "open") out = openItem(D, a, b);
   else if (r === "board") out = b ? boardFilePage(D, a, b) : boardPage(D, a);
+  else if (r === "cls") out = /^\d{1,2}$/.test(a) ? classPage(D, Number(a), b) : null;
   if (out && out.redirect) { if (out.code === 302) res.setHeader("Cache-Control", "public, s-maxage=600"); res.setHeader("Location", out.redirect); return res.status(out.code || 301).end(); }
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   if (!out) { res.setHeader("Cache-Control", "public, s-maxage=300"); return res.status(404).send(page({ url: "/study-material", title: "Not found | PPT Store", desc: "This page was not found.", body: `<h1>Page not found</h1><p class="txt">It may have moved. See <a href="/study-material">all study material</a>.</p>`, noindex: true })); }
   return res.status(200).send(out);
 };
-module.exports._test = { pyqHubPage, pyqHubUrl, slug, catKey, sbUrl, sbTitle, pptPage, topicPage, catPage, boardPage, boardFilePage, hubPage, sitemap, openItem, openFile, setData: d => { memo = { t: Date.now(), ...d }; } };
+module.exports._test = { pyqHubPage, pyqHubUrl, slug, catKey, sbUrl, sbTitle, pptPage, classPage, tidy, topicPage, catPage, boardPage, boardFilePage, hubPage, sitemap, openItem, openFile, setData: d => { memo = { t: Date.now(), ...d }; } };

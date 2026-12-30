@@ -26,6 +26,14 @@
       "destination": "/api/seo?r=hub"
     },
     {
+      "source": "/class-:a(\\d{1,2})",
+      "destination": "/api/seo?r=cls&a=:a"
+    },
+    {
+      "source": "/class-:a(\\d{1,2})/:b",
+      "destination": "/api/seo?r=cls&a=:a&b=:b"
+    },
+    {
       "source": "/ppt/:a",
       "destination": "/api/seo?r=ppt&a=:a"
     },
