@@ -2,7 +2,9 @@
    OFF hone par har public page "404 Not Found" deta hai + noindex, taaki Google us page ko hata de.
    Admin panel, team panel aur /api hamesha chalte rahte hain, taaki aap wapas ON kar sako.
    Status /api/site se aata hai (Vercel CDN par ~20 sec cache), Google Script fail ho to website ON hi rehti hai. */
-export const config = { matcher: ["/((?!api/|admin|team|js/|config\\.js|favicon|uploads/brand/|_vercel).*)"] };
+/* Sirf pages par chalta hai: images, CSS, JS, PDF, PPT jaisi files (uploads/ aur extension wali files) par nahi.
+   Pehle har image par bhi chalta tha, isliye Vercel Hobby ki CPU limit jaldi khatam ho jaati thi. */
+export const config = { matcher: ["/((?!api/|admin|team|js/|uploads/|config\\.js|favicon|_vercel|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|mjs|json|xml|txt|webmanifest|pdf|pptx?|docx?|xlsx?|zip|mp3|mp4|webm|woff2?|ttf|otf|map)$).*)"] };
 
 const PAGE = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 Not Found</title>
 <style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#444}h1{font-size:22px;font-weight:600}</style></head>
