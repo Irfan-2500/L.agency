@@ -1,11 +1,9 @@
 /* Visitor count: website ke har page se ek chhota "hit" yahan aata hai.
    Vercel batata hai visitor kis shehar/state se hai; phir ye Google Script (Visits sheet) ko bhej deta hai. */
-const fs = require("fs");
-const path = require("path");
 
 let SCRIPT = "";
 try {   // config.js wala hi Google Script link
-  const src = fs.readFileSync(path.join(__dirname, "..", "config.js"), "utf8");
+  const src = require("./_read.js")("config.js");
   SCRIPT = (/orderUrl:\s*"([^"]+)"/.exec(src) || [])[1] || "";
 } catch (e) {}
 

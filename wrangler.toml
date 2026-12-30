@@ -1,0 +1,19 @@
+# Cloudflare Worker settings (setup: CLOUDFLARE-SETUP.md)
+name = "pptstore"
+main = "cf/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[build]
+command = "node cf/build.js"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "none"            # URL jaise hain waise hi (about.html → about.html), SEO na toote
+not_found_handling = "none"
+# Pages, SEO, sitemap, payment Worker se. Images / CSS / JS seedha Cloudflare se (free, Worker request nahi ginti)
+run_worker_first = ["/*", "!/uploads/*", "!/js/*", "!/videos/*", "!/demo/*", "!/*.png", "!/*.webp", "!/*.jpg", "!/*.svg", "!/*.ico", "!/*.css"]
+
+[observability]
+enabled = true

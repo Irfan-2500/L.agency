@@ -1,0 +1,10 @@
+/uploads/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/uploads/themes/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/uploads/previews/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/uploads/notes/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/videos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

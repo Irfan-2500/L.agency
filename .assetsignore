@@ -1,0 +1,24 @@
+# Cloudflare par ye files upload nahi hoti (source code, settings, purani PHP)
+.git
+.github
+node_modules
+api
+cf
+google-script
+includes
+admin
+storage
+*.php
+*.gs
+*.md
+.htaccess
+.user.ini
+.gitignore
+.vercelignore
+.assetsignore
+package.json
+package-lock.json
+vercel.json
+wrangler.toml
+middleware.js
+server.js
