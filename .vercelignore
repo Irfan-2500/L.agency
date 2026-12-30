@@ -1,1 +1,5 @@
 google-script/
+cf/
+wrangler.toml
+_headers
+.assetsignore

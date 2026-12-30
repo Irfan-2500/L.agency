@@ -2,12 +2,10 @@
    thodi der rakh leta hai. Pehle har visitor ko Google Script ka 2-5 second wait karna padta tha; ab zyada tar
    visitors ko ye list Vercel se turant milti hai. Admin mein badlav ~1 minute mein website par aa jaata hai.
    GET /api/feed?action=ppts | data | stateFiles | pvsGet&id=12   (sirf ye public actions, kuch aur nahi) */
-const fs = require("fs");
-const path = require("path");
 
 let SCRIPT = "";
 try {   // config.js wala hi Google Script link
-  const src = fs.readFileSync(path.join(__dirname, "..", "config.js"), "utf8");
+  const src = require("./_read.js")("config.js");
   SCRIPT = (/orderUrl:\s*"([^"]+)"/.exec(src) || [])[1] || "";
 } catch (e) {}
 
