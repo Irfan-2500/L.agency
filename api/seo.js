@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SITE = "https://www.pptstore.in";
-const read = f => { try { return fs.readFileSync(path.join(__dirname, "..", f), "utf8"); } catch (e) { return ""; } };
+const read = f => { try { return require("./_read.js")(f); } catch (e) { return ""; } };
 const SCRIPT = (/orderUrl:\s*"([^"]+)"/.exec(read("config.js")) || [])[1] || "";
 const CATNAV = (() => { const m = /CATNAV_DEFAULT=(\[[\s\S]*?\]);\s*\n/.exec(read("js/catnav.js")); try { return m ? JSON.parse(m[1]) : []; } catch (e) { return []; } })();
 

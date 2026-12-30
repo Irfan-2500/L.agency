@@ -9,3 +9,6 @@ uploads/payment/*
 !uploads/payment/upi-qr.png
 !uploads/payment/utr-help.webp
 node_modules/
+cf/files.gen.js
+.wrangler/
+.dev.vars
